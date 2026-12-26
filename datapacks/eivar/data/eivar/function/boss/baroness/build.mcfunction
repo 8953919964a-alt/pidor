@@ -21,3 +21,7 @@ fill -164 -30 -164 -164 -20 -164 minecraft:red_nether_bricks
 fill -148 -30 -164 -148 -20 -164 minecraft:red_nether_bricks
 fill -164 -30 -148 -164 -20 -148 minecraft:red_nether_bricks
 fill -148 -30 -148 -148 -20 -148 minecraft:red_nether_bricks
+fill -158 0 -144 -158 4 -144 minecraft:obsidian
+fill -154 0 -144 -154 4 -144 minecraft:obsidian
+fill -158 4 -144 -154 4 -144 minecraft:obsidian
+fill -157 1 -144 -155 3 -144 minecraft:nether_portal

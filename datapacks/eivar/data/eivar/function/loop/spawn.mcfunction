@@ -114,3 +114,9 @@ execute positioned 130 0 -100 unless entity @a[distance=..32] run scoreboard pla
 execute positioned 75 0 -135 if entity @a[distance=..20] run function eivar:spawn/56
 execute positioned 75 0 -135 unless entity @a[distance=..32] run scoreboard players set #sp56 spt 0
 execute as @e[tag=mob,tag=!boss] at @s unless entity @a[distance=..32] run tp @s ~ -300 ~
+execute positioned 268 0 0 if entity @a[distance=..20] run function eivar:spawn/ch2_0
+execute positioned 268 0 0 unless entity @a[distance=..32] run scoreboard players set #sp57 spt 0
+execute positioned 332 0 18 if entity @a[distance=..20] run function eivar:spawn/ch2_1
+execute positioned 332 0 18 unless entity @a[distance=..32] run scoreboard players set #sp58 spt 0
+execute positioned 302 0 -34 if entity @a[distance=..20] run function eivar:spawn/ch2_2
+execute positioned 302 0 -34 unless entity @a[distance=..32] run scoreboard players set #sp59 spt 0

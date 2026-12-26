@@ -300,6 +300,7 @@ bossbar set eivar:baroness color red
 bossbar set eivar:baroness max 1188
 bossbar set eivar:baroness visible false
 scoreboard players add #baroness bcd 0
+scoreboard players add #ch2 built 0
 gamerule sendCommandFeedback false
 gamerule keepInventory true
 gamerule doMobSpawning false

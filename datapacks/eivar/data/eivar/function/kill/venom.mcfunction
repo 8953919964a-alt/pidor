@@ -1,5 +1,6 @@
 advancement revoke @s only eivar:kill/venom
 data modify storage eivar:xp amt set value 36
+data modify storage eivar:xp mlvl set value 7
 function eivar:xp/give with storage eivar:xp
 execute as @a[distance=..10] run scoreboard players add @s money 7
 execute as @a[distance=..10] run loot give @s loot eivar:mob/venom

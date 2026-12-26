@@ -14,7 +14,6 @@ execute if score #baroness timer matches 6 at @e[tag=b_baroness,limit=1] run par
 execute if score #baroness timer matches 6 at @e[tag=b_baroness,limit=1] run tellraw @a[distance=..12] ["",{"text":"Берегись удара! Отбеги!","color":"red","italic":false}]
 execute if score #baroness timer matches 8 at @e[tag=b_baroness,limit=1] run function eivar:ab/baroness_slam
 execute if score #baroness timer matches 14.. run scoreboard players set #baroness timer 0
-execute unless entity @a[distance=..40] run tp @e[tag=b_baroness] ~ -300 ~
 scoreboard players remove #baroness ccd 1
 execute if score #baroness ccd matches 1 at @e[tag=b_baroness,limit=1] run title @a[distance=..30] actionbar {"text":"☠ Сейчас будет Проклятье крови!","color":"dark_red","italic":false,"bold":true}
 execute if score #baroness ccd matches ..0 at @e[tag=b_baroness,limit=1] if entity @a[distance=..24] as @e[tag=b_baroness,limit=1] at @s run function eivar:boss/baroness/curse

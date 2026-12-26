@@ -1,11 +1,12 @@
 advancement revoke @s only eivar:kill/bonearcher
 data modify storage eivar:xp amt set value 76
+data modify storage eivar:xp mlvl set value 13
 function eivar:xp/give with storage eivar:xp
 execute as @a[distance=..10] run scoreboard players add @s money 14
 execute as @a[distance=..10] run loot give @s loot eivar:mob/bonearcher
 execute as @a[distance=..10] run title @s actionbar {"text":"✦ +14 монет","color":"gold","italic":false}
-execute if score @s q321 matches 1 if score @s p321 matches ..7 run scoreboard players add @s p321 1
-execute if score @s q324 matches 1 if score @s p324 matches ..9 run scoreboard players add @s p324 1
+execute as @a[distance=..10] if score @s q321 matches 1 if score @s p321 matches ..7 run scoreboard players add @s p321 1
+execute as @a[distance=..10] if score @s q324 matches 1 if score @s p324 matches ..9 run scoreboard players add @s p324 1
 execute store result score #l tmp run random value 1..100
 execute as @a[distance=..10] at @s if score #l tmp matches ..7 run function eivar:drop/t3
 execute store result score #st tmp run random value 1..100

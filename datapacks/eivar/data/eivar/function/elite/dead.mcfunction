@@ -13,4 +13,5 @@ scoreboard players operation #x tmp = @s lvl
 scoreboard players operation #x tmp *= #8 tmp
 scoreboard players add #x tmp 30
 execute store result storage eivar:xp amt int 1 run scoreboard players get #x tmp
+execute store result storage eivar:xp mlvl int 1 run scoreboard players get @s lvl
 function eivar:xp/give with storage eivar:xp

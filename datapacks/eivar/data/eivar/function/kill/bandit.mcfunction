@@ -1,10 +1,11 @@
 advancement revoke @s only eivar:kill/bandit
 data modify storage eivar:xp amt set value 20
+data modify storage eivar:xp mlvl set value 3
 function eivar:xp/give with storage eivar:xp
 execute as @a[distance=..10] run scoreboard players add @s money 5
 execute as @a[distance=..10] run loot give @s loot eivar:mob/bandit
 execute as @a[distance=..10] run title @s actionbar {"text":"✦ +5 монет","color":"gold","italic":false}
-execute if score @s q3 matches 1 if score @s p3 matches ..5 run scoreboard players add @s p3 1
+execute as @a[distance=..10] if score @s q3 matches 1 if score @s p3 matches ..5 run scoreboard players add @s p3 1
 execute store result score #l tmp run random value 1..100
 execute as @a[distance=..10] at @s if score #l tmp matches ..7 run function eivar:drop/t1
 execute store result score #st tmp run random value 1..100
