@@ -1,0 +1,7 @@
+execute unless entity @e[tag=npc_sava,distance=..8] run return run tellraw @s ["",{"text":"Подойди ближе к тому, с кем говоришь.","color":"red","italic":false}]
+execute unless score @s q101 matches 0 run return 0
+execute unless score @s lvl matches 1.. run return 0
+scoreboard players set @s q101 1
+scoreboard players set @s p101 0
+tellraw @s ["",{"text":"✔ Задание принято: ","color":"green","italic":false},{"text":"Шкуры на зиму","color":"yellow","italic":false},{"text":"\nПринеси 6 кабаньих шкур.","color":"white","italic":false},{"text":"\nГде: Дикий кабанчик: 30, 150","color":"gray","italic":false}]
+function eivar:hud/track

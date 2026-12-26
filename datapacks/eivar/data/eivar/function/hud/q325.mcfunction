@@ -1,0 +1,2 @@
+scoreboard players set @s track 1
+bossbar set eivar:quest name ["",{"text":"Зачистка: Бес разлома","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"p325"},"color":"green"},{"text":"/8  ","color":"green","italic":false},{"text":"около 140, -81","color":"gray","italic":false},{"text":"  → Паладин Освальд","color":"dark_gray","italic":false}]

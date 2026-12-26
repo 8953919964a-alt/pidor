@@ -1,0 +1,4 @@
+execute unless score @s q326 matches 1 run return 0
+execute unless score @s p326 matches 6.. run return 0
+function eivar:quest/done326
+function eivar:hud/track

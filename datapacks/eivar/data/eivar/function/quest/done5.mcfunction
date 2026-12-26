@@ -1,0 +1,6 @@
+scoreboard players set @s q5 2
+scoreboard players add @s xp 260
+scoreboard players add @s money 100
+give @s minecraft:paper[custom_name='{"text":"Звезда заточки","color":"yellow","italic":false}',item_model="eivar:star",lore=['{"text":"Отнеси кузнецу: +1 к оружию","color":"gray","italic":false}'],custom_data={mat:"star"}] 2
+tellraw @s ["",{"text":"★ Выполнено: ","color":"gold","italic":false},{"text":"Атаман Грач","color":"yellow","italic":false},{"text":"  (+260 опыта, +100 монет)","color":"green","italic":false}]
+playsound minecraft:entity.experience_orb.pickup master @s

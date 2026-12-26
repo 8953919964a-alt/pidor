@@ -1,0 +1,29 @@
+advancement revoke @s only eivar:npc/marta
+scoreboard players enable @s ev
+execute if score @s cls matches 0 run return run function eivar:player/choose
+tellraw @s ["",{"text":"\n[Фермерша Марта] ","color":"gold","italic":false,"bold":true},{"text":"Поле моё, а хозяйничают там чужие.","color":"white","italic":false}]
+playsound minecraft:entity.villager.ambient neutral @s
+execute if score @s q301 matches 1 if score @s p301 matches 8.. run function eivar:quest/done301
+execute if score @s q302 matches 1 if score @s p302 matches 6.. run function eivar:quest/done302
+execute if score @s q303 matches 1 if score @s p303 matches 8.. run function eivar:quest/done303
+execute if score @s q304 matches 1 if score @s p304 matches 6.. run function eivar:quest/done304
+execute if score @s q305 matches 1 if score @s p305 matches 1.. run function eivar:quest/done305
+execute if score @s q306 matches 1 if score @s p306 matches 10.. run function eivar:quest/done306
+execute if score @s q301 matches 0 if score @s lvl matches 2.. run tellraw @s ["",{"text":"  ❗ Зачистка: Полевой вор ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 144"},"hoverEvent":{"action":"show_text","contents":"Перебей 8 врагов: Полевой вор.\nНаграда: 132 опыта, 64 монет"}}]
+execute if score @s q301 matches 0 unless score @s lvl matches 2.. run tellraw @s ["",{"text":"  ✖ Зачистка: Полевой вор: нужен уровень 2","color":"dark_gray","italic":false}]
+execute if score @s q301 matches 1 run tellraw @s ["",{"text":"  … Зачистка: Полевой вор: ещё не готово. ","color":"gray","italic":false},{"text":"около -80, 144","color":"dark_gray","italic":false}]
+execute if score @s q302 matches 0 if score @s lvl matches 2.. if score @s q301 matches 2 run tellraw @s ["",{"text":"  ❗ Трофеи: Воровской мешок ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 145"},"hoverEvent":{"action":"show_text","contents":"Принеси 6 шт.: Воровской мешок.\nНаграда: 198 опыта, 94 монет"}}]
+execute if score @s q302 matches 0 unless score @s lvl matches 2.. if score @s q301 matches 2 run tellraw @s ["",{"text":"  ✖ Трофеи: Воровской мешок: нужен уровень 2","color":"dark_gray","italic":false}]
+execute if score @s q302 matches 1 run tellraw @s ["",{"text":"  … Трофеи: Воровской мешок: ещё не готово. ","color":"gray","italic":false},{"text":"Полевой вор: -80, 144","color":"dark_gray","italic":false}]
+execute if score @s q303 matches 0 if score @s lvl matches 3.. if score @s q302 matches 2 run tellraw @s ["",{"text":"  ❗ Угроза: Ожившее пугало ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 146"},"hoverEvent":{"action":"show_text","contents":"Уничтожь 8 врагов: Ожившее пугало.\nНаграда: 264 опыта, 124 монет"}}]
+execute if score @s q303 matches 0 unless score @s lvl matches 3.. if score @s q302 matches 2 run tellraw @s ["",{"text":"  ✖ Угроза: Ожившее пугало: нужен уровень 3","color":"dark_gray","italic":false}]
+execute if score @s q303 matches 1 run tellraw @s ["",{"text":"  … Угроза: Ожившее пугало: ещё не готово. ","color":"gray","italic":false},{"text":"около -65, 142","color":"dark_gray","italic":false}]
+execute if score @s q304 matches 0 if score @s lvl matches 3.. if score @s q303 matches 2 run tellraw @s ["",{"text":"  ❗ Заказ: Проклятая солома ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 147"},"hoverEvent":{"action":"show_text","contents":"Принеси 6 шт.: Проклятая солома.\nНаграда: 330 опыта, 154 монет"}}]
+execute if score @s q304 matches 0 unless score @s lvl matches 3.. if score @s q303 matches 2 run tellraw @s ["",{"text":"  ✖ Заказ: Проклятая солома: нужен уровень 3","color":"dark_gray","italic":false}]
+execute if score @s q304 matches 1 run tellraw @s ["",{"text":"  … Заказ: Проклятая солома: ещё не готово. ","color":"gray","italic":false},{"text":"Ожившее пугало: -65, 142","color":"dark_gray","italic":false}]
+execute if score @s q305 matches 0 if score @s lvl matches 4.. if score @s q304 matches 2 run tellraw @s ["",{"text":"  ❗ Соломенный Король ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 148"},"hoverEvent":{"action":"show_text","contents":"Главарь этих мест - Соломенный Король. Покончи с ним.\nНаграда: 396 опыта, 184 монет"}}]
+execute if score @s q305 matches 0 unless score @s lvl matches 4.. if score @s q304 matches 2 run tellraw @s ["",{"text":"  ✖ Соломенный Король: нужен уровень 4","color":"dark_gray","italic":false}]
+execute if score @s q305 matches 1 run tellraw @s ["",{"text":"  … Соломенный Король: ещё не готово. ","color":"gray","italic":false},{"text":"арена -68, 149","color":"dark_gray","italic":false}]
+execute if score @s q306 matches 0 if score @s lvl matches 2.. run tellraw @s ["",{"text":"  ❗ Охота: Ожившее пугало ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 149"},"hoverEvent":{"action":"show_text","contents":"Повторяемое задание: убей 10.\nНаграда: 220 опыта, 90 монет"}}]
+execute if score @s q306 matches 0 unless score @s lvl matches 2.. run tellraw @s ["",{"text":"  ✖ Охота: Ожившее пугало: нужен уровень 2","color":"dark_gray","italic":false}]
+execute if score @s q306 matches 1 run tellraw @s ["",{"text":"  … Охота: Ожившее пугало: ещё не готово. ","color":"gray","italic":false},{"text":"около -65, 142","color":"dark_gray","italic":false}]

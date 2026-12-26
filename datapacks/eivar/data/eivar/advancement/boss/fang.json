@@ -1,0 +1,1 @@
+{"criteria":{"a":{"trigger":"minecraft:player_killed_entity","conditions":{"entity":{"nbt":"{Tags:[\"b_fang\"]}"}}}},"rewards":{"function":"eivar:boss/fang/dead"}}

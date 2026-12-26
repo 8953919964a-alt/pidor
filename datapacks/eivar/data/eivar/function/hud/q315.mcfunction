@@ -1,0 +1,2 @@
+scoreboard players set @s track 1
+bossbar set eivar:quest name ["",{"text":"Угроза: Лунный берсерк","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"p315"},"color":"green"},{"text":"/8  ","color":"green","italic":false},{"text":"около -141, 27","color":"gray","italic":false},{"text":"  → Лесничий Ждан","color":"dark_gray","italic":false}]

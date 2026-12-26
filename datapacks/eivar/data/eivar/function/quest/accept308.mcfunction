@@ -1,0 +1,8 @@
+execute unless entity @e[tag=npc_rik,distance=..8] run return run tellraw @s ["",{"text":"Подойди ближе к тому, с кем говоришь.","color":"red","italic":false}]
+execute unless score @s q308 matches 0 run return 0
+execute unless score @s lvl matches 5.. run return 0
+execute unless score @s q307 matches 2 run return 0
+scoreboard players set @s q308 1
+scoreboard players set @s p308 0
+tellraw @s ["",{"text":"✔ Задание принято: ","color":"green","italic":false},{"text":"Трофеи: Чёрная жемчужина","color":"yellow","italic":false},{"text":"\nПринеси 6 шт.: Чёрная жемчужина.","color":"white","italic":false},{"text":"\nГде: Пират прилива: 47, 142","color":"gray","italic":false}]
+function eivar:hud/track

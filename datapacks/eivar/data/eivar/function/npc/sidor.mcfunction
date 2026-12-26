@@ -1,0 +1,29 @@
+advancement revoke @s only eivar:npc/sidor
+scoreboard players enable @s ev
+execute if score @s cls matches 0 run return run function eivar:player/choose
+tellraw @s ["",{"text":"\n[Могильщик Сидор] ","color":"gold","italic":false,"bold":true},{"text":"Я их закапывал. Дважды.","color":"white","italic":false}]
+playsound minecraft:entity.villager.ambient neutral @s
+execute if score @s q319 matches 1 if score @s p319 matches 8.. run function eivar:quest/done319
+execute if score @s q320 matches 1 if score @s p320 matches 6.. run function eivar:quest/done320
+execute if score @s q321 matches 1 if score @s p321 matches 8.. run function eivar:quest/done321
+execute if score @s q322 matches 1 if score @s p322 matches 6.. run function eivar:quest/done322
+execute if score @s q323 matches 1 if score @s p323 matches 1.. run function eivar:quest/done323
+execute if score @s q324 matches 1 if score @s p324 matches 10.. run function eivar:quest/done324
+execute if score @s q319 matches 0 if score @s lvl matches 11.. run tellraw @s ["",{"text":"  ❗ Зачистка: Неупокоенный ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 162"},"hoverEvent":{"action":"show_text","contents":"Перебей 8 врагов: Неупокоенный.\nНаграда: 408 опыта, 172 монет"}}]
+execute if score @s q319 matches 0 unless score @s lvl matches 11.. run tellraw @s ["",{"text":"  ✖ Зачистка: Неупокоенный: нужен уровень 11","color":"dark_gray","italic":false}]
+execute if score @s q319 matches 1 run tellraw @s ["",{"text":"  … Зачистка: Неупокоенный: ещё не готово. ","color":"gray","italic":false},{"text":"около 140, 79","color":"dark_gray","italic":false}]
+execute if score @s q320 matches 0 if score @s lvl matches 11.. if score @s q319 matches 2 run tellraw @s ["",{"text":"  ❗ Трофеи: Могильный прах ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 163"},"hoverEvent":{"action":"show_text","contents":"Принеси 6 шт.: Могильный прах.\nНаграда: 612 опыта, 202 монет"}}]
+execute if score @s q320 matches 0 unless score @s lvl matches 11.. if score @s q319 matches 2 run tellraw @s ["",{"text":"  ✖ Трофеи: Могильный прах: нужен уровень 11","color":"dark_gray","italic":false}]
+execute if score @s q320 matches 1 run tellraw @s ["",{"text":"  … Трофеи: Могильный прах: ещё не готово. ","color":"gray","italic":false},{"text":"Неупокоенный: 140, 79","color":"dark_gray","italic":false}]
+execute if score @s q321 matches 0 if score @s lvl matches 12.. if score @s q320 matches 2 run tellraw @s ["",{"text":"  ❗ Угроза: Костяной стрелок ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 164"},"hoverEvent":{"action":"show_text","contents":"Уничтожь 8 врагов: Костяной стрелок.\nНаграда: 816 опыта, 232 монет"}}]
+execute if score @s q321 matches 0 unless score @s lvl matches 12.. if score @s q320 matches 2 run tellraw @s ["",{"text":"  ✖ Угроза: Костяной стрелок: нужен уровень 12","color":"dark_gray","italic":false}]
+execute if score @s q321 matches 1 run tellraw @s ["",{"text":"  … Угроза: Костяной стрелок: ещё не готово. ","color":"gray","italic":false},{"text":"около 155, 77","color":"dark_gray","italic":false}]
+execute if score @s q322 matches 0 if score @s lvl matches 12.. if score @s q321 matches 2 run tellraw @s ["",{"text":"  ❗ Заказ: Костяная руна ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 165"},"hoverEvent":{"action":"show_text","contents":"Принеси 6 шт.: Костяная руна.\nНаграда: 1020 опыта, 262 монет"}}]
+execute if score @s q322 matches 0 unless score @s lvl matches 12.. if score @s q321 matches 2 run tellraw @s ["",{"text":"  ✖ Заказ: Костяная руна: нужен уровень 12","color":"dark_gray","italic":false}]
+execute if score @s q322 matches 1 run tellraw @s ["",{"text":"  … Заказ: Костяная руна: ещё не готово. ","color":"gray","italic":false},{"text":"Костяной стрелок: 155, 77","color":"dark_gray","italic":false}]
+execute if score @s q323 matches 0 if score @s lvl matches 13.. if score @s q322 matches 2 run tellraw @s ["",{"text":"  ❗ Костяной Пастырь ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 166"},"hoverEvent":{"action":"show_text","contents":"Главарь этих мест - Костяной Пастырь. Покончи с ним.\nНаграда: 1224 опыта, 292 монет"}}]
+execute if score @s q323 matches 0 unless score @s lvl matches 13.. if score @s q322 matches 2 run tellraw @s ["",{"text":"  ✖ Костяной Пастырь: нужен уровень 13","color":"dark_gray","italic":false}]
+execute if score @s q323 matches 1 run tellraw @s ["",{"text":"  … Костяной Пастырь: ещё не готово. ","color":"gray","italic":false},{"text":"арена 152, 84","color":"dark_gray","italic":false}]
+execute if score @s q324 matches 0 if score @s lvl matches 11.. run tellraw @s ["",{"text":"  ❗ Охота: Костяной стрелок ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 167"},"hoverEvent":{"action":"show_text","contents":"Повторяемое задание: убей 10.\nНаграда: 680 опыта, 225 монет"}}]
+execute if score @s q324 matches 0 unless score @s lvl matches 11.. run tellraw @s ["",{"text":"  ✖ Охота: Костяной стрелок: нужен уровень 11","color":"dark_gray","italic":false}]
+execute if score @s q324 matches 1 run tellraw @s ["",{"text":"  … Охота: Костяной стрелок: ещё не готово. ","color":"gray","italic":false},{"text":"около 155, 77","color":"dark_gray","italic":false}]

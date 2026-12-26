@@ -1,0 +1,6 @@
+execute store result score #c tmp if entity @e[tag=sp54]
+execute if score #c tmp matches 2.. run return run scoreboard players set #sp54 spt 30
+execute if score #sp54 spt matches 1.. run return run scoreboard players remove #sp54 spt 1
+execute if score #c tmp matches ..1 unless entity @a[distance=..7] run summon minecraft:stray ~0 ~ ~-2 {Tags:["mob","m_stray","sp54","new"],CustomName:'{"text":"Ледяной стрелок [15]","color":"white","italic":false}',CustomNameVisible:1b,Health:94f,attributes:[{id:"minecraft:max_health",base:94},{id:"minecraft:attack_damage",base:7.7},{id:"minecraft:scale",base:1.05},{id:"minecraft:follow_range",base:20},{id:"minecraft:knockback_resistance",base:1.0},{id:"minecraft:fall_damage_multiplier",base:0.0}],DeathLootTable:"minecraft:empty",PersistenceRequired:1b,CanPickUpLoot:0b,active_effects:[{id:"minecraft:fire_resistance",duration:-1,show_particles:0b}],HandItems:[{id:"minecraft:bow",count:1},{}],HandDropChances:[0.0f,0.0f],ArmorItems:[{},{},{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:item_model":"eivar:chest4","minecraft:equippable":{slot:"chest",asset_id:"eivar:t4"}}},{id:"minecraft:leather_helmet",count:1,components:{"minecraft:item_model":"eivar:head4","minecraft:equippable":{slot:"head",asset_id:"eivar:t4"}}}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f]}
+team join foes @e[tag=new]
+tag @e[tag=new] remove new

@@ -1,0 +1,5 @@
+execute unless entity @e[tag=npc_smith2,distance=..8] run return run tellraw @s ["",{"text":"Подойди ближе к тому, с кем говоришь.","color":"red","italic":false}]
+tellraw @s ["",{"text":"— Лавка —","color":"aqua","italic":false}]
+tellraw @s ["",{"text":"  ","color":"white","italic":false},{"text":"[Купить]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 226"}},{"text":" Меч Рудного клана ","color":"white","italic":false},{"text":"1800 монет","color":"gold","italic":false}]
+tellraw @s ["",{"text":"  ","color":"white","italic":false},{"text":"[Купить]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 227"}},{"text":" Лук Рудного клана ","color":"white","italic":false},{"text":"1800 монет","color":"gold","italic":false}]
+tellraw @s ["",{"text":"  ","color":"white","italic":false},{"text":"[Купить]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 228"}},{"text":" Посох Рудного клана ","color":"white","italic":false},{"text":"1800 монет","color":"gold","italic":false}]

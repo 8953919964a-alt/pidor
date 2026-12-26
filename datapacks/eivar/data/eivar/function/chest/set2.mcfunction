@@ -1,0 +1,12 @@
+execute if block 49 0 160 #minecraft:replaceable if block 49 1 160 minecraft:air unless block 49 -1 160 #minecraft:replaceable run function eivar:chest/at2_0
+execute if block 122 0 -102 #minecraft:replaceable if block 122 1 -102 minecraft:air unless block 122 -1 -102 #minecraft:replaceable run function eivar:chest/at2_1
+execute if block -154 0 40 #minecraft:replaceable if block -154 1 40 minecraft:air unless block -154 -1 40 #minecraft:replaceable run function eivar:chest/at2_2
+execute if block 77 0 125 #minecraft:replaceable if block 77 1 125 minecraft:air unless block 77 -1 125 #minecraft:replaceable run function eivar:chest/at2_3
+execute if block 160 0 -81 #minecraft:replaceable if block 160 1 -81 minecraft:air unless block 160 -1 -81 #minecraft:replaceable run function eivar:chest/at2_4
+execute if block 141 0 79 #minecraft:replaceable if block 141 1 79 minecraft:air unless block 141 -1 79 #minecraft:replaceable run function eivar:chest/at2_5
+execute if block -64 0 -133 #minecraft:replaceable if block -64 1 -133 minecraft:air unless block -64 -1 -133 #minecraft:replaceable run function eivar:chest/at2_6
+execute if block -134 0 -58 #minecraft:replaceable if block -134 1 -58 minecraft:air unless block -134 -1 -58 #minecraft:replaceable run function eivar:chest/at2_7
+execute if block 111 0 -16 #minecraft:replaceable if block 111 1 -16 minecraft:air unless block 111 -1 -16 #minecraft:replaceable run function eivar:chest/at2_8
+execute if block -74 0 157 #minecraft:replaceable if block -74 1 157 minecraft:air unless block -74 -1 157 #minecraft:replaceable run function eivar:chest/at2_9
+execute if block -81 0 93 #minecraft:replaceable if block -81 1 93 minecraft:air unless block -81 -1 93 #minecraft:replaceable run function eivar:chest/at2_10
+execute if block -157 0 23 #minecraft:replaceable if block -157 1 23 minecraft:air unless block -157 -1 23 #minecraft:replaceable run function eivar:chest/at2_11

@@ -1,0 +1,8 @@
+execute unless entity @e[tag=npc_ranger,distance=..8] run return run tellraw @s ["",{"text":"Подойди ближе к тому, с кем говоришь.","color":"red","italic":false}]
+execute unless score @s q17 matches 0 run return 0
+execute unless score @s lvl matches 16.. run return 0
+execute unless score @s q16 matches 2 run return 0
+scoreboard players set @s q17 1
+scoreboard players set @s p17 0
+tellraw @s ["",{"text":"✔ Задание принято: ","color":"green","italic":false},{"text":"Стрелы из метели","color":"yellow","italic":false},{"text":"\nСними 10 ледяных стрелков.","color":"white","italic":false},{"text":"\nГде: около -80, -115","color":"gray","italic":false}]
+function eivar:hud/track

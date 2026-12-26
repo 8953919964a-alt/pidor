@@ -1,0 +1,2 @@
+scoreboard players set @s track 1
+bossbar set eivar:quest name ["",{"text":"Зачистка: Полевой вор","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"p301"},"color":"green"},{"text":"/8  ","color":"green","italic":false},{"text":"около -80, 144","color":"gray","italic":false},{"text":"  → Фермерша Марта","color":"dark_gray","italic":false}]

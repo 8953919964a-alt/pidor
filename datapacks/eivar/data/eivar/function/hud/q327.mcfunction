@@ -1,0 +1,2 @@
+scoreboard players set @s track 1
+bossbar set eivar:quest name ["",{"text":"Угроза: Рыцарь бездны","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"p327"},"color":"green"},{"text":"/8  ","color":"green","italic":false},{"text":"около 155, -83","color":"gray","italic":false},{"text":"  → Паладин Освальд","color":"dark_gray","italic":false}]

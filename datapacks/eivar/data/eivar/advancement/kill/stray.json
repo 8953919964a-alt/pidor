@@ -1,0 +1,1 @@
+{"criteria":{"a":{"trigger":"minecraft:player_killed_entity","conditions":{"entity":{"nbt":"{Tags:[\"m_stray\"]}"}}}},"rewards":{"function":"eivar:kill/stray"}}

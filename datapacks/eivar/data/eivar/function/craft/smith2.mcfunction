@@ -1,0 +1,4 @@
+execute unless entity @e[tag=npc_smith2,distance=..8] run return run tellraw @s ["",{"text":"Подойди ближе к тому, с кем говоришь.","color":"red","italic":false}]
+tellraw @s ["",{"text":"— Изготовление —","color":"light_purple","italic":false}]
+tellraw @s ["",{"text":"  ","color":"white","italic":false},{"text":"[Сделать]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 230"}},{"text":" Звезда заточки ","color":"white","italic":false},{"text":"из: Железная руда x4, Звёздная пыль x1","color":"gray","italic":false}]
+tellraw @s ["",{"text":"  ","color":"white","italic":false},{"text":"[Сделать]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 231"}},{"text":" 2 звезды заточки ","color":"white","italic":false},{"text":"из: Звёздное серебро x3, Звёздная пыль x2","color":"gray","italic":false}]

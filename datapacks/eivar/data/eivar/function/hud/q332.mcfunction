@@ -1,0 +1,2 @@
+scoreboard players set @s track 1
+bossbar set eivar:quest name ["",{"text":"Чемпион арены","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"p332"},"color":"green"},{"text":"/3  ","color":"green","italic":false},{"text":"медальон у тебя; отнеси старосте","color":"gray","italic":false},{"text":"  → Распорядитель Корв","color":"dark_gray","italic":false}]

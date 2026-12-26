@@ -1,0 +1,15 @@
+execute as @e[tag=b_stone,limit=1] unless entity @s[x=155,y=0,z=-30,distance=..30] run tp @s 155 0 -30
+bossbar set eivar:stone visible true
+bossbar set eivar:stone players @a[distance=..30]
+execute store result score #h tmp run data get entity @e[tag=b_stone,limit=1] Health
+execute store result bossbar eivar:stone value run scoreboard players get #h tmp
+execute if score #h tmp matches ..396 as @e[tag=b_stone,limit=1] unless entity @s[tag=rage] at @s run function eivar:boss/stone/rage
+scoreboard players add #stone timer 1
+execute if score #stone timer matches 6 at @e[tag=b_stone,limit=1] run particle minecraft:dust{color:[1.0,0.1,0.1],scale:2.0} ~ ~0.2 ~ 2.5 0.1 2.5 0 250 force
+execute if score #stone timer matches 6 at @e[tag=b_stone,limit=1] run tellraw @a[distance=..12] ["",{"text":"Берегись удара! Отбеги!","color":"red","italic":false}]
+execute if score #stone timer matches 8 at @e[tag=b_stone,limit=1] run function eivar:boss/stone/slam
+execute if score #stone timer matches 13 at @e[tag=b_stone,limit=1] run function eivar:boss/stone/adds
+execute if score #stone timer matches 14.. run scoreboard players set #stone timer 0
+execute unless entity @a[distance=..40] run tp @e[tag=b_stone] ~ -300 ~
+execute if score #stone timer matches 3 at @e[tag=b_stone,limit=1] run function eivar:ab/stone_launch
+execute if score #stone timer matches 11 at @e[tag=b_stone,limit=1] run function eivar:ab/stone_ring

@@ -1,0 +1,2 @@
+scoreboard players set @s track 1
+bossbar set eivar:quest name ["",{"text":"Трофеи: Лунная шерсть","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"p314"},"color":"green"},{"text":"/6  ","color":"green","italic":false},{"text":"Лунный охотник: -156, 29","color":"gray","italic":false},{"text":"  → Лесничий Ждан","color":"dark_gray","italic":false}]

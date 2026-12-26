@@ -1,0 +1,3 @@
+setblock 123 0 -122 minecraft:chest{LootTable:"eivar:chest/2"}
+scoreboard players add #chn tmp 1
+tellraw @a ["",{"text":"  • Пепельные пустоши","color":"yellow","italic":false}]

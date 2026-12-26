@@ -1,0 +1,2 @@
+scoreboard players set @s track 1
+bossbar set eivar:quest name ["",{"text":"Угроза: Костяной стрелок","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"p321"},"color":"green"},{"text":"/8  ","color":"green","italic":false},{"text":"около 155, 77","color":"gray","italic":false},{"text":"  → Могильщик Сидор","color":"dark_gray","italic":false}]

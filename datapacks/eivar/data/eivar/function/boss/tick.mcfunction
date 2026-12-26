@@ -1,0 +1,17 @@
+execute positioned 118 0 130 run function eivar:boss/rook/tick
+execute positioned -140 0 105 run function eivar:boss/morra/tick
+execute positioned -155 0 -60 run function eivar:boss/bog/tick
+execute positioned 155 0 -30 run function eivar:boss/stone/tick
+execute positioned -115 0 -160 run function eivar:boss/selga/tick
+execute positioned 135 0 -155 run function eivar:boss/tyrant/tick
+execute positioned 0 -20 -160 run function eivar:boss/king/tick
+execute positioned -68 0 149 run function eivar:boss/straw_king/tick
+execute positioned 59 0 147 run function eivar:boss/fang/tick
+execute positioned -144 0 34 run function eivar:boss/rena/tick
+execute positioned 152 0 84 run function eivar:boss/shepherd/tick
+execute positioned 152 0 -65 run function eivar:boss/arkh/tick
+execute positioned 150 0 145 run function eivar:boss/mirror/tick
+execute positioned -150 0 155 run function eivar:boss/shaman/tick
+execute positioned 155 0 50 run function eivar:boss/plague/tick
+execute positioned -150 0 -95 run function eivar:boss/thunder/tick
+execute positioned -160 0 -160 run function eivar:boss/baroness/tick

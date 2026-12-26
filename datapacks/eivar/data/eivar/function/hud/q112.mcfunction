@@ -1,0 +1,2 @@
+scoreboard players set @s track 1
+bossbar set eivar:quest name ["",{"text":"Клыки для амулетов","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"p112"},"color":"green"},{"text":"/8  ","color":"green","italic":false},{"text":"Мёрзлый мертвец: -80, -145","color":"gray","italic":false},{"text":"  → Следопыт Иней","color":"dark_gray","italic":false}]

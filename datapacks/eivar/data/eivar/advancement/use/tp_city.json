@@ -1,0 +1,1 @@
+{"criteria":{"a":{"trigger":"minecraft:consume_item","conditions":{"item":{"predicates":{"minecraft:custom_data":{"use":"tp_city"}}}}}},"rewards":{"function":"eivar:use/tp_city"}}

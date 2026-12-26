@@ -1,0 +1,2 @@
+scoreboard players set @s track 1
+bossbar set eivar:quest name ["",{"text":"Шкуры на зиму","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"p101"},"color":"green"},{"text":"/6  ","color":"green","italic":false},{"text":"Дикий кабанчик: 30, 150","color":"gray","italic":false},{"text":"  → Охотник Савва","color":"dark_gray","italic":false}]

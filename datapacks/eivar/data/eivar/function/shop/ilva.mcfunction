@@ -1,0 +1,4 @@
+execute unless entity @e[tag=npc_ilva,distance=..8] run return run tellraw @s ["",{"text":"Подойди ближе к тому, с кем говоришь.","color":"red","italic":false}]
+tellraw @s ["",{"text":"— Лавка —","color":"aqua","italic":false}]
+tellraw @s ["",{"text":"  ","color":"white","italic":false},{"text":"[Купить]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 197"}},{"text":" Малое зелье x3 ","color":"white","italic":false},{"text":"24 монет","color":"gold","italic":false}]
+tellraw @s ["",{"text":"  ","color":"white","italic":false},{"text":"[Купить]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 198"}},{"text":" Зелье маны x3 ","color":"white","italic":false},{"text":"30 монет","color":"gold","italic":false}]

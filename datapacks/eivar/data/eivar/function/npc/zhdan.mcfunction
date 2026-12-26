@@ -1,0 +1,29 @@
+advancement revoke @s only eivar:npc/zhdan
+scoreboard players enable @s ev
+execute if score @s cls matches 0 run return run function eivar:player/choose
+tellraw @s ["",{"text":"\n[Лесничий Ждан] ","color":"gold","italic":false,"bold":true},{"text":"В полнолуние не выходи без клинка.","color":"white","italic":false}]
+playsound minecraft:entity.villager.ambient neutral @s
+execute if score @s q313 matches 1 if score @s p313 matches 8.. run function eivar:quest/done313
+execute if score @s q314 matches 1 if score @s p314 matches 6.. run function eivar:quest/done314
+execute if score @s q315 matches 1 if score @s p315 matches 8.. run function eivar:quest/done315
+execute if score @s q316 matches 1 if score @s p316 matches 6.. run function eivar:quest/done316
+execute if score @s q317 matches 1 if score @s p317 matches 1.. run function eivar:quest/done317
+execute if score @s q318 matches 1 if score @s p318 matches 10.. run function eivar:quest/done318
+execute if score @s q313 matches 0 if score @s lvl matches 7.. run tellraw @s ["",{"text":"  ❗ Зачистка: Лунный охотник ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 156"},"hoverEvent":{"action":"show_text","contents":"Перебей 8 врагов: Лунный охотник.\nНаграда: 264 опыта, 124 монет"}}]
+execute if score @s q313 matches 0 unless score @s lvl matches 7.. run tellraw @s ["",{"text":"  ✖ Зачистка: Лунный охотник: нужен уровень 7","color":"dark_gray","italic":false}]
+execute if score @s q313 matches 1 run tellraw @s ["",{"text":"  … Зачистка: Лунный охотник: ещё не готово. ","color":"gray","italic":false},{"text":"около -156, 29","color":"dark_gray","italic":false}]
+execute if score @s q314 matches 0 if score @s lvl matches 7.. if score @s q313 matches 2 run tellraw @s ["",{"text":"  ❗ Трофеи: Лунная шерсть ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 157"},"hoverEvent":{"action":"show_text","contents":"Принеси 6 шт.: Лунная шерсть.\nНаграда: 396 опыта, 154 монет"}}]
+execute if score @s q314 matches 0 unless score @s lvl matches 7.. if score @s q313 matches 2 run tellraw @s ["",{"text":"  ✖ Трофеи: Лунная шерсть: нужен уровень 7","color":"dark_gray","italic":false}]
+execute if score @s q314 matches 1 run tellraw @s ["",{"text":"  … Трофеи: Лунная шерсть: ещё не готово. ","color":"gray","italic":false},{"text":"Лунный охотник: -156, 29","color":"dark_gray","italic":false}]
+execute if score @s q315 matches 0 if score @s lvl matches 8.. if score @s q314 matches 2 run tellraw @s ["",{"text":"  ❗ Угроза: Лунный берсерк ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 158"},"hoverEvent":{"action":"show_text","contents":"Уничтожь 8 врагов: Лунный берсерк.\nНаграда: 528 опыта, 184 монет"}}]
+execute if score @s q315 matches 0 unless score @s lvl matches 8.. if score @s q314 matches 2 run tellraw @s ["",{"text":"  ✖ Угроза: Лунный берсерк: нужен уровень 8","color":"dark_gray","italic":false}]
+execute if score @s q315 matches 1 run tellraw @s ["",{"text":"  … Угроза: Лунный берсерк: ещё не готово. ","color":"gray","italic":false},{"text":"около -141, 27","color":"dark_gray","italic":false}]
+execute if score @s q316 matches 0 if score @s lvl matches 8.. if score @s q315 matches 2 run tellraw @s ["",{"text":"  ❗ Заказ: Коготь берсерка ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 159"},"hoverEvent":{"action":"show_text","contents":"Принеси 6 шт.: Коготь берсерка.\nНаграда: 660 опыта, 214 монет"}}]
+execute if score @s q316 matches 0 unless score @s lvl matches 8.. if score @s q315 matches 2 run tellraw @s ["",{"text":"  ✖ Заказ: Коготь берсерка: нужен уровень 8","color":"dark_gray","italic":false}]
+execute if score @s q316 matches 1 run tellraw @s ["",{"text":"  … Заказ: Коготь берсерка: ещё не готово. ","color":"gray","italic":false},{"text":"Лунный берсерк: -141, 27","color":"dark_gray","italic":false}]
+execute if score @s q317 matches 0 if score @s lvl matches 9.. if score @s q316 matches 2 run tellraw @s ["",{"text":"  ❗ Лунная Волчица Рэна ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 160"},"hoverEvent":{"action":"show_text","contents":"Главарь этих мест - Лунная Волчица Рэна. Покончи с ним.\nНаграда: 792 опыта, 244 монет"}}]
+execute if score @s q317 matches 0 unless score @s lvl matches 9.. if score @s q316 matches 2 run tellraw @s ["",{"text":"  ✖ Лунная Волчица Рэна: нужен уровень 9","color":"dark_gray","italic":false}]
+execute if score @s q317 matches 1 run tellraw @s ["",{"text":"  … Лунная Волчица Рэна: ещё не готово. ","color":"gray","italic":false},{"text":"арена -144, 34","color":"dark_gray","italic":false}]
+execute if score @s q318 matches 0 if score @s lvl matches 7.. run tellraw @s ["",{"text":"  ❗ Охота: Лунный берсерк ","color":"yellow","italic":false},{"text":"[Принять]","color":"green","italic":false,"bold":true,"clickEvent":{"action":"run_command","value":"/trigger ev set 161"},"hoverEvent":{"action":"show_text","contents":"Повторяемое задание: убей 10.\nНаграда: 440 опыта, 165 монет"}}]
+execute if score @s q318 matches 0 unless score @s lvl matches 7.. run tellraw @s ["",{"text":"  ✖ Охота: Лунный берсерк: нужен уровень 7","color":"dark_gray","italic":false}]
+execute if score @s q318 matches 1 run tellraw @s ["",{"text":"  … Охота: Лунный берсерк: ещё не готово. ","color":"gray","italic":false},{"text":"около -141, 27","color":"dark_gray","italic":false}]

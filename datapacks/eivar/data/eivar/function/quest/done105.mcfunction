@@ -1,0 +1,6 @@
+clear @s *[custom_data~{mat:"venom"}] 5
+scoreboard players set @s q105 2
+scoreboard players add @s xp 350
+scoreboard players add @s money 110
+tellraw @s ["",{"text":"★ Выполнено: ","color":"gold","italic":false},{"text":"Ядовитая охота","color":"yellow","italic":false},{"text":"  (+350 опыта, +110 монет)","color":"green","italic":false}]
+playsound minecraft:entity.experience_orb.pickup master @s

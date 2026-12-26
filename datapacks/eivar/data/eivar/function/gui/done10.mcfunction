@@ -1,0 +1,3 @@
+execute unless score @s q10 matches 1 run return 0
+function eivar:quest/done10
+function eivar:hud/track

@@ -1,0 +1,2 @@
+scoreboard players set @s track 1
+bossbar set eivar:quest name ["",{"text":"Медальон","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"p104"},"color":"green"},{"text":"/1  ","color":"green","italic":false},{"text":"медальон у тебя; отнеси старосте","color":"gray","italic":false},{"text":"  → Староста Брам","color":"dark_gray","italic":false}]

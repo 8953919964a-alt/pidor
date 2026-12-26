@@ -1,0 +1,1 @@
+{"criteria":{"a":{"trigger":"minecraft:player_killed_entity","conditions":{"entity":{"nbt":"{Tags:[\"b_baroness\"]}"}}}},"rewards":{"function":"eivar:boss/baroness/dead"}}

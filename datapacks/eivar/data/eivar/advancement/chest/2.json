@@ -1,0 +1,1 @@
+{"criteria":{"a":{"trigger":"minecraft:player_generates_container_loot","conditions":{"loot_table":"eivar:chest/2"}}},"rewards":{"function":"eivar:chest/gear2"}}

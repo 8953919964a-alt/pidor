@@ -1,0 +1,23 @@
+execute unless score @s gtab matches 0.. run scoreboard players set @s gtab 0
+execute if entity @s[tag=g_bram] run function eivar:gui/draw_bram
+execute if entity @s[tag=g_ilva] run function eivar:gui/draw_ilva
+execute if entity @s[tag=g_gordey] run function eivar:gui/draw_gordey
+execute if entity @s[tag=g_sava] run function eivar:gui/draw_sava
+execute if entity @s[tag=g_lira] run function eivar:gui/draw_lira
+execute if entity @s[tag=g_captain] run function eivar:gui/draw_captain
+execute if entity @s[tag=g_merchant] run function eivar:gui/draw_merchant
+execute if entity @s[tag=g_smith2] run function eivar:gui/draw_smith2
+execute if entity @s[tag=g_alch] run function eivar:gui/draw_alch
+execute if entity @s[tag=g_buyer] run function eivar:gui/draw_buyer
+execute if entity @s[tag=g_sage] run function eivar:gui/draw_sage
+execute if entity @s[tag=g_fisher] run function eivar:gui/draw_fisher
+execute if entity @s[tag=g_miner] run function eivar:gui/draw_miner
+execute if entity @s[tag=g_ranger] run function eivar:gui/draw_ranger
+execute if entity @s[tag=g_exile] run function eivar:gui/draw_exile
+execute if entity @s[tag=g_marta] run function eivar:gui/draw_marta
+execute if entity @s[tag=g_rik] run function eivar:gui/draw_rik
+execute if entity @s[tag=g_zhdan] run function eivar:gui/draw_zhdan
+execute if entity @s[tag=g_sidor] run function eivar:gui/draw_sidor
+execute if entity @s[tag=g_oswald] run function eivar:gui/draw_oswald
+execute if entity @s[tag=g_korv] run function eivar:gui/draw_korv
+execute if entity @s[tag=g_drops] run function eivar:gui/draw_drops

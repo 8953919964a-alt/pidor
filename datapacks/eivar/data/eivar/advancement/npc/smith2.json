@@ -1,0 +1,1 @@
+{"criteria":{"a":{"trigger":"minecraft:player_interacted_with_entity","conditions":{"entity":{"type":"minecraft:interaction","nbt":"{Tags:[\"npc_smith2\"]}"}}}},"rewards":{"function":"eivar:npc/smith2"}}

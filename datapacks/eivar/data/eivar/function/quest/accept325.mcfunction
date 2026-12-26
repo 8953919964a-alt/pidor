@@ -1,0 +1,7 @@
+execute unless entity @e[tag=npc_oswald,distance=..8] run return run tellraw @s ["",{"text":"Подойди ближе к тому, с кем говоришь.","color":"red","italic":false}]
+execute unless score @s q325 matches 0 run return 0
+execute unless score @s lvl matches 25.. run return 0
+scoreboard players set @s q325 1
+scoreboard players set @s p325 0
+tellraw @s ["",{"text":"✔ Задание принято: ","color":"green","italic":false},{"text":"Зачистка: Бес разлома","color":"yellow","italic":false},{"text":"\nПеребей 8 врагов: Бес разлома.","color":"white","italic":false},{"text":"\nГде: около 140, -81","color":"gray","italic":false}]
+function eivar:hud/track
