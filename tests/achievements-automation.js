@@ -97,5 +97,14 @@ for (const row of S.ec) for (const cell of row) cell.done = true;
 S.dp = new D('1e30'); S.auto.dtp = true; E.setAutoSetting('autoDTPLimit', 1);
 assert(E.runAutomations(), 'auto DTP should buy DTP');
 assert.equal(S.dtp, 1);
+S = fresh();
+for (const row of S.ec) for (const cell of row) cell.done = true;
+S.dp = new D('1e30'); S.auto.dtp = true; E.setAutoSetting('autoDTPLimit', 0);
+assert.equal(E.runAutomations(), false, 'zero DTP limit should disable DTP purchases');
+assert.equal(S.dtp, 0);
+
+S = fresh(); S.iu['5;3'] = 1; S.score = new D('1e10'); S.maxScore = new D('1e10'); S.auto.prestige = true;
+E.setAutoSetting('autoPrestigeMult', '1e1000');
+assert.equal(E.runAutomations(), false, 'large Decimal thresholds should be compared safely');
 
 console.log('Achievements, rewards, save/load and automations passed');

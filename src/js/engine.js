@@ -1107,13 +1107,17 @@
     if (!S || !(key in S.autoSettings)) return false;
     S.autoSettings[key] = value;
     // Keep the original fields in sync for older saves and integrations.
-    if (key === "autoPrestigeMult") S.autoPrestigeMult = Number(value);
+    if (key === "autoPrestigeMult") { const n = Number(value); S.autoPrestigeMult = Number.isFinite(n) ? n : value; }
     if (key === "autoPromoteLevels") S.autoPromoteLevels = Number(value);
     return true;
   }
+  function autoSettingValue(key, fallback) {
+    const value = S.autoSettings[key];
+    return value == null || value === "" ? fallback : value;
+  }
   function autoTimeReady(key, current) {
     const setting = Number(S.autoSettings[key] || 0);
-    return setting <= 0 || current >= setting;
+    return !Number.isFinite(setting) || setting <= 0 || current >= setting;
   }
   function runAutomations() {
     if (!S) return false;
@@ -1165,14 +1169,14 @@
       const def = G.DILATION.find((x) => S.dp.gte(duCost(x.id)));
       if (def) changed = buyDU(def.id) || changed;
     }
-    if (S.auto.dtp && autoUnlocked("dtp") && S.dtp < Number(S.autoSettings.autoDTPLimit || 65) && S.dp.gte(dtpCost())) changed = buyDTP() || changed;
+    if (S.auto.dtp && autoUnlocked("dtp") && S.dtp < Number(autoSettingValue("autoDTPLimit", 65)) && S.dp.gte(dtpCost())) changed = buyDTP() || changed;
 
     // A reset ends this automation pass. This prevents a chain of resets in
     // one tick and makes each automation's threshold observable to the player.
     if (S.auto.supernova && autoUnlocked("supernova") && S.maxScore.gte(supernovaCost())) { doSupernova(); return true; }
-    if (S.auto.eternity && autoUnlocked("eternity") && eternityAvailable() && epGainFormula().gte(dec(S.autoSettings.autoEternityEP || 1)) && autoTimeReady("autoEternityTime", S.runTime)) { doEternity(); return true; }
-    if (S.auto.infinity && autoUnlocked("infinity") && infinityAvailable() && ipGainFormula().gte(dec(S.autoSettings.autoInfinityIP || 1)) && autoTimeReady("autoInfinityTime", S.infinityTime)) { doInfinity(); return true; }
-    if (S.auto.promote && autoUnlocked("promote") && promoteAvailable() && S.pMult.gte(dec(S.autoSettings.autoPromoteMult || "1e6")) && promotionXp() >= Number(S.autoSettings.autoPromoteLevels || 1)) {
+    if (S.auto.eternity && autoUnlocked("eternity") && eternityAvailable() && epGainFormula().gte(dec(autoSettingValue("autoEternityEP", 1))) && autoTimeReady("autoEternityTime", S.runTime)) { doEternity(); return true; }
+    if (S.auto.infinity && autoUnlocked("infinity") && infinityAvailable() && ipGainFormula().gte(dec(autoSettingValue("autoInfinityIP", 1))) && autoTimeReady("autoInfinityTime", S.infinityTime)) { doInfinity(); return true; }
+    if (S.auto.promote && autoUnlocked("promote") && promoteAvailable() && S.pMult.gte(dec(autoSettingValue("autoPromoteMult", "1e6"))) && promotionXp() >= Number(autoSettingValue("autoPromoteLevels", 1))) {
       const order = String(S.autoSettings.autoPromoteOrder || "1234").split("").map(Number).filter((n) => n >= 1 && n <= 4);
       if (order.length) {
         const turn = (S.promotionTurn || 0) % order.length;
@@ -1181,7 +1185,7 @@
         if (doPromote(idx)) return true;
       }
     }
-    if (S.auto.prestige && autoUnlocked("prestige") && prestigeAvailable() && prestigeGain().mult.gte(dec(S.autoSettings.autoPrestigeMult || 1000)) && autoTimeReady("autoPrestigeTime", S.infinityTime)) { doPrestige(); return true; }
+    if (S.auto.prestige && autoUnlocked("prestige") && prestigeAvailable() && prestigeGain().mult.gte(dec(autoSettingValue("autoPrestigeMult", 1000))) && autoTimeReady("autoPrestigeTime", S.infinityTime)) { doPrestige(); return true; }
     return changed;
   }
 

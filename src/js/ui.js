@@ -364,7 +364,7 @@
     html += '</div><div class="section-title automation-settings-title"><span>Параметры автоматики</span><small>изменения сохраняются</small></div><div class="automation-settings">';
     const rows = [
       {key:"buyAmount",label:"Авто-покупка цветов",kind:"select",options:[["1","×1"],["10","×10"],["100","×100"],["max","Max"]]},
-      {key:"autoPrestigeMult",label:"Мин. P.Mult для авто-престижа",kind:"number"},
+      {key:"autoPrestigeMult",label:"Мин. P.Mult для авто-престижа",kind:"text"},
       {key:"autoPrestigeTime",label:"Мин. время для авто-престижа (с, 0 — выкл.)",kind:"number"},
       {key:"autoPromoteMult",label:"Мин. P.Mult для авто-промоции",kind:"text"},
       {key:"autoPromoteLevels",label:"Мин. уровень промоции",kind:"number"},
@@ -510,9 +510,10 @@
       } else if (input.matches("[data-auto-setting]")) {
         const key = input.dataset.autoSetting;
         let value = input.value;
-        if (["autoPrestigeMult","autoPrestigeTime","autoPromoteLevels","autoInfinityTime","autoEternityTime","autoDTPLimit"].indexOf(key) !== -1) value = Number(value);
+        if (["autoPrestigeTime","autoPromoteLevels","autoInfinityTime","autoEternityTime","autoDTPLimit"].indexOf(key) !== -1) value = Number(value);
+        if (key === "autoPrestigeMult") { const n = Number(value); value = Number.isFinite(n) ? n : value; }
         if (key === "buyAmount" && value !== "max") value = Number(value);
-        if (key.indexOf("Time") !== -1 || key === "autoPrestigeMult" || key === "autoPromoteLevels" || key === "autoDTPLimit") value = Math.max(0, Number(value) || 0);
+        if (key.indexOf("Time") !== -1 || key === "autoPromoteLevels" || key === "autoDTPLimit") value = Math.max(0, Number(value) || 0);
         E.setAutoSetting(key, value); E.save(); refresh(); toast("Параметр сохранён");
       }
     });

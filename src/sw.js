@@ -1,5 +1,5 @@
 /* Offline service worker for the fan-made PWA. No external assets are used. */
-const CACHE_NAME = "revolution-idle-fan-v1";
+const CACHE_NAME = "revolution-idle-fan-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
