@@ -1,0 +1,1 @@
+{"criteria":{"a":{"trigger":"minecraft:player_broken_block"}},"rewards":{"function":"leafxup:ocd/on_break"}}

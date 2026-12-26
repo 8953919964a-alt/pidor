@@ -1,0 +1,1 @@
+{"criteria":{"a":{"trigger":"minecraft:consume_item","conditions":{"item":{"items":["minecraft:cookie","minecraft:cake","minecraft:honey_bottle","minecraft:pumpkin_pie","minecraft:sweet_berries","minecraft:melon_slice","minecraft:sugar","minecraft:golden_apple","minecraft:enchanted_golden_apple","minecraft:golden_carrot"]}}}},"rewards":{"function":"leafxup:events/eat_sweet"}}

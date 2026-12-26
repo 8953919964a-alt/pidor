@@ -1,0 +1,1 @@
+{"criteria":{"a":{"trigger":"minecraft:placed_block"}},"rewards":{"function":"leafxup:ocd/on_place"}}
