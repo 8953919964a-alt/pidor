@@ -561,6 +561,7 @@
     return { mult: maxDec(mult, dec(1)), exp: Math.max(1, exp) };
   }
   function resetCirclesAndScore(preserveSlowdown) {
+    updateAchievementStats();
     S.score = dec(4); S.maxScore = dec(4); S.circles = freshCircles();
     if (!preserveSlowdown) S.slowdown = 0;
   }
@@ -597,6 +598,7 @@
     S.promotions[idx] += levels;
     S.totalPromotions = (S.totalPromotions || 0) + 1;
     S.runPromotions = (S.runPromotions || 0) + 1;
+    updateAchievementStats();
     S.pMult = dec(1); S.pExponent = 1;
     S.runPrestiges = 0; S.runAscensions = 0;
     resetCirclesAndScore(animalCount() >= 10);
