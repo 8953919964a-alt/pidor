@@ -2,6 +2,12 @@ scoreboard players set @s ld_sec_tick 0
 function leafxup:count
 scoreboard players operation @s ld_tsec = @s ld_time
 scoreboard players operation @s ld_tsec /= #20 ld_var
+scoreboard players operation @s ld_bar = @s ld_time
+scoreboard players operation @s ld_bar *= #10000 ld_var
+execute if score @s ld_interval matches 1.. run scoreboard players operation @s ld_bar /= @s ld_interval
+bossbar set leafxup:timer players @a
+execute store result storage leafxup:tmp v int 1 run scoreboard players get @s ld_bar
+function leafxup:bossbar_macro with storage leafxup:tmp
 execute unless score @s d_anos matches 1 run title @s actionbar {"text":"🦠 Болезней: ","color":"red","extra":[{"score":{"name":"@s","objective":"ld_count"},"color":"gold"},{"text":"/30 | Следующая болезнь через ","color":"white"},{"score":{"name":"@s","objective":"ld_tsec"},"color":"gold"},{"text":" сек","color":"white"}]}
 execute if score @s d_blind matches 1 run effect give @s minecraft:blindness 2 0 true
 execute if score @s d_arthr matches 1 run effect give @s minecraft:mining_fatigue 2 0 true

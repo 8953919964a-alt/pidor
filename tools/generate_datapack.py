@@ -152,6 +152,7 @@ scoreboard objectives add ld_time dummy
 scoreboard objectives add ld_interval dummy
 scoreboard objectives add ld_count dummy
 scoreboard objectives add ld_tsec dummy
+scoreboard objectives add ld_bar dummy
 scoreboard objectives add ld_joined dummy
 scoreboard objectives add ld_next trigger
 scoreboard objectives add ld_list trigger
@@ -200,6 +201,13 @@ scoreboard players set #paused ld_var 0
 scoreboard players set #interval ld_var 12000
 scoreboard players set #20 ld_var 20
 scoreboard players set #60 ld_var 60
+scoreboard players set #10000 ld_var 10000
+bossbar add leafxup:timer {{"text":"🦠 Следующая болезнь","color":"red","bold":true}}
+bossbar set leafxup:timer color red
+bossbar set leafxup:timer max 10000
+bossbar set leafxup:timer visible true
+scoreboard objectives modify ld_count displayname {{"text":"🦠 Болезней из 30","color":"gold","bold":true}}
+scoreboard objectives setdisplay sidebar ld_count
 scoreboard players enable @a ld_next
 scoreboard players enable @a ld_list
 scoreboard players enable @a ld_reset
@@ -422,6 +430,7 @@ function leafxup:damage_macro with storage leafxup:tmp
 """)
     fn("damage_macro", "# $(amt) урона магией\n# $(amt)\ndamage @s $(amt) minecraft:magic")
     fn("damage_macro_fall", "# $(amt)\ndamage @s $(amt) minecraft:fall")
+    fn("bossbar_macro", "# $(v)\nbossbar set leafxup:timer value $(v)")
 
     fn("effects/seizure", """scoreboard players set @s ld_seiz_cd 200
 effect give @s minecraft:nausea 6 0 true
@@ -547,6 +556,12 @@ damage @s 4 minecraft:magic
 function leafxup:count
 scoreboard players operation @s ld_tsec = @s ld_time
 scoreboard players operation @s ld_tsec /= #20 ld_var
+scoreboard players operation @s ld_bar = @s ld_time
+scoreboard players operation @s ld_bar *= #10000 ld_var
+execute if score @s ld_interval matches 1.. run scoreboard players operation @s ld_bar /= @s ld_interval
+bossbar set leafxup:timer players @a
+execute store result storage leafxup:tmp v int 1 run scoreboard players get @s ld_bar
+function leafxup:bossbar_macro with storage leafxup:tmp
 execute unless score @s d_anos matches 1 run title @s actionbar {{"text":"🦠 Болезней: ","color":"red","extra":[{{"score":{{"name":"@s","objective":"ld_count"}},"color":"gold"}},{{"text":"/30 | Следующая болезнь через ","color":"white"}},{{"score":{{"name":"@s","objective":"ld_tsec"}},"color":"gold"}},{{"text":" сек","color":"white"}}]}}
 execute if score @s d_blind matches 1 run effect give @s minecraft:blindness 2 0 true
 execute if score @s d_arthr matches 1 run effect give @s minecraft:mining_fatigue 2 0 true

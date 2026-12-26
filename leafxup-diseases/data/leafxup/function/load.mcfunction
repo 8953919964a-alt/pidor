@@ -5,6 +5,7 @@ scoreboard objectives add ld_time dummy
 scoreboard objectives add ld_interval dummy
 scoreboard objectives add ld_count dummy
 scoreboard objectives add ld_tsec dummy
+scoreboard objectives add ld_bar dummy
 scoreboard objectives add ld_joined dummy
 scoreboard objectives add ld_next trigger
 scoreboard objectives add ld_list trigger
@@ -82,6 +83,13 @@ scoreboard players set #paused ld_var 0
 scoreboard players set #interval ld_var 12000
 scoreboard players set #20 ld_var 20
 scoreboard players set #60 ld_var 60
+scoreboard players set #10000 ld_var 10000
+bossbar add leafxup:timer {"text":"🦠 Следующая болезнь","color":"red","bold":true}
+bossbar set leafxup:timer color red
+bossbar set leafxup:timer max 10000
+bossbar set leafxup:timer visible true
+scoreboard objectives modify ld_count displayname {"text":"🦠 Болезней из 30","color":"gold","bold":true}
+scoreboard objectives setdisplay sidebar ld_count
 scoreboard players enable @a ld_next
 scoreboard players enable @a ld_list
 scoreboard players enable @a ld_reset
