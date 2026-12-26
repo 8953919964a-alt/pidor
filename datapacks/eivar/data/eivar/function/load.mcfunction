@@ -17,6 +17,12 @@ scoreboard objectives add mine dummy
 scoreboard objectives add track dummy
 scoreboard objectives add timer dummy
 scoreboard objectives add bcd dummy
+scoreboard objectives add ccd dummy
+scoreboard objectives add spin dummy
+scoreboard objectives add spincd dummy
+scoreboard objectives add spinheal dummy
+scoreboard objectives add servcd dummy
+scoreboard objectives add built dummy
 scoreboard objectives add ev trigger
 scoreboard objectives add rc minecraft.used:minecraft.carrot_on_a_stick
 scoreboard objectives add deaths deathCount
