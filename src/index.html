@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b12" />
+  <meta name="description" content="Фан-клон Revolution Idle: Революция, Бесконечность, Вечность и Временной." />
+  <title>Revolution Idle — фан-клон</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand" aria-label="Revolution Idle fan prototype"><span class="brand-mark">⟳</span><span>REVOLUTION <b>IDLE</b></span><span class="fan-badge">fan</span></div>
+    <div class="resources">
+      <div class="res res-score" title="Revolution Score">
+        <span class="res-ico">⟳</span>
+        <div><div class="res-val" id="scoreVal">4</div><div class="res-rate" id="scoreRate">+0 /с</div></div>
+      </div>
+      <div class="res res-ip hidden" id="ipBlock"><span class="res-ico">∞</span><div><div class="res-val" id="ipVal">0</div><div class="res-rate">Infinity Points</div></div></div>
+      <div class="res res-inf hidden" id="infBlock"><span class="res-ico">∞</span><div><div class="res-val" id="infVal">0</div><div class="res-rate">Бесконечности</div></div></div>
+      <div class="res res-pmult hidden" id="pmultBlock"><div><div class="res-val" id="pmultVal">x1</div><div class="res-rate">P.Mult · <span id="pexpVal">^1</span></div></div></div>
+      <div class="res res-ep hidden" id="epBlock"><span class="res-ico">Σ</span><div><div class="res-val" id="epVal">0</div><div class="res-rate"><span id="sigmaVal">0</span> Σ · EP</div></div></div>
+      <div class="res res-ap hidden" id="apBlock"><span class="res-ico">AP</span><div><div class="res-val" id="apVal">0</div><div class="res-rate"><span id="rpVal">0</span> RP</div></div></div>
+      <div class="res res-dp hidden" id="dpBlock"><span class="res-ico">⌛</span><div><div class="res-val" id="dpVal">0</div><div class="res-rate">Dilation Points</div></div></div>
+    </div>
+    <button id="settingsBtn" class="iconbtn" title="Настройки и сохранение" aria-label="Настройки">⚙</button>
+  </header>
+
+  <nav id="tabs" aria-label="Основные вкладки">
+    <button class="tab active" data-tab="revolution"><span class="tab-ico">⟳</span><span class="tab-name">Революция</span></button>
+    <button class="tab locked" data-tab="infinity" id="tabInfinity"><span class="tab-ico">∞</span><span class="tab-name">Бесконечность</span><span class="tab-lock">🔒</span></button>
+    <button class="tab locked" data-tab="eternity" id="tabEternity"><span class="tab-ico">Σ</span><span class="tab-name">Вечность</span><span class="tab-lock">🔒</span></button>
+    <button class="tab locked" data-tab="dilation" id="tabDilation"><span class="tab-ico">⌛</span><span class="tab-name">Временной</span><span class="tab-lock">🔒</span></button>
+    <button class="tab" data-tab="achievements"><span class="tab-ico">★</span><span class="tab-name">Достижения</span><span class="tab-count" id="achTabCount">0/70</span></button>
+    <button class="tab" data-tab="automation"><span class="tab-ico">⚙</span><span class="tab-name">Автоматизация</span></button>
+  </nav>
+
+  <div id="runbar">
+    <span id="runStatus">Новый запуск</span>
+    <span class="runbar-sep">•</span>
+    <span id="runTime">0:00</span>
+    <span class="runbar-spacer"></span>
+    <span id="saveIndicator">автосохранение</span>
+    <button id="quickSave" class="textbtn">Сохранить</button>
+  </div>
+
+  <main id="content">
+    <section id="panel-revolution" class="panel active" data-panel="revolution">
+      <div class="panel-head">
+        <div><div class="eyebrow">ПЕРВЫЙ СЛОЙ</div><h1>Революция</h1><p>Покупай уровни цветов, ascending и престиж. Каждый оборот увеличивает множитель цвета.</p></div>
+        <div class="head-badge rev-badge">10 цветов</div>
+      </div>
+      <div class="revolution-layout">
+        <div class="circles-area">
+          <div id="circles" class="circle-grid"></div>
+          <div class="hint-card"><b>Как играть:</b> нажимай на круг, чтобы купить уровень. При уровне 100 доступно вознесение. Следующий цвет открывается после 5 уровней предыдущего.</div>
+        </div>
+        <aside class="side-column">
+          <div class="card buy-card">
+            <div class="card-title">Покупать</div>
+            <div class="seg" id="buyMode">
+              <button data-mode="1" class="active">×1</button><button data-mode="10">×10</button><button data-mode="100">×100</button><button data-mode="max">Max</button>
+            </div>
+          </div>
+          <div class="card reset-card" id="prestigeCard">
+            <div class="card-title"><span>Престиж</span><span class="tag">1e10 ⵙ</span></div>
+            <p class="hint" id="prestigeHint">Достигни 1e10 ⵙ, чтобы получить P.Mult и P.Exponent.</p>
+            <div class="gain-grid hidden" id="prestigeGain"><div>Новый P.Mult<br><b id="prestigePMult">x1</b></div><div>Новый P.Exponent<br><b id="prestigePExp">^1</b></div></div>
+            <button class="bigbtn prestige" id="prestigeBtn" data-action="prestige" disabled>Престиж</button>
+          </div>
+          <div class="card reset-card" id="promoteCard">
+            <div class="card-title"><span>Промоция</span><span class="tag">P.Mult &gt; 1000</span></div>
+            <p class="hint">Выбери один из четырёх типов. Промоция сбрасывает lower-слои.</p>
+            <div class="promo-list" id="promoList"></div>
+            <button class="bigbtn promote" id="promoteBtn" data-action="promote" disabled>Промоция</button>
+          </div>
+          <div class="card" id="slowdownCard">
+            <div class="card-title"><span>Slowdown</span><span class="tag"> zoopark </span></div>
+            <p class="hint" id="slowdownInfo">Откроется после покупки первого животного.</p>
+            <div class="button-row"><button id="slowdownBtn" data-action="slowdown" disabled>Замедлить</button><button id="speedupBtn" data-action="speedup" disabled>Ускорить</button></div>
+          </div>
+          <div class="card stats-card" id="revStats"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="panel-infinity" class="panel" data-panel="infinity">
+      <div class="panel-head"><div><div class="eyebrow">ВТОРОЙ СЛОЙ</div><h1>Бесконечность</h1><p>IP, генераторы, челленджи и звёзды. Infinity сбрасывает lower-слои, но сохраняет свою прокачку.</p></div><div class="head-badge inf-badge">∞</div></div>
+      <div id="infinityLocked" class="locked-panel hidden"></div>
+      <div id="infinityContent">
+        <div class="subtabs" id="infSubtabs">
+          <button class="subtab active" data-sub="upgrades">Дерево улучшений</button><button class="subtab" data-sub="generators">Генераторы</button><button class="subtab" data-sub="challenges">Челленджи</button><button class="subtab" data-sub="stars">Звёзды</button>
+        </div>
+        <div class="layer-layout"><div id="infContent" class="layer-main"></div><aside class="side-column layer-side" id="infinitySide"></aside></div>
+      </div>
+    </section>
+
+    <section id="panel-eternity" class="panel" data-panel="eternity">
+      <div class="panel-head"><div><div class="eyebrow">ТРЕТИЙ СЛОЙ</div><h1>Вечность</h1><p>Σ, EP, зоопарк, laboratorium и Eternity Challenges.</p></div><div class="head-badge et-badge">Σ</div></div>
+      <div id="eternityLocked" class="locked-panel hidden"></div>
+      <div id="eternityContent">
+        <div class="subtabs" id="etSubtabs">
+          <button class="subtab active" data-et="milestones">Вехи</button><button class="subtab" data-et="animals">Зоопарк</button><button class="subtab" data-et="lab">Лаборатория</button><button class="subtab" data-et="ec">EC</button><button class="subtab" data-et="supernova">Supernova</button>
+        </div>
+        <div class="layer-layout"><div id="etContent" class="layer-main"></div><aside class="side-column layer-side" id="etSide"></aside></div>
+      </div>
+    </section>
+
+    <section id="panel-dilation" class="panel" data-panel="dilation">
+      <div class="panel-head"><div><div class="eyebrow">ЧЕТВЁРТЫЙ СЛОЙ</div><h1>Временной</h1><p>Dilation Points, ослабление штрафов и Dilation Tree.</p></div><div class="head-badge dil-badge">⌛</div></div>
+      <div id="dilationLocked" class="locked-panel hidden"></div>
+      <div id="dilationContent">
+        <div class="subtabs" id="dilSubtabs"><button class="subtab active" data-dil="upgrades">Dilation Upgrades</button><button class="subtab" data-dil="tree">Dilation Tree</button></div>
+        <div class="layer-layout"><div id="dilContent" class="layer-main"></div><aside class="side-column layer-side" id="dilSide"></aside></div>
+      </div>
+    </section>
+
+    <section id="panel-achievements" class="panel" data-panel="achievements">
+      <div class="panel-head"><div><div class="eyebrow">ПОСТОЯННЫЙ ПРОГРЕСС</div><h1>Достижения</h1><p>70 достижений этого прототипа. Условия и бонусы сохраняются между сбросами слоёв; полный список оригинальной игры не копируется.</p></div><div class="head-badge ach-badge">★</div></div>
+      <div id="achievementSummary" class="achievement-summary"></div>
+      <div class="subtabs" id="achSubtabs"><button class="subtab active" data-ach="all">Все</button><button class="subtab" data-ach="incomplete">Не открыты</button><button class="subtab" data-ach="complete">Открыты</button></div>
+      <div id="achContent" class="achievement-list"></div>
+    </section>
+
+    <section id="panel-automation" class="panel" data-panel="automation">
+      <div class="panel-head"><div><div class="eyebrow">АВТОМАТИЗАЦИЯ</div><h1>Автоматизация</h1><p>Включай только открытые автоматизации. Пороги и порядок покупок настраиваются ниже и сохраняются в игре.</p></div><div class="head-badge auto-badge">⚙</div></div>
+      <div id="automationContent"></div>
+    </section>
+  </main>
+
+  <button id="floatAction" class="float-action hidden" data-action="infinity"></button>
+</div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="modalTitle">Настройки</h2><button id="closeModal" class="iconbtn" aria-label="Закрыть">×</button></div>
+    <label class="row">Скорость игры: <b id="speedVal">1×</b><input type="range" id="optSpeed" min="1" max="20" value="1" /></label>
+    <label class="row"><input type="checkbox" id="optTooltip" /> Показывать подсказки при удержании</label>
+    <div class="card-title">Автоматизация</div>
+    <div class="auto-grid">
+      <label><input type="checkbox" data-auto="ascend" /> Авто-вознесение</label><label><input type="checkbox" data-auto="prestige" /> Авто-престиж</label>
+      <label><input type="checkbox" data-auto="promote" /> Авто-промоция</label><label><input type="checkbox" data-auto="infinity" /> Авто-Infinity</label>
+      <label><input type="checkbox" data-auto="eternity" /> Авто-Eternity</label><label><input type="checkbox" data-auto="iu" /> Авто-IU</label>
+      <label><input type="checkbox" data-auto="generators" /> Авто-генераторы</label><label><input type="checkbox" data-auto="stars" /> Авто-звёзды</label>
+    </div>
+    <div class="modal-btns"><button id="saveBtn">Сохранить</button><button id="exportBtn">Экспорт</button><button id="importBtn">Импорт</button><button id="installPwa" class="hidden">Установить PWA</button><button id="hardResetBtn" class="danger">Сбросить игру</button></div>
+    <textarea id="saveBox" placeholder="Сохранённый код появится здесь"></textarea>
+    <p class="hint modal-note">Фан-прототип с собственным интерфейсом, не точная копия; часть поздних механик упрощена. Прогресс хранится локально в браузере.</p>
+  </div>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+<div id="tooltip" class="tooltip hidden"></div>
+<noscript>Для игры включите JavaScript.</noscript>
+<script src="js/decimal.js"></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -62,6 +62,28 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
 @media(max-width:400px){#content{padding:8px}.side-column{grid-template-columns:1fr}.side-column .stats-card,.side-column .buy-card{grid-column:auto}.grid-cards,.grid-cards.two,.grid-cards.three,.iu-grid{grid-template-columns:1fr}.animal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.animal .aeffect{font-size:8px}.res{min-width:91px}.res-ico{font-size:15px}.res-val{font-size:13px}.tab-name{font-size:10px}.panel-head p{display:none}.panel-head{margin-bottom:9px}.lab-settings{gap:5px}.lab-setting{padding:7px 4px}.lab-setting .setting-value{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
+/* Game-like layout: a compact resource strip, right icon tabs and simple buyable tiles.
+   These are original CSS shapes, not copied game artwork. */
+#app{display:grid;grid-template-columns:minmax(0,1fr) 88px;grid-template-rows:auto auto minmax(0,1fr);max-width:none}
+#topbar{grid-column:1/-1;grid-row:1;background:#17191f;border-bottom:1px solid #34363d;padding:7px 12px;gap:10px}
+.brand{color:#d7d9df;font-size:11px;letter-spacing:1px}.brand-mark{width:25px;height:25px;border-radius:50%;background:#292c34;box-shadow:none;font-size:19px}.fan-badge{border-color:#4b4e58;color:#aeb2bc}
+.resources{gap:14px;overflow-x:auto}.res{min-width:0;padding:2px 0;border:0;border-radius:0;background:transparent;gap:5px}.res-ico{font-size:15px}.res-val{font-size:17px;font-weight:700}.res-rate{font-size:9px;margin-top:1px}.res-score .res-val{color:#f2f2f2}.res-ip .res-val,.res-ip .res-ico{color:#65b5ff}.res-inf .res-val{color:#c58cff}.res-pmult .res-val{color:#f2c14e}.res-ep .res-val{color:#d38cff}.res-ap .res-val{color:#76d69a}.res-dp .res-val{color:#ef8fc5}
+#tabs{grid-column:2;grid-row:2/4;flex-direction:column;flex-wrap:nowrap;gap:4px;padding:8px 6px;background:#202229;border-bottom:0;border-left:1px solid #34363d;overflow-x:hidden;overflow-y:auto}
+.tab{flex-direction:column;justify-content:center;gap:3px;width:100%;min-height:60px;padding:7px 3px;border:1px solid transparent;border-radius:5px;background:transparent;color:#a9adb7}.tab:hover{background:#2b2e36;color:#fff}.tab.active{background:#34373f;border-color:#4a4d57;box-shadow:none;color:#fff}.tab-ico{font-size:23px;line-height:1}.tab-name{font-size:10px;font-weight:500;white-space:normal;text-align:center;line-height:1.15}.tab-lock{font-size:9px}.tab-count{font-size:9px;color:#c5c8d0}.tab[data-tab=infinity].active{border-color:#65b5ff}.tab[data-tab=eternity].active{border-color:#d38cff}.tab[data-tab=dilation].active{border-color:#ef8fc5}.tab[data-tab=achievements].active{border-color:#f2c14e}.tab[data-tab=automation].active{border-color:#8fb7d9}
+#runbar{grid-column:1;grid-row:2;background:#141519;border-bottom:1px solid #2d3037;padding:4px 12px;font-size:10px}
+#content{grid-column:1;grid-row:3;background:#111216;padding:14px;scrollbar-color:#4a4d57 transparent}
+.panel-head{margin-bottom:11px;align-items:center}.panel-head h1{font-size:21px;letter-spacing:-.2px;margin:0 0 3px}.panel-head p{font-size:11px;line-height:1.35;max-width:650px}.eyebrow{display:none}.head-badge{display:none}
+.card,.hint-card,.et-box{background:#1b1d23;border:1px solid #34363d;border-radius:6px;box-shadow:none;padding:11px}.card-title{font-size:12px;margin-bottom:7px}.hint{font-size:11px;line-height:1.35}.side-column{gap:8px}.bigbtn{border-radius:5px;padding:10px 12px;font-size:12px;box-shadow:none}.bigbtn.prestige{background:#d99b45;color:#17130c}.bigbtn.promote{background:#65a9d8;color:#101820}.bigbtn.eternity{background:#b578d4;color:#21102b}.bigbtn.dilation{background:#d77ca9;color:#2b1020}button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){border-radius:4px;background:#292c33;border-color:#41444d;font-size:11px}
+.revolution-layout,.layer-layout{grid-template-columns:minmax(0,1fr) 250px;gap:12px}.circle-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.circle{min-height:172px;padding:10px 5px 8px;border:1px solid #34363d;border-radius:6px;background:#1b1d23;gap:5px}.circle:hover{border-color:var(--c);transform:none}.circle.locked{opacity:.38}.circle .ring{width:61px;height:61px;border-width:4px;background:#24262c;box-shadow:none}.circle .ring:before{display:none}.circle .ring:after{width:5px;height:5px;top:-5px;left:calc(50% - 2.5px);box-shadow:none}.circle .cmult{font-size:12px;max-width:55px}.circle .cname{font-size:11px}.circle .clvl,.circle .ccost{font-size:10px}.circle .cstat{font-size:9px}.circle .asc{width:24px;height:24px;top:5px;right:5px}.buy-card .seg button{padding:6px 4px!important}.promo-list{gap:4px}.promo{padding:6px 4px;border-radius:4px}.stats-card{font-size:10px;line-height:1.55}.gain-grid>div{background:#14161b;border-radius:4px;padding:6px}.gain-grid b{font-size:12px}
+.subtabs{gap:4px;margin-bottom:10px}.subtab{padding:6px 9px!important;border-radius:4px!important;background:#202229!important;border-color:#3b3e47!important;font-size:11px!important}.subtab.active{background:#34373f!important;border-color:#71757f!important;box-shadow:none}.locked-panel{background:#1b1d23;border-radius:6px;padding:25px 15px}.section-title{font-size:14px;margin-bottom:8px}.grid-cards{gap:7px}.grid-cards.two,.grid-cards.three{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.iu-grid{gap:6px}.iu{min-height:112px;padding:9px;border-radius:5px;background:#1b1d23}.iu .eff{font-size:9px;min-height:38px}.generator-card,.du-card,.lab-card{border-radius:5px;background:#1b1d23;padding:10px}.milestone,.challenge-card,.ec-card,.lab-setting,.lab-flask,.supernova-hero{border-radius:5px;background:#1b1d23}.animal-grid{gap:5px}.animal{border-radius:5px;background:#1b1d23}.tree-branch,.tree-node{border-radius:5px;background:#1b1d23}
+.achievement-summary{margin-bottom:10px}.achievement-hero{display:flex;align-items:center;justify-content:space-between;gap:18px}.achievement-hero>div:first-child{flex:1}.achievement-big{font-size:30px;font-weight:800;color:#f2c14e;line-height:1.1}.achievement-big small{font-size:14px;color:#a9adb7}.achievement-bonuses{display:flex;gap:8px;flex-wrap:wrap}.achievement-bonuses>div{min-width:85px;padding:8px;border:1px solid #3b3e47;border-radius:4px;text-align:center}.achievement-bonuses b{display:block;color:#f2c14e;font-size:14px}.achievement-bonuses span{display:block;margin-top:3px;color:#a9adb7;font-size:9px}.achievement-list{display:flex;flex-direction:column;gap:5px}.achievement-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #34363d;border-radius:5px;background:#1b1d23}.achievement-row.done{border-color:#5c6547;background:#20251e}.ach-index{display:grid;place-items:center;flex-shrink:0;width:27px;height:27px;border:1px solid #4a4d57;border-radius:50%;color:#c5c8d0;font-size:11px}.achievement-row.done .ach-index{border-color:#8ea66a;color:#b9dc8c}.ach-body{flex:1;min-width:0}.ach-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ach-title b{font-size:11px}.ach-reward{color:#d7b76a;font-size:9px}.ach-body p{margin:3px 0 5px;color:#a9adb7;font-size:10px}.ach-body .progress-track{height:4px;background:#111216}.ach-numbers{margin-top:3px;color:#8f939e;font-size:9px;text-align:right}.ach-state{min-width:65px;color:#8f939e;font-size:9px;text-align:right}.achievement-row.done .ach-state{color:#b9dc8c}
+.automation-hero{margin-bottom:10px}.automation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.automation-card{padding:9px;border:1px solid #34363d;border-radius:5px;background:#1b1d23}.automation-card.enabled{border-color:#607b68;background:#1d251f}.automation-card.locked{opacity:.48}.auto-toggle{display:flex;align-items:flex-start;gap:7px;cursor:pointer}.auto-toggle input{margin-top:2px;accent-color:#8fb7d9}.auto-toggle span{display:block}.auto-toggle b{display:block;font-size:11px}.auto-toggle small{display:block;margin-top:3px;color:#a9adb7;font-size:9px;line-height:1.3}.auto-unlock{margin-top:6px;color:#8f939e;font-size:9px}.automation-card.enabled .auto-unlock{color:#a9d3b3}.automation-settings-title{margin-top:14px}.automation-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid #34363d;border-radius:4px;background:#1b1d23;color:#c5c8d0;font-size:10px}.setting-row input,.setting-row select{width:125px;min-width:0;padding:4px;border:1px solid #41444d;border-radius:3px;background:#111216;color:#fff;font:inherit;font-size:10px}.automation-note{margin-top:10px}
+.float-action{border-radius:5px!important;background:#4b8fc4!important;box-shadow:none}.modal-card{border-radius:7px;background:#1b1d23}.toast{border-radius:5px;background:#292c33}.tooltip{border-radius:5px;background:#17191f}
+@media(max-width:1100px){#app{grid-template-columns:minmax(0,1fr) 76px}.circle-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.revolution-layout,.layer-layout{grid-template-columns:minmax(0,1fr) 225px}.tab-name{font-size:9px}}
+@media(max-width:760px){#app{display:flex;max-width:1800px;margin:auto}#topbar{flex-wrap:wrap;padding:6px 8px;gap:5px}.brand{display:flex}.resources{order:3;flex-basis:100%;gap:9px}.res-val{font-size:14px}#tabs{flex-direction:row;flex-wrap:nowrap;gap:3px;padding:5px 6px;border-left:0;border-bottom:1px solid #34363d;overflow-x:auto;overflow-y:hidden}.tab{flex:0 0 auto;flex-direction:row;min-height:38px;width:auto;padding:5px 8px;gap:4px}.tab-ico{font-size:17px}.tab-name{font-size:10px;white-space:nowrap}.tab-count{font-size:9px}#runbar{padding:4px 9px}#content{padding:10px}.panel-head{margin-bottom:9px}.panel-head h1{font-size:19px}.panel-head p{font-size:10px}.revolution-layout,.layer-layout{grid-template-columns:1fr;gap:9px}.circle-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.circle{min-height:158px}.side-column{display:flex;flex-direction:column}.layer-side{position:static}.automation-grid,.automation-settings{grid-template-columns:1fr}.achievement-hero{align-items:flex-start;flex-direction:column;gap:10px}.achievement-bonuses{width:100%}.achievement-bonuses>div{flex:1;min-width:70px}.ach-state{min-width:48px}.setting-row input,.setting-row select{width:115px}}
+@media(max-width:400px){#content{padding:7px}.brand{font-size:9px}.resources{gap:7px}.res-val{font-size:12px}.res-rate{font-size:8px}.tab{padding:5px 6px}.tab-name{font-size:9px}.achievement-row{gap:6px;padding:7px 6px}.ach-index{width:23px;height:23px}.ach-title b{font-size:10px}.ach-reward{font-size:8px}.ach-state{display:none}}
+
+
 </style>
 </head>
 <body>
@@ -88,6 +110,8 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     <button class="tab locked" data-tab="infinity" id="tabInfinity"><span class="tab-ico">∞</span><span class="tab-name">Бесконечность</span><span class="tab-lock">🔒</span></button>
     <button class="tab locked" data-tab="eternity" id="tabEternity"><span class="tab-ico">Σ</span><span class="tab-name">Вечность</span><span class="tab-lock">🔒</span></button>
     <button class="tab locked" data-tab="dilation" id="tabDilation"><span class="tab-ico">⌛</span><span class="tab-name">Временной</span><span class="tab-lock">🔒</span></button>
+    <button class="tab" data-tab="achievements"><span class="tab-ico">★</span><span class="tab-name">Достижения</span><span class="tab-count" id="achTabCount">0/70</span></button>
+    <button class="tab" data-tab="automation"><span class="tab-ico">⚙</span><span class="tab-name">Автоматизация</span></button>
   </nav>
 
   <div id="runbar">
@@ -168,6 +192,18 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
         <div class="subtabs" id="dilSubtabs"><button class="subtab active" data-dil="upgrades">Dilation Upgrades</button><button class="subtab" data-dil="tree">Dilation Tree</button></div>
         <div class="layer-layout"><div id="dilContent" class="layer-main"></div><aside class="side-column layer-side" id="dilSide"></aside></div>
       </div>
+    </section>
+
+    <section id="panel-achievements" class="panel" data-panel="achievements">
+      <div class="panel-head"><div><div class="eyebrow">ПОСТОЯННЫЙ ПРОГРЕСС</div><h1>Достижения</h1><p>70 достижений этого прототипа. Условия и бонусы сохраняются между сбросами слоёв; полный список оригинальной игры не копируется.</p></div><div class="head-badge ach-badge">★</div></div>
+      <div id="achievementSummary" class="achievement-summary"></div>
+      <div class="subtabs" id="achSubtabs"><button class="subtab active" data-ach="all">Все</button><button class="subtab" data-ach="incomplete">Не открыты</button><button class="subtab" data-ach="complete">Открыты</button></div>
+      <div id="achContent" class="achievement-list"></div>
+    </section>
+
+    <section id="panel-automation" class="panel" data-panel="automation">
+      <div class="panel-head"><div><div class="eyebrow">АВТОМАТИЗАЦИЯ</div><h1>Автоматизация</h1><p>Включай только открытые автоматизации. Пороги и порядок покупок настраиваются ниже и сохраняются в игре.</p></div><div class="head-badge auto-badge">⚙</div></div>
+      <div id="automationContent"></div>
     </section>
   </main>
 
@@ -1947,7 +1983,102 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     A(91,"Пингвин","🐧","База звезды ×1.01",26,"starMult",1.01), A(92,"Белый медведь","🐻‍❄️","База звезды ×1.01",28,"starMult",1.01), A(93,"Тюлень","🦭","База звезды ×1.01",30,"starMult",1.01), A(94,"Морж","🦭","База звезды ×1.01",32,"starMult",1.01), A(95,"Дельфин","🐬","База звезды ×1.01",34,"starMult",1.01), A(96,"Косатка","🐋","База звезды ×1.01",36,"starMult",1.01), A(97,"Летучая мышь","🦇","База звезды ×1.01",38,"starMult",1.01), A(98,"Орёл","🦅","База пыли ×1.01",40,"dustBaseMult",1.01), A(99,"Ну","🐾","Показатель +0.1",100,"scoreAdd",0.1),
   ];
 
-  global.GAME_DATA = { CIRCLES,PROMOTIONS,IU,GENERATORS,CHALLENGES,ETERNITY_MILESTONES,ANIMAL_MILESTONES,EC_MILESTONES,LAB_UPGRADES,EC,DILATION,DILATION_TREE,ANIMALS,STAR,UNLOCK };
+  // A compact, playable achievement set based on the official progression
+  // path. Rewards are implemented by the engine; this is not the full 770-entry list.
+  const ACHIEVEMENTS = [
+    {id:1,name:"A Million",description:"Reach 1,000,000 Score",reward:"+1% к Mult Gain",type:"maxScore",target:"1e6"},
+    {id:2,name:"First Ascension",description:"Ascend a buyable",reward:"+1% к Mult Gain",type:"ascensions",target:1},
+    {id:3,name:"RGB",description:"Buy Blue",reward:"+1% к Mult Gain",type:"blue"},
+    {id:4,name:"Let's Prestige",description:"Prestige for the first time",reward:"+1% к Mult Gain",type:"prestiges",target:1},
+    {id:5,name:"More than 1,000!",description:"Make a mult go over 1,000",reward:"+1% к Mult Gain",type:"maxCircleMult",target:1000},
+    {id:6,name:"Second Ascension",description:"Reach Ascension 2",reward:"+1% к Mult Gain",type:"ascensions",target:2},
+    {id:7,name:"Double Prestige",description:"Prestige twice",reward:"+1% к Mult Gain",type:"prestiges",target:2},
+    {id:8,name:"Time for Promotions",description:"Reach x1,000 P.Mult",reward:"+1% к Mult Gain",type:"maxPMult",target:1000},
+    {id:9,name:"Color spectrum",description:"Buy White",reward:"+1% к Mult Gain",type:"white"},
+    {id:10,name:"Exponential",description:"Reach 1.1 Exponent",reward:"+1% к Mult Gain",type:"maxPExponent",target:1.1},
+    {id:11,name:"You Promoted",description:"Promote for the first time",reward:"+1% к Mult Gain",type:"promotions",target:1},
+    {id:12,name:"Anti epilepsy",description:"Get a solid circle (10 Laps/s)",reward:"+1% к Mult Gain",type:"solidLap",target:10},
+    {id:13,name:"Big Mults",description:"Get x1,000,000 P.Mult",reward:"+1% к Mult Gain",type:"maxPMult",target:"1e6"},
+    {id:14,name:"Update when?",description:"Play for 5 hours",reward:"+1% к Mult Gain",type:"playTime",target:18000,unit:"seconds"},
+    {id:15,name:"Going further",description:"Reach 1.2 Exponent",reward:"+1% к Mult Gain",type:"maxPExponent",target:1.2},
+    {id:16,name:"Is it a big number?",description:"Have 1.00e63 Score",reward:"+1% к Mult Gain",type:"maxScore",target:"1e63"},
+    {id:17,name:"Big multiplier",description:"Make all mults be > 1,000",reward:"+1% к Mult Gain",type:"allCircleMult",target:1000},
+    {id:18,name:"Good job",description:"Have a lvl 10 Promotion",reward:"+1% к Mult Gain",type:"promotionMax",target:10},
+    {id:19,name:"Really good job",description:"Make all Promotions be at least lvl 10",reward:"+1% к Mult Gain",type:"allPromotions",target:10},
+    {id:20,name:"You don't need it",description:"Promote without Prestiging",reward:"+1% к Mult Gain",type:"flag",flag:"promotedWithoutPrestige"},
+    {id:21,name:"GooGol",description:"Reach 1.00e100 Score",reward:"+1% к Mult Gain",type:"maxScore",target:"1e100"},
+    {id:22,name:"Fast scaling",description:"Make base mult gain be ≥ 1",reward:"+1% к Mult Gain",type:"baseMultGain",target:1},
+    {id:23,name:"Large steps",description:"Multiply P.Mult by 1,000,000 in one Prestige",reward:"+1% к Mult Gain",type:"flag",flag:"largePrestige"},
+    {id:24,name:"Only three",description:"Prestige with only 3 colors",reward:"+1% к Mult Gain",type:"flag",flag:"prestigeWithThree"},
+    {id:25,name:"Easy Prestige",description:"Promote without Prestiging and Ascensions",reward:"+1% к Mult Gain",type:"flag",flag:"promotedWithoutPrestigeAsc"},
+    {id:26,name:"Hell yeah",description:"Red, Orange and Yellow are at 6th Ascension",reward:"+1% к Mult Gain",type:"ascensions3",target:6},
+    {id:27,name:"Real boss",description:"Make all Promotions be at least lvl 50",reward:"+1% к Mult Gain",type:"allPromotions",target:50},
+    {id:28,name:"Backwards",description:"Make White mult > Pink mult > … > Red mult",reward:"+1% к Mult Gain",type:"backwards"},
+    {id:29,name:"Infinity",description:"Reach Infinity",reward:"+1% к Mult Gain",type:"infinities",target:1},
+    {id:30,name:"Rainbow!",description:"Make all circles go solid",reward:"+1% к Mult Gain",type:"allAscended",target:1},
+    {id:31,name:"Generations",description:"Reach 10 Generator Power",reward:"+1% к Mult Gain",type:"maxGeneratorPower",target:10},
+    {id:32,name:"e616?",description:"Infinity twice",reward:"+1% к Mult Gain",type:"infinities",target:2},
+    {id:33,name:"It's getting faster",description:"Infinity in under an hour",reward:"+1% к Mult Gain",type:"fastestInfinity",target:3600,unit:"seconds"},
+    {id:34,name:"QOL",description:"Unlock Automation",reward:"Авто-покупка цветов",type:"automation"},
+    {id:35,name:"Many of them",description:"Reach 5 Infinities",reward:"×2 к приросту IP",type:"infinities",target:5},
+    {id:36,name:"Generators Power",description:"Reach 1,000 GP",reward:"G1 ×1.1",type:"maxGeneratorPower",target:1000},
+    {id:37,name:"Two generators?",description:"Buy your 2nd, First Generator",reward:"+1% к Mult Gain",type:"generatorBought",index:0,target:2},
+    {id:38,name:"Not so promoted",description:"Infinity with all promotions < lvl 20",reward:"+1% к Mult Gain",type:"flag",flag:"infinityLowPromotions"},
+    {id:39,name:"Challenging...",description:"Unlock Infinity Challenges",reward:"+1% к Mult Gain",type:"iu",upgrade:"7;1"},
+    {id:40,name:"First problem is solved",description:"Complete Infinity Challenge 1",reward:"+1% к Mult Gain",type:"challenge",challenge:1},
+    {id:41,name:"2 strong generators",description:"Reach 1,000,000 GP",reward:"+1% к Mult Gain",type:"maxGeneratorPower",target:"1e6"},
+    {id:42,name:"Antimatter Dimensions?",description:"Buy the Second Generator",reward:"+1% к Mult Gain",type:"generatorBought",index:1,target:1},
+    {id:43,name:"Four of Nine",description:"Complete Infinity Challenge 4",reward:"×2 к приросту IP",type:"challenge",challenge:4},
+    {id:44,name:"Byte IP",description:"Reach 256 IP",reward:"+1% к Mult Gain",type:"maxIP",target:256},
+    {id:45,name:"Age of Automation",description:"Unlock Automation for Prestige",reward:"Авто-престиж",type:"autoPrestige"},
+    {id:46,name:"More than one thousand",description:"Reach 1,000 IP",reward:"+1% к Mult Gain",type:"maxIP",target:1000},
+    {id:47,name:"Poor but cool",description:"Infinity without Promotions",reward:"+1% к Mult Gain",type:"flag",flag:"infinityNoPromotions"},
+    {id:48,name:"Byte Infinity",description:"Reach 256 Infinities",reward:"+1% к Mult Gain",type:"infinities",target:256},
+    {id:49,name:"It's broken",description:"Break Infinity",reward:"+1% к Mult Gain",type:"flag",flag:"brokeInfinity"},
+    {id:50,name:"Can you have exactly 50?",description:"Have 50 Achievements",reward:"Бонус также к генераторам и DP",type:"achievementCount",target:49},
+    {id:51,name:"Inflation Era",description:"Reach 1.8e3080 Score",reward:"+1% к Mult Gain",type:"maxScore",target:"1.8e3080"},
+    {id:52,name:"The Million Ascends",description:"Reach 1,000,000 IP",reward:"+1% к Mult Gain",type:"maxIP",target:"1e6"},
+    {id:53,name:"Too many Infinities",description:"Reach 2,048 Infinities",reward:"+1% к Mult Gain",type:"infinities",target:2048},
+    {id:54,name:"Faster challenges",description:"Get all INF Challenges time sum < 10 minutes",reward:"+1% к Mult Gain",type:"challengeTimes",target:600,unit:"seconds"},
+    {id:55,name:"One Million in one!",description:"Get 1,000,000 IP in one Infinity",reward:"+1% к Mult Gain",type:"bestIPGain",target:"1e6"},
+    {id:56,name:"Half of generators",description:"Buy the Fifth Generator",reward:"+1% к Mult Gain",type:"generatorBought",index:4,target:1},
+    {id:57,name:"IP is getting bigger",description:"Have 1.00e15 IP",reward:"+1% к Mult Gain",type:"maxIP",target:"1e15"},
+    {id:58,name:"Infinity 32K",description:"Reach 32,768 Infinities",reward:"+1% к Mult Gain",type:"infinities",target:32768},
+    {id:59,name:"Generator Exponent is good",description:"Make your Generator Exponent ≥ 1",reward:"+1% к Mult Gain",type:"genExponent",target:1},
+    {id:60,name:"The World Leader",description:"Reach lvl 1,000 for All Promotions",reward:"+1% к Mult Gain",type:"allPromotions",target:1000},
+    {id:61,name:"Eternal...",description:"Reach Eternity",reward:"+1% к Mult Gain",type:"eternities",target:1},
+    {id:62,name:"Mini Zoo",description:"Buy your first Animal",reward:"+1% к Mult Gain",type:"animals",target:1},
+    {id:63,name:"Does it go slower?",description:"Slowdown for the first time",reward:"+1% к Mult Gain",type:"slowdowns",target:1},
+    {id:64,name:"Eternal Breakdown",description:"Break Eternity",reward:"+1% к Mult Gain",type:"eternities",target:32},
+    {id:65,name:"First EC complete!",description:"Complete Eternity Challenge 1 once",reward:"+1% к Mult Gain",type:"ec",target:1},
+    {id:66,name:"Start researching",description:"Reach 1 total RP",reward:"+1% к Mult Gain",type:"rp",target:1},
+    {id:67,name:"FIRST SUPERNOVA",description:"Reach Supernova 1",reward:"+1% к Mult Gain",type:"supernovae",target:1},
+    {id:68,name:"The Deceleration",description:"Unlock Dilation",reward:"+1% к Mult Gain",type:"dilation"},
+    {id:69,name:"Trying Dilation",description:"Buy First Dilation Upgrade",reward:"+1% к Mult Gain",type:"du",target:1},
+    {id:70,name:"Where is Dilation Tree?",description:"Complete all Eternity Challenges",reward:"+1% к Mult Gain",type:"ec",target:60},
+  ];
+
+  const AUTOMATIONS = [
+    {key:"buy",name:"Авто-покупка цветов",description:"Покупает доступные уровни выбранных цветов.",unlock:"IU 1;1"},
+    {key:"ascend",name:"Авто-вознесение",description:"Возносит цвета при достижении уровня cap.",unlock:"IU 2;2"},
+    {key:"prestige",name:"Авто-престиж",description:"Престиж при достижении порога P.Mult и времени.",unlock:"IU 5;3"},
+    {key:"promote",name:"Авто-промоция",description:"Промоция по заданному порядку и количеству уровней.",unlock:"IU 10;1"},
+    {key:"infinity",name:"Авто-Infinity",description:"Infinity при достижении порога IP и времени.",unlock:"IU 15;1"},
+    {key:"iu",name:"Авто-дерево Infinity",description:"Покупает доступные улучшения Infinity.",unlock:"12 Σ"},
+    {key:"generators",name:"Авто-генераторы",description:"Покупает доступные генераторы.",unlock:"14 Σ"},
+    {key:"stars",name:"Авто-звёзды",description:"Покупает звёзды и улучшения стардуста.",unlock:"16 Σ"},
+    {key:"eternity",name:"Авто-Eternity",description:"Eternity при достижении порога EP и времени.",unlock:"16 Σ"},
+    {key:"slowdown",name:"Авто-Slowdown",description:"Slowdown, когда скорость всех цветов выше порога.",unlock:"4 животных"},
+    {key:"ap",name:"Авто-AP",description:"Покупает AP за выбранный ресурс.",unlock:"3 Σ (прототип)"},
+    {key:"animals",name:"Авто-животные",description:"Покупает следующих доступных животных.",unlock:"Зоопарк"},
+    {key:"lab",name:"Авто-Lab Base/Mult/Power",description:"Покупает настройки лаборатории за EP.",unlock:"7 животных"},
+    {key:"rp",name:"Авто-RP",description:"Распределяет RP между улучшениями лаборатории.",unlock:"7 животных"},
+    {key:"supernova",name:"Авто-Supernova",description:"Supernova при достижении requirements.",unlock:"8 EC"},
+    {key:"du",name:"Авто-Dilation Upgrades",description:"Покупает доступные DU за DP.",unlock:"Dilation"},
+    {key:"dtp",name:"Авто-DTP",description:"Покупает DTP до заданного лимита.",unlock:"Dilation Tree"},
+  ];
+
+  global.GAME_DATA = { CIRCLES,PROMOTIONS,IU,GENERATORS,CHALLENGES,ETERNITY_MILESTONES,ANIMAL_MILESTONES,EC_MILESTONES,LAB_UPGRADES,EC,DILATION,DILATION_TREE,ANIMALS,STAR,UNLOCK,ACHIEVEMENTS,AUTOMATIONS };
 })(typeof window !== "undefined" ? window : globalThis);
 
 </script>
@@ -2056,8 +2187,20 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
       supernovae: 0, fastestEternity: null,
       inDilation: false, dp: dec(0), du: {}, maxScoreDil: dec(0), dtp: 0, dilationTree: {},
       slowdown: 0, speed: 1, tooltip: false,
-      auto: { ascend:false, prestige:false, promote:false, infinity:false, eternity:false, iu:false, generators:false, stars:false },
+      // Achievement progress is permanent, including across layer resets.
+      achievements: {}, flags: {},
+      playTime: 0, totalAscensions: 0, totalPrestiges: 0, totalPromotions: 0,
+      totalSlowdowns: 0, totalRP: 0, runPrestiges: 0, runAscensions: 0, runPromotions: 0,
+      maxCircleMult: dec(1), maxPMult: dec(1), maxPExponent: 1,
+      maxIP: dec(0), bestIPGain: dec(0), lastAchievementCheck: 0,
+      auto: { buy:false, ascend:false, prestige:false, promote:false, infinity:false, eternity:false, iu:false, generators:false, stars:false, slowdown:false, ap:false, animals:false, lab:false, rp:false, supernova:false, du:false, dtp:false },
       autoPrestigeMult: 1000, autoPromoteLevels: 1,
+      autoSettings: {
+        buyAmount: 1, autoPrestigeMult: 1000, autoPrestigeTime: 0,
+        autoPromoteLevels: 1, autoPromoteMult: "1e6", autoPromoteOrder: "1234",
+        autoInfinityIP: 1, autoInfinityTime: 0, autoEternityEP: 1, autoEternityTime: 0,
+        autoAPResource: "ep", autoRPPriority: "ip", autoDTPLimit: 65,
+      },
       _infUnlocked: false, _etUnlocked: false, lastSave: Date.now(),
     };
   }
@@ -2112,6 +2255,141 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
       else if (a.kind === "ipConst") m = m.mul(dec(a.value));
     }
     return m;
+  }
+
+  // ---------- достижения ----------
+  function achievementCount() {
+    return S && S.achievements ? Object.keys(S.achievements).filter((id) => S.achievements[id]).length : 0;
+  }
+  function completedAchievement(def) { return !!(S.achievements && S.achievements[def.id]); }
+  function achievementMultBonus() {
+    let n = 0;
+    for (const def of G.ACHIEVEMENTS) {
+      if (completedAchievement(def) && /Mult Gain/.test(def.reward || "")) n++;
+    }
+    return 1 + n * 0.01;
+  }
+  function achievementGeneratorBonus() {
+    let m = 1;
+    if (completedAchievement(G.ACHIEVEMENTS[33])) m *= 1.1; // QOL
+    if (completedAchievement(G.ACHIEVEMENTS[35])) m *= 1.1; // Generators Power
+    // Achievement 50 extends the normal achievement bonus to generators.
+    if (completedAchievement(G.ACHIEVEMENTS[49])) m *= achievementMultBonus();
+    return m;
+  }
+  function achievementIPMult() {
+    let m = dec(1);
+    if (completedAchievement(G.ACHIEVEMENTS[34])) m = m.mul(2); // Many of them
+    if (completedAchievement(G.ACHIEVEMENTS[42])) m = m.mul(2); // Four of Nine
+    return m;
+  }
+  function achievementDPMult() {
+    return completedAchievement(G.ACHIEVEMENTS[49]) ? achievementMultBonus() : 1;
+  }
+  function updateAchievementStats() {
+    if (!S) return;
+    for (const c of S.circles) if (c.unlocked) S.maxCircleMult = maxDec(S.maxCircleMult, c.mult);
+    S.maxPMult = maxDec(S.maxPMult, S.pMult);
+    S.maxPExponent = Math.max(S.maxPExponent || 1, S.pExponent || 1);
+    S.maxIP = maxDec(S.maxIP, S.ip);
+  }
+  function achievementRatio(current, target, lower) {
+    if (lower) return 0;
+    if (typeof current === "number" || typeof target === "number") {
+      const c = Number(current), t = Number(target);
+      if (!Number.isFinite(c) || !Number.isFinite(t) || t <= 0) return 0;
+      return clamp(c / t, 0, 1);
+    }
+    const c = dec(current), t = dec(target);
+    if (c.lte(0) || t.lte(0)) return 0;
+    if (t.gte(1e6)) return clamp(log10(c) / Math.max(1, log10(t)), 0, 1);
+    const n = num(c.div(t), 0);
+    return clamp(n, 0, 1);
+  }
+  function achievementProgress(def) {
+    const S0 = S;
+    let current = 0, target = def.target == null ? 1 : def.target, lower = false, unit = def.unit || "";
+    switch (def.type) {
+      case "maxScore": current = S0.maxScore; break;
+      case "ascensions": current = S0.totalAscensions || 0; break;
+      case "blue": current = S0.circles[6].unlocked ? 1 : 0; break;
+      case "white": current = S0.circles[9].unlocked ? 1 : 0; break;
+      case "prestiges": current = S0.totalPrestiges || 0; break;
+      case "maxCircleMult": current = S0.maxCircleMult; break;
+      case "maxPMult": current = S0.maxPMult; break;
+      case "maxPExponent": current = S0.maxPExponent || 1; break;
+      case "promotions": current = S0.totalPromotions || 0; break;
+      case "solidLap": {
+        let best = dec(0);
+        for (let i = 0; i < S0.circles.length; i++) if (S0.circles[i].unlocked) best = maxDec(best, circleLaps(i));
+        current = best; break;
+      }
+      case "allCircleMult": {
+        let worst = null;
+        for (const c of S0.circles) {
+          if (!c.unlocked) { worst = dec(0); break; }
+          worst = worst == null ? dec(c.mult) : minDec(worst, c.mult);
+        }
+        current = worst == null || worst.lte(0) ? 0 : worst; break;
+      }
+      case "promotionMax": current = Math.max.apply(null, S0.promotions); break;
+      case "allPromotions": current = Math.min.apply(null, S0.promotions); break;
+      case "playTime": current = S0.playTime || 0; break;
+      case "infinities": current = S0.infinities || 0; break;
+      case "fastestInfinity": current = S0.fastestInf == null ? 0 : S0.fastestInf; lower = true; break;
+      case "automation": current = autoUnlocked("buy") ? 1 : 0; break;
+      case "maxGeneratorPower": current = S0.generatorPower; break;
+      case "generatorBought": current = S0.generators[def.index] ? S0.generators[def.index].bought : 0; break;
+      case "iu": current = iuBought(def.upgrade) ? 1 : 0; break;
+      case "challenge": current = S0.challenges[def.challenge - 1].done ? 1 : 0; break;
+      case "maxIP": current = S0.maxIP; break;
+      case "autoPrestige": current = autoUnlocked("prestige") ? 1 : 0; break;
+      case "challengeTimes": current = S0.challengeTimeSum || 0; lower = S0.challenges.every((c) => c.done); break;
+      case "bestIPGain": current = S0.bestIPGain; break;
+      case "genExponent": current = gGenExponent(); break;
+      case "eternities": current = S0.eternities || 0; break;
+      case "animals": current = animalCount(); break;
+      case "slowdowns": current = S0.totalSlowdowns || 0; break;
+      case "ec": current = completedEC(); break;
+      case "rp": current = Math.max(S0.totalRP || 0, S0.rp || 0); break;
+      case "supernovae": current = S0.supernovae || 0; break;
+      case "dilation": current = dilationUnlocked() ? 1 : 0; break;
+      case "du": current = Object.keys(S0.du).reduce((n, k) => n + (S0.du[k] || 0), 0); break;
+      case "achievementCount": current = Math.min(achievementCount(), Number(target)); break;
+      case "flag": current = S0.flags[def.flag] ? 1 : 0; break;
+      case "allAscended": current = S0.circles.every((c) => c.unlocked && c.asc >= 1) ? 1 : 0; break;
+      case "baseMultGain": current = S0.circles[0].multGain; break;
+      case "backwards": {
+        let backwards = true;
+        for (let i = 0; i < S0.circles.length; i++) {
+          if (!S0.circles[i].unlocked || (i > 0 && S0.circles[i].mult.lte(S0.circles[i - 1].mult))) backwards = false;
+        }
+        current = backwards ? 1 : 0; break;
+      }
+      default: current = 0;
+    }
+    let done = false;
+    if (def.type === "flag") done = !!S0.flags[def.flag];
+    else if (def.type === "fastestInfinity") done = S0.fastestInf != null && S0.fastestInf <= Number(target);
+    else if (def.type === "challengeTimes") done = S0.challenges.every((c) => c.done) && (S0.challengeTimeSum || 0) < Number(target);
+    else if (typeof current === "number") done = current >= Number(target);
+    else done = dec(current).gte(dec(target));
+    // Achievement 50 counts the other 49 achievements, not itself.
+    if (def.type === "achievementCount") done = achievementCount() >= Number(target);
+    const ratio = done ? 1 : achievementRatio(current, target, lower);
+    return { current, target, done, ratio, unit, lower };
+  }
+  function checkAchievements() {
+    if (!S || !G.ACHIEVEMENTS) return [];
+    updateAchievementStats();
+    const unlocked = [];
+    for (const def of G.ACHIEVEMENTS) {
+      if (!completedAchievement(def) && achievementProgress(def).done) {
+        S.achievements[def.id] = true;
+        unlocked.push(def.id);
+      }
+    }
+    return unlocked;
   }
 
   // ---------- бонусы вечности ----------
@@ -2184,6 +2462,7 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
   function iuBought(id) { return iuLevel(id) > 0; }
   function gMultGain() {
     let m = dec(promotionEffect(0));
+    m = m.mul(achievementMultBonus());
     m = m.mul(eternityBonus("mult"));
     m = m.mul(S.generatorPower.gt(0) ? S.generatorPower : dec(1));
     if (S.activeChallenge === 6) m = maxDec(m, dec(1));
@@ -2267,6 +2546,7 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
   }
   function gIPMult() {
     let m = dec(1 + S.challenges.filter((c) => c.done).length);
+    m = m.mul(achievementIPMult());
     if (iuBought("15;2")) m = m.mul(1 + 60 / (60 + Math.max(0, S.challengeTimeSum)) * iuLevel("15;2"));
     if (iuBought("16;1")) m = m.mul(1 + 0.15 * Math.log10(1 + Math.max(0, S.infinities)) * iuLevel("16;1"));
     m = m.mul(animalIPMult());
@@ -2329,6 +2609,8 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     c.multGain = c.multGain.mul(gAscPower());
     c.level = 5;
     c.asc++;
+    S.totalAscensions = (S.totalAscensions || 0) + 1;
+    S.runAscensions = (S.runAscensions || 0) + 1;
     return true;
   }
   function circleMultGain(i) { return S.circles[i].multGain.mul(gMultGain()); }
@@ -2370,8 +2652,14 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
   function doPrestige() {
     if (!prestigeAvailable()) return false;
     const gain = prestigeGain();
+    const oldPMult = S.pMult;
     S.pMult = maxDec(S.pMult, gain.mult);
     S.pExponent = Math.max(S.pExponent || 1, gain.exp);
+    S.totalPrestiges = (S.totalPrestiges || 0) + 1;
+    S.runPrestiges = (S.runPrestiges || 0) + 1;
+    S.runAscensions = 0; S.runPromotions = 0;
+    if (gain.mult.gte(1e6) && gain.mult.div(maxDec(oldPMult, 1)).gte(1e6)) S.flags.largePrestige = true;
+    if (S.circles.filter((c) => c.unlocked).length === 3) S.flags.prestigeWithThree = true;
     resetCirclesAndScore(animalCount() >= 10 && completedEC() >= 5);
     return true;
   }
@@ -2389,8 +2677,13 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
   function doPromote(idx) {
     if (!promoteAvailable() || idx < 0 || idx > 3) return false;
     const levels = Math.max(1, promotionXp());
+    if (!S.runPrestiges && !S.runAscensions) S.flags.promotedWithoutPrestige = true;
+    if (!S.runPrestiges && !S.runAscensions && !S.runPromotions) S.flags.promotedWithoutPrestigeAsc = true;
     S.promotions[idx] += levels;
+    S.totalPromotions = (S.totalPromotions || 0) + 1;
+    S.runPromotions = (S.runPromotions || 0) + 1;
     S.pMult = dec(1); S.pExponent = 1;
+    S.runPrestiges = 0; S.runAscensions = 0;
     resetCirclesAndScore(animalCount() >= 10);
     return true;
   }
@@ -2432,6 +2725,10 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     const challenge = S.activeChallenge;
     const elapsed = Math.max(0.01, S.infinityTime || (Date.now() - S.challengeStart) / 1000);
     const gain = ipGainFormula();
+    S.bestIPGain = maxDec(S.bestIPGain, gain);
+    S.maxIP = maxDec(S.maxIP, S.ip.add(gain));
+    if (S.promotions.every((level) => level < 20)) S.flags.infinityLowPromotions = true;
+    if (S.promotions.every((level) => level === 0)) S.flags.infinityNoPromotions = true;
     S.ip = S.ip.add(gain);
     let infGain = challenge === 9 ? 2 : 1;
     if (iuBought("17;2")) infGain *= 1 + 60 / (60 + Math.max(0, S.challengeTimeSum)) * iuLevel("17;2");
@@ -2461,7 +2758,7 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     return true;
   }
   function checkBreak() { S.canBreak = S.challenges.every((c) => c.done); }
-  function toggleBreak() { if (S.canBreak) S.broken = !S.broken; }
+  function toggleBreak() { if (S.canBreak) { S.broken = !S.broken; if (S.broken) S.flags.brokeInfinity = true; } }
 
   // ---------- генераторы ----------
   function genCost(i) { return dec(G.GENERATORS[i].base).mul(new D(2).pow(S.generators[i].bought || 0)); }
@@ -2483,6 +2780,7 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     if (iuBought("18;3")) m = m.mul(1 + 0.05 * S.generators[1].bought * iuLevel("18;3"));
     if (iuBought("20;1") && S.fastestInf) m = m.mul(1 + 0.05 * Math.max(0, 1000 / S.fastestInf) * iuLevel("20;1"));
     if (S.challenges[5].done) m = m.mul(2);
+    m = m.mul(achievementGeneratorBonus());
     m = m.mul(animalProduct("genMult"));
     m = m.mul(ecRewardProduct(6));
     if (S.activeChallenge === 7) m = m.mul(Math.pow(Math.max(1, S.infinityTime), 0.2));
@@ -2662,6 +2960,7 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     while (S.lab.lp.gte(labFlaskRequirement()) && guard++ < 1000) {
       S.lab.lp = S.lab.lp.sub(labFlaskRequirement());
       S.lab.level++; S.rp++;
+      S.totalRP = (S.totalRP || 0) + 1;
     }
   }
   function labCost(kind) {
@@ -2797,6 +3096,7 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     let income = dec(l / 20).pow(1.702).mul(new D(1.0006).pow(x));
     income = income.mul(new D(1.07).pow((S.du[2] || 0) * (1 + 0.1 * dtLevel("middle1"))));
     income = income.mul(ecRewardProduct(10));
+    income = income.mul(achievementDPMult());
     income = income.mul(1 + 0.001 * S.ap.free * (1 + 0.0005 * dtLevel("center")));
     income = income.mul(new D(2).pow(0.25 * dtLevel("bottom3") * S.supernovae));
     income = income.mul(1 + 0.25 * dtLevel("top2") * Math.log10(1 + S.eternities));
@@ -2849,6 +3149,7 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
   function doSlowdown() {
     if (!canSlowdown()) return false;
     S.slowdown++;
+    S.totalSlowdowns = (S.totalSlowdowns || 0) + 1;
     // Slowdown даёт бесплатное вознесение каждому открытому цвету.
     for (const c of S.circles) if (c.unlocked) { c.asc++; c.level = Math.min(c.level, circleCap(S.circles.indexOf(c))); }
     return true;
@@ -2863,6 +3164,8 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     checkBreak();
   }
   function autoUnlocked(kind) {
+    if (!S) return false;
+    if (kind === "buy") return iuBought("1;1");
     if (kind === "ascend") return iuBought("2;2");
     if (kind === "prestige") return iuBought("5;3");
     if (kind === "promote") return iuBought("10;1");
@@ -2871,27 +3174,100 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     if (kind === "iu") return S.eternities >= 12;
     if (kind === "generators") return S.eternities >= 14;
     if (kind === "stars") return S.eternities >= 16;
+    if (kind === "slowdown") return animalCount() >= 4;
+    if (kind === "ap" || kind === "animals") return S.eternities >= 3;
+    if (kind === "lab" || kind === "rp") return labUnlocked();
+    if (kind === "supernova") return supernovaUnlocked();
+    if (kind === "du") return dilationUnlocked();
+    if (kind === "dtp") return dilationTreeUnlocked();
     return false;
   }
-  function setAuto(kind, value) { if (kind in S.auto) S.auto[kind] = !!value; }
+  function setAuto(kind, value) {
+    if (!S || !(kind in S.auto)) return false;
+    if (value && !autoUnlocked(kind)) return false;
+    S.auto[kind] = !!value;
+    return true;
+  }
+  function setAutoSetting(key, value) {
+    if (!S || !(key in S.autoSettings)) return false;
+    S.autoSettings[key] = value;
+    // Keep the original fields in sync for older saves and integrations.
+    if (key === "autoPrestigeMult") S.autoPrestigeMult = Number(value);
+    if (key === "autoPromoteLevels") S.autoPromoteLevels = Number(value);
+    return true;
+  }
+  function autoTimeReady(key, current) {
+    const setting = Number(S.autoSettings[key] || 0);
+    return setting <= 0 || current >= setting;
+  }
   function runAutomations() {
-    if (S.auto.ascend && autoUnlocked("ascend")) for (let i = 0; i < S.circles.length; i++) if (canAscend(i)) ascend(i);
-    if (S.auto.prestige && autoUnlocked("prestige") && prestigeAvailable() && num(prestigeGain().mult) >= S.autoPrestigeMult) { doPrestige(); return; }
-    if (S.auto.promote && autoUnlocked("promote") && promoteAvailable()) { doPromote((S.promotionTurn = ((S.promotionTurn || 0) + 1) % 4)); return; }
-    if (S.auto.infinity && autoUnlocked("infinity") && infinityAvailable()) { doInfinity(); return; }
-    if (S.auto.eternity && autoUnlocked("eternity") && eternityAvailable()) { doEternity(); return; }
+    if (!S) return false;
+    let changed = false;
+    if (S.auto.buy && autoUnlocked("buy")) {
+      const mode = S.autoSettings.buyAmount || 1;
+      for (let i = 0; i < S.circles.length; i++) {
+        if (S.circles[i].unlocked) changed = buyCircle(i, mode === "max" ? "max" : +mode) > 0 || changed;
+      }
+    }
+    if (S.auto.ascend && autoUnlocked("ascend")) {
+      for (let i = 0; i < S.circles.length; i++) if (canAscend(i)) changed = ascend(i) || changed;
+    }
+    if (S.auto.slowdown && autoUnlocked("slowdown") && canSlowdown()) changed = doSlowdown() || changed;
+    if (S.auto.ap && autoUnlocked("ap")) {
+      const resource = S.autoSettings.autoAPResource || "ep";
+      if (["ep", "ip", "score"].indexOf(resource) !== -1) {
+        const wallet = resource === "score" ? S.score : S[resource];
+        if (wallet.gte(apCost(resource))) changed = buyAP(resource) || changed;
+      }
+    }
+    if (S.auto.animals && autoUnlocked("animals") && animalCount() < 81) {
+      const animal = G.ANIMALS.find((a) => !ownsAnimal(a.id) && S.ap.free >= a.cost);
+      if (animal) changed = buyAnimal(animal.id) || changed;
+    }
+    if (S.auto.lab && autoUnlocked("lab")) {
+      for (const key of ["base", "mult", "power"]) {
+        if (S.ep.gte(labCost(key))) { changed = buyLabSetting(key) || changed; break; }
+      }
+    }
+    if (S.auto.rp && autoUnlocked("rp") && S.rp >= 1) {
+      const key = S.autoSettings.autoRPPriority || "ip";
+      if (key in S.lab.upgrades) changed = buyLab(key) || changed;
+      else changed = buyLab(Object.keys(S.lab.upgrades)[0]) || changed;
+    }
     if (S.auto.iu && autoUnlocked("iu")) {
       const def = G.IU.find((x) => iuAvailable(x.id) && S.ip.gte(iuCost(x.id)));
-      if (def) buyIU(def.id);
+      if (def) changed = buyIU(def.id) || changed;
     }
     if (S.auto.generators && autoUnlocked("generators")) {
       const i = S.generators.findIndex((g, i) => genUnlocked(i) && S.ip.gte(genCost(i)));
-      if (i >= 0) buyGenerator(i);
+      if (i >= 0) changed = buyGenerator(i) || changed;
     }
     if (S.auto.stars && autoUnlocked("stars") && starsUnlocked()) {
-      if (S.ip.gte(starCost())) buyStar();
-      else for (const k of Object.keys(S.stars.up)) if (S.stars.dust.gte(starUpgradeCost(k))) { buyStarUpgrade(k); break; }
+      if (S.ip.gte(starCost())) changed = buyStar() || changed;
+      else for (const k of Object.keys(S.stars.up)) if (S.stars.dust.gte(starUpgradeCost(k))) { changed = buyStarUpgrade(k) || changed; break; }
     }
+    if (S.auto.du && autoUnlocked("du")) {
+      const def = G.DILATION.find((x) => S.dp.gte(duCost(x.id)));
+      if (def) changed = buyDU(def.id) || changed;
+    }
+    if (S.auto.dtp && autoUnlocked("dtp") && S.dtp < Number(S.autoSettings.autoDTPLimit || 65) && S.dp.gte(dtpCost())) changed = buyDTP() || changed;
+
+    // A reset ends this automation pass. This prevents a chain of resets in
+    // one tick and makes each automation's threshold observable to the player.
+    if (S.auto.supernova && autoUnlocked("supernova") && S.maxScore.gte(supernovaCost())) { doSupernova(); return true; }
+    if (S.auto.eternity && autoUnlocked("eternity") && eternityAvailable() && epGainFormula().gte(dec(S.autoSettings.autoEternityEP || 1)) && autoTimeReady("autoEternityTime", S.runTime)) { doEternity(); return true; }
+    if (S.auto.infinity && autoUnlocked("infinity") && infinityAvailable() && ipGainFormula().gte(dec(S.autoSettings.autoInfinityIP || 1)) && autoTimeReady("autoInfinityTime", S.infinityTime)) { doInfinity(); return true; }
+    if (S.auto.promote && autoUnlocked("promote") && promoteAvailable() && S.pMult.gte(dec(S.autoSettings.autoPromoteMult || "1e6")) && promotionXp() >= Number(S.autoSettings.autoPromoteLevels || 1)) {
+      const order = String(S.autoSettings.autoPromoteOrder || "1234").split("").map(Number).filter((n) => n >= 1 && n <= 4);
+      if (order.length) {
+        const turn = (S.promotionTurn || 0) % order.length;
+        const idx = order[turn] - 1;
+        S.promotionTurn = (turn + 1) % order.length;
+        if (doPromote(idx)) return true;
+      }
+    }
+    if (S.auto.prestige && autoUnlocked("prestige") && prestigeAvailable() && prestigeGain().mult.gte(dec(S.autoSettings.autoPrestigeMult || 1000)) && autoTimeReady("autoPrestigeTime", S.infinityTime)) { doPrestige(); return true; }
+    return changed;
   }
 
   // ---------- игровой цикл ----------
@@ -2899,7 +3275,8 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     if (!S) return;
     let dt = Math.min(Math.max(0, rawDt), offline ? 8 * 3600 : 0.25) * (S.speed || 1);
     if (dt <= 0) return;
-    S.runTime += dt; S.infinityTime += dt;
+    S.runTime += dt; S.infinityTime += dt; S.playTime = (S.playTime || 0) + dt;
+    updateAchievementStats();
     const globalMult = gMultGain();
     for (let i = 0; i < S.circles.length; i++) {
       const c = S.circles[i];
@@ -2919,6 +3296,11 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     if (animalCount() >= 20 && completedEC() >= 10 && infinityAvailable()) S.ip = S.ip.add(ipGainFormula().mul(dt));
     runAutomations();
     checkUnlocks();
+    updateAchievementStats();
+    if (S.playTime - (S.lastAchievementCheck || 0) >= 0.5) {
+      S.lastAchievementCheck = S.playTime;
+      checkAchievements();
+    }
   }
 
   // ---------- сериализация ----------
@@ -2963,7 +3345,27 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     s.ec = freshEC().map((row, i) => row.map((c, j) => Object.assign(c, o && o.ec && o.ec[i] && o.ec[i][j] ? o.ec[i][j] : {})));
     s.animals = Array.isArray(o && o.animals) ? o.animals.map(String) : [];
     s.iu = o && o.iu ? o.iu : {}; s.du = o && o.du ? o.du : {}; s.dilationTree = o && o.dilationTree ? o.dilationTree : {};
-    s.auto = Object.assign({ ascend:false,prestige:false,promote:false,infinity:false,eternity:false,iu:false,generators:false,stars:false }, o && o.auto ? o.auto : {});
+    s.auto = Object.assign({ buy:false,ascend:false,prestige:false,promote:false,infinity:false,eternity:false,iu:false,generators:false,stars:false,slowdown:false,ap:false,animals:false,lab:false,rp:false,supernova:false,du:false,dtp:false }, o && o.auto ? o.auto : {});
+    s.autoSettings = Object.assign({ buyAmount:1,autoPrestigeMult:1000,autoPrestigeTime:0,autoPromoteLevels:1,autoPromoteMult:"1e6",autoPromoteOrder:"1234",autoInfinityIP:1,autoInfinityTime:0,autoEternityEP:1,autoEternityTime:0,autoAPResource:"ep",autoRPPriority:"ip",autoDTPLimit:65 }, o && o.autoSettings ? o.autoSettings : {});
+    s.achievements = Object.assign({}, o && o.achievements ? o.achievements : {});
+    s.flags = Object.assign({}, o && o.flags ? o.flags : {});
+    s.maxCircleMult = dec(o && o.maxCircleMult != null ? o.maxCircleMult : 1);
+    s.maxPMult = dec(o && o.maxPMult != null ? o.maxPMult : 1);
+    s.maxIP = dec(o && o.maxIP != null ? o.maxIP : 0);
+    s.bestIPGain = dec(o && o.bestIPGain != null ? o.bestIPGain : 0);
+    s.lastAchievementCheck = o && o.lastAchievementCheck != null ? o.lastAchievementCheck : 0;
+    s.maxPExponent = o && o.maxPExponent != null ? o.maxPExponent : 1;
+    s.playTime = o && o.playTime != null ? o.playTime : 0;
+    s.totalAscensions = o && o.totalAscensions != null ? o.totalAscensions : 0;
+    s.totalPrestiges = o && o.totalPrestiges != null ? o.totalPrestiges : 0;
+    s.totalPromotions = o && o.totalPromotions != null ? o.totalPromotions : 0;
+    s.totalSlowdowns = o && o.totalSlowdowns != null ? o.totalSlowdowns : 0;
+    s.totalRP = o && o.totalRP != null ? o.totalRP : 0;
+    s.runPrestiges = o && o.runPrestiges != null ? o.runPrestiges : 0;
+    s.runAscensions = o && o.runAscensions != null ? o.runAscensions : 0;
+    s.runPromotions = o && o.runPromotions != null ? o.runPromotions : 0;
+    s.autoPrestigeMult = s.autoSettings.autoPrestigeMult;
+    s.autoPromoteLevels = s.autoSettings.autoPromoteLevels;
     s.lastSave = o && o.lastSave ? o.lastSave : Date.now();
     return s;
   }
@@ -3012,7 +3414,11 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     dilationTreeUnlocked, dtpCost, buyDTP, buyDTU, respecDilationTree, dtLevel,
     slowdownUnlocked, canSlowdown, doSlowdown, doSpeedup,
     gMultGain, gLapSpeed, gAscPower, gCommonExponent, gGenExponent, gIPMult, gEPMult,
-    eternityBonus, autoUnlocked, setAuto, CIRCLES: G.CIRCLES, G,
+    eternityBonus,
+    achievementCount, achievementProgress, checkAchievements, updateAchievementStats,
+    achievementMultBonus, achievementGeneratorBonus, achievementIPMult, achievementDPMult,
+    autoUnlocked, setAuto, setAutoSetting, runAutomations,
+    CIRCLES: G.CIRCLES, G,
   };
 })(typeof window !== "undefined" ? window : globalThis);
 
@@ -3028,7 +3434,9 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
   const $$ = (selector) => Array.from(document.querySelectorAll(selector));
   let activeTab = "revolution";
   let activeInf = "upgrades", activeEt = "milestones", activeDil = "upgrades";
+  let activeAch = "all";
   let selectedPromo = 0, lastRender = 0, lastFast = 0, toastTimer = null;
+  let achievementToastCount = -1;
   let tooltipTimer = null;
 
   function esc(value) { return String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
@@ -3060,6 +3468,13 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     if (et) { $("#epVal").textContent = fmt(S.ep); $("#sigmaVal").textContent = int(S.eternities); }
     if (ap) { $("#apVal").textContent = int(S.ap.free); $("#rpVal").textContent = int(S.rp); }
     if (dil) $("#dpVal").textContent = fmt(S.dp);
+    const achCount = E.achievementCount();
+    $("#achTabCount").textContent = achCount + "/" + G.ACHIEVEMENTS.length;
+    if (achievementToastCount < 0) achievementToastCount = achCount;
+    else if (achCount > achievementToastCount) {
+      achievementToastCount = achCount;
+      toast("Новое достижение! Открыто " + achCount + "/" + G.ACHIEVEMENTS.length);
+    }
     const tabState = { infinity:inf, eternity:et, dilation:dil };
     for (const id of Object.keys(tabState)) {
       const tab = document.querySelector('[data-tab="' + id + '"]');
@@ -3078,7 +3493,7 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
   }
 
   function showTab(id) {
-    if (["revolution","infinity","eternity","dilation"].indexOf(id) === -1) return;
+    if (["revolution","infinity","eternity","dilation","achievements","automation"].indexOf(id) === -1) return;
     activeTab = id;
     $$(".tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.tab === id));
     $$(".panel").forEach((panel) => panel.classList.toggle("active", panel.dataset.panel === id));
@@ -3343,6 +3758,63 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     $("#dilContent").innerHTML = activeDil === "upgrades" ? renderDU() : renderTree();
   }
 
+  // ---------- achievements and automation ----------
+  function achievementValue(def, value, done) {
+    const booleanTypes = ["flag","blue","white","automation","iu","challenge","autoPrestige","dilation","allAscended","backwards"];
+    if (booleanTypes.indexOf(def.type) !== -1) return done ? "✓" : "—";
+    if (def.unit === "seconds") return value ? E.fmtTime(value) : "—";
+    if (typeof value === "number" && ["ascensions","prestiges","promotions","playTime","infinities","promotionMax","allPromotions","animals","slowdowns","ec","rp","supernovae","du","achievementCount","generatorBought"].indexOf(def.type) !== -1) return int(value);
+    return fmt(value);
+  }
+  function renderAchievements() {
+    const all = G.ACHIEVEMENTS, count = E.achievementCount();
+    const next = all.find((def) => !E.S.achievements[def.id]);
+    $("#achievementSummary").innerHTML = '<div class="card achievement-hero"><div><div class="section-title"><span>Открыто достижений</span><small>' + count + ' / ' + all.length + '</small></div><div class="achievement-big">' + count + '<small>/' + all.length + '</small></div>' + progress(count, all.length) + '</div><div class="achievement-bonuses"><div><b>×' + fmt(E.achievementMultBonus()) + '</b><span>Mult Gain</span></div><div><b>×' + fmt(E.achievementGeneratorBonus()) + '</b><span>Generators</span></div><div><b>' + (next ? '#' + next.id : '✓') + '</b><span>' + (next ? 'следующее' : 'все открыты') + '</span></div></div></div>';
+    const list = all.filter((def) => activeAch === "all" || (activeAch === "complete" ? E.S.achievements[def.id] : !E.S.achievements[def.id]));
+    let html = "";
+    for (const def of list) {
+      const done = !!E.S.achievements[def.id], p = E.achievementProgress(def);
+      const booleanRow = ["flag","blue","white","automation","iu","challenge","autoPrestige","dilation","allAscended","backwards"].indexOf(def.type) !== -1;
+      html += '<div class="achievement-row ' + (done ? "done" : "") + '"><div class="ach-index">' + (done ? "✓" : def.id) + '</div><div class="ach-body"><div class="ach-title"><b>' + def.id + '. ' + esc(def.name) + '</b><span class="ach-reward">' + esc(def.reward || "Прогресс") + '</span></div><p>' + esc(def.description) + '</p>' + (booleanRow ? '' : progress(p.ratio, 1) + '<div class="ach-numbers">' + achievementValue(def, p.current, done) + ' / ' + achievementValue(def, p.target, done) + '</div>') + '</div><div class="ach-state">' + (done ? "открыто" : "в процессе") + '</div></div>';
+    }
+    $("#achContent").innerHTML = html || '<div class="locked-panel"><p>В этой категории пока нет достижений.</p></div>';
+  }
+  function renderAutomation() {
+    const S = E.S, settings = S.autoSettings;
+    const unlocked = G.AUTOMATIONS.filter((def) => E.autoUnlocked(def.key)).length;
+    let html = '<div class="card automation-hero">' + cardTitle("Автоматизации", unlocked + ' / ' + G.AUTOMATIONS.length + ' открыто') + '<p class="hint">Авто-покупка и вознесение работают в Revolution. Сбросы выполняются не более одного за проход автоматики.</p></div><div class="automation-grid">';
+    for (const def of G.AUTOMATIONS) {
+      const open = E.autoUnlocked(def.key), on = !!S.auto[def.key];
+      html += '<div class="automation-card ' + (open ? (on ? "enabled" : "") : "locked") + '"><label class="auto-toggle"><input type="checkbox" data-auto="' + def.key + '" ' + (on && open ? "checked" : "") + ' ' + (open ? "" : "disabled") + '><span><b>' + esc(def.name) + '</b><small>' + esc(def.description) + '</small></span></label><div class="auto-unlock">' + (open ? (on ? "включено" : "доступно") : "🔒 " + esc(def.unlock)) + '</div></div>';
+    }
+    html += '</div><div class="section-title automation-settings-title"><span>Параметры автоматики</span><small>изменения сохраняются</small></div><div class="automation-settings">';
+    const rows = [
+      {key:"buyAmount",label:"Авто-покупка цветов",kind:"select",options:[["1","×1"],["10","×10"],["100","×100"],["max","Max"]]},
+      {key:"autoPrestigeMult",label:"Мин. P.Mult для авто-престижа",kind:"number"},
+      {key:"autoPrestigeTime",label:"Мин. время для авто-престижа (с, 0 — выкл.)",kind:"number"},
+      {key:"autoPromoteMult",label:"Мин. P.Mult для авто-промоции",kind:"text"},
+      {key:"autoPromoteLevels",label:"Мин. уровень промоции",kind:"number"},
+      {key:"autoPromoteOrder",label:"Порядок промоций (1–4)",kind:"text"},
+      {key:"autoInfinityIP",label:"Мин. прирост IP для авто-Infinity",kind:"text"},
+      {key:"autoInfinityTime",label:"Мин. время Infinity (с, 0 — выкл.)",kind:"number"},
+      {key:"autoEternityEP",label:"Мин. прирост EP для авто-Eternity",kind:"text"},
+      {key:"autoEternityTime",label:"Мин. время Eternity (с, 0 — выкл.)",kind:"number"},
+      {key:"autoAPResource",label:"Ресурс для авто-AP",kind:"select",options:[["ep","EP"],["ip","IP"],["score","Score"]]},
+      {key:"autoRPPriority",label:"Приоритет авто-RP",kind:"select",options:[["ip","IP gain"],["asc","Ascension Power"],["star","Stars"],["ep","EP gain"],["gen","Generator exponent"],["common","Common exponent"]]},
+      {key:"autoDTPLimit",label:"Максимум авто-DTP",kind:"number"},
+    ];
+    for (const row of rows) {
+      let control;
+      if (row.kind === "select") {
+        control = '<select data-auto-setting="' + row.key + '">' + row.options.map((option) => '<option value="' + option[0] + '" ' + (String(settings[row.key]) === option[0] ? "selected" : "") + '>' + option[1] + '</option>').join("") + '</select>';
+      } else {
+        control = '<input type="' + row.kind + '" data-auto-setting="' + row.key + '" value="' + esc(settings[row.key]) + '" ' + (row.kind === "number" ? 'min="0" step="any"' : "") + '>';
+      }
+      html += '<label class="setting-row"><span>' + row.label + '</span>' + control + '</label>';
+    }
+    $("#automationContent").innerHTML = html + '</div><p class="hint automation-note">Авто-AP покупает один AP за выбранный ресурс. Авто-животные и авто-Lab покупают доступные объекты по одному за проход. Это расширенная автоматизация прототипа, а не точная репликация всех макросов оригинала.</p>';
+  }
+
   // ---------- общий render ----------
   function renderActivePanel() {
     if (!E.S) return;
@@ -3350,6 +3822,8 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     else if (activeTab === "infinity") renderInfinity();
     else if (activeTab === "eternity") renderEternity();
     else if (activeTab === "dilation") renderDilation();
+    else if (activeTab === "achievements") renderAchievements();
+    else if (activeTab === "automation") renderAutomation();
   }
   function updateFloatAction() {
     const S = E.S, button = $("#floatAction");
@@ -3365,7 +3839,7 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     if (now - lastFast > 90) { lastFast = now; updateTopbar(); if (activeTab === "revolution") updateCircles(); updateFloatAction(); }
     if (now - lastRender > 500 && $("#modal").classList.contains("hidden")) { lastRender = now; renderActivePanel(); }
   }
-  function refresh() { lastRender = 0; renderActivePanel(); updateTopbar(); updateFloatAction(); }
+  function refresh() { lastRender = 0; if (E.S) E.checkAchievements(); renderActivePanel(); updateTopbar(); updateFloatAction(); }
 
   // ---------- действия ----------
   function toast(message) {
@@ -3431,6 +3905,12 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
         refresh();
       });
     }
+    $("#achSubtabs").addEventListener("click", (e) => {
+      const b = e.target.closest(".subtab"); if (!b) return;
+      activeAch = b.dataset.ach;
+      $$("#achSubtabs .subtab").forEach((x) => x.classList.toggle("active", x === b));
+      refresh();
+    });
     $("#buyMode").addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
       $$("#buyMode button").forEach((x) => x.classList.toggle("active", x === b)); E.S.buyMode = b.dataset.mode === "max" ? "max" : +b.dataset.mode;
@@ -3447,7 +3927,21 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
     $("#modal").addEventListener("click", (e) => { if (e.target === $("#modal")) $("#modal").classList.add("hidden"); });
     $("#optSpeed").addEventListener("input", (e) => { E.S.speed = +e.target.value; $("#speedVal").textContent = e.target.value + "×"; });
     $("#optTooltip").addEventListener("change", (e) => { E.S.tooltip = e.target.checked; if (!e.target.checked) $("#tooltip").classList.add("hidden"); });
-    $$("[data-auto]").forEach((input) => input.addEventListener("change", () => { if (!E.autoUnlocked(input.dataset.auto)) { input.checked = false; toast("Сначала открой автоматизацию"); return; } E.setAuto(input.dataset.auto, input.checked); }));
+    document.addEventListener("change", (e) => {
+      const input = e.target;
+      if (input.matches("[data-auto]")) {
+        if (!E.autoUnlocked(input.dataset.auto)) { input.checked = false; toast("Сначала открой автоматизацию"); return; }
+        if (!E.setAuto(input.dataset.auto, input.checked)) { input.checked = false; toast("Автоматизация недоступна"); return; }
+        E.save(); refresh(); toast(input.checked ? "Автоматизация включена" : "Автоматизация выключена");
+      } else if (input.matches("[data-auto-setting]")) {
+        const key = input.dataset.autoSetting;
+        let value = input.value;
+        if (["autoPrestigeMult","autoPrestigeTime","autoPromoteLevels","autoInfinityTime","autoEternityTime","autoDTPLimit"].indexOf(key) !== -1) value = Number(value);
+        if (key === "buyAmount" && value !== "max") value = Number(value);
+        if (key.indexOf("Time") !== -1 || key === "autoPrestigeMult" || key === "autoPromoteLevels" || key === "autoDTPLimit") value = Math.max(0, Number(value) || 0);
+        E.setAutoSetting(key, value); E.save(); refresh(); toast("Параметр сохранён");
+      }
+    });
     $("#saveBtn").addEventListener("click", () => { E.save(); $("#saveIndicator").textContent = "сохранено"; toast("Игра сохранена"); });
     $("#quickSave").addEventListener("click", () => { E.save(); toast("Сохранено"); });
     $("#exportBtn").addEventListener("click", () => { $("#saveBox").value = E.serialize(); $("#saveBox").focus(); $("#saveBox").select(); toast("Код сохранения готов"); });
@@ -3463,7 +3957,7 @@ button:not(.bigbtn):not(.tab):not(.subtab):not(.iconbtn):not(.textbtn){padding:8
   }
   function syncSettings() {
     $("#optSpeed").value = E.S.speed || 1; $("#speedVal").textContent = (E.S.speed || 1) + "×"; $("#optTooltip").checked = !!E.S.tooltip;
-    $$("[data-auto]").forEach((input) => { input.checked = !!E.S.auto[input.dataset.auto]; input.disabled = !E.autoUnlocked(input.dataset.auto); });
+    $$("[data-auto]").forEach((input) => { const open = E.autoUnlocked(input.dataset.auto); input.checked = open && !!E.S.auto[input.dataset.auto]; input.disabled = !open; });
   }
 
   function initUI() {

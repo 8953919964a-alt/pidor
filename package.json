@@ -1,0 +1,43 @@
+{
+  "name": "revolution-idle-fan-clone",
+  "version": "1.0.0",
+  "description": "Fan-made Revolution Idle prototype with original code and artwork; not an exact copy of the original game.",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "node scripts/serve-pwa.js",
+    "start:electron": "electron .",
+    "test": "node tests/engine-smoke.js && node tests/ui-smoke.js && node tests/ui-actions.js && node tests/achievements-automation.js",
+    "icons": "node scripts/generate-icons.js",
+    "build:pwa": "npm run icons && node scripts/build-pwa.js",
+    "pwa": "node scripts/serve-pwa.js",
+    "build:win": "node scripts/build-windows.js",
+    "build:phone": "node scripts/build-phone.js",
+    "package": "npm run build:pwa && npm run build:win && npm run build:phone"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/8953919964a-alt/pidor.git"
+  },
+  "keywords": [
+    "idle-game",
+    "fan-clone",
+    "pwa",
+    "electron"
+  ],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "break_infinity.js": "^2.2.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-packager": "^17.1.2",
+    "jsdom": "^31.3.0"
+  },
+  "optionalDependencies": {
+    "@oven/zig-linux-x64": "0.12.0-dev.1286"
+  }
+}

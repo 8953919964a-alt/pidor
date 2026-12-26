@@ -1,0 +1,18 @@
+{
+  "name": "Revolution Idle — фан-клон",
+  "short_name": "RevClone",
+  "description": "Фан-клон Revolution Idle с собственным интерфейсом: Революция, Бесконечность, Вечность и Dilation.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090a11",
+  "theme_color": "#0b0b12",
+  "lang": "ru",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
