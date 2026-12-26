@@ -124,6 +124,10 @@ execute if score #chapter horror_var matches 3 run function horror:ch3/check
 execute if score #chapter horror_var matches 4 run function horror:ch4/check
 function horror:pages/check
 scoreboard players add @s horror_enter 1
+execute if score @s horror_enter matches 100 run function horror:countdown/warn
+execute if score @s horror_enter matches 140 run function horror:countdown/n3
+execute if score @s horror_enter matches 160 run function horror:countdown/n2
+execute if score @s horror_enter matches 180 run function horror:countdown/n1
 execute if score @s horror_enter matches 200 run function horror:intro/join_scare
 scoreboard players add @s horror_sec 1
 execute if score @s horror_sec matches 20.. run function horror:actionbar
@@ -358,7 +362,8 @@ execute at @e[tag=horror_penny,limit=1] if entity @a[distance=35..] run function
 """)
     fn("monster/catchup", """execute as @a[limit=1] rotated ~ ~ positioned ^ ^ ^-10 run tp @e[tag=horror_penny,limit=1] ~ ~ ~
 """)
-    fn("monster/vanish", """scoreboard players set #mstate horror_var 0
+    fn("monster/vanish", """attribute @e[tag=horror_penny,limit=1] minecraft:scale base set 1
+scoreboard players set #mstate horror_var 0
 execute store result score #mtimer horror_var run random value 600..1000
 execute at @e[tag=horror_penny,limit=1] run particle minecraft:poof ~ ~1 ~ 0.8 0.8 0.8 0.2 30
 playsound minecraft:entity.zombie.death player @a ~ ~ ~ 1 0.7
@@ -392,27 +397,67 @@ execute at @e[tag=hden1,limit=1] run tp @e[tag=horror_penny,limit=1] ~ ~1 ~
 tellraw @a {"text":"ХЛОПОК. Шарик лопнул — и он исчез. Иди по красным столбикам на восток. Быстро.","color":"red","bold":true}
 """)
 
-    # скример ровно через 10 секунд (200 тиков) после первого захода игрока в мир
-    fn("intro/join_scare", """attribute @e[tag=horror_penny,limit=1] minecraft:movement_speed base set 0
-execute as @s rotated ~ 0 positioned ^ ^ ^7 run tp @e[tag=horror_penny,limit=1] ~ ~ ~ facing entity @s feet
-execute as @s rotated ~ 0 positioned ^ ^ ^12 run summon minecraft:lightning_bolt ~ ~ ~
-playsound minecraft:entity.lightning_bolt.thunder player @s ~ ~ ~ 1 1
-playsound minecraft:entity.enderman.scream player @s ~ ~ ~ 1.5 0.7
-playsound minecraft:entity.phantom.screech player @s ~ ~ ~ 1.2 0.8
-effect give @s minecraft:blindness 1 0 true
-effect give @s minecraft:nausea 2 0 true
-execute at @e[tag=horror_penny,limit=1] run particle minecraft:explosion ~ ~1 ~ 0.4 0.4 0.4 0.1 6
-execute at @e[tag=horror_penny,limit=1] run particle minecraft:dust 1 0 0 1 ~ ~1 ~ 0.5 0.5 0.5 0 20
-title @s title {"text":"ОН НАШЁЛ ТЕБЯ","color":"red","bold":true}
-title @s subtitle {"text":"Он стоит прямо перед тобой. Беги по красным столбикам на восток!","color":"gold"}
-tellraw @s {"text":"[10 секунд спустя] Прямо перед тобой стоит ОН. Красный шарик. Белое лицо. Не подходи ближе!","color":"dark_red","bold":true}
-schedule function horror:intro/join_gone 80t
+    # обратный отсчёт перед скримером на 10-й секунде: предупреждение на 5-й, цифры 3-2-1 на 7-8-9-й
+    fn("countdown/warn", """execute as @s rotated ~180 0 positioned ^ ^ ^3 run playsound minecraft:entity.zombie.step player @s ~ ~ ~ 1.5 0.6
+effect give @s minecraft:darkness 1 0 true
+tellraw @s {"text":"[5 секунд] Слышишь шаги за спиной? Что-то приближается...","color":"gray","italic":true}
 """)
-    fn("intro/join_gone", """execute at @e[tag=horror_penny,limit=1] run particle minecraft:poof ~ ~1 ~ 0.8 0.8 0.8 0.2 25
+    fn("countdown/n3", """title times @s 0 30 5
+title @s title {"text":"3","color":"dark_red","bold":true}
+title @s subtitle {"text":"он уже рядом...","color":"gray"}
+playsound minecraft:block.note_block.bell player @s ~ ~ ~ 1.5 0.7
+execute as @s rotated ~180 0 positioned ^ ^ ^2 run playsound minecraft:entity.zombie.step player @s ~ ~ ~ 2 0.5
+tellraw @s {"text":"[3] Что-то идёт прямо к тебе...","color":"red"}
+""")
+    fn("countdown/n2", """title times @s 0 30 5
+title @s title {"text":"2","color":"dark_red","bold":true}
+title @s subtitle {"text":"НЕ ОБОРАЧИВАЙСЯ","color":"gold","bold":true}
+playsound minecraft:block.note_block.bell player @s ~ ~ ~ 1.5 0.6
+execute as @s rotated ~180 0 positioned ^ ^ ^2 run playsound minecraft:entity.zombie.step player @s ~ ~ ~ 2 0.5
+tellraw @s {"text":"[2] Оно почти дошло...","color":"red"}
+""")
+    fn("countdown/n1", """title times @s 0 30 5
+title @s title {"text":"1","color":"red","bold":true}
+title @s subtitle {"text":"ОНО ПРЯМО ЗА ТОБОЙ","color":"dark_red","bold":true}
+playsound minecraft:block.note_block.bell player @s ~ ~ ~ 1.5 0.5
+execute as @s rotated ~180 0 positioned ^ ^ ^2 run playsound minecraft:entity.zombie.step player @s ~ ~ ~ 2 0.4
+tellraw @s {"text":"[1] НЕ ОБОРАЧИВАЙСЯ!!!","color":"dark_red","bold":true}
+""")
+    # скример ровно через 10 секунд (200 тиков): лицо на весь экран (ресурспак, шрифт horror:scream)
+    # + гигантский Пеннивайз в упор перед камерой — даже без ресурспака перекрывает обзор
+    fn("intro/join_scare", """attribute @e[tag=horror_penny,limit=1] minecraft:movement_speed base set 0
+attribute @e[tag=horror_penny,limit=1] minecraft:scale base set 6
+execute as @s rotated ~ 0 positioned ^ ^ ^5 run tp @e[tag=horror_penny,limit=1] ~ ~ ~ facing entity @s feet
+execute as @s rotated ~ 0 positioned ^ ^ ^10 run summon minecraft:lightning_bolt ~ ~ ~
+title times @s 0 60 10
+title @s title {"font":"horror:scream","text":"\\ue000"}
+title @s subtitle {"text":"ОН ЗДЕСЬ","color":"red","bold":true}
+playsound minecraft:entity.enderman.scream player @s ~ ~ ~ 2 0.5
+playsound minecraft:entity.phantom.screech player @s ~ ~ ~ 2 0.6
+playsound minecraft:entity.ghast.scream player @s ~ ~ ~ 2 0.7
+playsound minecraft:entity.warden.sonic_boom player @s ~ ~ ~ 2 1
+playsound minecraft:entity.lightning_bolt.thunder player @s ~ ~ ~ 1.5 0.8
+effect give @s minecraft:blindness 3 0 true
+effect give @s minecraft:darkness 3 0 true
+effect give @s minecraft:nausea 3 0 true
+effect give @s minecraft:slowness 3 10 true
+execute at @e[tag=horror_penny,limit=1] run particle minecraft:explosion ~ ~6 ~ 0.8 2 0.8 0.1 10
+schedule function horror:intro/join_gone 60t
+""")
+    fn("intro/join_gone", """effect clear @a[limit=1] minecraft:blindness
+effect clear @a[limit=1] minecraft:darkness
+effect clear @a[limit=1] minecraft:nausea
+effect clear @a[limit=1] minecraft:slowness
+attribute @e[tag=horror_penny,limit=1] minecraft:scale base set 1
+execute at @e[tag=horror_penny,limit=1] run particle minecraft:poof ~ ~3 ~ 1.2 1.2 1.2 0.2 40
 playsound minecraft:entity.firework_rocket.blast player @a ~ ~ ~ 1 1.2
 attribute @e[tag=horror_penny,limit=1] minecraft:movement_speed base set 0.25
 execute at @e[tag=hden1,limit=1] run tp @e[tag=horror_penny,limit=1] ~ ~1 ~
+title times @a 10 70 20
+title @a title {"text":"БЕГИ НА ВОСТОК!","color":"red","bold":true}
 tellraw @a {"text":"ХЛОПОК! Шарик лопнул — и он исчез. Иди на восток по красным столбикам. Сейчас.","color":"red","bold":true}
+scoreboard players set #mstate horror_var 1
+scoreboard players set #mtimer horror_var 100
 """)
 
     page_checks = "".join(

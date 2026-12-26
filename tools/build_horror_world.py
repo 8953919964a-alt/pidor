@@ -10,6 +10,7 @@
 Выход: Horror_Pennywise_World.zip и horror_penny_datapack.zip
 """
 import io
+import json
 import os
 import shutil
 import sys
@@ -36,9 +37,9 @@ def main():
     with open(tpl, "wb") as f:
         f.write(level_data)
 
-    # отдельная папка v3: распаковка поверх старого мира ("Horror_Pennywise_World")
-    # оставляла старые чанки обычной генерации — пользователь попадал в обычный мир
-    world = os.path.join(STAGE, "Horror_Pennywise_v3")
+    # отдельная папка v4: распаковка поверх старого мира оставляла старые чанки
+    # и уже пройденный таймер скримера — пользователь попадал в обычный мир без скримера
+    world = os.path.join(STAGE, "Horror_Pennywise_v4")
     os.makedirs(os.path.join(world, "datapacks", "horror_penny"))
     tmp_level = os.path.join(STAGE, "mutated_level.dat")
     build_world.mutate(tpl, tmp_level)
@@ -98,14 +99,29 @@ def main():
 
     shutil.copytree(DATAPACK, os.path.join(world, "datapacks", "horror_penny"), dirs_exist_ok=True)
     build_world.make_icon(os.path.join(world, "icon.png"))
+    # ресурспак мира (resources.zip в корне мира подгружается сам): лицо Пеннивайза
+    # огромным глифом шрифта horror:scream для скримера на весь экран
+    face_png = os.path.join(REPO, "tools", "penny_scream.png")
+    resources_zip = os.path.join(world, "resources.zip")
+    with zipfile.ZipFile(resources_zip, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("pack.mcmeta", json.dumps(
+            {"pack": {"pack_format": 46, "description": "Пеннивайз: скример на весь экран"}},
+            ensure_ascii=False))
+        z.writestr("assets/horror/font/scream.json", json.dumps(
+            {"providers": [{"type": "bitmap", "file": "horror:font/penny_scream.png",
+                            "ascent": 140, "height": 256, "chars": ["\ue000"]}]},
+            ensure_ascii=False))
+        z.write(face_png, "assets/horror/textures/font/penny_scream.png")
+    shutil.copy(resources_zip, os.path.join(REPO, "horror_scream_resourcepack.zip"))
     with open(os.path.join(world, "README.txt"), "w", encoding="utf-8") as fh:
         fh.write(
             "ПЕННИВАЙЗ: КРАСНЫЕ ШАРИКИ (хоррор-карта, ~10 минут)\n"
             "===================================================\n"
             "Заходи в мир — карта построится сама при первом входе.\n"
-            "ВАЖНО: это папка Horror_Pennywise_v3. Старую папку Horror_Pennywise_World удали,\n"
-            "иначе снова попадёшь в старый обычный мир.\n"
-            "Через 10 секунд после захода — скример: он встанет прямо перед тобой.\n"
+            "ВАЖНО: это папка Horror_Pennywise_v4. Старые папки Horror_Pennywise_World\n"
+            "и Horror_Pennywise_v3 удали, иначе снова попадёшь в старый мир без скримера.\n"
+            "На 5-й секунде — предупреждение, на 7/8/9 — отсчёт 3-2-1,\n"
+            "на 10-й — скример на весь экран: лицо Пеннивайза. Не смотри долго.\n"
             "Ночь, дождь. Иди на восток по красным столбикам к особняку.\n\n"
             "Главы: 1) особняк и ржавый ключ наверху 2) решётка в подвал\n"
             "3) канализация: собери 5 красных шариков, прячься за бочки\n"
@@ -114,7 +130,7 @@ def main():
             "Сброс прогресса: /trigger horror_reset\n")
 
     world_zip = os.path.join(REPO, "Horror_Pennywise_World.zip")
-    build_world.zip_dir(world, "Horror_Pennywise_v3", world_zip)
+    build_world.zip_dir(world, "Horror_Pennywise_v4", world_zip)
     pack_zip = os.path.join(REPO, "horror_penny_datapack.zip")
     with zipfile.ZipFile(pack_zip, "w", zipfile.ZIP_DEFLATED) as z:
         for dirpath, _, files in sorted(os.walk(DATAPACK)):
