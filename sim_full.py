@@ -164,9 +164,9 @@ def run_sim():
         attempts += 1
         travel = random.uniform(20, 60)
         t += travel; boss_time += travel
-        dur = 385 * (ref_dps / dps()) * lognorm(1.0, 0.25)   # HP 1188->1840, слуги крепче/чаще, откаты способностей короче
+        dur = 340 * (ref_dps / dps()) * lognorm(1.0, 0.25)   # HP 1188->1840, слуги крепче/чаще; откаты способностей БЕЗ изменений
         wadj = 0.0 if weapon_bonus >= MYTHIC_ARKH else (-0.08 if weapon_bonus >= MYTHIC_KING else -0.2)
-        pwin = max(0.08, min(0.75, 0.44 + 0.03 * (lvl - 30) + (skill - 1) * 0.5 + wadj))   # после усиления: ~44% за попытку на 30 ур. с мификом Аркха
+        pwin = max(0.08, min(0.75, 0.50 + 0.03 * (lvl - 30) + (skill - 1) * 0.5 + wadj))   # после усиления: ~50% за попытку на 30 ур. с мификом Аркха
         if random.random() < pwin:
             t += dur; boss_time += dur
             break
