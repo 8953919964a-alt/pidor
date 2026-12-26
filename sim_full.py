@@ -157,16 +157,16 @@ def run_sim():
         if t > 48 * 3600:
             break
 
-    # --- Баронесса: финал главы 1 (калибровка — прошлая симуляция боя: медиана 240 с на 30 ур. с мификом Аркха, 70% побед)
+    # --- Баронесса: финал главы 1 (калибровка после усиления HP/урона/слуг: медиана ~385 с на 30 ур. с мификом Аркха, ~44% побед за попытку)
     ref_dps = MYTHIC_ARKH * 1.6 * (1 + 0.03 * 29) * 1.15
     attempts = 0
     while True:
         attempts += 1
         travel = random.uniform(20, 60)
         t += travel; boss_time += travel
-        dur = 240 * (ref_dps / dps()) * lognorm(1.0, 0.25)
+        dur = 385 * (ref_dps / dps()) * lognorm(1.0, 0.25)   # HP 1188->1840, слуги крепче/чаще, откаты способностей короче
         wadj = 0.0 if weapon_bonus >= MYTHIC_ARKH else (-0.08 if weapon_bonus >= MYTHIC_KING else -0.2)
-        pwin = max(0.1, min(0.85, 0.7 + 0.03 * (lvl - 30) + (skill - 1) * 0.5 + wadj))
+        pwin = max(0.08, min(0.75, 0.44 + 0.03 * (lvl - 30) + (skill - 1) * 0.5 + wadj))   # после усиления: ~44% за попытку на 30 ур. с мификом Аркха
         if random.random() < pwin:
             t += dur; boss_time += dur
             break

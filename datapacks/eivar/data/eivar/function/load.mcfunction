@@ -303,7 +303,7 @@ bossbar set eivar:thunder visible false
 scoreboard players add #thunder bcd 0
 bossbar add eivar:baroness {"text":"Кровавая Баронесса","color":"red","italic":false}
 bossbar set eivar:baroness color red
-bossbar set eivar:baroness max 1188
+bossbar set eivar:baroness max 1840
 bossbar set eivar:baroness visible false
 scoreboard players add #baroness bcd 0
 scoreboard players add #ch2 built 0
