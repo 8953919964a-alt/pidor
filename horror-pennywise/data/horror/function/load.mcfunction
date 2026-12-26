@@ -1,5 +1,6 @@
 # horror: загрузка. Глобальные значения ставим только если ещё не заданы (/reload не сбрасывает прогресс)
 gamerule sendCommandFeedback false
+gamerule doMobSpawning false
 difficulty hard
 scoreboard objectives add horror_var dummy
 scoreboard objectives add horror_prog dummy
@@ -18,6 +19,8 @@ execute unless score #mstate horror_var matches 0.. run scoreboard players set #
 execute unless score #mtimer horror_var matches 0.. run scoreboard players set #mtimer horror_var 0
 execute unless score #ambtimer horror_var matches 0.. run scoreboard players set #ambtimer horror_var 600
 execute unless score #scareflag horror_var matches 0.. run scoreboard players set #scareflag horror_var 0
+execute unless score #pages horror_var matches 0.. run scoreboard players set #pages horror_var 0
+execute unless score #finaltimer horror_var matches 0.. run scoreboard players set #finaltimer horror_var 140
 scoreboard players set #600 horror_var 600
 scoreboard players set #1000 horror_var 1000
 scoreboard players set #1800 horror_var 1800

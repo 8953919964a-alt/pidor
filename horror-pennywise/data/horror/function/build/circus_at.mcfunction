@@ -120,6 +120,10 @@ setblock ~120 ~1 ~20 minecraft:barrel
 setblock ~146 ~1 ~46 minecraft:barrel
 summon minecraft:armor_stand ~120 ~1 ~20 {Tags:["hhide"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}
 summon minecraft:armor_stand ~146 ~1 ~46 {Tags:["hhide"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}
+summon minecraft:armor_stand ~114 ~1 ~53 {Tags:["hp7"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}
+summon minecraft:item ~114 ~1 ~53 {Tags:["hp7_item"],Item:{id:"minecraft:paper",count:1},PickupDelay:32767}
+summon minecraft:armor_stand ~133 ~2 ~33 {Tags:["hp8"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}
+summon minecraft:item ~133 ~2 ~33 {Tags:["hp8_item"],Item:{id:"minecraft:paper",count:1},PickupDelay:32767}
 summon minecraft:armor_stand ~106 ~1 ~34 {Tags:["hcircus"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}
 summon minecraft:armor_stand ~133 ~1 ~33 {Tags:["hden3"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}
 summon minecraft:armor_stand ~152 ~1 ~34 {Tags:["hwin"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}

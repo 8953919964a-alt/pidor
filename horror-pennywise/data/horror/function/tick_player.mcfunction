@@ -11,5 +11,6 @@ execute if score #chapter horror_var matches 1 run function horror:ch1/check
 execute if score #chapter horror_var matches 2 run function horror:ch2/check
 execute if score #chapter horror_var matches 3 run function horror:ch3/check
 execute if score #chapter horror_var matches 4 run function horror:ch4/check
+function horror:pages/check
 scoreboard players add @s horror_sec 1
 execute if score @s horror_sec matches 20.. run function horror:actionbar

@@ -72,6 +72,7 @@ def main():
 
     fn("load", """# horror: загрузка. Глобальные значения ставим только если ещё не заданы (/reload не сбрасывает прогресс)
 gamerule sendCommandFeedback false
+gamerule doMobSpawning false
 difficulty hard
 scoreboard objectives add horror_var dummy
 scoreboard objectives add horror_prog dummy
@@ -90,6 +91,8 @@ execute unless score #mstate horror_var matches 0.. run scoreboard players set #
 execute unless score #mtimer horror_var matches 0.. run scoreboard players set #mtimer horror_var 0
 execute unless score #ambtimer horror_var matches 0.. run scoreboard players set #ambtimer horror_var 600
 execute unless score #scareflag horror_var matches 0.. run scoreboard players set #scareflag horror_var 0
+execute unless score #pages horror_var matches 0.. run scoreboard players set #pages horror_var 0
+execute unless score #finaltimer horror_var matches 0.. run scoreboard players set #finaltimer horror_var 140
 scoreboard players set #600 horror_var 600
 scoreboard players set #1000 horror_var 1000
 scoreboard players set #1800 horror_var 1800
@@ -118,6 +121,7 @@ execute if score #chapter horror_var matches 1 run function horror:ch1/check
 execute if score #chapter horror_var matches 2 run function horror:ch2/check
 execute if score #chapter horror_var matches 3 run function horror:ch3/check
 execute if score #chapter horror_var matches 4 run function horror:ch4/check
+function horror:pages/check
 scoreboard players add @s horror_sec 1
 execute if score @s horror_sec matches 20.. run function horror:actionbar
 """)
@@ -126,8 +130,8 @@ execute if score @s horror_sec matches 20.. run function horror:actionbar
 scoreboard players set @s horror_lastdeath 0
 scoreboard players set @s horror_prog 0
 scoreboard players set @s horror_sec 0
-execute unless score #built horror_var matches 1 run function horror:build/start
 spreadplayers 0 0 0 1 false @s
+execute unless score #built horror_var matches 1 run function horror:build/start
 title @s title {"text":"🎈 Красные шарики","color":"dark_red","bold":true}
 title @s subtitle {"text":"Найди особняк на востоке. Иди по красным столбикам.","color":"gray"}
 tellraw @s {"text":"=== ПЕННИВАЙЗ: КРАСНЫЕ ШАРИКИ ===","color":"dark_red","bold":true}
@@ -288,10 +292,13 @@ schedule function horror:scare/bossbar_back 100t
 """)
     fn("scare/bossbar_back", """bossbar set horror:timer name {"text":"🎈 Пеннивайз где-то рядом...","color":"red","bold":true}
 """)
-    fn("scare/mini", """execute store result score #r horror_var run random value 1..3
+    fn("scare/mini", """execute store result score #r horror_var run random value 1..6
 execute if score #r horror_var matches 1 run effect give @a[limit=1] minecraft:darkness 1 0 true
 execute if score #r horror_var matches 2 run function horror:monster/approach
 execute if score #r horror_var matches 3 run function horror:scare/whisper
+execute if score #r horror_var matches 4 run function horror:scare/footsteps
+execute if score #r horror_var matches 5 run function horror:scare/balloonpop
+execute if score #r horror_var matches 6 run function horror:scare/silhouette
 execute as @a[limit=1] at @s run summon minecraft:lightning_bolt ~7 ~1 ~3
 """)
 
@@ -330,7 +337,11 @@ tellraw @a {"text":"За спиной что-то шуршит. Не обора�
 """)
     fn("monster/start_chase", """scoreboard players set #mstate horror_var 2
 scoreboard players set #mtimer horror_var 400
-attribute @e[tag=horror_penny,limit=1] minecraft:movement_speed base set 0.31
+execute if score #balloons horror_var matches 0 attribute @e[tag=horror_penny,limit=1] minecraft:movement_speed base set 0.29
+execute if score #balloons horror_var matches 1 attribute @e[tag=horror_penny,limit=1] minecraft:movement_speed base set 0.3
+execute if score #balloons horror_var matches 2 attribute @e[tag=horror_penny,limit=1] minecraft:movement_speed base set 0.31
+execute if score #balloons horror_var matches 3 attribute @e[tag=horror_penny,limit=1] minecraft:movement_speed base set 0.32
+execute if score #balloons horror_var matches 4 attribute @e[tag=horror_penny,limit=1] minecraft:movement_speed base set 0.33
 playsound minecraft:entity.phantom.screech player @a ~ ~ ~ 1.5 0.9
 playsound minecraft:entity.creeper.prime player @a ~ ~ ~ 1.5 1.1
 title @a title {"text":"🎈 ОН ИДЁТ ЗА ТОБОЙ!","color":"dark_red","bold":true}
@@ -352,6 +363,119 @@ function horror:monster/to_den
 """)
     fn("monster/final_tick", """attribute @e[tag=horror_penny,limit=1] minecraft:movement_speed base set 0.34
 execute at @e[tag=horror_penny,limit=1] if entity @a[distance=28..] run function horror:monster/catchup
+execute if score #finaltimer horror_var matches 1.. run scoreboard players remove #finaltimer horror_var 1
+execute if score #finaltimer horror_var matches ..0 run function horror:monster/final_lightning
+""")
+
+    # ---------------- интро, страницы дневника, лагерь, дополнительные пугалки ----------------
+    fn("intro/start", """execute at @e[tag=horror_origin,limit=1] run summon minecraft:lightning_bolt ~8 ~5 ~0
+execute at @e[tag=horror_origin,limit=1] run playsound minecraft:entity.lightning_bolt.thunder player @a ~ ~ ~ 1 0.7
+effect give @a minecraft:darkness 1 0 true
+title @a title {"text":"Глава 1: Особняк","color":"dark_red","bold":true}
+title @a subtitle {"text":"Дождь. Тьма. Красные столбики ведут на восток.","color":"gray"}
+tellraw @a {"text":"Молния разрезала небо. Где-то между деревьями что-то качнулось... красное.","color":"gray","italic":true}
+schedule function horror:intro/step2 60t
+""")
+    fn("intro/step2", """execute at @e[tag=horror_origin,limit=1] run tp @e[tag=horror_penny,limit=1] ~10 ~1 ~0
+execute at @e[tag=horror_penny,limit=1] run tp @e[tag=horror_penny,limit=1] ~ ~ ~ facing entity @a[limit=1]
+playsound minecraft:entity.witch.ambient player @a ~ ~ ~ 1.5 0.8
+tellraw @a {"text":"Между деревьями стоит ОН. Красный шарик в руке. Он просто смотрит.","color":"dark_purple","italic":true}
+schedule function horror:intro/step3 60t
+""")
+    fn("intro/step3", """execute at @e[tag=horror_penny,limit=1] run particle minecraft:poof ~ ~1 ~ 0.8 0.8 0.8 0.2 25
+playsound minecraft:entity.firework_rocket.blast player @a ~ ~ ~ 1 1.3
+execute at @e[tag=hden1,limit=1] run tp @e[tag=horror_penny,limit=1] ~ ~1 ~
+tellraw @a {"text":"ХЛОПОК. Шарик лопнул — и он исчез. Иди по красным столбикам на восток. Быстро.","color":"red","bold":true}
+""")
+
+    page_checks = "".join(
+        f"execute at @e[tag=hp{i},limit=1] if entity @s[distance=..2] run function horror:page/p{i}\n"
+        for i in range(1, 9))
+    fn("pages/check", page_checks.rstrip("\n"))
+    FRAGMENTS = [
+        "День 1. Дождь идёт третью неделю. Шарик у окна всё время поворачивается ко мне...",
+        "День 2. Мы заколотили окна. Он всё равно внутри дома. Я слышу, как он считает ступеньки.",
+        "День 3. Ключ спрятал наверху. Подвал не открывать. Что бы ни стучало оттуда.",
+        "День 4. Он научился подражать голосам. Если услышишь маму — не отвечай.",
+        "День 5. Канализация — его дом. Шары он развесил сам. Он ведёт меня по кругу.",
+        "День 6. Бочки. Только бочки. Встань и замри вплотную — он проходит мимо. Проверено кровью.",
+        "День 7. Цирк всё ещё стоит. Билеты никто не продаёт, но музыка играет каждую ночь.",
+        "День 8. Если ты читаешь это — у восточных ворот есть выход. Беги и не оглядывайся.",
+    ]
+    for i, frag in enumerate(FRAGMENTS, 1):
+        extra = "effect give @s minecraft:darkness 2 0 true\n" if i == 4 else ""
+        fn(f"page/p{i}", f"""execute at @e[tag=hp{i},limit=1] run kill @e[type=minecraft:armor_stand,tag=hp{i},limit=1]
+execute at @e[tag=hp{i},limit=1] run kill @e[type=minecraft:item,tag=hp{i}_item,limit=1]
+scoreboard players add #pages horror_var 1
+give @s minecraft:paper 1
+experience add @s 1 levels
+playsound minecraft:entity.item.pickup master @s ~ ~ ~ 1 0.7
+telleCHO @s
+{extra}tellraw @s {{"text":"📄 Страница дневника ({i}/8): {frag}","color":"yellow","italic":true}}
+""".replace("telleCHO @s\n", ""))
+
+    fn("scare/footsteps", """execute as @a[limit=1] rotated ~ ~ positioned ^ ^ ^-3 run playsound minecraft:entity.zombie.step player @a[limit=1] ~ ~ ~ 2 0.8
+tellraw @a {"text":"За спиной шаги. Медленные. Всё ближе...","color":"dark_purple","italic":true}
+""")
+    fn("scare/balloonpop", """playsound minecraft:entity.firework_rocket.blast player @a[limit=1] ~ ~ ~ 1 1.4
+tellraw @a {"text":"[где-то рядом лопнул шарик]","color":"red","italic":true}
+""")
+    fn("scare/silhouette", """execute as @a[limit=1] facing entity @s feet positioned ^ ^ ^8 run tp @e[tag=horror_penny,limit=1] ~ ~ ~
+execute at @e[tag=horror_penny,limit=1] run tp @e[tag=horror_penny,limit=1] ~ ~ ~ facing entity @a[limit=1]
+playsound minecraft:entity.enderman.scream player @a ~ ~ ~ 1 0.8
+effect give @a[limit=1] minecraft:darkness 1 0 true
+schedule function horror:monster/vanish 15t
+""")
+    fn("monster/final_lightning", """execute store result score #finaltimer horror_var run random value 100..180
+execute as @a[limit=1] facing entity @s feet positioned ^ ^ ^10 run summon minecraft:lightning_bolt ~ ~ ~
+playsound minecraft:entity.lightning_bolt.thunder player @a ~ ~ ~ 1 1
+""")
+
+    camp = [
+        # костёр и лагерь у спауна
+        S(2, 0, 2, "minecraft:campfire"),
+        S(1, 0, 2, "minecraft:dark_oak_log[axis=x]"), S(3, 0, 2, "minecraft:dark_oak_log[axis=x]"),
+        S(2, 0, 3, "minecraft:dark_oak_log[axis=z]"), S(2, 0, 1, "minecraft:dark_oak_log[axis=z]"),
+        S(4, 0, -2, "minecraft:chest"), S(-3, 0, 3, "minecraft:barrel"),
+        S(-4, 0, -3, "minecraft:spruce_fence"), S(-4, 1, -3, "minecraft:soul_lantern"),
+        S(6, 0, -4, "minecraft:spruce_fence"), S(6, 1, -4, "minecraft:soul_lantern"),
+        # хижина
+        F(-12, 0, -9, -6, 0, -5, "minecraft:spruce_planks"),
+        F(-12, 1, -9, -6, 3, -9, "minecraft:dark_oak_planks"),
+        F(-12, 1, -5, -10, 3, -5, "minecraft:dark_oak_planks"), F(-8, 1, -5, -6, 3, -5, "minecraft:dark_oak_planks"),
+        F(-12, 1, -9, -12, 3, -5, "minecraft:dark_oak_planks"), F(-6, 1, -9, -6, 3, -5, "minecraft:dark_oak_planks"),
+        F(-12, 4, -9, -6, 4, -5, "minecraft:spruce_planks"),
+        F(-11, 5, -8, -7, 5, -6, "minecraft:spruce_planks"),
+        S(-9, 1, -5, "minecraft:iron_bars"),
+        # могилы на западе
+        F(-16, 0, 9, -6, 0, 17, "minecraft:podzol"),
+    ]
+    for gx, gz in [(-15, 10), (-12, 12), (-9, 14), (-14, 16), (-8, 10), (-11, 15)]:
+        camp.append(S(gx, 0, gz, "minecraft:cobblestone_wall"))
+        camp.append(S(gx, 1, gz, "minecraft:stone_bricks"))
+        camp.append(S(gx, 0, gz + 1, "minecraft:cobweb"))
+    # повозка у дороги
+    camp += [
+        F(24, 0, 13, 28, 0, 15, "minecraft:spruce_planks"),
+        F(24, 1, 13, 28, 1, 15, "minecraft:dark_oak_planks"),
+        S(24, 0, 12, "minecraft:black_wool"), S(28, 0, 12, "minecraft:black_wool"),
+        S(24, 0, 16, "minecraft:black_wool"), S(28, 0, 16, "minecraft:black_wool"),
+        S(26, 2, 14, "minecraft:chest"),
+    ]
+    # мёртвые деревья и висячий фонарь у дороги
+    for (tx, tz) in [(-18, -14), (20, -20), (85, 20), (-30, 30), (140, -10), (45, 18)]:
+        camp.append(F(tx, 0, tz, tx, 5, tz, "minecraft:dark_oak_log"))
+        camp.append(F(tx, 4, tz, tx + 2, 4, tz, "minecraft:dark_oak_log"))
+        camp.append(F(tx - 2, 5, tz, tx, 5, tz, "minecraft:dark_oak_log"))
+        camp.append(S(tx, 6, tz, "minecraft:cobweb"))
+    camp.append(S(47, 4, 18, "minecraft:soul_lantern"))
+    camp.append(marker(1, 1, -3, "hp1"))
+    camp.append("summon minecraft:item ~1 ~1 ~-3 {Tags:[\"hp1_item\"],Item:{id:\"minecraft:paper\",count:1},PickupDelay:32767}")
+    camp.append(marker(-12, 2, 12, "hp2"))
+    camp.append("summon minecraft:item ~-12 ~2 ~12 {Tags:[\"hp2_item\"],Item:{id:\"minecraft:paper\",count:1},PickupDelay:32767}")
+    fn("build/camp_at", "\n".join(camp))
+    fn("build/camp", """execute at @e[tag=horror_origin,limit=1] run function horror:build/camp_at
+schedule function horror:build/house 1t
 """)
 
     fn("reset", """scoreboard players set @s horror_reset 0
@@ -381,6 +505,21 @@ schedule function horror:build/prep 1t
         F(-70, 0, -45, 160, 25, 75, "minecraft:air"),
         # дорожка красных столбиков от спауна к особняку и дальше к цирку
         "execute at @e[tag=horror_origin,limit=1] run function horror:build/path",
+        # игрок не выйдет за построенную карту: забор по периметру площадки и граница мира
+        F(-68, 1, -43, 158, 3, -43, "minecraft:spruce_fence"),
+        F(-68, 1, 73, 158, 3, 73, "minecraft:spruce_fence"),
+        F(-68, 1, -43, -68, 3, 73, "minecraft:spruce_fence"),
+        F(158, 1, -43, 158, 3, 73, "minecraft:spruce_fence"),
+        "worldborder center ~ ~",
+        "worldborder set 240",
+        # обычных мобов на карте нет: убираем всех ванильных до появления Пеннивайза
+        "kill @e[type=minecraft:cow]", "kill @e[type=minecraft:pig]", "kill @e[type=minecraft:sheep]",
+        "kill @e[type=minecraft:chicken]", "kill @e[type=minecraft:rabbit]", "kill @e[type=minecraft:goat]",
+        "kill @e[type=minecraft:horse]", "kill @e[type=minecraft:donkey]", "kill @e[type=minecraft:bat]",
+        "kill @e[type=minecraft:slime]", "kill @e[type=minecraft:spider]", "kill @e[type=minecraft:cave_spider]",
+        "kill @e[type=minecraft:skeleton]", "kill @e[type=minecraft:zombie]", "kill @e[type=minecraft:creeper]",
+        "kill @e[type=minecraft:enderman]", "kill @e[type=minecraft:witch]", "kill @e[type=minecraft:phantom]",
+        "kill @e[type=minecraft:drowned]", "kill @e[type=minecraft:husk]", "kill @e[type=minecraft:stray]",
         # монстр
         "summon minecraft:zombie ~60 ~8 ~0 {Tags:[\"horror_penny\"],CustomName:'{\"text\":\"Пеннивайз\",\"color\":\"red\"}',CustomNameVisible:1b,PersistenceRequired:1b,Invulnerable:1b}",
         "item replace entity @e[tag=horror_penny,limit=1] armor.head with minecraft:white_wool",
@@ -393,7 +532,7 @@ schedule function horror:build/prep 1t
         "attribute @e[tag=horror_penny,limit=1] minecraft:follown_range base set 64" if False else "attribute @e[tag=horror_penny,limit=1] minecraft:follow_range base set 64",
         "attribute @e[tag=horror_penny,limit=1] minecraft:movement_speed base set 0.25",
         marker(60, 7, 0, "hden1"),
-        "schedule function horror:build/house 1t",
+        "schedule function horror:build/camp 1t",
     ]
     # prep_at выполняется от маркера-origin (scheduled-функции теряют позицию исполнителя)
     fn("build/prep_at", "\n".join(prep[5:]))
@@ -405,6 +544,9 @@ schedule function horror:build/prep 1t
         z = round(i * 1.0)
         path_lines.append(S(x, 1, z, "minecraft:spruce_fence"))
         path_lines.append(S(x, 2, z, "minecraft:red_wool"))
+        if i % 2 == 0:
+            path_lines.append(S(x, 1, z + 1, "minecraft:spruce_fence"))
+            path_lines.append(S(x, 2, z + 1, "minecraft:soul_lantern"))
     for i in range(1, 9):
         x = 100 + i * 6
         path_lines.append(S(x, 1, 34, "minecraft:spruce_fence"))
@@ -502,6 +644,10 @@ schedule function horror:build/interior 1t
     interior.append(marker(49, 1, -9, "hhide"))
     interior.append(marker(71, 1, 9, "hhide"))
     interior.append(marker(60, 1, 10, "hcp1"))
+    interior.append(marker(50, 2, -8, "hp3"))
+    interior.append("summon minecraft:item ~50 ~2 ~-8 {Tags:[\"hp3_item\"],Item:{id:\"minecraft:paper\",count:1},PickupDelay:32767}")
+    interior.append(marker(70, 7, 8, "hp4"))
+    interior.append("summon minecraft:item ~70 ~7 ~8 {Tags:[\"hp4_item\"],Item:{id:\"minecraft:paper\",count:1},PickupDelay:32767}")
     fn("build/interior_at", "\n".join(interior))
     fn("build/interior", """execute at @e[tag=horror_origin,limit=1] run function horror:build/interior_at
 schedule function horror:build/sewer 1t
@@ -567,6 +713,11 @@ schedule function horror:build/sewer 1t
         sewer.append(S(bx, by, bz, "minecraft:spruce_fence"))
         sewer.append(S(bx, by + 1, bz, "minecraft:red_wool"))
         sewer.append(marker(bx, by + 1, bz, f"hb{n}"))
+    # страницы дневника в канализации
+    for n, (i, j) in enumerate([(1, 1), (6, 6)], start=5):
+        bx, by, bz = cell_center(i, j)
+        sewer.append(marker(bx, by + 1, bz, f"hp{n}"))
+        sewer.append(f"summon minecraft:item ~{bx} ~{by+1} ~{bz} {{Tags:[\"hp{n}_item\"],Item:{{id:\"minecraft:paper\",count:1}},PickupDelay:32767}}")
     # бочки-прятки
     for (i, j) in [(1, 3), (6, 2), (2, 5), (5, 5)]:
         bx, by, bz = cell_center(i, j)
@@ -647,6 +798,10 @@ schedule function horror:build/circus 1t
     circus.append(S(146, 1, 46, "minecraft:barrel"))
     circus.append(marker(120, 1, 20, "hhide"))
     circus.append(marker(146, 1, 46, "hhide"))
+    circus.append(marker(114, 1, 53, "hp7"))
+    circus.append("summon minecraft:item ~114 ~1 ~53 {Tags:[\"hp7_item\"],Item:{id:\"minecraft:paper\",count:1},PickupDelay:32767}")
+    circus.append(marker(133, 2, 33, "hp8"))
+    circus.append("summon minecraft:item ~133 ~2 ~33 {Tags:[\"hp8_item\"],Item:{id:\"minecraft:paper\",count:1},PickupDelay:32767}")
     circus.append(marker(106, 1, 34, "hcircus"))
     circus.append(marker(133, 1, 33, "hden3"))
     circus.append(marker(152, 1, 34, "hwin"))
@@ -654,6 +809,7 @@ schedule function horror:build/circus 1t
     fn("build/circus_at", "\n".join(circus))
     fn("build/circus", """execute at @e[tag=horror_origin,limit=1] run function horror:build/circus_at
 tellraw @a {"text":"Особняк, канализация и цирк построены. Удачи... он уже знает, что ты здесь.","color":"dark_red","italic":true}
+schedule function horror:intro/start 40t
 """)
 
     print(f"OK: хоррор-датапак сгенерирован в {ROOT}")

@@ -76,6 +76,10 @@ summon minecraft:armor_stand ~97 ~-12 ~27 {Tags:["hb4"],Invisible:1b,Marker:1b,N
 setblock ~61 ~-13 ~0 minecraft:spruce_fence
 setblock ~61 ~-12 ~0 minecraft:red_wool
 summon minecraft:armor_stand ~61 ~-12 ~0 {Tags:["hb5"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}
+summon minecraft:armor_stand ~43 ~-12 ~-18 {Tags:["hp5"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}
+summon minecraft:item ~43 ~-12 ~-18 {Tags:["hp5_item"],Item:{id:"minecraft:paper",count:1},PickupDelay:32767}
+summon minecraft:armor_stand ~88 ~-12 ~27 {Tags:["hp6"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}
+summon minecraft:item ~88 ~-12 ~27 {Tags:["hp6_item"],Item:{id:"minecraft:paper",count:1},PickupDelay:32767}
 setblock ~43 ~-13 ~0 minecraft:barrel
 summon minecraft:armor_stand ~43 ~-13 ~0 {Tags:["hhide"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}
 setblock ~88 ~-13 ~-9 minecraft:barrel

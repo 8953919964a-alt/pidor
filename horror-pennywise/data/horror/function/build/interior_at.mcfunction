@@ -26,3 +26,7 @@ summon minecraft:armor_stand ~71 ~1 ~-7 {Tags:["hdoor"],Invisible:1b,Marker:1b,N
 summon minecraft:armor_stand ~49 ~1 ~-9 {Tags:["hhide"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}
 summon minecraft:armor_stand ~71 ~1 ~9 {Tags:["hhide"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}
 summon minecraft:armor_stand ~60 ~1 ~10 {Tags:["hcp1"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}
+summon minecraft:armor_stand ~50 ~2 ~-8 {Tags:["hp3"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}
+summon minecraft:item ~50 ~2 ~-8 {Tags:["hp3_item"],Item:{id:"minecraft:paper",count:1},PickupDelay:32767}
+summon minecraft:armor_stand ~70 ~7 ~8 {Tags:["hp4"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}
+summon minecraft:item ~70 ~7 ~8 {Tags:["hp4_item"],Item:{id:"minecraft:paper",count:1},PickupDelay:32767}

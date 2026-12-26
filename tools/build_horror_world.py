@@ -17,7 +17,7 @@ import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nbtlib
-from nbtlib import Byte, List, Long, String
+from nbtlib import Byte, Compound, Int, List, Long, String
 import build_world
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -52,6 +52,35 @@ def main():
     d["WorldGenSettings"]["seed"] = Long(SEED)
     if "Difficulty" in d:
         d["Difficulty"] = Byte(3)
+    # только построенная карта: плоская генерация без структур и фич, без спауна ванильных мобов
+    wgs = d["WorldGenSettings"]
+    if "generate_features" in wgs:
+        wgs["generate_features"] = Byte(0)
+    wgs["dimensions"]["minecraft:overworld"] = Compound({
+        "generator": Compound({
+            "settings": Compound({
+                "features": Byte(0),
+                "biome": String("minecraft:plains"),
+                "layers": List([
+                    Compound({"block": String("minecraft:bedrock"), "height": Int(1)}),
+                    Compound({"block": String("minecraft:stone"), "height": Int(59)}),
+                    Compound({"block": String("minecraft:dirt"), "height": Int(3)}),
+                    Compound({"block": String("minecraft:grass_block"), "height": Int(1)}),
+                ]),
+                "structure_overrides": List(),
+                "lakes": Byte(0),
+            }),
+            "type": String("minecraft:flat"),
+        }),
+        "type": String("minecraft:overworld"),
+    })
+    if "doMobSpawning" in d["GameRules"]:
+        d["GameRules"]["doMobSpawning"] = String("false")
+    # плоский мир: поверхность на y=64, спаун ставим сразу на землю (без падения)
+    if "Player" in d and "Pos" in d["Player"] and len(d["Player"]["Pos"]) == 3:
+        d["Player"]["Pos"][1] = nbtlib.Double(65.0)
+    if "SpawnY" in d:
+        d["SpawnY"] = Int(64)
     f.save(os.path.join(world, "level.dat"))
 
     shutil.copytree(DATAPACK, os.path.join(world, "datapacks", "horror_penny"), dirs_exist_ok=True)
