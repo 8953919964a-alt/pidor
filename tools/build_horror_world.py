@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Сборка готового хоррор-мира «Пеннивайз: красные шарики» (1.21.4).
+Каркас level.dat берёт из существующего мира в репозитории
+(Leafxup_Diseases_World.zip), заменяет название/сид/датапак.
+Сама карта (особняк, канализация, цирк) строится датапаком при первом входе.
+
+  python3 tools/build_horror_world.py
+Выход: Horror_Pennywise_World.zip и horror_penny_datapack.zip
+"""
+import io
+import os
+import shutil
+import sys
+import zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nbtlib
+from nbtlib import Byte, List, Long, String
+import build_world
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+DATAPACK = os.path.join(REPO, "horror-pennywise")
+STAGE = os.path.join(REPO, ".horror_stage")
+SEED = 666013
+
+
+def main():
+    template_zip = os.path.join(REPO, "Leafxup_Diseases_World.zip")
+    with zipfile.ZipFile(template_zip) as z:
+        level_data = z.read("Leafxup_Diseases_World/level.dat")
+    os.makedirs(STAGE, exist_ok=True)
+    tpl = os.path.join(STAGE, "template_level.dat")
+    with open(tpl, "wb") as f:
+        f.write(level_data)
+
+    world = os.path.join(STAGE, "Horror_Pennywise_World")
+    os.makedirs(os.path.join(world, "datapacks", "horror_penny"))
+    tmp_level = os.path.join(STAGE, "mutated_level.dat")
+    build_world.mutate(tpl, tmp_level)
+
+    # правим под хоррор: название, сид, только наш датапак, сложность — хардкорная
+    f = nbtlib.load(tmp_level)
+    d = f["Data"]
+    d["LevelName"] = String("Пеннивайз: красные шарики")
+    d["DataPacks"] = nbtlib.Compound({
+        "Enabled": List([String("vanilla"), String("file/horror_penny")]),
+        "Disabled": List(),
+    })
+    d["WorldGenSettings"]["seed"] = Long(SEED)
+    if "Difficulty" in d:
+        d["Difficulty"] = Byte(3)
+    f.save(os.path.join(world, "level.dat"))
+
+    shutil.copytree(DATAPACK, os.path.join(world, "datapacks", "horror_penny"), dirs_exist_ok=True)
+    build_world.make_icon(os.path.join(world, "icon.png"))
+    with open(os.path.join(world, "README.txt"), "w", encoding="utf-8") as fh:
+        fh.write(
+            "ПЕННИВАЙЗ: КРАСНЫЕ ШАРИКИ (хоррор-карта, ~10 минут)\n"
+            "===================================================\n"
+            "Заходи в мир — карта построится сама при первом входе.\n"
+            "Ночь, дождь. Иди на восток по красным столбикам к особняку.\n\n"
+            "Главы: 1) особняк и ржавый ключ наверху 2) решётка в подвал\n"
+            "3) канализация: собери 5 красных шариков, прячься за бочки\n"
+            "4) цирк: беги к выходу на востоке, не останавливайся\n\n"
+            "Он не умирает. От него только бегать и прятаться вплотную к бочкам.\n"
+            "Сброс прогресса: /trigger horror_reset\n")
+
+    world_zip = os.path.join(REPO, "Horror_Pennywise_World.zip")
+    build_world.zip_dir(world, "Horror_Pennywise_World", world_zip)
+    pack_zip = os.path.join(REPO, "horror_penny_datapack.zip")
+    with zipfile.ZipFile(pack_zip, "w", zipfile.ZIP_DEFLATED) as z:
+        for dirpath, _, files in sorted(os.walk(DATAPACK)):
+            for name in sorted(files):
+                full = os.path.join(dirpath, name)
+                z.write(full, os.path.relpath(full, DATAPACK))
+    shutil.rmtree(STAGE, ignore_errors=True)
+    print(f"OK: {world_zip}")
+    print(f"OK: {pack_zip}")
+    print(f"Сид мира: {SEED}")
+
+
+if __name__ == "__main__":
+    main()

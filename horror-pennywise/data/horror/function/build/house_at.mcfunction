@@ -1,0 +1,47 @@
+fill ~45 ~0 ~-10 ~75 ~0 ~10 minecraft:spruce_planks
+fill ~45 ~1 ~10 ~58 ~4 ~10 minecraft:spruce_planks
+fill ~62 ~1 ~10 ~75 ~4 ~10 minecraft:spruce_planks
+fill ~59 ~4 ~10 ~61 ~4 ~10 minecraft:spruce_planks
+fill ~45 ~1 ~-10 ~75 ~4 ~-10 minecraft:spruce_planks
+fill ~52 ~2 ~-10 ~52 ~3 ~-10 minecraft:air
+setblock ~52 ~2 ~-10 minecraft:cobweb
+fill ~68 ~2 ~-10 ~68 ~3 ~-10 minecraft:air
+setblock ~68 ~2 ~-10 minecraft:cobweb
+fill ~45 ~1 ~-10 ~45 ~4 ~10 minecraft:spruce_planks
+fill ~45 ~2 ~-5 ~45 ~3 ~-5 minecraft:air
+fill ~45 ~2 ~5 ~45 ~3 ~5 minecraft:air
+fill ~75 ~1 ~-10 ~75 ~4 ~10 minecraft:spruce_planks
+fill ~75 ~2 ~-2 ~75 ~3 ~2 minecraft:air
+fill ~45 ~1 ~-10 ~45 ~9 ~-10 minecraft:dark_oak_log
+fill ~45 ~1 ~10 ~45 ~9 ~10 minecraft:dark_oak_log
+fill ~75 ~1 ~-10 ~75 ~9 ~-10 minecraft:dark_oak_log
+fill ~75 ~1 ~10 ~75 ~9 ~10 minecraft:dark_oak_log
+fill ~58 ~1 ~-9 ~58 ~4 ~9 minecraft:dark_oak_planks
+fill ~58 ~1 ~-1 ~58 ~3 ~1 minecraft:air
+fill ~62 ~1 ~-9 ~62 ~4 ~9 minecraft:dark_oak_planks
+fill ~62 ~1 ~-1 ~62 ~3 ~1 minecraft:air
+fill ~72 ~1 ~3 ~74 ~1 ~3 minecraft:dark_oak_planks
+fill ~72 ~1 ~2 ~74 ~2 ~2 minecraft:dark_oak_planks
+fill ~72 ~1 ~1 ~74 ~3 ~1 minecraft:dark_oak_planks
+fill ~72 ~1 ~0 ~74 ~4 ~0 minecraft:dark_oak_planks
+fill ~72 ~1 ~-1 ~74 ~5 ~-1 minecraft:dark_oak_planks
+fill ~45 ~5 ~-10 ~71 ~5 ~10 minecraft:spruce_planks
+fill ~45 ~5 ~9 ~71 ~5 ~9 minecraft:spruce_planks
+fill ~75 ~5 ~-1 ~75 ~5 ~3 minecraft:spruce_planks
+fill ~45 ~6 ~10 ~75 ~9 ~10 minecraft:spruce_planks
+fill ~45 ~6 ~-10 ~75 ~9 ~-10 minecraft:spruce_planks
+fill ~45 ~6 ~-10 ~45 ~9 ~10 minecraft:spruce_planks
+fill ~75 ~6 ~-10 ~75 ~9 ~10 minecraft:spruce_planks
+fill ~58 ~6 ~-9 ~58 ~9 ~9 minecraft:dark_oak_planks
+fill ~58 ~6 ~-1 ~58 ~8 ~1 minecraft:air
+fill ~52 ~7 ~-10 ~52 ~8 ~-10 minecraft:air
+fill ~68 ~7 ~-10 ~68 ~8 ~-10 minecraft:air
+fill ~45 ~7 ~5 ~45 ~8 ~5 minecraft:air
+fill ~45 ~7 ~-5 ~45 ~8 ~-5 minecraft:air
+fill ~45 ~10 ~-10 ~75 ~10 ~10 minecraft:dark_oak_planks
+fill ~48 ~12 ~-7 ~72 ~12 ~7 minecraft:dark_oak_planks
+fill ~51 ~14 ~-4 ~69 ~14 ~4 minecraft:dark_oak_planks
+fill ~54 ~16 ~-1 ~66 ~16 ~1 minecraft:dark_oak_planks
+fill ~57 ~18 ~2 ~63 ~18 ~-2 minecraft:dark_oak_planks
+fill ~59 ~20 ~-1 ~61 ~20 ~1 minecraft:spruce_log
+setblock ~60 ~21 ~0 minecraft:red_wool
