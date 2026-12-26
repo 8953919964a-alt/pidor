@@ -6,7 +6,7 @@ title @a[distance=..30] title {"text":"Стадия 2","color":"dark_red","itali
 title @a[distance=..30] subtitle {"text":"Кровавая Баронесса открывает Красную комнату","color":"red","italic":false}
 playsound minecraft:entity.wither.spawn hostile @a ~ ~ ~ 1 0.5
 tellraw @a[distance=..30] ["",{"text":"Красная комната: урон +20%, скорость +15%, способности чаще, слуги сильнее!","color":"red","italic":false,"bold":true}]
-tp @s -4 -30 14
+tp @s -156 -30 -156
 execute at @s run tp @a[distance=..60,gamemode=!spectator,gamemode=!creative] ~2 ~ ~
 execute at @s run tp @e[tag=add_baroness] ~-3 ~ ~
 particle minecraft:dust{color:[0.8,0.0,0.0],scale:2.0} ~ ~1 ~ 3 1 3 0 200 force

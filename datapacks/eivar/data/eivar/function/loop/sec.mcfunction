@@ -79,8 +79,8 @@ execute positioned 150 0 145 as @e[tag=add_mirror,tag=!totem,distance=30..] run 
 execute positioned -150 0 155 as @e[tag=add_shaman,tag=!totem,distance=30..] run function eivar:mob/back
 execute positioned 155 0 50 as @e[tag=add_plague,tag=!totem,distance=30..] run function eivar:mob/back
 execute positioned -150 0 -95 as @e[tag=add_thunder,tag=!totem,distance=30..] run function eivar:mob/back
-execute positioned -4 0 14 as @e[tag=add_baroness,tag=!totem,distance=30..] unless entity @e[tag=b_baroness,tag=p2] run function eivar:mob/back
-execute positioned -4 -30 14 as @e[tag=add_baroness,tag=!totem,distance=30..] if entity @e[tag=b_baroness,tag=p2] run function eivar:mob/back
+execute positioned -156 0 -156 as @e[tag=add_baroness,tag=!totem,distance=30..] unless entity @e[tag=b_baroness,tag=p2] run function eivar:mob/back
+execute positioned -156 -30 -156 as @e[tag=add_baroness,tag=!totem,distance=30..] if entity @e[tag=b_baroness,tag=p2] run function eivar:mob/back
 execute as @e[tag=mob,tag=!totem,scores={eng=1..}] at @s run function eivar:abuse/sec
 execute as @a[scores={init=1}] at @s run function eivar:heal/regen
 execute as @a[scores={init=1}] run scoreboard players operation @s vbud = @s hpm
