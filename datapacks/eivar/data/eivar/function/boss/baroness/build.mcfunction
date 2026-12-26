@@ -11,7 +11,7 @@ fill -172 0 -172 -140 0 -172 minecraft:nether_bricks
 fill -172 0 -140 -140 0 -140 minecraft:nether_bricks
 fill -172 0 -172 -172 0 -140 minecraft:nether_bricks
 fill -140 0 -172 -140 0 -140 minecraft:nether_bricks
-fill -174 -1 -174 -174 72 -174 minecraft:glowstone
+fill -174 -1 -174 -174 72 -174 minecraft:air
 fill -170 -32 -170 -142 -19 -142 minecraft:nether_bricks
 fill -169 -30 -169 -143 -20 -143 minecraft:air
 fill -169 -31 -169 -143 -31 -143 minecraft:red_concrete
