@@ -14,4 +14,4 @@ execute positioned 150 0 145 run function eivar:boss/mirror/tick
 execute positioned -150 0 155 run function eivar:boss/shaman/tick
 execute positioned 155 0 50 run function eivar:boss/plague/tick
 execute positioned -150 0 -95 run function eivar:boss/thunder/tick
-execute positioned 100 0 -40 run function eivar:boss/baroness/tick
+execute positioned -4 0 14 run function eivar:boss/baroness/tick

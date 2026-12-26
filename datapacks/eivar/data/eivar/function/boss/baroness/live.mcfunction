@@ -1,5 +1,6 @@
-execute as @e[tag=b_baroness,limit=1] unless entity @s[tag=p2] unless entity @s[x=100,y=0,z=-40,distance=..30] run tp @s 100 0 -40
-execute as @e[tag=b_baroness,limit=1] if entity @s[tag=p2] unless entity @s[x=100,y=-30,z=-40,distance=..30] run tp @s 100 -30 -40
+kill @e[tag=mob,tag=!boss,tag=!add_baroness,tag=!totem,distance=..24]
+execute as @e[tag=b_baroness,limit=1] unless entity @s[tag=p2] unless entity @s[x=-4,y=0,z=14,distance=..30] run tp @s -4 0 14
+execute as @e[tag=b_baroness,limit=1] if entity @s[tag=p2] unless entity @s[x=-4,y=-30,z=14,distance=..30] run tp @s -4 -30 14
 bossbar set eivar:baroness visible true
 execute at @e[tag=b_baroness,limit=1] run bossbar set eivar:baroness players @a[distance=..30]
 execute store result score #h tmp run data get entity @e[tag=b_baroness,limit=1] Health

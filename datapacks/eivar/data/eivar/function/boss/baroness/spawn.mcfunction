@@ -6,7 +6,7 @@ scoreboard players set #baroness timer 0
 particle minecraft:large_smoke ~ ~1 ~ 1 1 1 0.05 100
 playsound minecraft:entity.wither.spawn hostile @a ~ ~ ~ 0.6
 tellraw @a[distance=..30] ["",{"text":"☠ Кровавая Баронесса пробуждается!","color":"dark_red","italic":false}]
-scoreboard players set @e[tag=b_baroness] mul 1
+scoreboard players set @e[tag=b_baroness] mul 5
 execute as @e[tag=b_baroness] at @s run function eivar:hp/name
 scoreboard players set #baroness ccd 10
 scoreboard players set #baroness spincd 6
