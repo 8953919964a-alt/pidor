@@ -26,6 +26,11 @@ for dirpath, _, files in os.walk(FN):
             for m in re.finditer(r"function horror:([a-z0-9_/]+)", text):
                 if not os.path.isfile(os.path.join(FN, m.group(1) + ".mcfunction")):
                     errors.append(f"{p}: нет функции horror:{m.group(1)}")
+            for m in re.finditer(r"fill ~(-?\d+) ~(-?\d+) ~(-?\d+) ~(-?\d+) ~(-?\d+) ~(-?\d+)", text):
+                x1, y1, z1, x2, y2, z2 = map(int, m.groups())
+                vol = (abs(x2 - x1) + 1) * (abs(y2 - y1) + 1) * (abs(z2 - z1) + 1)
+                if vol > 32768:
+                    errors.append(f"{p}: /fill объём {vol} > 32768 — в игре не выполнится")
 
 for tag in ("load", "tick"):
     p = os.path.join(ROOT, "data/minecraft/tags/function", tag + ".json")

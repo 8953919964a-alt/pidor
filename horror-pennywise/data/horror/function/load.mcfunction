@@ -12,6 +12,7 @@ scoreboard objectives add hpx dummy
 scoreboard objectives add hpy dummy
 scoreboard objectives add hpz dummy
 scoreboard objectives add horror_sec dummy
+scoreboard objectives add horror_enter dummy
 execute unless score #chapter horror_var matches 0.. run scoreboard players set #chapter horror_var 0
 execute unless score #balloons horror_var matches 0.. run scoreboard players set #balloons horror_var 0
 execute unless score #built horror_var matches 0.. run scoreboard players set #built horror_var 0

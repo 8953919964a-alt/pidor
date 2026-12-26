@@ -2,6 +2,7 @@ scoreboard players set @s horror_joined 1
 scoreboard players set @s horror_lastdeath 0
 scoreboard players set @s horror_prog 0
 scoreboard players set @s horror_sec 0
+scoreboard players set @s horror_enter 0
 spreadplayers 0 0 0 1 false @s
 execute unless score #built horror_var matches 1 run function horror:build/start
 title @s title {"text":"🎈 Красные шарики","color":"dark_red","bold":true}

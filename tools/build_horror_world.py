@@ -17,7 +17,7 @@ import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nbtlib
-from nbtlib import Byte, Compound, Int, List, Long, String
+from nbtlib import Byte, Compound, Float, Int, List, Long, String
 import build_world
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -36,7 +36,9 @@ def main():
     with open(tpl, "wb") as f:
         f.write(level_data)
 
-    world = os.path.join(STAGE, "Horror_Pennywise_World")
+    # отдельная папка v3: распаковка поверх старого мира ("Horror_Pennywise_World")
+    # оставляла старые чанки обычной генерации — пользователь попадал в обычный мир
+    world = os.path.join(STAGE, "Horror_Pennywise_v3")
     os.makedirs(os.path.join(world, "datapacks", "horror_penny"))
     tmp_level = os.path.join(STAGE, "mutated_level.dat")
     build_world.mutate(tpl, tmp_level)
@@ -76,11 +78,22 @@ def main():
     })
     if "doMobSpawning" in d["GameRules"]:
         d["GameRules"]["doMobSpawning"] = String("false")
-    # плоский мир: поверхность на y=64, спаун ставим сразу на землю (без падения)
+    # плоский мир 1.21.4: слои от y=-64..-1, поверхность — трава на y=-1,
+    # ноги игрока стоят на y=0 (SpawnY — блок под ногами). Раньше стоял y=65 — падение/неверный origin.
     if "Player" in d and "Pos" in d["Player"] and len(d["Player"]["Pos"]) == 3:
-        d["Player"]["Pos"][1] = nbtlib.Double(65.0)
+        d["Player"]["Pos"][0] = nbtlib.Double(0.5)
+        d["Player"]["Pos"][1] = nbtlib.Double(0.0)
+        d["Player"]["Pos"][2] = nbtlib.Double(0.5)
     if "SpawnY" in d:
-        d["SpawnY"] = Int(64)
+        d["SpawnY"] = Int(-1)
+    if "SpawnX" in d:
+        d["SpawnX"] = Int(0)
+    if "SpawnZ" in d:
+        d["SpawnZ"] = Int(0)
+    # смотрим ровно вперёд на юг — чтобы скример на 10-й секунде встал перед глазами, а не под землёй
+    if "Player" in d and "Rotation" in d["Player"] and len(d["Player"]["Rotation"]) == 2:
+        d["Player"]["Rotation"][0] = Float(0.0)
+        d["Player"]["Rotation"][1] = Float(0.0)
     f.save(os.path.join(world, "level.dat"))
 
     shutil.copytree(DATAPACK, os.path.join(world, "datapacks", "horror_penny"), dirs_exist_ok=True)
@@ -90,6 +103,9 @@ def main():
             "ПЕННИВАЙЗ: КРАСНЫЕ ШАРИКИ (хоррор-карта, ~10 минут)\n"
             "===================================================\n"
             "Заходи в мир — карта построится сама при первом входе.\n"
+            "ВАЖНО: это папка Horror_Pennywise_v3. Старую папку Horror_Pennywise_World удали,\n"
+            "иначе снова попадёшь в старый обычный мир.\n"
+            "Через 10 секунд после захода — скример: он встанет прямо перед тобой.\n"
             "Ночь, дождь. Иди на восток по красным столбикам к особняку.\n\n"
             "Главы: 1) особняк и ржавый ключ наверху 2) решётка в подвал\n"
             "3) канализация: собери 5 красных шариков, прячься за бочки\n"
@@ -98,7 +114,7 @@ def main():
             "Сброс прогресса: /trigger horror_reset\n")
 
     world_zip = os.path.join(REPO, "Horror_Pennywise_World.zip")
-    build_world.zip_dir(world, "Horror_Pennywise_World", world_zip)
+    build_world.zip_dir(world, "Horror_Pennywise_v3", world_zip)
     pack_zip = os.path.join(REPO, "horror_penny_datapack.zip")
     with zipfile.ZipFile(pack_zip, "w", zipfile.ZIP_DEFLATED) as z:
         for dirpath, _, files in sorted(os.walk(DATAPACK)):

@@ -84,6 +84,7 @@ scoreboard objectives add hpx dummy
 scoreboard objectives add hpy dummy
 scoreboard objectives add hpz dummy
 scoreboard objectives add horror_sec dummy
+scoreboard objectives add horror_enter dummy
 execute unless score #chapter horror_var matches 0.. run scoreboard players set #chapter horror_var 0
 execute unless score #balloons horror_var matches 0.. run scoreboard players set #balloons horror_var 0
 execute unless score #built horror_var matches 0.. run scoreboard players set #built horror_var 0
@@ -122,6 +123,8 @@ execute if score #chapter horror_var matches 2 run function horror:ch2/check
 execute if score #chapter horror_var matches 3 run function horror:ch3/check
 execute if score #chapter horror_var matches 4 run function horror:ch4/check
 function horror:pages/check
+scoreboard players add @s horror_enter 1
+execute if score @s horror_enter matches 200 run function horror:intro/join_scare
 scoreboard players add @s horror_sec 1
 execute if score @s horror_sec matches 20.. run function horror:actionbar
 """)
@@ -130,6 +133,7 @@ execute if score @s horror_sec matches 20.. run function horror:actionbar
 scoreboard players set @s horror_lastdeath 0
 scoreboard players set @s horror_prog 0
 scoreboard players set @s horror_sec 0
+scoreboard players set @s horror_enter 0
 spreadplayers 0 0 0 1 false @s
 execute unless score #built horror_var matches 1 run function horror:build/start
 title @s title {"text":"🎈 Красные шарики","color":"dark_red","bold":true}
@@ -388,6 +392,29 @@ execute at @e[tag=hden1,limit=1] run tp @e[tag=horror_penny,limit=1] ~ ~1 ~
 tellraw @a {"text":"ХЛОПОК. Шарик лопнул — и он исчез. Иди по красным столбикам на восток. Быстро.","color":"red","bold":true}
 """)
 
+    # скример ровно через 10 секунд (200 тиков) после первого захода игрока в мир
+    fn("intro/join_scare", """attribute @e[tag=horror_penny,limit=1] minecraft:movement_speed base set 0
+execute as @s rotated ~ 0 positioned ^ ^ ^7 run tp @e[tag=horror_penny,limit=1] ~ ~ ~ facing entity @s feet
+execute as @s rotated ~ 0 positioned ^ ^ ^12 run summon minecraft:lightning_bolt ~ ~ ~
+playsound minecraft:entity.lightning_bolt.thunder player @s ~ ~ ~ 1 1
+playsound minecraft:entity.enderman.scream player @s ~ ~ ~ 1.5 0.7
+playsound minecraft:entity.phantom.screech player @s ~ ~ ~ 1.2 0.8
+effect give @s minecraft:blindness 1 0 true
+effect give @s minecraft:nausea 2 0 true
+execute at @e[tag=horror_penny,limit=1] run particle minecraft:explosion ~ ~1 ~ 0.4 0.4 0.4 0.1 6
+execute at @e[tag=horror_penny,limit=1] run particle minecraft:dust 1 0 0 1 ~ ~1 ~ 0.5 0.5 0.5 0 20
+title @s title {"text":"ОН НАШЁЛ ТЕБЯ","color":"red","bold":true}
+title @s subtitle {"text":"Он стоит прямо перед тобой. Беги по красным столбикам на восток!","color":"gold"}
+tellraw @s {"text":"[10 секунд спустя] Прямо перед тобой стоит ОН. Красный шарик. Белое лицо. Не подходи ближе!","color":"dark_red","bold":true}
+schedule function horror:intro/join_gone 80t
+""")
+    fn("intro/join_gone", """execute at @e[tag=horror_penny,limit=1] run particle minecraft:poof ~ ~1 ~ 0.8 0.8 0.8 0.2 25
+playsound minecraft:entity.firework_rocket.blast player @a ~ ~ ~ 1 1.2
+attribute @e[tag=horror_penny,limit=1] minecraft:movement_speed base set 0.25
+execute at @e[tag=hden1,limit=1] run tp @e[tag=horror_penny,limit=1] ~ ~1 ~
+tellraw @a {"text":"ХЛОПОК! Шарик лопнул — и он исчез. Иди на восток по красным столбикам. Сейчас.","color":"red","bold":true}
+""")
+
     page_checks = "".join(
         f"execute at @e[tag=hp{i},limit=1] if entity @s[distance=..2] run function horror:page/p{i}\n"
         for i in range(1, 9))
@@ -494,15 +521,20 @@ execute store result score #oz horror_var run data get entity @e[tag=horror_orig
 schedule function horror:build/prep 1t
 """)
 
+    # /fill в 1.21.4 не выполняет объём >32768 блоков — режем площадку на полосы
+    ground = []
+    for gz in range(-45, 76, 60):
+        ground.append(F(-70, -3, gz, 160, -2, min(gz + 59, 75), "minecraft:stone_bricks"))
+    ground.append(F(-70, -1, -45, 160, -1, 75, "minecraft:dirt"))
+    for gz in range(-45, 76, 5):
+        ground.append(F(-70, 0, gz, 160, 25, min(gz + 4, 75), "minecraft:air"))
     prep = [
         "difficulty hard",
         "gamerule doDaylightCycle false",
         "gamerule doWeatherCycle false",
         "time set midnight",
         "weather rain",
-        F(-70, -3, -45, 160, -2, 75, "minecraft:stone_bricks"),
-        F(-70, -1, -45, 160, -1, 75, "minecraft:dirt"),
-        F(-70, 0, -45, 160, 25, 75, "minecraft:air"),
+        *ground,
         # дорожка красных столбиков от спауна к особняку и дальше к цирку
         "execute at @e[tag=horror_origin,limit=1] run function horror:build/path",
         # игрок не выйдет за построенную карту: забор по периметру площадки и граница мира
@@ -809,7 +841,6 @@ schedule function horror:build/circus 1t
     fn("build/circus_at", "\n".join(circus))
     fn("build/circus", """execute at @e[tag=horror_origin,limit=1] run function horror:build/circus_at
 tellraw @a {"text":"Особняк, канализация и цирк построены. Удачи... он уже знает, что ты здесь.","color":"dark_red","italic":true}
-schedule function horror:intro/start 40t
 """)
 
     print(f"OK: хоррор-датапак сгенерирован в {ROOT}")
