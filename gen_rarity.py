@@ -35,7 +35,7 @@ def fmt_amount(v):
     return s
 
 
-def scale_line(line, rid):
+def scale_line(line, rid, mk=0):
     md, cf, vf, word, color, suffix = RAR[rid]
     # amount модификатора (мечи/секиры) — первичен, лор-урон считаем от него
     ma = RE_AMOUNT.search(line)
@@ -84,7 +84,7 @@ def scale_line(line, rid):
             line = RE_NAME.sub(lambda mm: mm.group(1) + mm.group(2) + suffix + mm.group(3), line, count=1)
     # rar в custom_data
     assert "custom_data={" in line
-    line = line.replace("custom_data={", f"custom_data={{rar:{rid},", 1)
+    line = line.replace("custom_data={", f"custom_data={{rar:{rid},mk:{mk},", 1)
     return line
 
 
@@ -119,8 +119,12 @@ def gen_t(path):
                 out.append(l)  # броня в t-файлах — без редкости, как была
                 continue
             gi += 1
+            mk = 0
+            if "#mk2 tmp matches 1" in prefix: mk = 1
+            elif "#mk2 tmp matches 2" in prefix: mk = 2
+            elif "#mk2 tmp matches 3" in prefix: mk = 3
             for rid in (0, 1, 2, 3):
-                out.append(prefix + f" if score #rrv tmp matches {rid}" + scale_line(rest, rid))
+                out.append(prefix + f" if score #rrv tmp matches {rid}" + scale_line(rest, rid, mk))
         else:
             out.append(l)
             if l.startswith("execute store result score #mk2"):
@@ -135,7 +139,8 @@ def gen_u(path):
     n = 0
     for i, l in enumerate(lines):
         if "run give" in l and "custom_data={wpn:" in l:
-            lines[i] = scale_line(l, 4)
+            mk = 1 if "#mk2 tmp matches 1" in l else 2 if "#mk2 tmp matches 2" in l else 3 if "#mk2 tmp matches 3" in l else 0
+            lines[i] = scale_line(l, 4, mk)
             n += 1
     assert n >= 9, (path, n)
     open(path, "w").write("\n".join(lines) + "\n")
@@ -154,7 +159,8 @@ def main():
     n = 0
     for i, l in enumerate(lines):
         if "run give" in l and "custom_data={wpn:" in l:
-            lines[i] = scale_line(l, 4)
+            mk = 1 if "#mk2 tmp matches 1" in l else 2 if "#mk2 tmp matches 2" in l else 3 if "#mk2 tmp matches 3" in l else 0
+            lines[i] = scale_line(l, 4, mk)
             n += 1
     assert n == 12, n
     open(path, "w").write("\n".join(lines) + "\n")
