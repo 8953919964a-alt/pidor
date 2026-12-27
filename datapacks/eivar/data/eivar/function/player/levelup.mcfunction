@@ -64,6 +64,6 @@ effect give @s instant_health 1 4
 playsound minecraft:entity.player.levelup player @s
 tellraw @s ["",{"text":"✦ Новый уровень: ","color":"gold","italic":false},{"score":{"name":"@s","objective":"lvl"},"color":"yellow"}]
 execute if score @s lvl matches 10 run tellraw @s ["",{"text":"Открыт третий навык: посмотри вверх и нажми ПКМ кристаллом.","color":"aqua","italic":false}]
-tellraw @s ["",{"text":"Урон +3% за каждый уровень.","color":"green","italic":false}]
+tellraw @s ["",{"text":"Урон +1% за каждый уровень.","color":"green","italic":false}]
 execute if score @s lvl matches 15 run tellraw @s ["",{"text":"Открыт 4-й навык: смотри вниз и нажми ПКМ кристаллом.","color":"aqua","italic":false}]
 execute if score @s lvl matches 22 run tellraw @s ["",{"text":"Открыт ультимейт: смотри вниз, присядь и нажми ПКМ кристаллом.","color":"gold","italic":false}]
