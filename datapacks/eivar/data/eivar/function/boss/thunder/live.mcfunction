@@ -3,7 +3,7 @@ bossbar set eivar:thunder visible true
 bossbar set eivar:thunder players @a[distance=..30]
 execute store result score #h tmp run data get entity @e[tag=b_thunder,limit=1] Health
 execute store result bossbar eivar:thunder value run scoreboard players get #h tmp
-execute if score #h tmp matches ..193 as @e[tag=b_thunder,limit=1] unless entity @s[tag=rage] at @s run function eivar:boss/thunder/rage
+execute if score #h tmp matches ..232 as @e[tag=b_thunder,limit=1] unless entity @s[tag=rage] at @s run function eivar:boss/thunder/rage
 scoreboard players add #thunder timer 1
 execute if score #thunder timer matches 6 at @e[tag=b_thunder,limit=1] run particle minecraft:dust{color:[1.0,0.1,0.1],scale:2.0} ~ ~0.2 ~ 2.5 0.1 2.5 0 250 force
 execute if score #thunder timer matches 6 at @e[tag=b_thunder,limit=1] run tellraw @a[distance=..12] ["",{"text":"Берегись удара! Отбеги!","color":"red","italic":false}]

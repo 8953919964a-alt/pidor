@@ -134,11 +134,10 @@ def gen_kind(kind):
             files[model][p] = [transform_line(l, 4, 0, baroness_wpn=wpn) for l in lines]
     total = 0
     for model, by_plus in files.items():
-        rars = [4] if model.startswith("u_") else [0, 1, 2, 3]
+        combos = [(r, m) for r in ([4] if model.startswith("u_") else [0, 1, 2, 3]) for m in (0, 1, 2, 3)]  # обработчики держат все комбинации (легаси-предметы); дроп запрещённые не выдаёт
         for p, lines in by_plus.items():
             out_lines = []
-            for rar in rars:
-                for mk in (0, 1, 2, 3):
+            for rar, mk in combos:
                     vlines = [transform_line(l, rar, mk) for l in lines]
                     out_lines.append(f"execute store success score #vm tmp if items entity @s weapon.mainhand *[custom_data~{{rar:{rar},mk:{mk}}}]")
                     for vl in vlines:

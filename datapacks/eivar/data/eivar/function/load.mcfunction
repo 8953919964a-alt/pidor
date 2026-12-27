@@ -223,87 +223,87 @@ bossbar add eivar:quest "quest"
 bossbar set eivar:quest color yellow
 bossbar add eivar:rook {"text":"Атаман Грач","color":"red","italic":false}
 bossbar set eivar:rook color red
-bossbar set eivar:rook max 264
+bossbar set eivar:rook max 317
 bossbar set eivar:rook visible false
 scoreboard players add #rook bcd 0
 bossbar add eivar:morra {"text":"Прядильщица Морра","color":"red","italic":false}
 bossbar set eivar:morra color red
-bossbar set eivar:morra max 440
+bossbar set eivar:morra max 528
 bossbar set eivar:morra visible false
 scoreboard players add #morra bcd 0
 bossbar add eivar:bog {"text":"Хозяин Топи","color":"red","italic":false}
 bossbar set eivar:bog color red
-bossbar set eivar:bog max 616
+bossbar set eivar:bog max 739
 bossbar set eivar:bog visible false
 scoreboard players add #bog bcd 0
 bossbar add eivar:stone {"text":"Каменный Дозорный","color":"red","italic":false}
 bossbar set eivar:stone color red
-bossbar set eivar:stone max 792
+bossbar set eivar:stone max 950
 bossbar set eivar:stone visible false
 scoreboard players add #stone bcd 0
 bossbar add eivar:selga {"text":"Стужная Сельга","color":"red","italic":false}
 bossbar set eivar:selga color red
-bossbar set eivar:selga max 229
+bossbar set eivar:selga max 275
 bossbar set eivar:selga visible false
 scoreboard players add #selga bcd 0
 bossbar add eivar:tyrant {"text":"Пепельный Тиран","color":"red","italic":false}
 bossbar set eivar:tyrant color red
-bossbar set eivar:tyrant max 282
+bossbar set eivar:tyrant max 338
 bossbar set eivar:tyrant visible false
 scoreboard players add #tyrant bcd 0
 bossbar add eivar:king {"text":"Забытый Король Эйвар","color":"red","italic":false}
 bossbar set eivar:king color red
-bossbar set eivar:king max 352
+bossbar set eivar:king max 422
 bossbar set eivar:king visible false
 scoreboard players add #king bcd 0
 bossbar add eivar:straw_king {"text":"Соломенный Король","color":"red","italic":false}
 bossbar set eivar:straw_king color red
-bossbar set eivar:straw_king max 352
+bossbar set eivar:straw_king max 422
 bossbar set eivar:straw_king visible false
 scoreboard players add #straw_king bcd 0
 bossbar add eivar:fang {"text":"Капитан Солёный Клык","color":"red","italic":false}
 bossbar set eivar:fang color red
-bossbar set eivar:fang max 528
+bossbar set eivar:fang max 634
 bossbar set eivar:fang visible false
 scoreboard players add #fang bcd 0
 bossbar add eivar:rena {"text":"Лунная Волчица Рэна","color":"red","italic":false}
 bossbar set eivar:rena color red
-bossbar set eivar:rena max 704
+bossbar set eivar:rena max 845
 bossbar set eivar:rena visible false
 scoreboard players add #rena bcd 0
 bossbar add eivar:shepherd {"text":"Костяной Пастырь","color":"red","italic":false}
 bossbar set eivar:shepherd color red
-bossbar set eivar:shepherd max 194
+bossbar set eivar:shepherd max 233
 bossbar set eivar:shepherd visible false
 scoreboard players add #shepherd bcd 0
 bossbar add eivar:arkh {"text":"Аркх, Голос Бездны","color":"red","italic":false}
 bossbar set eivar:arkh color red
-bossbar set eivar:arkh max 528
+bossbar set eivar:arkh max 634
 bossbar set eivar:arkh visible false
 scoreboard players add #arkh bcd 0
 bossbar add eivar:mirror {"text":"Зеркальный Рыцарь","color":"red","italic":false}
 bossbar set eivar:mirror color red
-bossbar set eivar:mirror max 704
+bossbar set eivar:mirror max 845
 bossbar set eivar:mirror visible false
 scoreboard players add #mirror bcd 0
 bossbar add eivar:shaman {"text":"Шаман Костров","color":"red","italic":false}
 bossbar set eivar:shaman color red
-bossbar set eivar:shaman max 211
+bossbar set eivar:shaman max 253
 bossbar set eivar:shaman visible false
 scoreboard players add #shaman bcd 0
 bossbar add eivar:plague {"text":"Чумной Алхимик","color":"red","italic":false}
 bossbar set eivar:plague color red
-bossbar set eivar:plague max 264
+bossbar set eivar:plague max 317
 bossbar set eivar:plague visible false
 scoreboard players add #plague bcd 0
 bossbar add eivar:thunder {"text":"Громовой Жрец","color":"red","italic":false}
 bossbar set eivar:thunder color red
-bossbar set eivar:thunder max 387
+bossbar set eivar:thunder max 464
 bossbar set eivar:thunder visible false
 scoreboard players add #thunder bcd 0
 bossbar add eivar:baroness {"text":"Кровавая Баронесса","color":"red","italic":false}
 bossbar set eivar:baroness color red
-bossbar set eivar:baroness max 2250
+bossbar set eivar:baroness max 2700
 bossbar set eivar:baroness visible false
 scoreboard players add #baroness bcd 0
 scoreboard players add #ch2 built 0

@@ -3,7 +3,7 @@ bossbar set eivar:shepherd visible true
 bossbar set eivar:shepherd players @a[distance=..30]
 execute store result score #h tmp run data get entity @e[tag=b_shepherd,limit=1] Health
 execute store result bossbar eivar:shepherd value run scoreboard players get #h tmp
-execute if score #h tmp matches ..97 as @e[tag=b_shepherd,limit=1] unless entity @s[tag=rage] at @s run function eivar:boss/shepherd/rage
+execute if score #h tmp matches ..116 as @e[tag=b_shepherd,limit=1] unless entity @s[tag=rage] at @s run function eivar:boss/shepherd/rage
 scoreboard players add #shepherd timer 1
 execute if score #shepherd timer matches 6 at @e[tag=b_shepherd,limit=1] run particle minecraft:dust{color:[1.0,0.1,0.1],scale:2.0} ~ ~0.2 ~ 2.5 0.1 2.5 0 250 force
 execute if score #shepherd timer matches 6 at @e[tag=b_shepherd,limit=1] run tellraw @a[distance=..12] ["",{"text":"Берегись удара! Отбеги!","color":"red","italic":false}]

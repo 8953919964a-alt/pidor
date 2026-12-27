@@ -110,7 +110,7 @@ ROLL_BLOCK = [
 
 def gen_t(path):
     lines = load_orig(path)
-    out, gi = [], 0
+    out, gi, made = [], 0, 0
     for l in lines:
         if "run give" in l:
             i = l.index(" run give")
@@ -124,26 +124,32 @@ def gen_t(path):
             elif "#mk2 tmp matches 2" in prefix: mk = 2
             elif "#mk2 tmp matches 3" in prefix: mk = 3
             for rid in (0, 1, 2, 3):
+                if rid == 0 and mk > 0:
+                    continue  # у базовой редкости меток нет: строку даёт только безметочный оригинал
                 out.append(prefix + f" if score #rrv tmp matches {rid}" + scale_line(rest, rid, mk))
+                made += 1
         else:
             out.append(l)
             if l.startswith("execute store result score #mk2"):
                 out.extend(ROLL_BLOCK)
     assert gi >= 30, (path, gi)
     open(path, "w").write("\n".join(out) + "\n")
-    print("t-file:", path, "give-строк было:", gi, "стало:", gi * 4)
+    print("t-file:", path, "give-строк было:", gi, "стало:", made)
 
 
 def gen_u(path):
     lines = load_orig(path)
-    n = 0
-    for i, l in enumerate(lines):
+    out, n = [], 0
+    for l in lines:
         if "run give" in l and "custom_data={wpn:" in l:
-            mk = 1 if "#mk2 tmp matches 1" in l else 2 if "#mk2 tmp matches 2" in l else 3 if "#mk2 tmp matches 3" in l else 0
-            lines[i] = scale_line(l, 4, mk)
+            if "#mk2 tmp matches" in l:
+                continue  # легендарное/мифическое оружие — всегда без меток
+            out.append(scale_line(l, 4, 0))
             n += 1
-    assert n >= 9, (path, n)
-    open(path, "w").write("\n".join(lines) + "\n")
+        else:
+            out.append(l)
+    assert n == 3, (path, n)
+    open(path, "w").write("\n".join(out) + "\n")
     print("u-file:", path, "легендарных строк:", n)
 
 
@@ -156,14 +162,17 @@ def main():
     path = "datapacks/eivar/data/eivar/function/boss/arkh/dead.mcfunction"
     src = os.path.join(SNAP, "arkh_dead.mcfunction")
     lines = open(src).read().splitlines() if os.path.exists(src) else open(path).read().splitlines()
-    n = 0
-    for i, l in enumerate(lines):
+    out, n = [], 0
+    for l in lines:
         if "run give" in l and "custom_data={wpn:" in l:
-            mk = 1 if "#mk2 tmp matches 1" in l else 2 if "#mk2 tmp matches 2" in l else 3 if "#mk2 tmp matches 3" in l else 0
-            lines[i] = scale_line(l, 4, mk)
+            if "#mk2 tmp matches" in l:
+                continue  # легендарное оружие Аркха — всегда без меток
+            out.append(scale_line(l, 4, 0))
             n += 1
-    assert n == 12, n
-    open(path, "w").write("\n".join(lines) + "\n")
+        else:
+            out.append(l)
+    assert n == 3, n
+    open(path, "w").write("\n".join(out) + "\n")
     print("arkh inline legendary:", n)
 
 

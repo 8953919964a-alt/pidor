@@ -4,7 +4,7 @@ tag @s remove healed30
 tag @s remove rage
 effect clear @s resistance
 effect clear @s speed
-attribute @s minecraft:attack_damage base set 25.0
+attribute @s minecraft:attack_damage base set 30.0
 attribute @s minecraft:movement_speed modifier remove eivar:baroness_p2
 attribute @s minecraft:movement_speed modifier remove eivar:baroness_rage
 kill @e[tag=add_baroness]

@@ -3,7 +3,7 @@ bossbar set eivar:mirror visible true
 bossbar set eivar:mirror players @a[distance=..30]
 execute store result score #h tmp run data get entity @e[tag=b_mirror,limit=1] Health
 execute store result bossbar eivar:mirror value run scoreboard players get #h tmp
-execute if score #h tmp matches ..352 as @e[tag=b_mirror,limit=1] unless entity @s[tag=rage] at @s run function eivar:boss/mirror/rage
+execute if score #h tmp matches ..422 as @e[tag=b_mirror,limit=1] unless entity @s[tag=rage] at @s run function eivar:boss/mirror/rage
 scoreboard players add #mirror timer 1
 execute if score #mirror timer matches 6 at @e[tag=b_mirror,limit=1] run particle minecraft:dust{color:[1.0,0.1,0.1],scale:2.0} ~ ~0.2 ~ 2.5 0.1 2.5 0 250 force
 execute if score #mirror timer matches 6 at @e[tag=b_mirror,limit=1] run tellraw @a[distance=..12] ["",{"text":"Берегись удара! Отбеги!","color":"red","italic":false}]

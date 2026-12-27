@@ -3,7 +3,7 @@ bossbar set eivar:selga visible true
 bossbar set eivar:selga players @a[distance=..30]
 execute store result score #h tmp run data get entity @e[tag=b_selga,limit=1] Health
 execute store result bossbar eivar:selga value run scoreboard players get #h tmp
-execute if score #h tmp matches ..114 as @e[tag=b_selga,limit=1] unless entity @s[tag=rage] at @s run function eivar:boss/selga/rage
+execute if score #h tmp matches ..137 as @e[tag=b_selga,limit=1] unless entity @s[tag=rage] at @s run function eivar:boss/selga/rage
 scoreboard players add #selga timer 1
 execute if score #selga timer matches 6 at @e[tag=b_selga,limit=1] run particle minecraft:dust{color:[1.0,0.1,0.1],scale:2.0} ~ ~0.2 ~ 2.5 0.1 2.5 0 250 force
 execute if score #selga timer matches 6 at @e[tag=b_selga,limit=1] run tellraw @a[distance=..12] ["",{"text":"Берегись удара! Отбеги!","color":"red","italic":false}]
