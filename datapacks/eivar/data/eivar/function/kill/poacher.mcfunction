@@ -1,7 +1,7 @@
 advancement revoke @s only eivar:kill/poacher
-data modify storage eivar:xp amt set value 27
-data modify storage eivar:xp mlvl set value 4
-function eivar:xp/give with storage eivar:xp
+scoreboard players set #xpamt tmp 27
+scoreboard players set #xpmlvl tmp 4
+function eivar:xp/give
 execute as @a[distance=..10] run scoreboard players add @s money 6
 execute as @a[distance=..10] run loot give @s loot eivar:mob/poacher
 execute as @a[distance=..10] run title @s actionbar {"text":"✦ +6 монет","color":"gold","italic":false}

@@ -1,3 +1,3 @@
-$execute as @a[distance=..10] if score @s lvl <= $(mlvl) run scoreboard players add @s xp $(amt)
-$execute as @a[distance=..10] if score @s lvl <= $(mlvl) run tellraw @s ["",{"text":"✦ +$(amt) опыта","color":"green","italic":false}]
-$execute as @a[distance=..10] if score @s lvl > $(mlvl) run function eivar:xp/give_scaled with storage eivar:xp
+execute as @a[distance=..10] if score @s lvl <= #xpmlvl tmp run scoreboard players operation @s xp += #xpamt tmp
+execute as @a[distance=..10] if score @s lvl <= #xpmlvl tmp run tellraw @s ["",{"text":"✦ +","color":"green","italic":false},{"score":{"name":"#xpamt","objective":"tmp"},"color":"green","italic":false},{"text":" опыта","color":"green","italic":false}]
+execute as @a[distance=..10] if score @s lvl > #xpmlvl tmp run function eivar:xp/give_scaled

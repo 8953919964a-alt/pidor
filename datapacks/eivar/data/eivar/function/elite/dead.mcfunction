@@ -13,7 +13,7 @@ execute as @a[distance=..10] at @s if score @s lvl matches 20..99 run function e
 scoreboard players operation #x tmp = @s lvl
 scoreboard players operation #x tmp *= #8 tmp
 scoreboard players add #x tmp 30
-execute store result storage eivar:xp amt int 1 run scoreboard players get #x tmp
-execute store result storage eivar:xp mlvl int 1 run scoreboard players get @s lvl
-function eivar:xp/give with storage eivar:xp
+scoreboard players operation #xpamt tmp = #x tmp
+scoreboard players operation #xpmlvl tmp = @s lvl
+function eivar:xp/give
 scoreboard players set #rmode tmp 0

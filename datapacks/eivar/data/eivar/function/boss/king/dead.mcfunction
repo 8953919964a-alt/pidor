@@ -1,7 +1,7 @@
 advancement revoke @s only eivar:boss/king
-data modify storage eivar:xp amt set value 4800
-data modify storage eivar:xp mlvl set value 25
-function eivar:xp/give with storage eivar:xp
+scoreboard players set #xpamt tmp 4800
+scoreboard players set #xpmlvl tmp 25
+function eivar:xp/give
 execute as @a[distance=..10] run scoreboard players add @s money 1500
 scoreboard players set #king bcd 180
 bossbar set eivar:king visible false

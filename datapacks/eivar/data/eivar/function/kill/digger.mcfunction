@@ -1,7 +1,7 @@
 advancement revoke @s only eivar:kill/digger
-data modify storage eivar:xp amt set value 79
-data modify storage eivar:xp mlvl set value 12
-function eivar:xp/give with storage eivar:xp
+scoreboard players set #xpamt tmp 79
+scoreboard players set #xpmlvl tmp 12
+function eivar:xp/give
 execute as @a[distance=..10] run scoreboard players add @s money 12
 execute as @a[distance=..10] run loot give @s loot eivar:mob/digger
 execute as @a[distance=..10] run title @s actionbar {"text":"✦ +12 монет","color":"gold","italic":false}

@@ -1,7 +1,7 @@
 advancement revoke @s only eivar:boss/plague
-data modify storage eivar:xp amt set value 1800
-data modify storage eivar:xp mlvl set value 17
-function eivar:xp/give with storage eivar:xp
+scoreboard players set #xpamt tmp 1800
+scoreboard players set #xpmlvl tmp 17
+function eivar:xp/give
 execute as @a[distance=..10] run scoreboard players add @s money 380
 scoreboard players set #plague bcd 180
 bossbar set eivar:plague visible false

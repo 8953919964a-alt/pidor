@@ -1,7 +1,7 @@
 advancement revoke @s only eivar:kill/pirate
-data modify storage eivar:xp amt set value 48
-data modify storage eivar:xp mlvl set value 6
-function eivar:xp/give with storage eivar:xp
+scoreboard players set #xpamt tmp 48
+scoreboard players set #xpmlvl tmp 6
+function eivar:xp/give
 execute as @a[distance=..10] run scoreboard players add @s money 9
 execute as @a[distance=..10] run loot give @s loot eivar:mob/pirate
 execute as @a[distance=..10] run title @s actionbar {"text":"✦ +9 монет","color":"gold","italic":false}

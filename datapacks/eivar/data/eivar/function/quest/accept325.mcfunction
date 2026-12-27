@@ -5,3 +5,8 @@ scoreboard players set @s q325 1
 scoreboard players set @s p325 0
 tellraw @s ["",{"text":"✔ Задание принято: ","color":"green","italic":false},{"text":"Зачистка: Бес разлома","color":"yellow","italic":false},{"text":"\nПеребей 8 врагов: Бес разлома.","color":"white","italic":false},{"text":"\nГде: около 140, -81","color":"gray","italic":false}]
 function eivar:hud/track
+execute as @a[scores={init=1}] if score @s q325 matches 0 run tag @s add qshare
+execute as @a[tag=qshare] run scoreboard players set @s q325 1
+execute as @a[tag=qshare] run scoreboard players set @s p325 0
+execute as @a[tag=qshare] run tellraw @s ["",{"text":"✦ Общее задание принято: прогресс общий","color":"green","italic":false}]
+execute as @a[tag=qshare] run tag @s remove qshare

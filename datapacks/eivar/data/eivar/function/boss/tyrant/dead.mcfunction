@@ -1,7 +1,7 @@
 advancement revoke @s only eivar:boss/tyrant
-data modify storage eivar:xp amt set value 2520
-data modify storage eivar:xp mlvl set value 23
-function eivar:xp/give with storage eivar:xp
+scoreboard players set #xpamt tmp 2520
+scoreboard players set #xpmlvl tmp 23
+function eivar:xp/give
 execute as @a[distance=..10] run scoreboard players add @s money 480
 scoreboard players set #tyrant bcd 180
 bossbar set eivar:tyrant visible false

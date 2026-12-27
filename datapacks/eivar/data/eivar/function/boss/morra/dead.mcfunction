@@ -1,7 +1,7 @@
 advancement revoke @s only eivar:boss/morra
-data modify storage eivar:xp amt set value 540
-data modify storage eivar:xp mlvl set value 8
-function eivar:xp/give with storage eivar:xp
+scoreboard players set #xpamt tmp 540
+scoreboard players set #xpmlvl tmp 8
+function eivar:xp/give
 execute as @a[distance=..10] run scoreboard players add @s money 130
 scoreboard players set #morra bcd 180
 bossbar set eivar:morra visible false

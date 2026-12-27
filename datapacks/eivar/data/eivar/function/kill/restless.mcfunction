@@ -1,7 +1,7 @@
 advancement revoke @s only eivar:kill/restless
-data modify storage eivar:xp amt set value 81
-data modify storage eivar:xp mlvl set value 11
-function eivar:xp/give with storage eivar:xp
+scoreboard players set #xpamt tmp 81
+scoreboard players set #xpmlvl tmp 11
+function eivar:xp/give
 execute as @a[distance=..10] run scoreboard players add @s money 13
 execute as @a[distance=..10] run loot give @s loot eivar:mob/restless
 execute as @a[distance=..10] run title @s actionbar {"text":"✦ +13 монет","color":"gold","italic":false}

@@ -1,7 +1,7 @@
 advancement revoke @s only eivar:kill/ch2brute
-data modify storage eivar:xp amt set value 624
-data modify storage eivar:xp mlvl set value 38
-function eivar:xp/give with storage eivar:xp
+scoreboard players set #xpamt tmp 624
+scoreboard players set #xpmlvl tmp 38
+function eivar:xp/give
 execute as @a[distance=..10] run scoreboard players add @s money 80
 execute as @a[distance=..10] run loot give @s loot eivar:mob/imp
 execute as @a[distance=..10] run title @s actionbar {"text":"✦ +80 монет","color":"gold","italic":false}

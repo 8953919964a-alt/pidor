@@ -1,7 +1,7 @@
 advancement revoke @s only eivar:kill/drowned
-data modify storage eivar:xp amt set value 58
-data modify storage eivar:xp mlvl set value 9
-function eivar:xp/give with storage eivar:xp
+scoreboard players set #xpamt tmp 58
+scoreboard players set #xpmlvl tmp 9
+function eivar:xp/give
 execute as @a[distance=..10] run scoreboard players add @s money 9
 execute as @a[distance=..10] run loot give @s loot eivar:mob/drowned
 execute as @a[distance=..10] run title @s actionbar {"text":"✦ +9 монет","color":"gold","italic":false}

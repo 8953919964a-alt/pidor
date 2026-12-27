@@ -1,7 +1,7 @@
 advancement revoke @s only eivar:kill/spider
-data modify storage eivar:xp amt set value 36
-data modify storage eivar:xp mlvl set value 5
-function eivar:xp/give with storage eivar:xp
+scoreboard players set #xpamt tmp 36
+scoreboard players set #xpmlvl tmp 5
+function eivar:xp/give
 execute as @a[distance=..10] run scoreboard players add @s money 6
 execute as @a[distance=..10] run loot give @s loot eivar:mob/spider
 execute as @a[distance=..10] run title @s actionbar {"text":"✦ +6 монет","color":"gold","italic":false}

@@ -1,7 +1,7 @@
 advancement revoke @s only eivar:kill/wolfman
-data modify storage eivar:xp amt set value 118
-data modify storage eivar:xp mlvl set value 17
-function eivar:xp/give with storage eivar:xp
+scoreboard players set #xpamt tmp 118
+scoreboard players set #xpmlvl tmp 17
+function eivar:xp/give
 execute as @a[distance=..10] run scoreboard players add @s money 16
 execute as @a[distance=..10] run loot give @s loot eivar:mob/wolfman
 execute as @a[distance=..10] run title @s actionbar {"text":"✦ +16 монет","color":"gold","italic":false}

@@ -6,3 +6,8 @@ scoreboard players set @s q20 1
 scoreboard players set @s p20 0
 tellraw @s ["",{"text":"✔ Задание принято: ","color":"green","italic":false},{"text":"Горелая гвардия","color":"yellow","italic":false},{"text":"\nПеребей 10 горелых латников.","color":"white","italic":false},{"text":"\nГде: около 105, -140","color":"gray","italic":false}]
 function eivar:hud/track
+execute as @a[scores={init=1}] if score @s q20 matches 0 run tag @s add qshare
+execute as @a[tag=qshare] run scoreboard players set @s q20 1
+execute as @a[tag=qshare] run scoreboard players set @s p20 0
+execute as @a[tag=qshare] run tellraw @s ["",{"text":"✦ Общее задание принято: прогресс общий","color":"green","italic":false}]
+execute as @a[tag=qshare] run tag @s remove qshare

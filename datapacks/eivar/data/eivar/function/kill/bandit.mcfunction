@@ -1,7 +1,7 @@
 advancement revoke @s only eivar:kill/bandit
-data modify storage eivar:xp amt set value 24
-data modify storage eivar:xp mlvl set value 3
-function eivar:xp/give with storage eivar:xp
+scoreboard players set #xpamt tmp 24
+scoreboard players set #xpmlvl tmp 3
+function eivar:xp/give
 execute as @a[distance=..10] run scoreboard players add @s money 5
 execute as @a[distance=..10] run loot give @s loot eivar:mob/bandit
 execute as @a[distance=..10] run title @s actionbar {"text":"✦ +5 монет","color":"gold","italic":false}

@@ -1,35 +1,35 @@
 scoreboard players add @s mana 5
 scoreboard players operation @s mana < @s mmax
 scoreboard players enable @s ev
-execute if score @s q4 matches 1 store result score @s p4 run clear @s *[custom_data~{mat:"badge"}] 0
+execute if score @s q4 matches 1 store result score @s p4 run clear @a[distance=..10] *[custom_data~{mat:"badge"}] 0
 execute if score @s q22 matches 1 positioned 0 -20 -135 if entity @s[distance=..10] run function eivar:quest/done22
-execute if score @s q101 matches 1 store result score @s p101 run clear @s *[custom_data~{mat:"hide"}] 0
-execute if score @s q102 matches 1 store result score @s p102 run clear @s *[custom_data~{mat:"sunleaf"}] 0
+execute if score @s q101 matches 1 store result score @s p101 run clear @a[distance=..10] *[custom_data~{mat:"hide"}] 0
+execute if score @s q102 matches 1 store result score @s p102 run clear @a[distance=..10] *[custom_data~{mat:"sunleaf"}] 0
 execute if score @s q103 matches 1 positioned -120 0 95 if entity @s[distance=..6] run function eivar:quest/done103
-execute if score @s q104 matches 1 store result score @s p104 run clear @s *[custom_data~{mat:"amulet"}] 0
-execute if score @s q105 matches 1 store result score @s p105 run clear @s *[custom_data~{mat:"venom"}] 0
-execute if score @s q106 matches 1 store result score @s p106 run clear @s *[custom_data~{mat:"moonbell"}] 0
-execute if score @s q107 matches 1 store result score @s p107 run clear @s *[custom_data~{mat:"silk"}] 0
-execute if score @s q108 matches 1 store result score @s p108 run clear @s *[custom_data~{mat:"copper"}] 0
-execute if score @s q109 matches 1 store result score @s p109 run clear @s *[custom_data~{mat:"toad"}] 0
-execute if score @s q110 matches 1 store result score @s p110 run clear @s *[custom_data~{mat:"mithril"}] 0
-execute if score @s q111 matches 1 store result score @s p111 run clear @s *[custom_data~{mat:"core"}] 0
-execute if score @s q112 matches 1 store result score @s p112 run clear @s *[custom_data~{mat:"fang"}] 0
+execute if score @s q104 matches 1 store result score @s p104 run clear @a[distance=..10] *[custom_data~{mat:"amulet"}] 0
+execute if score @s q105 matches 1 store result score @s p105 run clear @a[distance=..10] *[custom_data~{mat:"venom"}] 0
+execute if score @s q106 matches 1 store result score @s p106 run clear @a[distance=..10] *[custom_data~{mat:"moonbell"}] 0
+execute if score @s q107 matches 1 store result score @s p107 run clear @a[distance=..10] *[custom_data~{mat:"silk"}] 0
+execute if score @s q108 matches 1 store result score @s p108 run clear @a[distance=..10] *[custom_data~{mat:"copper"}] 0
+execute if score @s q109 matches 1 store result score @s p109 run clear @a[distance=..10] *[custom_data~{mat:"toad"}] 0
+execute if score @s q110 matches 1 store result score @s p110 run clear @a[distance=..10] *[custom_data~{mat:"mithril"}] 0
+execute if score @s q111 matches 1 store result score @s p111 run clear @a[distance=..10] *[custom_data~{mat:"core"}] 0
+execute if score @s q112 matches 1 store result score @s p112 run clear @a[distance=..10] *[custom_data~{mat:"fang"}] 0
 execute if score @s q113 matches 1 positioned -60 0 -160 if entity @s[distance=..6] run function eivar:quest/done113
-execute if score @s q114 matches 1 store result score @s p114 run clear @s *[custom_data~{mat:"ashroot"}] 0
-execute if score @s q115 matches 1 store result score @s p115 run clear @s *[custom_data~{mat:"page"}] 0
-execute if score @s q302 matches 1 store result score @s p302 run clear @s *[custom_data~{mat:"sack"}] 0
-execute if score @s q304 matches 1 store result score @s p304 run clear @s *[custom_data~{mat:"straw"}] 0
-execute if score @s q308 matches 1 store result score @s p308 run clear @s *[custom_data~{mat:"pearl"}] 0
-execute if score @s q310 matches 1 store result score @s p310 run clear @s *[custom_data~{mat:"doubloon"}] 0
-execute if score @s q314 matches 1 store result score @s p314 run clear @s *[custom_data~{mat:"moonfur"}] 0
-execute if score @s q316 matches 1 store result score @s p316 run clear @s *[custom_data~{mat:"claw"}] 0
-execute if score @s q320 matches 1 store result score @s p320 run clear @s *[custom_data~{mat:"rot"}] 0
-execute if score @s q322 matches 1 store result score @s p322 run clear @s *[custom_data~{mat:"rune"}] 0
-execute if score @s q326 matches 1 store result score @s p326 run clear @s *[custom_data~{mat:"voidshard"}] 0
-execute if score @s q328 matches 1 store result score @s p328 run clear @s *[custom_data~{mat:"voidplate"}] 0
-execute if score @s q331 matches 1 store result score @s p331 run clear @s *[custom_data~{mat:"token"}] 0
-execute if score @s q332 matches 1 store result score @s p332 run clear @s *[custom_data~{mat:"champ"}] 0
+execute if score @s q114 matches 1 store result score @s p114 run clear @a[distance=..10] *[custom_data~{mat:"ashroot"}] 0
+execute if score @s q115 matches 1 store result score @s p115 run clear @a[distance=..10] *[custom_data~{mat:"page"}] 0
+execute if score @s q302 matches 1 store result score @s p302 run clear @a[distance=..10] *[custom_data~{mat:"sack"}] 0
+execute if score @s q304 matches 1 store result score @s p304 run clear @a[distance=..10] *[custom_data~{mat:"straw"}] 0
+execute if score @s q308 matches 1 store result score @s p308 run clear @a[distance=..10] *[custom_data~{mat:"pearl"}] 0
+execute if score @s q310 matches 1 store result score @s p310 run clear @a[distance=..10] *[custom_data~{mat:"doubloon"}] 0
+execute if score @s q314 matches 1 store result score @s p314 run clear @a[distance=..10] *[custom_data~{mat:"moonfur"}] 0
+execute if score @s q316 matches 1 store result score @s p316 run clear @a[distance=..10] *[custom_data~{mat:"claw"}] 0
+execute if score @s q320 matches 1 store result score @s p320 run clear @a[distance=..10] *[custom_data~{mat:"rot"}] 0
+execute if score @s q322 matches 1 store result score @s p322 run clear @a[distance=..10] *[custom_data~{mat:"rune"}] 0
+execute if score @s q326 matches 1 store result score @s p326 run clear @a[distance=..10] *[custom_data~{mat:"voidshard"}] 0
+execute if score @s q328 matches 1 store result score @s p328 run clear @a[distance=..10] *[custom_data~{mat:"voidplate"}] 0
+execute if score @s q331 matches 1 store result score @s p331 run clear @a[distance=..10] *[custom_data~{mat:"token"}] 0
+execute if score @s q332 matches 1 store result score @s p332 run clear @a[distance=..10] *[custom_data~{mat:"champ"}] 0
 execute positioned 0 0 130 if entity @s[distance=..28,tag=!z_village] run function eivar:zone/village
 execute positioned 0 0 130 unless entity @s[distance=..32] run tag @s remove z_village
 execute positioned 95 0 115 if entity @s[distance=..30,tag=!z_bandits] run function eivar:zone/bandits
