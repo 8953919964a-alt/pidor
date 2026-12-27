@@ -104,6 +104,8 @@ ROLL_BLOCK = [
     "execute if score #rmode tmp matches 1 if score #rr tmp matches ..100 run scoreboard players set #rrv tmp 3",
     "execute if score #rrv tmp matches 0 if score #rr tmp matches 101..200 run scoreboard players set #rrv tmp 1",
     "execute if score #rrv tmp matches 0 if score #rr tmp matches 201..230 run scoreboard players set #rrv tmp 2",
+    "scoreboard players set #mkv tmp 0",
+    "execute if score #mk tmp matches 1 if score #rrv tmp matches 1.. run scoreboard players operation #mkv tmp = #mk2 tmp",
     'execute if score #rrv tmp matches 3 run tellraw @s {"text":"✦ Эпическое оружие! Характеристики усилены.","color":"light_purple","italic":false,"bold":true}',
 ]
 
@@ -123,10 +125,13 @@ def gen_t(path):
             if "#mk2 tmp matches 1" in prefix: mk = 1
             elif "#mk2 tmp matches 2" in prefix: mk = 2
             elif "#mk2 tmp matches 3" in prefix: mk = 3
+            # #mkv: 0 = без метки (в т.ч. фолбэк, когда метка выпала, но редкость обычная — иначе слот оружия давал ничего), иначе номер метки
+            pfx = prefix.replace("#mk tmp matches 2", "#mkv tmp matches 0")
+            pfx = re.sub(r"#mk tmp matches 1 if score #mk2 tmp matches (\d)", r"#mkv tmp matches \1", pfx)
             for rid in (0, 1, 2, 3):
                 if rid == 0 and mk > 0:
                     continue  # у базовой редкости меток нет: строку даёт только безметочный оригинал
-                out.append(prefix + f" if score #rrv tmp matches {rid}" + scale_line(rest, rid, mk))
+                out.append(pfx + f" if score #rrv tmp matches {rid}" + scale_line(rest, rid, mk))
                 made += 1
         else:
             out.append(l)
