@@ -1266,5 +1266,9 @@ execute if items entity @s player.cursor *[custom_data~{act:408}] run return run
 execute if items entity @s container.* *[custom_data~{act:408}] run return run function eivar:gui/a/408
 execute if items entity @s armor.* *[custom_data~{act:408}] run return run function eivar:gui/a/408
 execute if items entity @s weapon.offhand *[custom_data~{act:408}] run return run function eivar:gui/a/408
+execute if items entity @s player.cursor *[custom_data~{act:909}] run return run function eivar:gui/a/909
+execute if items entity @s container.* *[custom_data~{act:909}] run return run function eivar:gui/a/909
+execute if items entity @s armor.* *[custom_data~{act:909}] run return run function eivar:gui/a/909
+execute if items entity @s weapon.offhand *[custom_data~{act:909}] run return run function eivar:gui/a/909
 clear @s *[custom_data~{gui:1b}]
 execute as @e[type=chest_minecart,tag=gui,distance=..8,sort=nearest,limit=1] run function eivar:gui/draw

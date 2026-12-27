@@ -7,3 +7,4 @@ execute if score @s gtab matches 5 run function eivar:dg/p5
 execute if score @s gtab matches 6 run function eivar:dg/p6
 execute if score @s gtab matches 7 run function eivar:dg/p7
 execute if score @s gtab matches 8 run function eivar:dg/p8
+execute if score @s gtab matches 9 run function eivar:dg/p9
