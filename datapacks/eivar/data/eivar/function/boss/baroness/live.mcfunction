@@ -5,10 +5,10 @@ bossbar set eivar:baroness visible true
 execute at @e[tag=b_baroness,limit=1] run bossbar set eivar:baroness players @a[distance=..30]
 execute store result score #h tmp run data get entity @e[tag=b_baroness,limit=1] Health
 execute store result bossbar eivar:baroness value run scoreboard players get #h tmp
-execute if score #h tmp matches ..920 as @e[tag=b_baroness,limit=1] unless entity @s[tag=p2] at @s run function eivar:boss/baroness/phase2
-execute if score #h tmp matches ..552 as @e[tag=b_baroness,limit=1] unless entity @s[tag=healed30] at @s run function eivar:boss/baroness/heal30
+execute if score #h tmp matches ..1125 as @e[tag=b_baroness,limit=1] unless entity @s[tag=p2] at @s run function eivar:boss/baroness/phase2
+execute if score #h tmp matches ..675 as @e[tag=b_baroness,limit=1] unless entity @s[tag=healed30] at @s run function eivar:boss/baroness/heal30
 execute store result score #h tmp run data get entity @e[tag=b_baroness,limit=1] Health
-execute if score #h tmp matches ..92 as @e[tag=b_baroness,limit=1] unless entity @s[tag=rage] at @s run function eivar:boss/baroness/rage
+execute if score #h tmp matches ..112 as @e[tag=b_baroness,limit=1] unless entity @s[tag=rage] at @s run function eivar:boss/baroness/rage
 scoreboard players add #baroness timer 1
 execute if score #baroness timer matches 6 at @e[tag=b_baroness,limit=1] run particle minecraft:dust{color:[1.0,0.1,0.1],scale:2.0} ~ ~0.2 ~ 2.5 0.1 2.5 0 250 force
 execute if score #baroness timer matches 6 at @e[tag=b_baroness,limit=1] run tellraw @a[distance=..12] ["",{"text":"Берегись удара! Отбеги!","color":"red","italic":false}]

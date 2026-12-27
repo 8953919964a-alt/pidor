@@ -15,6 +15,7 @@ execute as @a[distance=..10] run playsound minecraft:ui.toast.challenge_complete
 execute as @a[distance=..10] if score @s q41 matches 1 run scoreboard players set @s p41 1
 execute as @a[distance=..10] if score @s q352 matches 1 run scoreboard players set @s p352 1
 execute as @a[distance=..10] at @s run function eivar:drop/u_mirror
+scoreboard players set #rmode tmp 0
 execute as @a[distance=..10] at @s run function eivar:drop/t2
 execute store result score #bs tmp run random value 1..100
 execute as @a[distance=..10] at @s if score #bs tmp matches 6.. run give @s minecraft:paper[custom_name='{"text":"Благословенная заточка","color":"gold","italic":false}',item_model="eivar:star",lore=['{"text":"Не ломает оружие. Неудача: -1","color":"gray","italic":false}','{"text":"Кузнец Гордей или второй кузнец","color":"gray","italic":false}'],custom_data={mat:"bstar"},enchantment_glint_override=true] 1

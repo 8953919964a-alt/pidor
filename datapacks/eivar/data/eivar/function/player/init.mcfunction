@@ -2,6 +2,10 @@ scoreboard players set @s init 1
 scoreboard players set @s lvl 1
 scoreboard players set @s xp 0
 scoreboard players set @s need 533
+scoreboard players set @s pstr 0
+scoreboard players set @s pdex 0
+scoreboard players set @s pwis 0
+scoreboard players set @s pts 0
 scoreboard players set @s money 30
 scoreboard players set @s mana 100
 scoreboard players set @s mmax 100

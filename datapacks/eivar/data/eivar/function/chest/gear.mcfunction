@@ -1,6 +1,7 @@
 execute store result score #cg tmp run random value 1..100
 execute unless score #cg tmp matches ..8 run return 0
 tellraw @s {"text":"✦ В сундуке лежало снаряжение!","color":"light_purple","italic":false}
+scoreboard players set #rmode tmp 0
 execute if score @s lvl matches ..4 run function eivar:drop/t1
 execute if score @s lvl matches 5..9 run function eivar:drop/t2
 execute if score @s lvl matches 10..14 run function eivar:drop/t3

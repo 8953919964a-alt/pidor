@@ -16,6 +16,7 @@ execute as @a[distance=..10] if score @s q23 matches 1 run scoreboard players se
 execute as @a[distance=..10] if score @s q346 matches 1 run scoreboard players set @s p346 1
 execute as @a[distance=..10] run tellraw @s ["",{"text":"\n✦ Венец снова цел. Эйвар обрёл покой, а ты вспомнил имя: это ты когда-то расколол корону.\n","color":"gold","italic":false},{"text":"Сюжет пройден. Боссы вернутся, охоты и тайники остаются.","color":"gray","italic":false}]
 execute as @a[distance=..10] at @s run function eivar:drop/u_king
+scoreboard players set #rmode tmp 0
 execute as @a[distance=..10] at @s run function eivar:drop/t5
 execute store result score #bs tmp run random value 1..100
 execute as @a[distance=..10] at @s if score #bs tmp matches 80.. run give @s minecraft:paper[custom_name='{"text":"Благословенная заточка","color":"gold","italic":false}',item_model="eivar:star",lore=['{"text":"Не ломает оружие. Неудача: -1","color":"gray","italic":false}','{"text":"Кузнец Гордей или второй кузнец","color":"gray","italic":false}'],custom_data={mat:"bstar"},enchantment_glint_override=true] 1

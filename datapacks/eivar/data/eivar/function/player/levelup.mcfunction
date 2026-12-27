@@ -1,5 +1,6 @@
 scoreboard players operation @s xp -= @s need
 scoreboard players add @s lvl 1
+scoreboard players add @s pts 1
 execute if score @s lvl matches 2 run scoreboard players set @s need 1245
 execute if score @s lvl matches 3 run scoreboard players set @s need 1350
 execute if score @s lvl matches 4 run scoreboard players set @s need 1463
@@ -63,6 +64,8 @@ execute if score @s lvl matches 30 run attribute @s max_health base set 49
 effect give @s instant_health 1 4
 playsound minecraft:entity.player.levelup player @s
 tellraw @s ["",{"text":"✦ Новый уровень: ","color":"gold","italic":false},{"score":{"name":"@s","objective":"lvl"},"color":"yellow"}]
+tellraw @s ["",{"text":"Очки характеристик у тебя: ","color":"aqua","italic":false},{"score":{"name":"@s","objective":"pts"},"color":"yellow"}]
+tellraw @s {"text":"Трать в чате: /trigger ev set 9001 — Сила | 9002 — Ловкость | 9003 — Мудрость","color":"gray","italic":false}
 execute if score @s lvl matches 10 run tellraw @s ["",{"text":"Открыт третий навык: посмотри вверх и нажми ПКМ кристаллом.","color":"aqua","italic":false}]
 tellraw @s ["",{"text":"Урон +3% за каждый уровень.","color":"green","italic":false}]
 execute if score @s lvl matches 15 run tellraw @s ["",{"text":"Открыт 4-й навык: смотри вниз и нажми ПКМ кристаллом.","color":"aqua","italic":false}]

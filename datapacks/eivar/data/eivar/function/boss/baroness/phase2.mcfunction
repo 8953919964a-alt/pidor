@@ -1,5 +1,5 @@
 tag @s add p2
-attribute @s minecraft:attack_damage base set 37.0
+attribute @s minecraft:attack_damage base set 44.0
 attribute @s minecraft:movement_speed modifier add eivar:baroness_p2 0.15 add_multiplied_total
 execute if score #baroness spin matches 1.. run function eivar:boss/baroness/spin_abort
 title @a[distance=..30] title {"text":"Стадия 2","color":"dark_red","italic":false,"bold":true}

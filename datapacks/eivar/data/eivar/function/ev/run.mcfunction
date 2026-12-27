@@ -164,3 +164,6 @@ execute if score @s tmp2 matches 257 run function eivar:ui/map
 execute if score @s tmp2 matches 258 run function eivar:ui/help
 execute if score @s tmp2 matches 259 run function eivar:arena/start
 execute if score @s tmp2 matches 305 run function eivar:reload/run
+execute if score @s tmp2 matches 9001 run function eivar:stats/addstr
+execute if score @s tmp2 matches 9002 run function eivar:stats/adddex
+execute if score @s tmp2 matches 9003 run function eivar:stats/addwis
