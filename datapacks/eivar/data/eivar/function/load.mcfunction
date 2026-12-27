@@ -502,3 +502,6 @@ scoreboard objectives add lgy dummy
 scoreboard objectives add lgz dummy
 execute if data storage eivar:pty reload_pending run tellraw @a ["",{"text":"✔ Датапак успешно перезагружен, все данные на месте.","color":"green","italic":false}]
 execute if data storage eivar:pty reload_pending run data remove storage eivar:pty reload_pending
+scoreboard objectives add alvl trigger
+scoreboard objectives add agive trigger
+scoreboard objectives add asword trigger

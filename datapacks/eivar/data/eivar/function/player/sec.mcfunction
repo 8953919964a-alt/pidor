@@ -98,3 +98,6 @@ function eivar:arena/tick
 attribute @s minecraft:attack_damage base set 0
 execute unless entity @s[tag=mig64] run function eivar:mig/run
 clear @s minecraft:written_book[custom_data~{dropbook:1b}]
+execute if score @s alvl matches 1.. run function eivar:admin/lvl
+execute if score @s agive matches 1..5 run function eivar:admin/give
+execute if score @s asword matches 1..5 run function eivar:admin/sword

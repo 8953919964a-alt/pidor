@@ -1,3 +1,9 @@
+# idle-reset stale boss stats
+execute as @e[tag=b_plague,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:max_health base set 317
+execute as @e[tag=b_plague,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:attack_damage base set 17.2
+execute as @e[tag=b_plague,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor base set 0
+execute as @e[tag=b_plague,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor_toughness base set 0
+execute as @e[tag=b_plague,limit=1] at @s unless entity @a[distance=..32] store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
 execute as @e[tag=b_plague,limit=1] unless entity @s[x=155,y=0,z=50,distance=..30] run tp @s 155 0 50
 bossbar set eivar:plague visible true
 bossbar set eivar:plague players @a[distance=..30]

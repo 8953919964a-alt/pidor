@@ -1,3 +1,9 @@
+# idle-reset stale boss stats
+execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:max_health base set 2700
+execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:attack_damage base set 43.2
+execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor base set 0
+execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor_toughness base set 0
+execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
 kill @e[tag=mob,tag=!boss,tag=!add_baroness,tag=!totem,distance=..24]
 execute as @e[tag=b_baroness,limit=1] unless entity @s[tag=p2] unless entity @s[x=-156,y=0,z=-156,distance=..30] run tp @s -156 0 -156
 execute as @e[tag=b_baroness,limit=1] if entity @s[tag=p2] unless entity @s[x=-156,y=-30,z=-156,distance=..30] run tp @s -156 -30 -156
@@ -17,11 +23,6 @@ execute if score #baroness timer matches 14.. run scoreboard players set #barone
 scoreboard players remove #baroness ccd 1
 execute if score #baroness ccd matches 1 at @e[tag=b_baroness,limit=1] run title @a[distance=..30] actionbar {"text":"☠ Сейчас будет Проклятье крови!","color":"dark_red","italic":false,"bold":true}
 execute if score #baroness ccd matches ..0 at @e[tag=b_baroness,limit=1] if entity @a[distance=..24] as @e[tag=b_baroness,limit=1] at @s run function eivar:boss/baroness/curse
-scoreboard players remove #baroness spincd 1
-execute if score #baroness spin matches 1.. run function eivar:boss/baroness/spin_hold
-execute if score #baroness spin matches 0 if score #baroness spincd matches ..0 if entity @a[distance=..18] as @e[tag=b_baroness,limit=1] at @s run function eivar:boss/baroness/spin_start
-execute if score #baroness spinheal matches 1.. run scoreboard players remove #baroness spinheal 1
-execute if score #baroness spinheal matches 0 as @e[tag=bspin] run function eivar:boss/baroness/spin_heal
 execute if entity @e[tag=add_baroness] as @e[tag=b_baroness,limit=1] unless entity @s[tag=seal] run function eivar:boss/baroness/serv_up
 execute unless entity @e[tag=add_baroness] as @e[tag=b_baroness,limit=1] if entity @s[tag=seal] run function eivar:boss/baroness/serv_down
 execute as @e[tag=b_baroness,limit=1] if entity @s[tag=seal] at @s run title @a[distance=..30] actionbar {"text":"Баронесса неуязвима: убей слуг крови","color":"red","italic":false,"bold":true}

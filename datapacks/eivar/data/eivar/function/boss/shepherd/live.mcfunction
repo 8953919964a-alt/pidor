@@ -1,3 +1,9 @@
+# idle-reset stale boss stats
+execute as @e[tag=b_shepherd,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:max_health base set 233
+execute as @e[tag=b_shepherd,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:attack_damage base set 15.8
+execute as @e[tag=b_shepherd,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor base set 0
+execute as @e[tag=b_shepherd,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor_toughness base set 0
+execute as @e[tag=b_shepherd,limit=1] at @s unless entity @a[distance=..32] store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
 execute as @e[tag=b_shepherd,limit=1] unless entity @s[x=152,y=0,z=84,distance=..30] run tp @s 152 0 84
 bossbar set eivar:shepherd visible true
 bossbar set eivar:shepherd players @a[distance=..30]

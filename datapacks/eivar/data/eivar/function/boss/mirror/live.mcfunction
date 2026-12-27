@@ -1,3 +1,9 @@
+# idle-reset stale boss stats
+execute as @e[tag=b_mirror,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:max_health base set 845
+execute as @e[tag=b_mirror,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:attack_damage base set 11.9
+execute as @e[tag=b_mirror,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor base set 0
+execute as @e[tag=b_mirror,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor_toughness base set 0
+execute as @e[tag=b_mirror,limit=1] at @s unless entity @a[distance=..32] store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
 execute as @e[tag=b_mirror,limit=1] unless entity @s[x=150,y=0,z=145,distance=..30] run tp @s 150 0 145
 bossbar set eivar:mirror visible true
 bossbar set eivar:mirror players @a[distance=..30]

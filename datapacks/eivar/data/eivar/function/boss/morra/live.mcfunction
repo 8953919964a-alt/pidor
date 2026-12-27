@@ -1,3 +1,9 @@
+# idle-reset stale boss stats
+execute as @e[tag=b_morra,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:max_health base set 528
+execute as @e[tag=b_morra,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:attack_damage base set 10.6
+execute as @e[tag=b_morra,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor base set 0
+execute as @e[tag=b_morra,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor_toughness base set 0
+execute as @e[tag=b_morra,limit=1] at @s unless entity @a[distance=..32] store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
 execute as @e[tag=b_morra,limit=1] unless entity @s[x=-140,y=0,z=105,distance=..30] run tp @s -140 0 105
 bossbar set eivar:morra visible true
 bossbar set eivar:morra players @a[distance=..30]

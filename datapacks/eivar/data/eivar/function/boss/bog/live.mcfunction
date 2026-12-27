@@ -1,3 +1,9 @@
+# idle-reset stale boss stats
+execute as @e[tag=b_bog,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:max_health base set 739
+execute as @e[tag=b_bog,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:attack_damage base set 13.2
+execute as @e[tag=b_bog,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor base set 0
+execute as @e[tag=b_bog,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor_toughness base set 0
+execute as @e[tag=b_bog,limit=1] at @s unless entity @a[distance=..32] store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
 execute as @e[tag=b_bog,limit=1] unless entity @s[x=-155,y=0,z=-60,distance=..30] run tp @s -155 0 -60
 bossbar set eivar:bog visible true
 bossbar set eivar:bog players @a[distance=..30]

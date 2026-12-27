@@ -120,4 +120,7 @@ execute as @e[tag=b_arkh,limit=1] at @s if entity @a[distance=..16,gamemode=!spe
 execute positioned 268 0 0 as @e[tag=sp57,tag=!totem,distance=20..] run function eivar:mob/back
 execute positioned 332 0 18 as @e[tag=sp58,tag=!totem,distance=20..] run function eivar:mob/back
 execute positioned 302 0 -34 as @e[tag=sp59,tag=!totem,distance=20..] run function eivar:mob/back
-execute positioned 300 0 0 run function eivar:ch2/tick
+execute positioned 2604 0 2304 run function eivar:ch2/tick
+execute as @a run scoreboard players enable @s alvl
+execute as @a run scoreboard players enable @s agive
+execute as @a run scoreboard players enable @s asword

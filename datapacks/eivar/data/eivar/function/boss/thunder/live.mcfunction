@@ -1,3 +1,9 @@
+# idle-reset stale boss stats
+execute as @e[tag=b_thunder,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:max_health base set 464
+execute as @e[tag=b_thunder,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:attack_damage base set 19.8
+execute as @e[tag=b_thunder,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor base set 0
+execute as @e[tag=b_thunder,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor_toughness base set 0
+execute as @e[tag=b_thunder,limit=1] at @s unless entity @a[distance=..32] store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
 execute as @e[tag=b_thunder,limit=1] unless entity @s[x=-150,y=0,z=-95,distance=..30] run tp @s -150 0 -95
 bossbar set eivar:thunder visible true
 bossbar set eivar:thunder players @a[distance=..30]

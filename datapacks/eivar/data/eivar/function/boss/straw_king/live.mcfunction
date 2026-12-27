@@ -1,3 +1,9 @@
+# idle-reset stale boss stats
+execute as @e[tag=b_straw_king,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:max_health base set 422
+execute as @e[tag=b_straw_king,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:attack_damage base set 9.2
+execute as @e[tag=b_straw_king,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor base set 0
+execute as @e[tag=b_straw_king,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor_toughness base set 0
+execute as @e[tag=b_straw_king,limit=1] at @s unless entity @a[distance=..32] store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
 execute as @e[tag=b_straw_king,limit=1] unless entity @s[x=-68,y=0,z=149,distance=..30] run tp @s -68 0 149
 bossbar set eivar:straw_king visible true
 bossbar set eivar:straw_king players @a[distance=..30]
