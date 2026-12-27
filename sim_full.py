@@ -32,7 +32,7 @@ BOSSES = [
     ("thunder",21,387,2200,5),("tyrant",23,282,2100,5),("king",25,352,4000,5),("arkh",30,528,6000,5),
 ]
 WEAPON_T = {1: 4.0, 2: 7.0, 3: 10.8, 4: 14.5, 5: 18.2}   # amount меча по тиру (drop/tN)
-MYTHIC_KING, MYTHIC_ARKH = 27.3, 31.9   # легендарный бонус x1.15 к мификам боссов
+MYTHIC_KING, MYTHIC_ARKH = 28.3, 33.2   # легендарный бонус x1.15 к мификам боссов
 
 
 def tier_of(lvl):
@@ -41,7 +41,7 @@ def tier_of(lvl):
 
 def scaled(amt, mlvl, lvl):
     """Новые правила xp/give: -25% за каждый уровень игрока выше mlvl, с 4+ — ноль."""
-    amt = int(amt * 1.12 + 0.5)   # компенсация перехода на +1%/уровень: опыт мобов/боссов поднят на 12%
+    amt = int(amt * 1.20 + 0.5)   # компенсация перехода на +1%/уровень: опыт мобов/боссов поднят на 20%
     if lvl <= mlvl:
         return amt
     d = lvl - mlvl
@@ -67,7 +67,7 @@ def run_sim():
         return weapon_bonus if weapon_bonus else WEAPON_T[tier_of(lvl)]
 
     def dps():
-        rar = 1.0 if weapon_bonus else 1.16              # редкость: игрок держит лучшее из выпавшего (редкое/эпика с элиток)
+        rar = 1.0 if weapon_bonus else 1.06              # редкость: игрок держит лучшее из выпавшего (редкое/эпика с элиток)
         return weapon() * 1.6 * (1 + 0.01 * lvl) * 1.15 * skill * rar   # бонус за уровень +1%/ур
 
     def gain(amount):

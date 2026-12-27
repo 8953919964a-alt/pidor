@@ -9,18 +9,19 @@ DROP = "datapacks/eivar/data/eivar/function/drop"
 SNAP = "/tmp/drop_orig"
 
 # редкость: id -> (dmg, crit, vamp, слово в лоре, цвет лора, суффикс имени)
+# (множитель урона, плоский бонус крита, плоский бонус вампиризма, слово в лоре, цвет, суффикс имени)
 RAR = {
-    0: (1.00, 1.00, 1.00, "Обычное", "gray", ""),
-    1: (1.15, 1.05, 1.05, "Обычная", "green", ""),
-    2: (1.30, 1.12, 1.12, "Редкая", "aqua", " [Редкое]"),
-    3: (1.50, 1.25, 1.20, "Эпическая", "light_purple", " [Эпическое]"),
-    4: (1.25, 1.12, 1.12, "Легендарная", "gold", " [Легендарное]"),
+    0: (1.00, 0, 0, "Обычное", "gray", ""),
+    1: (1.00, 1, 1, "Обычная", "green", ""),
+    2: (1.10, 2, 2, "Редкая", "aqua", " [Редкое]"),
+    3: (1.20, 3, 3, "Эпическая", "light_purple", " [Эпическое]"),
+    4: (1.30, 4, 4, "Легендарная", "gold", " [Легендарное]"),
 }
 RE_LORE_DMG = re.compile(r'(\{"text":"(?:Урон|Сила|Урон заряда): ","color":"gray","italic":false\},\{"text":")([\d.]+)(")')
 RE_AMOUNT = re.compile(r'amount:([\d.]+)')
 RE_POWER = re.compile(r'"minecraft:power":(\d+)')
-RE_CRIT_LORE = re.compile(r'(\{"text":"☠ ","color":"yellow","italic":false\},\{"text":"Крит: ","color":"gray","italic":false\},\{"text":")(\d+)(%"color":"yellow")')
-RE_VAMP_LORE = re.compile(r'(\{"text":"❤ ","color":"red","italic":false\},\{"text":"Вампиризм: ","color":"gray","italic":false\},\{"text":")(\d+)(%"color":"red")')
+RE_CRIT_LORE = re.compile(r'(\{"text":"Крит: ","color":"gray","italic":false\},\{"text":")(\d+)(%","color":"yellow")')
+RE_VAMP_LORE = re.compile(r'(\{"text":"Вампиризм: ","color":"gray","italic":false\},\{"text":")(\d+)(%","color":"red")')
 RE_CRIT_CD = re.compile(r'crit:(\d+)')
 RE_VAMP_CD = re.compile(r'vamp:(\d+)')
 RE_NAME = re.compile(r"(custom_name='\{\"text\":\")([^\"]+)(\",\"color\")")
@@ -35,7 +36,7 @@ def fmt_amount(v):
 
 
 def scale_line(line, rid):
-    md, mc, mv, word, color, suffix = RAR[rid]
+    md, cf, vf, word, color, suffix = RAR[rid]
     # amount модификатора (мечи/секиры) — первичен, лор-урон считаем от него
     ma = RE_AMOUNT.search(line)
     new_lore = None
@@ -56,15 +57,17 @@ def scale_line(line, rid):
     line = RE_LORE_DMG.sub(lambda mm: mm.group(1) + str(new_lore) + mm.group(3), line, count=1)
     # крит
     mcr = RE_CRIT_LORE.search(line)
+    assert mcr, line[:140]
     if mcr:
-        new_crit = max(0, round(int(mcr.group(2)) * mc))
+        new_crit = int(mcr.group(2)) + cf
         line = RE_CRIT_LORE.sub(lambda mm: mm.group(1) + str(new_crit) + mm.group(3), line, count=1)
         line, n = RE_CRIT_CD.subn(f"crit:{new_crit}", line, count=1)
         assert n == 1
     # вампиризм
     mv2 = RE_VAMP_LORE.search(line)
+    assert mv2, line[:140]
     if mv2:
-        new_vamp = max(0, round(int(mv2.group(2)) * mv))
+        new_vamp = int(mv2.group(2)) + vf
         line = RE_VAMP_LORE.sub(lambda mm: mm.group(1) + str(new_vamp) + mm.group(3), line, count=1)
         line, n = RE_VAMP_CD.subn(f"vamp:{new_vamp}", line, count=1)
         assert n == 1

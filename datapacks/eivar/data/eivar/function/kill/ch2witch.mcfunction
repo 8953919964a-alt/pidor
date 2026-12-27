@@ -1,5 +1,5 @@
 advancement revoke @s only eivar:kill/ch2witch
-data modify storage eivar:xp amt set value 381
+data modify storage eivar:xp amt set value 408
 data modify storage eivar:xp mlvl set value 37
 function eivar:xp/give with storage eivar:xp
 execute as @a[distance=..10] run scoreboard players add @s money 55
