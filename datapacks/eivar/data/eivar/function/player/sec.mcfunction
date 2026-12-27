@@ -1,11 +1,5 @@
 scoreboard players add @s mana 5
-scoreboard players operation #w tmp = @s pwis
-scoreboard players operation #w tmp /= #3 mx
-scoreboard players operation @s mana += #w tmp
-scoreboard players operation #cap tmp = @s mmax
-scoreboard players operation #cap tmp += @s pwis
-scoreboard players operation #cap tmp += @s pwis
-scoreboard players operation @s mana < #cap tmp
+scoreboard players operation @s mana < @s mmax
 scoreboard players enable @s ev
 execute if score @s q4 matches 1 store result score @s p4 run clear @s *[custom_data~{mat:"badge"}] 0
 execute if score @s q22 matches 1 positioned 0 -20 -135 if entity @s[distance=..10] run function eivar:quest/done22

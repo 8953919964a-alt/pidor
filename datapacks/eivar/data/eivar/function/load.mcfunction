@@ -2,14 +2,6 @@ scoreboard objectives add init dummy
 scoreboard objectives add cls dummy
 scoreboard objectives add lvl dummy
 scoreboard objectives add xp dummy
-scoreboard objectives add pstr dummy
-scoreboard objectives add pdex dummy
-scoreboard objectives add pwis dummy
-scoreboard objectives add pts dummy
-execute as @a run scoreboard players add @s pstr 0
-execute as @a run scoreboard players add @s pdex 0
-execute as @a run scoreboard players add @s pwis 0
-execute as @a run scoreboard players add @s pts 0
 scoreboard objectives add need dummy
 scoreboard objectives add money dummy
 scoreboard objectives add mana dummy
@@ -311,7 +303,7 @@ bossbar set eivar:thunder visible false
 scoreboard players add #thunder bcd 0
 bossbar add eivar:baroness {"text":"Кровавая Баронесса","color":"red","italic":false}
 bossbar set eivar:baroness color red
-bossbar set eivar:baroness max 2250
+bossbar set eivar:baroness max 1600
 bossbar set eivar:baroness visible false
 scoreboard players add #baroness bcd 0
 scoreboard players add #ch2 built 0
@@ -348,6 +340,7 @@ scoreboard objectives add mul dummy
 scoreboard objectives add cd4 dummy
 scoreboard objectives add cd5 dummy
 scoreboard players set #3 mx 3
+scoreboard players set #1 mx 1
 scoreboard players set #p2 bcd 0
 gamerule doDaylightCycle false
 gamerule naturalRegeneration false

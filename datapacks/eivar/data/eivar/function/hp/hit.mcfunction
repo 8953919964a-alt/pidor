@@ -13,22 +13,15 @@ tag @s remove aoe
 execute as @a[tag=hitter,limit=1] run function eivar:hp/stats
 execute if score @a[tag=hitter,limit=1] req > @a[tag=hitter,limit=1] lvl run return run function eivar:hp/deny
 scoreboard players operation #b tmp = #d tmp
-scoreboard players operation #b tmp *= @a[tag=hitter,limit=1] pstr
-scoreboard players operation #b tmp /= #100 mx
-scoreboard players operation #d tmp += #b tmp
-scoreboard players operation @s cur -= #b tmp
-scoreboard players operation #b tmp = #d tmp
 scoreboard players operation #b tmp *= @a[tag=hitter,limit=1] lvl
-scoreboard players operation #b tmp *= #3 mx
+scoreboard players operation #b tmp *= #1 mx
 scoreboard players operation #b tmp /= #100 mx
 scoreboard players operation #d tmp += #b tmp
 scoreboard players operation @s cur -= #b tmp
 execute at @a[tag=hitter,limit=1] if block ~ ~0.2 ~ minecraft:water run return run function eivar:hp/wet
 data modify storage eivar:tmp c set value "white"
 execute store result score #r tmp run random value 1..100
-scoreboard players operation #crit tmp = @a[tag=hitter,limit=1] crit
-scoreboard players operation #crit tmp += @a[tag=hitter,limit=1] pdex
-execute if score #r tmp <= #crit tmp run function eivar:hp/crit
+execute if score #r tmp <= @a[tag=hitter,limit=1] crit run function eivar:hp/crit
 execute if score @s mlvl > @a[tag=hitter,limit=1] lvl run function eivar:hp/gap
 scoreboard players operation #s tmp = #d tmp
 scoreboard players operation #s tmp *= @s mul

@@ -1,5 +1,5 @@
 tag @s add rage
-attribute @s minecraft:attack_damage base set 87.0
+attribute @s minecraft:attack_damage base set 74.0
 attribute @s minecraft:movement_speed modifier remove eivar:baroness_p2
 attribute @s minecraft:movement_speed modifier add eivar:baroness_rage 1.0 add_multiplied_total
 tellraw @a[distance=..30] ["",{"text":"☠ Кровавая Баронесса впадает в МЕГА-ЯРОСТЬ! Урон и скорость резко выросли до самой смерти!","color":"red","italic":false,"bold":true}]

@@ -32,7 +32,7 @@ BOSSES = [
     ("thunder",21,387,2200,5),("tyrant",23,282,2100,5),("king",25,352,4000,5),("arkh",30,528,6000,5),
 ]
 WEAPON_T = {1: 4.0, 2: 7.0, 3: 10.8, 4: 14.5, 5: 18.2}   # amount меча по тиру (drop/tN)
-MYTHIC_KING, MYTHIC_ARKH = 25.1, 29.3   # легендарный бонус x1.15 к мификам боссов
+MYTHIC_KING, MYTHIC_ARKH = 27.3, 31.9   # легендарный бонус x1.15 к мификам боссов
 
 
 def tier_of(lvl):
@@ -41,6 +41,7 @@ def tier_of(lvl):
 
 def scaled(amt, mlvl, lvl):
     """Новые правила xp/give: -25% за каждый уровень игрока выше mlvl, с 4+ — ноль."""
+    amt = int(amt * 1.12 + 0.5)   # компенсация перехода на +1%/уровень: опыт мобов/боссов поднят на 12%
     if lvl <= mlvl:
         return amt
     d = lvl - mlvl
@@ -66,10 +67,8 @@ def run_sim():
         return weapon_bonus if weapon_bonus else WEAPON_T[tier_of(lvl)]
 
     def dps():
-        pts = lvl - 1                                     # очки характеристик за уровни: 55% в Силу, 30% в Ловкость
-        stat_mult = (1 + 0.01 * 0.55 * pts) * (1.15 + 0.01 * 0.30 * pts) / 1.15
-        rar = 1.0 if weapon_bonus else 1.08              # редкость: игрок держит лучшее из выпавшего (редкое/эпика с элиток)
-        return weapon() * 1.6 * (1 + 0.03 * (lvl - 1)) * 1.15 * skill * stat_mult * rar
+        rar = 1.0 if weapon_bonus else 1.16              # редкость: игрок держит лучшее из выпавшего (редкое/эпика с элиток)
+        return weapon() * 1.6 * (1 + 0.01 * lvl) * 1.15 * skill * rar   # бонус за уровень +1%/ур
 
     def gain(amount):
         nonlocal lvl, xp, t
@@ -160,16 +159,16 @@ def run_sim():
         if t > 48 * 3600:
             break
 
-    # --- Баронесса: финал главы 1 (калибровка: HP 1840, слуги крепче; игрок с характеристиками и редкостью: медиана ~365 с на 30 ур. с легендарным оружием Аркха, ~42% побед за попытку)
-    ref_dps = MYTHIC_ARKH * 1.6 * (1 + 0.03 * 29) * 1.15
+    # --- Баронесса: финал главы 1 (калибровка: HP 1840, слуги крепче; игрок с характеристиками и редкостью: медиана ~375 с на 30 ур. с легендарным оружием Аркха, ~46% побед за попытку)
+    ref_dps = MYTHIC_ARKH * 1.6 * (1 + 0.01 * 30) * 1.15
     attempts = 0
     while True:
         attempts += 1
         travel = random.uniform(20, 60)
         t += travel; boss_time += travel
-        dur = 365 * (ref_dps / dps()) * lognorm(1.0, 0.25)   # HP 1188->1840, слуги крепче/чаще; откаты способностей БЕЗ изменений
+        dur = 375 * (ref_dps / dps()) * lognorm(1.0, 0.25)   # HP 1188->1840, слуги крепче/чаще; откаты способностей БЕЗ изменений
         wadj = 0.0 if weapon_bonus >= MYTHIC_ARKH else (-0.08 if weapon_bonus >= MYTHIC_KING else -0.2)
-        pwin = max(0.08, min(0.75, 0.42 + 0.03 * (lvl - 30) + (skill - 1) * 0.5 + wadj))   # после усиления: ~42% за попытку на 30 ур. с легендарным оружием Аркха
+        pwin = max(0.08, min(0.75, 0.46 + 0.03 * (lvl - 30) + (skill - 1) * 0.5 + wadj))   # после усиления: ~46% за попытку на 30 ур. с легендарным оружием Аркха
         if random.random() < pwin:
             t += dur; boss_time += dur
             break

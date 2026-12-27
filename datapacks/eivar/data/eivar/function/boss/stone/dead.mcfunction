@@ -1,5 +1,5 @@
 advancement revoke @s only eivar:boss/stone
-data modify storage eivar:xp amt set value 1100
+data modify storage eivar:xp amt set value 1232
 data modify storage eivar:xp mlvl set value 15
 function eivar:xp/give with storage eivar:xp
 execute as @a[distance=..10] run scoreboard players add @s money 280
