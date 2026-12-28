@@ -9,3 +9,4 @@ attribute @s minecraft:armor_toughness base set 0
 kill @e[tag=add_baroness]
 tp @s -156 0 -156
 execute store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
+scoreboard players set #ph tmp 2700
