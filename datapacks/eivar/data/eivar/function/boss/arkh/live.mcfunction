@@ -5,6 +5,9 @@ execute as @e[tag=b_arkh,limit=1] at @s unless entity @a[distance=..32] run attr
 execute as @e[tag=b_arkh,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor_toughness base set 0
 execute as @e[tag=b_arkh,limit=1] at @s unless entity @a[distance=..32] store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
 execute as @e[tag=b_arkh,limit=1] unless entity @s[x=152,y=0,z=-65,distance=..30] run tp @s 152 0 -65
+execute as @e[tag=b_arkh,y=-400..-100] run attribute @s minecraft:max_health base set 634
+execute as @e[tag=b_arkh,y=-400..-100] run attribute @s minecraft:attack_damage base set 26.4
+execute as @e[tag=b_arkh,y=-400..-100] store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
 bossbar set eivar:arkh visible true
 bossbar set eivar:arkh players @a[distance=..30]
 execute store result score #h tmp run data get entity @e[tag=b_arkh,limit=1] Health
