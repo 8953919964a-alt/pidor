@@ -15,8 +15,9 @@ execute as @a[distance=..10] run playsound minecraft:ui.toast.challenge_complete
 execute as @a[distance=..10] if score @s q329 matches 1 run scoreboard players set @s p329 1
 execute as @a[distance=..10] if score @s q351 matches 1 run scoreboard players set @s p351 1
 execute as @a[distance=..10] at @s run function eivar:drop/u_arkh
-scoreboard players set #rmode tmp 0
+scoreboard players set #rmode tmp 1
 execute as @a[distance=..10] at @s run function eivar:drop/t5
+scoreboard players set #rmode tmp 0
 execute store result score #u tmp run random value 1..100
 execute store result score #mk tmp run random value 1..2
 execute store result score #mk2 tmp run random value 1..3
