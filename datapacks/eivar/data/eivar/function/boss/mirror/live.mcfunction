@@ -5,9 +5,10 @@ execute as @e[tag=b_mirror,limit=1] at @s unless entity @a[distance=..32] run at
 execute as @e[tag=b_mirror,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor_toughness base set 0
 execute as @e[tag=b_mirror,limit=1] at @s unless entity @a[distance=..32] store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
 execute as @e[tag=b_mirror,limit=1] unless entity @s[x=150,y=0,z=145,distance=..30] run tp @s 150 0 145
-execute as @e[tag=b_mirror,y=-400..-100] run attribute @s minecraft:max_health base set 845
-execute as @e[tag=b_mirror,y=-400..-100] run attribute @s minecraft:attack_damage base set 11.9
-execute as @e[tag=b_mirror,y=-400..-100] store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
+execute store result score #by tmp run data get entity @e[tag=b_mirror,limit=1] Pos[1] 10
+execute as @e[tag=b_mirror,limit=1] if score #by tmp matches ..-100 run attribute @s minecraft:max_health base set 845
+execute as @e[tag=b_mirror,limit=1] if score #by tmp matches ..-100 run attribute @s minecraft:attack_damage base set 11.9
+execute as @e[tag=b_mirror,limit=1] if score #by tmp matches ..-100 store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
 bossbar set eivar:mirror visible true
 bossbar set eivar:mirror players @a[distance=..30]
 execute store result score #h tmp run data get entity @e[tag=b_mirror,limit=1] Health

@@ -5,9 +5,10 @@ execute as @e[tag=b_thunder,limit=1] at @s unless entity @a[distance=..32] run a
 execute as @e[tag=b_thunder,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor_toughness base set 0
 execute as @e[tag=b_thunder,limit=1] at @s unless entity @a[distance=..32] store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
 execute as @e[tag=b_thunder,limit=1] unless entity @s[x=-150,y=0,z=-95,distance=..30] run tp @s -150 0 -95
-execute as @e[tag=b_thunder,y=-400..-100] run attribute @s minecraft:max_health base set 464
-execute as @e[tag=b_thunder,y=-400..-100] run attribute @s minecraft:attack_damage base set 19.8
-execute as @e[tag=b_thunder,y=-400..-100] store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
+execute store result score #by tmp run data get entity @e[tag=b_thunder,limit=1] Pos[1] 10
+execute as @e[tag=b_thunder,limit=1] if score #by tmp matches ..-100 run attribute @s minecraft:max_health base set 464
+execute as @e[tag=b_thunder,limit=1] if score #by tmp matches ..-100 run attribute @s minecraft:attack_damage base set 19.8
+execute as @e[tag=b_thunder,limit=1] if score #by tmp matches ..-100 store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
 bossbar set eivar:thunder visible true
 bossbar set eivar:thunder players @a[distance=..30]
 execute store result score #h tmp run data get entity @e[tag=b_thunder,limit=1] Health
