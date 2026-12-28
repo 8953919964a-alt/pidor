@@ -26,6 +26,7 @@ scoreboard objectives add built dummy
 scoreboard objectives add ev trigger
 scoreboard objectives add rc minecraft.used:minecraft.carrot_on_a_stick
 scoreboard objectives add deaths deathCount
+scoreboard objectives add ddth dummy
 scoreboard objectives add q1 dummy
 scoreboard objectives add p1 dummy
 scoreboard objectives add q2 dummy

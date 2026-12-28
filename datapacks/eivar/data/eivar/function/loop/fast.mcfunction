@@ -1,4 +1,5 @@
 schedule function eivar:loop/fast 10t replace
+function eivar:player/deathwatch
 execute as @a[scores={init=1}] run function eivar:hud/bar
 execute as @a[scores={init=1}] run function eivar:hud/track
 execute as @a[scores={init=1}] if score @s xp >= @s need if score @s lvl matches ..29 at @s run function eivar:player/levelup
