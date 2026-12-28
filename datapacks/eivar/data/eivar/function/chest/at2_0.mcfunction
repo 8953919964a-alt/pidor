@@ -1,3 +1,4 @@
-setblock 49 0 160 minecraft:chest{LootTable:"eivar:chest/0"}
+setblock 49 0 160 minecraft:chest
+summon minecraft:interaction 49.5 0.5 160.5 {Tags:["chpt","ct0"],width:1.0f,height:1.0f,responsive:1b}
 scoreboard players add #chn tmp 1
 tellraw @a ["",{"text":"  • Бухта Мёртвого прилива","color":"yellow","italic":false}]

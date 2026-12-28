@@ -1,4 +1,5 @@
 tellraw @a {"text":"✦ Старые сундуки пропали. Новые появились:","color":"gold","italic":false}
+kill @e[type=minecraft:interaction,tag=chpt]
 data remove block 54 0 140 Items
 execute if block 54 0 140 minecraft:chest run setblock 54 0 140 minecraft:air
 data remove block -112 0 81 Items
