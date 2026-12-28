@@ -1,5 +1,5 @@
 execute store result score #u tmp run random value 1..100
-execute if entity @s[tag=uq_bog] unless score #u tmp matches ..25 run return 0
+execute unless score #u tmp matches ..10 run return 0
 tag @s add uq_bog
 execute store result score #mk tmp run random value 1..2
 execute store result score #mk2 tmp run random value 1..3
