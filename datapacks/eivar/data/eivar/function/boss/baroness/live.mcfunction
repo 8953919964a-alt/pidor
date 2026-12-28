@@ -10,14 +10,15 @@ execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run 
 execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:movement_speed modifier remove eivar:baroness_p2
 execute at @e[tag=b_baroness,limit=1] unless entity @a[distance=..32] run kill @e[tag=add_baroness]
 kill @e[tag=mob,tag=!boss,tag=!add_baroness,tag=!totem,distance=..24]
-execute as @e[tag=b_baroness,limit=1] if entity @s[y=-64..-1] unless entity @s[tag=p2] run tp @s -156 0 -156
+execute store result score #by tmp run data get entity @e[tag=b_baroness,limit=1] Pos[1] 10
+execute as @e[tag=b_baroness,limit=1] if score #by tmp matches ..-100 unless entity @s[tag=p2] run tp @s -156 0 -156
 execute as @e[tag=b_baroness,limit=1] unless entity @s[tag=p2] unless entity @s[x=-156,y=0,z=-156,distance=..30] run tp @s -156 0 -156
 execute as @e[tag=b_baroness,limit=1] if entity @s[tag=p2] unless entity @s[x=-156,y=-30,z=-156,distance=..30] run tp @s -156 -30 -156
 bossbar set eivar:baroness visible true
 execute at @e[tag=b_baroness,limit=1] run bossbar set eivar:baroness players @a[distance=..30]
 execute store result score #h tmp run data get entity @e[tag=b_baroness,limit=1] Health
 execute store result bossbar eivar:baroness value run scoreboard players get #h tmp
-execute if score #h tmp matches ..1350 as @e[tag=b_baroness,limit=1] unless entity @s[tag=p2] at @s run function eivar:boss/baroness/phase2
+execute if score #h tmp matches ..1350 if score #by tmp matches -10.. as @e[tag=b_baroness,limit=1] unless entity @s[tag=p2] at @s run function eivar:boss/baroness/phase2
 execute if score #h tmp matches ..810 as @e[tag=b_baroness,limit=1] unless entity @s[tag=healed30] at @s run function eivar:boss/baroness/heal30
 execute store result score #h tmp run data get entity @e[tag=b_baroness,limit=1] Health
 execute if score #h tmp matches ..134 as @e[tag=b_baroness,limit=1] unless entity @s[tag=rage] at @s run function eivar:boss/baroness/rage

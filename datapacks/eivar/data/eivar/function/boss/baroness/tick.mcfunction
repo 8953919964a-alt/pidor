@@ -1,6 +1,6 @@
 scoreboard players remove #baroness bcd 1
 execute if score #baroness bcd matches ..0 if entity @a[distance=..16] unless entity @e[tag=b_baroness] run function eivar:boss/baroness/spawn
-execute if entity @a[x=-156,y=0,z=-156,distance=..16] as @e[tag=b_baroness,y=-64..-1] at @s run function eivar:boss/baroness/reset
+execute if entity @a[x=-156,y=0,z=-156,distance=..16] if entity @e[tag=b_baroness] run function eivar:boss/baroness/rescuecheck
 execute if entity @e[tag=b_baroness] run function eivar:boss/baroness/live
 execute unless entity @e[tag=b_baroness] run bossbar set eivar:baroness visible false
 execute unless entity @e[tag=b_baroness] run kill @e[tag=add_baroness]
