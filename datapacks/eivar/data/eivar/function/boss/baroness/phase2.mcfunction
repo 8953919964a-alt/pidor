@@ -1,4 +1,10 @@
 tag @s add p2
+fill -167 -19 -169 -167 -19 -143 minecraft:glowstone
+fill -163 -19 -169 -163 -19 -143 minecraft:glowstone
+fill -159 -19 -169 -159 -19 -143 minecraft:glowstone
+fill -155 -19 -169 -155 -19 -143 minecraft:glowstone
+fill -151 -19 -169 -151 -19 -143 minecraft:glowstone
+fill -147 -19 -169 -147 -19 -143 minecraft:glowstone
 attribute @s minecraft:attack_damage base set 52.8
 attribute @s minecraft:movement_speed modifier add eivar:baroness_p2 0.15 add_multiplied_total
 execute if score #baroness spin matches 1.. run function eivar:boss/baroness/spin_abort

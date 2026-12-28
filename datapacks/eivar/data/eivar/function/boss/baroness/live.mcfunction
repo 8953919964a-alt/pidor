@@ -4,6 +4,11 @@ execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run 
 execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor base set 0
 execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor_toughness base set 0
 execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
+execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run tag @s remove p2
+execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run tag @s remove healed30
+execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run tag @s remove rage
+execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:movement_speed modifier remove eivar:baroness_p2
+execute at @e[tag=b_baroness,limit=1] unless entity @a[distance=..32] run kill @e[tag=add_baroness]
 kill @e[tag=mob,tag=!boss,tag=!add_baroness,tag=!totem,distance=..24]
 execute as @e[tag=b_baroness,limit=1] unless entity @s[tag=p2] unless entity @s[x=-156,y=0,z=-156,distance=..30] run tp @s -156 0 -156
 execute as @e[tag=b_baroness,limit=1] if entity @s[tag=p2] unless entity @s[x=-156,y=-30,z=-156,distance=..30] run tp @s -156 -30 -156
