@@ -3,10 +3,19 @@ execute store result score #mk tmp run random value 1..2
 execute store result score #mk2 tmp run random value 1..3
 execute store result score #rr tmp run random value 1..1000
 scoreboard players set #rrv tmp 0
-execute if score #rmode tmp matches 1 if score #rr tmp matches ..100 run scoreboard players set #rrv tmp 3
-execute if score #rrv tmp matches 0 if score #rr tmp matches 101..200 run scoreboard players set #rrv tmp 1
-execute if score #rrv tmp matches 0 if score #rr tmp matches 201..230 run scoreboard players set #rrv tmp 2
-execute if score #rrv tmp matches 0 if score #rr tmp matches 231..330 run scoreboard players set #rrv tmp 4
+# боссы (rmode=3): прежняя лестница
+execute if score #rmode tmp matches 3 if score #rr tmp matches ..100 run scoreboard players set #rrv tmp 3
+execute if score #rmode tmp matches 3 if score #rr tmp matches 101..200 run scoreboard players set #rrv tmp 1
+execute if score #rmode tmp matches 3 if score #rr tmp matches 201..230 run scoreboard players set #rrv tmp 2
+execute if score #rmode tmp matches 3 if score #rr tmp matches 231..330 run scoreboard players set #rrv tmp 4
+# элитки (rmode=1): эпик 11.1%, редкое 22.2%, обычное 66.7%
+execute if score #rmode tmp matches 1 if score #rr tmp matches ..111 run scoreboard players set #rrv tmp 3
+execute if score #rmode tmp matches 1 if score #rr tmp matches 112..333 run scoreboard players set #rrv tmp 2
+# мобы (rmode=2): редкое 23.1%, обычное 76.9%
+execute if score #rmode tmp matches 2 if score #rr tmp matches ..231 run scoreboard players set #rrv tmp 2
+# сундуки/admin (rmode=4): прежняя шкала
+execute if score #rmode tmp matches 4 if score #rr tmp matches 101..200 run scoreboard players set #rrv tmp 1
+execute if score #rmode tmp matches 4 if score #rr tmp matches 201..230 run scoreboard players set #rrv tmp 2
 scoreboard players set #mkv tmp 0
 execute if score #mk tmp matches 1 if score #rrv tmp matches 1..3 run scoreboard players operation #mkv tmp = #mk2 tmp
 execute if score #rrv tmp matches 3 run tellraw @s {"text":"✦ Эпическое оружие! Характеристики усилены.","color":"light_purple","italic":false,"bold":true}

@@ -15,7 +15,7 @@ execute as @a[distance=..10] run playsound minecraft:ui.toast.challenge_complete
 execute as @a[distance=..10] if score @s q305 matches 1 run scoreboard players set @s p305 1
 execute as @a[distance=..10] if score @s q347 matches 1 run scoreboard players set @s p347 1
 execute as @a[distance=..10] at @s run function eivar:drop/u_straw_king
-scoreboard players set #rmode tmp 1
+scoreboard players set #rmode tmp 3
 execute as @a[distance=..10] at @s run function eivar:drop/t2
 scoreboard players set #rmode tmp 0
 execute store result score #bs tmp run random value 1..100

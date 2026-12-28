@@ -16,7 +16,7 @@ execute as @a[distance=..10] if score @s q23 matches 1 run scoreboard players se
 execute as @a[distance=..10] if score @s q346 matches 1 run scoreboard players set @s p346 1
 execute as @a[distance=..10] run tellraw @s ["",{"text":"\n✦ Венец снова цел. Эйвар обрёл покой, а ты вспомнил имя: это ты когда-то расколол корону.\n","color":"gold","italic":false},{"text":"Сюжет пройден. Боссы вернутся, охоты и тайники остаются.","color":"gray","italic":false}]
 execute as @a[distance=..10] at @s run function eivar:drop/u_king
-scoreboard players set #rmode tmp 1
+scoreboard players set #rmode tmp 3
 execute as @a[distance=..10] at @s run function eivar:drop/t5
 scoreboard players set #rmode tmp 0
 execute store result score #bs tmp run random value 1..100

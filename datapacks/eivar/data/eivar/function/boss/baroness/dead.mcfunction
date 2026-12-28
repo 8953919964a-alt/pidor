@@ -13,7 +13,7 @@ execute as @a[distance=..10] run title @s title {"text":"Победа!","color":
 execute as @a[distance=..10] run title @s subtitle {"text":"Кровавая Баронесса повержена","color":"yellow","italic":false}
 execute as @a[distance=..10] run playsound minecraft:ui.toast.challenge_complete master @s
 execute as @a[distance=..10] at @s run function eivar:drop/u_baroness
-scoreboard players set #rmode tmp 1
+scoreboard players set #rmode tmp 3
 execute as @a[distance=..10] at @s run function eivar:drop/t5
 scoreboard players set #rmode tmp 0
 execute store result score #bs tmp run random value 1..100
