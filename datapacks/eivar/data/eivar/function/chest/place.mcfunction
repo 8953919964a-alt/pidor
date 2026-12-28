@@ -213,8 +213,6 @@ data remove block -38 0 -30 Items
 execute if block -38 0 -30 minecraft:chest run setblock -38 0 -30 minecraft:air
 data remove block 60 0 -60 Items
 execute if block 60 0 -60 minecraft:chest run setblock 60 0 -60 minecraft:air
-data remove block 0 -20 -112 Items
-execute if block 0 -20 -112 minecraft:chest run setblock 0 -20 -112 minecraft:air
 scoreboard players set #chn tmp 0
 execute if score #set bcd matches 0 run function eivar:chest/set0
 execute if score #set bcd matches 1 run function eivar:chest/set1
@@ -321,3 +319,12 @@ forceload remove -107 -30
 forceload remove -88 -103
 forceload remove 109 0
 forceload remove 67 140
+forceload remove 32 160
+forceload remove 122 95
+forceload remove -70 60
+forceload remove 150 20
+forceload remove -55 -165
+forceload remove 140 -100
+forceload remove 38 38
+forceload remove -38 -30
+forceload remove 60 -60

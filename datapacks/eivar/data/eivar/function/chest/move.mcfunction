@@ -99,4 +99,13 @@ forceload add -107 -30
 forceload add -88 -103
 forceload add 109 0
 forceload add 67 140
+forceload add 32 160
+forceload add 122 95
+forceload add -70 60
+forceload add 150 20
+forceload add -55 -165
+forceload add 140 -100
+forceload add 38 38
+forceload add -38 -30
+forceload add 60 -60
 schedule function eivar:chest/place 60t replace
