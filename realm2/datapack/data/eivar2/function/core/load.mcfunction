@@ -1,3 +1,4 @@
+function eivar2:core/compat
 function eivar2:core/const
 bossbar add eivar2:b1 [{"text":"Хозяин Топи","color":"red"}]
 bossbar set eivar2:b1 color red

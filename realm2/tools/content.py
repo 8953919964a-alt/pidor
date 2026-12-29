@@ -16,6 +16,8 @@ keep climbing instead of resetting.
 """
 from __future__ import annotations
 
+import math
+
 # --------------------------------------------------------------------------
 # level curve: xp needed to reach the next level
 # need[1] = 533 ... need[30] = 88051 are the values shipped in world 6.
@@ -220,6 +222,28 @@ def boss_stats(boss_id: int) -> dict:
     }
 
 
+# --------------------------------------------------------------------------
+# fixed boss arenas: deterministic sky platforms inside each region band so a
+# boss can always be found at a known (x, z) instead of hunting for a structure
+ARENA_Y = 200
+
+
+def boss_arena(boss_id: int) -> dict:
+    region = (boss_id - 1) // 18 + 1
+    idx = (boss_id - 1) % 18
+    lo, hi = REGIONS[region - 1]["radius"]
+    ring = 0 if idx < 9 else 1
+    pos_in_ring = idx % 9
+    radius = lo + (0.35 if ring == 0 else 0.75) * (hi - lo)
+    angle = math.radians(pos_in_ring * 40 + 13 * region + (20 if ring else 0))
+    return {
+        "x": int(round(math.cos(angle) * radius)),
+        "z": int(round(math.sin(angle) * radius)),
+        "y": ARENA_Y,
+        "radius": int(round(radius)),
+    }
+
+
 LEGACY_BOSSES = {
     # bosses that already exist in world 6 -> reused as realm 2 veterans
     "Хозяин Топи": 1, "Прядильщица Морра": 1, "Стужная Сельга": 1,
@@ -307,6 +331,7 @@ def build_bosses() -> list[dict]:
                 "region": region["id"],
                 "lvl": lvl_lo + int((lvl_hi - lvl_lo) * (i / 17)),
                 "arena": f"r{region['id']}_arena",
+                "coords": None,
                 "legacy": name in LEGACY_BOSSES,
                 **st,
             })
@@ -390,6 +415,8 @@ def build_quests(mobs: list[dict], bosses: list[dict]) -> list[dict]:
 
 MOBS = build_mobs()
 BOSSES = build_bosses()
+for _b in BOSSES:
+    _b["coords"] = boss_arena(_b["id"])
 QUESTS = build_quests(MOBS, BOSSES)
 
 

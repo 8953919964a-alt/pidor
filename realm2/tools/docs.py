@@ -156,7 +156,43 @@ def content_doc():
         fh.write("\n".join(parts) + "\n")
 
 
+def bosses_doc():
+    parts = ["""# Боссы Реалма II — где искать
+
+У каждого из 90 боссов есть **фиксированная небесная арена** на высоте y=200.
+Координаты детерминированные: попал в точку — арена строится сама (каменные
+стены 15×15 с золотым алтарем в центре), рядом висит светящаяся табличка с
+именем босса.
+
+Телепорт:
+
+```
+/execute in eivar2:realm2 run tp @s <x> 202 <z>
+```
+
+или в игре: `/function eivar2:boss/tp/<id>` (id 1–90), либо через
+**Атлас боссов**: `/function eivar2:menu/bosses` — там кликабельный список.
+
+Призвать босса на арене: возьми квест «Охота: ...» (выдаёт **Печать** —
+огненный шар) и брось её на арене.
+
+"""]
+    for region in C.REGIONS:
+        bs = [b for b in C.BOSSES if b["region"] == region["id"]]
+        parts.append(f"\n## Регион {region['id']}. {region['name']} "
+                     f"(ур. {region['lvl'][0]}–{region['lvl'][1]})\n")
+        parts.append(md_table(
+            ["ID", "Босс", "Ур.", "HP", "X", "Z", "Команда телепорта"],
+            [(b["id"], b["name"], b["lvl"], f"{b['hp']:,}",
+              b["coords"]["x"], b["coords"]["z"],
+              f"`/execute in eivar2:realm2 run tp @s {b['coords']['x']} 202 {b['coords']['z']}`")
+             for b in bs]))
+    with open(os.path.join(DOCS, "BOSSES.md"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(parts) + "\n")
+
+
 if __name__ == "__main__":
     balance_doc()
     content_doc()
+    bosses_doc()
     print("wrote docs/BALANCE.md and docs/CONTENT.md")

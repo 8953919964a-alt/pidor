@@ -7,6 +7,43 @@
 Датапак: `datapack/` (namespace `eivar2`, pack_format 61 → Minecraft **1.21.4**,
 проверено под Fabric-сборку мира).
 
+## Установка в сборку (два способа)
+
+**A. Просто закинуть датапак** — `realm2/dist/eivar2-realm2-1.0.zip`
+(внутри `pack.mcmeta` + `data/`, ~1 МБ).
+
+```
+.minecraft/saves/<твой мир>/datapacks/eivar2-realm2-1.0.zip
+```
+
+После этого пак нужно один раз включить — в ванилле это нельзя сделать без
+читов, поэтому либо:
+
+- создать мир с галочкой «Датапаки» и включить там, либо
+- в мире с включёнными читами: `/datapack enable "file/eivar2-realm2-1.0.zip"`,
+- либо не заморачиваться и взять готовый мир из
+  `realm2/dist/Oskolki_Eivara_7_realm2.zip` — в нём пак уже включён
+  (`DataPacks.Enabled` содержит `file/eivar2`), а мир переименован в
+  «Осколки Эйвара 7».
+
+**B. Свой мир / свой путь** — `python3 tools/install.py <папка_мира>`:
+копирует пак в `datapacks/eivar2` и прописывает его в `level.dat` (с проверкой
+байт-в-байт roundtrip перед записью).
+
+## Команды
+
+```
+/execute in eivar2:realm2 run tp @s 0 200 0      # телепорт во 2 реалм (центр)
+/function eivar2:realm/enter                     # вход + книга заданий + Осколок
+/function eivar2:menu/open                       # меню 300 квестов
+/function eivar2:menu/bosses                     # атлас боссов (кликабельный ТП)
+/function eivar2:boss/tp/1                       # арена босса по номеру (1–90)
+/function eivar2:help                            # шпаргалка в чат
+```
+
+У каждого босса есть фиксированная **небесная арена** на y=200 — координаты
+всех 90 в `docs/BOSSES.md` (и внутри игры в атласе).
+
 ## Что где лежит
 
 ```

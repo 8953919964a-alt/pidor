@@ -4,4 +4,5 @@ tellraw @s ["",{"text":"[ ","color":"dark_gray"},{"text":"Сумеречный �
 tellraw @s ["",{"text":"[ ","color":"dark_gray"},{"text":"Кристальные Пики  (ур. 58–72)","color":"yellow","extra":[{"text":" →","color":"gray"}]},{"text":"  открыть","color":"dark_gray","click_event":{"action":"run_command","value":"function eivar2:menu/list3"}}]
 tellraw @s ["",{"text":"[ ","color":"dark_gray"},{"text":"Затонувшие Чертоги  (ур. 72–86)","color":"yellow","extra":[{"text":" →","color":"gray"}]},{"text":"  открыть","color":"dark_gray","click_event":{"action":"run_command","value":"function eivar2:menu/list4"}}]
 tellraw @s ["",{"text":"[ ","color":"dark_gray"},{"text":"Бездна Эйвара  (ур. 86–100)","color":"yellow","extra":[{"text":" →","color":"gray"}]},{"text":"  открыть","color":"dark_gray","click_event":{"action":"run_command","value":"function eivar2:menu/list5"}}]
+tellraw @s ["",{"text":"[ Атлас боссов ]","color":"red","click_event":{"action":"run_command","value":"function eivar2:menu/bosses"}}]
 tellraw @s ["",{"text":"[ Покинуть Реалм ]","color":"red","click_event":{"action":"run_command","value":"function eivar2:realm/leave"}}]

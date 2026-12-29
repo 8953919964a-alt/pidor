@@ -242,7 +242,18 @@ def gen_core():
         consts.append(f"scoreboard players set #b{b['id']} r2state 0")
     emit_fn("core/const", consts)
 
-    load = ["function eivar2:core/const"]
+    # standalone safety: if the pack is loaded into a world without world 6,
+    # create the shared objectives (in world 6 they already exist)
+    emit_fn("core/compat", [
+        "scoreboard objectives add lvl dummy",
+        "scoreboard objectives add xp dummy",
+        "scoreboard objectives add need dummy",
+        "scoreboard objectives add money dummy",
+        "scoreboard objectives add mana dummy",
+        "scoreboard objectives add mmax dummy",
+    ])
+
+    load = ["function eivar2:core/compat", "function eivar2:core/const"]
     for b in C.BOSSES:
         name = txt(T(b["name"], "red"))
         load.append(f'bossbar add {NS}:b{b["id"]} {name}')
@@ -799,6 +810,9 @@ def gen_menu():
             {"text": "  открыть", "color": "dark_gray",
              "click_event": {"action": "run_command", "value": f"function eivar2:menu/list{i}"}},
         ]))
+    lines.append("tellraw @s " + j(["", {"text": "[ Атлас боссов ]", "color": "red",
+                                          "click_event": {"action": "run_command",
+                                                          "value": "function eivar2:menu/bosses"}}]))
     lines.append("tellraw @s " + j(["", {"text": "[ Покинуть Реалм ]", "color": "red",
                                           "click_event": {"action": "run_command",
                                                           "value": "function eivar2:realm/leave"}}]))
@@ -818,6 +832,88 @@ def gen_menu():
         emit_fn(f"menu/list{region}", lines)
 
 
+
+def gen_boss_arenas():
+    """Fixed sky arenas: every boss has a known (x, z) at y=200."""
+    for b in C.BOSSES:
+        c = b["coords"]
+        x, z, y = c["x"], c["z"], c["y"]
+        pos = f"positioned {x} {y} {z}"
+        marker_name = j({"text": b["name"], "color": "red"})
+        lines = [
+            f"execute in eivar2:realm2 {pos} run fill ~-7 ~-1 ~-7 ~7 ~-1 ~7 "
+            f"minecraft:polished_blackstone_bricks replace",
+            f"execute in eivar2:realm2 {pos} run fill ~-7 ~-2 ~-7 ~7 ~-2 ~7 "
+            f"minecraft:stone replace",
+            f"execute in eivar2:realm2 {pos} run fill ~-7 ~ ~-7 ~7 ~2 ~-7 "
+            f"minecraft:polished_blackstone_brick_wall replace",
+            f"execute in eivar2:realm2 {pos} run fill ~-7 ~ ~7 ~7 ~2 ~7 "
+            f"minecraft:polished_blackstone_brick_wall replace",
+            f"execute in eivar2:realm2 {pos} run fill ~-7 ~ ~-7 ~-7 ~2 ~7 "
+            f"minecraft:polished_blackstone_brick_wall replace",
+            f"execute in eivar2:realm2 {pos} run fill ~7 ~ ~-7 ~7 ~2 ~7 "
+            f"minecraft:polished_blackstone_brick_wall replace",
+            f"execute in eivar2:realm2 {pos} run fill ~-1 ~ ~-1 ~1 ~ ~1 "
+            f"minecraft:gilded_blackstone replace",
+            f"execute in eivar2:realm2 run tp @s {x} {y + 2} {z} 0 0",
+            "tag @s add r2_in",
+            "execute in eivar2:realm2 run effect give @s minecraft:slow_falling 12 0 true",
+            "function eivar2:realm/give_book",
+            f"execute in eivar2:realm2 {pos} run summon minecraft:armor_stand ~ ~5 ~ "
+            + "{" + f'"Tags":["r2altar"],"Invisible":1b,"Marker":1b,"Glowing":1b,'
+            + f'"CustomNameVisible":1b,"Invulnerable":1b,"CustomName":{marker_name}' + "}",
+            "tellraw @s " + j([
+                "", T("Арена: ", "dark_gray"), T(b["name"], "red", bold=True),
+                T(f"  ур.{b['lvl']} · {b['hp']:,} HP · регион {b['region']}", "gray")]),
+            "tellraw @s " + j([
+                "", T("Брось «Печать» (огненный шар), чтобы призвать босса.", "yellow")]),
+            "playsound minecraft:block.end_portal.spawn player @s ~ ~ ~ 1 1",
+        ]
+        emit_fn(f"boss/tp/{b['id']}", lines)
+
+    # atlas menu
+    menu = ["tellraw @s " + j(["", T("════ ", "dark_gray"),
+                               T("Атлас боссов", "red", bold=True),
+                               T(" ════", "dark_gray")])]
+    for region in C.REGIONS:
+        menu.append("tellraw @s " + j([
+            "", T(f"[{region['name']}  ур. {region['lvl'][0]}–{region['lvl'][1]}] ", "yellow",
+                  extra=[{"text": "открыть", "color": "dark_gray",
+                          "click_event": {"action": "run_command",
+                                          "value": f"function eivar2:menu/bosses/{region['id']}"}}])]))
+    menu.append("tellraw @s " + j(["", {"text": "[ Назад к заданиям ]", "color": "gray",
+                                        "click_event": {"action": "run_command",
+                                                        "value": "function eivar2:menu/open"}}]))
+    emit_fn("menu/bosses", menu)
+
+    for region in C.REGIONS:
+        lines = ["tellraw @s " + j(["", T(region["name"], "red", bold=True)])]
+        for b in [x for x in C.BOSSES if x["region"] == region["id"]]:
+            c = b["coords"]
+            lines.append("tellraw @s " + j([
+                "", {"text": "[ТП] ", "color": "aqua",
+                     "click_event": {"action": "run_command",
+                                     "value": f"function eivar2:boss/tp/{b['id']}"}},
+                {"text": f"{b['name']}  ", "color": "white"},
+                {"text": f"x{c['x']} z{c['z']}  ур.{b['lvl']}  {b['hp']:,} HP", "color": "gray"},
+            ]))
+        emit_fn(f"menu/bosses/{region['id']}", lines)
+
+    emit_fn("help", [
+        "tellraw @s " + j(["", T("Реалм II — быстрые команды", "gold", bold=True)]),
+        "tellraw @s " + j(["", T("/execute in eivar2:realm2 run tp @s 0 200 0", "aqua"),
+                           T("  — телепорт в реалм", "gray")]),
+        "tellraw @s " + j(["", T("/function eivar2:realm/enter", "aqua"),
+                           T("  — вход с выдачей книги и Осколка", "gray")]),
+        "tellraw @s " + j(["", T("/function eivar2:menu/open", "aqua"),
+                           T("  — меню заданий", "gray")]),
+        "tellraw @s " + j(["", T("/function eivar2:menu/bosses", "aqua"),
+                           T("  — атлас боссов с телепортом", "gray")]),
+        "tellraw @s " + j(["", T("/function eivar2:boss/tp/1 … /90", "aqua"),
+                           T("  — арена босса по номеру (1–90)", "gray")]),
+    ])
+
+
 if __name__ == "__main__":
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -833,4 +929,5 @@ if __name__ == "__main__":
     gen_use()
     gen_quests()
     gen_menu()
+    gen_boss_arenas()
     print(f"generated {len(files)} files into {OUT}")

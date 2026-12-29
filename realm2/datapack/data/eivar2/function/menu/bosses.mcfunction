@@ -1,0 +1,7 @@
+tellraw @s ["",{"text":"════ ","color":"dark_gray"},{"text":"Атлас боссов","color":"red","bold":true},{"text":" ════","color":"dark_gray"}]
+tellraw @s ["",{"text":"[Пепельные Пустоши  ур. 30–44] ","color":"yellow","extra":[{"text":"открыть","color":"dark_gray","click_event":{"action":"run_command","value":"function eivar2:menu/bosses/1"}}]}]
+tellraw @s ["",{"text":"[Сумеречный Лес  ур. 44–58] ","color":"yellow","extra":[{"text":"открыть","color":"dark_gray","click_event":{"action":"run_command","value":"function eivar2:menu/bosses/2"}}]}]
+tellraw @s ["",{"text":"[Кристальные Пики  ур. 58–72] ","color":"yellow","extra":[{"text":"открыть","color":"dark_gray","click_event":{"action":"run_command","value":"function eivar2:menu/bosses/3"}}]}]
+tellraw @s ["",{"text":"[Затонувшие Чертоги  ур. 72–86] ","color":"yellow","extra":[{"text":"открыть","color":"dark_gray","click_event":{"action":"run_command","value":"function eivar2:menu/bosses/4"}}]}]
+tellraw @s ["",{"text":"[Бездна Эйвара  ур. 86–100] ","color":"yellow","extra":[{"text":"открыть","color":"dark_gray","click_event":{"action":"run_command","value":"function eivar2:menu/bosses/5"}}]}]
+tellraw @s ["",{"text":"[ Назад к заданиям ]","color":"gray","click_event":{"action":"run_command","value":"function eivar2:menu/open"}}]

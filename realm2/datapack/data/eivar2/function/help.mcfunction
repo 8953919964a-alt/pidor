@@ -1,0 +1,6 @@
+tellraw @s ["",{"text":"Реалм II — быстрые команды","color":"gold","bold":true}]
+tellraw @s ["",{"text":"/execute in eivar2:realm2 run tp @s 0 200 0","color":"aqua"},{"text":"  — телепорт в реалм","color":"gray"}]
+tellraw @s ["",{"text":"/function eivar2:realm/enter","color":"aqua"},{"text":"  — вход с выдачей книги и Осколка","color":"gray"}]
+tellraw @s ["",{"text":"/function eivar2:menu/open","color":"aqua"},{"text":"  — меню заданий","color":"gray"}]
+tellraw @s ["",{"text":"/function eivar2:menu/bosses","color":"aqua"},{"text":"  — атлас боссов с телепортом","color":"gray"}]
+tellraw @s ["",{"text":"/function eivar2:boss/tp/1 … /90","color":"aqua"},{"text":"  — арена босса по номеру (1–90)","color":"gray"}]
