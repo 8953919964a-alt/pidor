@@ -365,7 +365,7 @@ J('pack.mcmeta', {'pack':{'pack_format':61,'description':'Эйвара II — л
 J('data/minecraft/tags/function/load.json', {'values':['eiv2:load']})
 J('data/minecraft/tags/function/tick.json', {'values':['eiv2:tick']})
 J('data/eiv2/damage_type/magic.json', {'message_id':'magic_eiv2','exhaustion':0.1,'scaling':'when_caused_by_living_non_player','death_message_type':'default','effects':'hurt','damage_type_tags':['eiv2:magic_dmg']})
-J('data/eiv2/tags/damage_type/magic_dmg.json', {'values':['eiv2:magic','minecraft:magic','minecraft:indirect_magic','minecraft:evoker_fangs','minecraft:sonic_boom','minecraft:fireball','minecraft:wither_skull']})
+J('data/eiv2/tags/damage_type/magic_dmg.json', {'values':['eiv2:magic','minecraft:magic','minecraft:indirect_magic','minecraft:sonic_boom','minecraft:fireball','minecraft:wither_skull']})
 
 # ---------- load / tick ----------
 OBJ=['e2_lvl','e2_xp','e2_need','e2_money','e2_cls','e2_state','e2_tmp','e2_mlvl','e2_mtype','e2_bossdmg',
