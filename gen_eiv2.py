@@ -27,9 +27,9 @@ def find_near(want, cx, cz, r=70):
         return [best[1], h+1, best[2]]
     return [cx,66,cz]
 BOSS_PTS={
- 'mage':   find_near(('minecraft:stone','minecraft:cobblestone','minecraft:stone_bricks'),955,-215),
+ 'mage':   [955,62,-215],
  'hybrid': [910,52,-28],
- 'phys':   find_near(('minecraft:stone','minecraft:cobblestone','minecraft:stone_bricks'),920,-190),
+ 'phys':   [920,61,-190],
  'baron':  [1091,71,322],
  'raid':   [1010,75,265],
 }
@@ -1007,9 +1007,9 @@ F('boss/enrage_raid','\n'.join(['scoreboard players set #enr_raid e2_state 1','a
 _ta=[]
 for _bid,_b in sorted(BOSSES.items()):
     _k=_b['key']; _pt=BOSS_PTS[_k]
-    _ta.append(f'execute if score #alive_{_k} e2_state matches 1 unless entity @e[tag=e2_boss_{_k}] run function eiv2:boss/death_{_k}')
-    _ta.append(f'execute if score #alive_{_k} e2_state matches 0 run scoreboard players remove #t_{_k} e2_state 1')
-    _ta.append(f'execute if score #alive_{_k} e2_state matches 0 if score #t_{_k} e2_state matches ..0 run function eiv2:boss/spawn_{_k}')
+    _ta.append(f'execute positioned {_pt[0]} {_pt[1]} {_pt[2]} if entity @a[distance=..80] if score #alive_{_k} e2_state matches 1 unless entity @e[tag=e2_boss_{_k}] run function eiv2:boss/death_{_k}')
+    _ta.append(f'execute if score #gt e2_state matches 0 if score #alive_{_k} e2_state matches 0 run scoreboard players remove #t_{_k} e2_state 1')
+    _ta.append(f'execute if score #gt e2_state matches 0 if score #alive_{_k} e2_state matches 0 if score #t_{_k} e2_state matches ..0 run function eiv2:boss/spawn_{_k}')
     _ta.append(f'execute as @e[tag=e2_boss_{_k},limit=1] at @s run function eiv2:boss/ai_{_k}')
     F(f'boss/death_{_k}','\n'.join([
      f'scoreboard players set #alive_{_k} e2_state 0',
