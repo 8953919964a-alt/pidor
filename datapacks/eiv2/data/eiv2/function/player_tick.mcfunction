@@ -1,3 +1,4 @@
+execute unless score @s e2_loadid = #loadn e2_state run function eiv2:player_reset
 execute unless score @s e2_lvl matches 1.. run function eiv2:player_init
 execute store result score @s e2_ph run data get entity @s Health 10
 execute if score @s e2_rc matches 1.. run function eiv2:npc_interact

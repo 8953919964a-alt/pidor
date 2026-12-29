@@ -3,8 +3,8 @@ execute if score @s e2_qneed matches 1.. run scoreboard players operation #qpc e
 execute if score @s e2_qneed matches 1.. run scoreboard players operation #qpc e2_tmp *= #c100 e2_tmp
 execute if score @s e2_qneed matches 1.. run scoreboard players operation #qpc e2_tmp /= @s e2_qneed
 execute store result bossbar eiv2:quest value run scoreboard players get #qpc e2_tmp
-execute if score @s e2_qstage matches 0..8 run bossbar set eiv2:quest players @s
-execute if score @s e2_qstage matches 0..8 run bossbar set eiv2:quest visible true
+execute if score @s e2_qstage matches 1..8 run bossbar set eiv2:quest players @s
+execute if score @s e2_qstage matches 1..8 run bossbar set eiv2:quest visible true
 execute unless score @s e2_qstage matches 0..8 run bossbar set eiv2:quest visible false
 execute if score @s e2_qstage matches 0 run bossbar set eiv2:quest name ["",{"text":"Первые шаги","color":"yellow","italic":false},{"text":": возьми квест у Брана","color":"white","italic":false}]
 execute if score @s e2_qstage matches 1 run bossbar set eiv2:quest name ["",{"text":"Выбор класса","color":"yellow","italic":false},{"text":": Тренер Олаф на площади","color":"white","italic":false}]

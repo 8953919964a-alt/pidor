@@ -1,14 +1,14 @@
-execute positioned 1083 70 25 unless entity @e[type=minecraft:zombie,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_vor_p0,distance=..40] run function eiv2:mob_spawn_vor_p0
-execute positioned 1100 61 198 unless entity @e[type=minecraft:husk,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_toplyak_p1,distance=..40] run function eiv2:mob_spawn_toplyak_p1
-execute positioned 942 69 119 unless entity @e[type=minecraft:spider,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_reed_p2,distance=..40] run function eiv2:mob_spawn_reed_p2
-execute positioned 902 69 304 unless entity @e[type=minecraft:slime,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_slime_p3,distance=..40] run function eiv2:mob_spawn_slime_p3
-execute positioned 1043 66 48 unless entity @e[type=minecraft:piglin_brute,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_boar_p4,distance=..40] run function eiv2:mob_spawn_boar_p4
-execute positioned 991 69 48 unless entity @e[type=minecraft:drowned,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_drowner_p5,distance=..40] run function eiv2:mob_spawn_drowner_p5
-execute positioned 878 55 51 unless entity @e[type=minecraft:zombie,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_vor_p6,distance=..40] run function eiv2:mob_spawn_vor_p6
-execute positioned 861 63 210 unless entity @e[type=minecraft:spider,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_reed_p7,distance=..40] run function eiv2:mob_spawn_reed_p7
-execute positioned 926 73 166 unless entity @e[type=minecraft:witch,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_keeper_p0,distance=..40] run function eiv2:mob_spawn_keeper_p0
-execute positioned 851 54 -7 unless entity @e[type=minecraft:pillager,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_overseer_p1,distance=..40] run function eiv2:mob_spawn_overseer_p1
-execute positioned 904 55 37 unless entity @e[type=minecraft:stray,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_shadow_p2,distance=..40] run function eiv2:mob_spawn_shadow_p2
-execute positioned 851 63 98 unless entity @e[type=minecraft:zombie_villager,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_captain_p3,distance=..40] run function eiv2:mob_spawn_captain_p3
-execute positioned 906 61 138 unless entity @e[type=minecraft:zombified_piglin,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_leviathan_p4,distance=..40] run function eiv2:mob_spawn_leviathan_p4
-execute positioned 994 55 -200 unless entity @e[type=minecraft:witch,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_keeper_p5,distance=..40] run function eiv2:mob_spawn_keeper_p5
+execute positioned 1083 70 25 if entity @a[distance=..30] unless entity @e[type=minecraft:zombie,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_vor_p0,distance=..40] run function eiv2:mob_spawn_vor_p0
+execute positioned 1100 61 198 if entity @a[distance=..30] unless entity @e[type=minecraft:husk,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_toplyak_p1,distance=..40] run function eiv2:mob_spawn_toplyak_p1
+execute positioned 942 69 119 if entity @a[distance=..30] unless entity @e[type=minecraft:spider,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_reed_p2,distance=..40] run function eiv2:mob_spawn_reed_p2
+execute positioned 902 69 304 if entity @a[distance=..30] unless entity @e[type=minecraft:slime,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_slime_p3,distance=..40] run function eiv2:mob_spawn_slime_p3
+execute positioned 1043 66 48 if entity @a[distance=..30] unless entity @e[type=minecraft:piglin_brute,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_boar_p4,distance=..40] run function eiv2:mob_spawn_boar_p4
+execute positioned 991 69 48 if entity @a[distance=..30] unless entity @e[type=minecraft:drowned,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_drowner_p5,distance=..40] run function eiv2:mob_spawn_drowner_p5
+execute positioned 878 55 51 if entity @a[distance=..30] unless entity @e[type=minecraft:zombie,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_vor_p6,distance=..40] run function eiv2:mob_spawn_vor_p6
+execute positioned 861 63 210 if entity @a[distance=..30] unless entity @e[type=minecraft:spider,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_reed_p7,distance=..40] run function eiv2:mob_spawn_reed_p7
+execute positioned 926 73 166 if entity @a[distance=..30] unless entity @e[type=minecraft:witch,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_keeper_p0,distance=..40] run function eiv2:mob_spawn_keeper_p0
+execute positioned 851 54 -7 if entity @a[distance=..30] unless entity @e[type=minecraft:pillager,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_overseer_p1,distance=..40] run function eiv2:mob_spawn_overseer_p1
+execute positioned 904 55 37 if entity @a[distance=..30] unless entity @e[type=minecraft:stray,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_shadow_p2,distance=..40] run function eiv2:mob_spawn_shadow_p2
+execute positioned 851 63 98 if entity @a[distance=..30] unless entity @e[type=minecraft:zombie_villager,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_captain_p3,distance=..40] run function eiv2:mob_spawn_captain_p3
+execute positioned 906 61 138 if entity @a[distance=..30] unless entity @e[type=minecraft:zombified_piglin,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_leviathan_p4,distance=..40] run function eiv2:mob_spawn_leviathan_p4
+execute positioned 994 55 -200 if entity @a[distance=..30] unless entity @e[type=minecraft:witch,tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_keeper_p5,distance=..40] run function eiv2:mob_spawn_keeper_p5

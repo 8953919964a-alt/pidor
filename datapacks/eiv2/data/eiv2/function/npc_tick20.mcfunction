@@ -1,4 +1,6 @@
 execute as @e[tag=e2_npc] at @s facing entity @a[sort=nearest,limit=1,distance=..14] feet run tp @s ~ ~ ~
 weather clear 1000000
 execute as @e[tag=e2_mob] run function eiv2:combat_nameplate_prep
+effect give @e[tag=e2_npc] minecraft:fire_resistance 25 0 true
+effect give @e[tag=e2_mob] minecraft:fire_resistance 25 0 true
 function eiv2:combat_leash

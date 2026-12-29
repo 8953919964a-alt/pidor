@@ -31,6 +31,7 @@ scoreboard objectives add e2_hx dummy
 scoreboard objectives add e2_hy dummy
 scoreboard objectives add e2_hz dummy
 scoreboard objectives add e2_hintcd dummy
+scoreboard objectives add e2_loadid dummy
 scoreboard objectives add e2_trig trigger
 scoreboard objectives add e2_rc minecraft.used:minecraft.carrot_on_a_stick
 scoreboard objectives add e2_pit_mage dummy
@@ -56,6 +57,9 @@ scoreboard players set #c10 e2_tmp 10
 scoreboard players set #c75 e2_tmp 75
 scoreboard players set #c100 e2_tmp 100
 scoreboard players set #gt e2_state 0
+scoreboard players add #loadn e2_state 1
+bossbar add eiv2:quest {"text":"","italic":false}
+bossbar set eiv2:quest visible false
 execute unless entity @e[tag=e2_npc] run function eiv2:setup
 schedule function eiv2:loop_fast 10t replace
 function eiv2:load_reset

@@ -394,7 +394,7 @@ J('data/eiv2/tags/damage_type/magic_dmg.json', {'values':['eiv2:magic','minecraf
 
 # ---------- load / tick ----------
 OBJ=['e2_lvl','e2_xp','e2_need','e2_money','e2_cls','e2_state','e2_tmp','e2_mlvl','e2_mtype','e2_bossdmg',
-     'e2_ph','e2_marm','e2_gres','e2_qstage','e2_qprog','e2_qneed','e2_recipes','e2_raidkills','e2_bk','e2_hpd','e2_mhpd','e2_heal100','e2_heal10','e2_healw','e2_healf','e2_hx','e2_hy','e2_hz','e2_hintcd']
+     'e2_ph','e2_marm','e2_gres','e2_qstage','e2_qprog','e2_qneed','e2_recipes','e2_raidkills','e2_bk','e2_hpd','e2_mhpd','e2_heal100','e2_heal10','e2_healw','e2_healf','e2_hx','e2_hy','e2_hz','e2_hintcd','e2_loadid']
 load=[
  'setworldspawn 991 70 178']
 for o in OBJ: load.append('scoreboard objectives add %s dummy'%o)
@@ -407,6 +407,9 @@ load+=['bossbar add e2_bossbar {"text":"Эйвара II","color":"red"}',
  'scoreboard players set #c3 e2_tmp 3','scoreboard players set #c5 e2_tmp 5','scoreboard players set #c10 e2_tmp 10',
  'scoreboard players set #c75 e2_tmp 75','scoreboard players set #c100 e2_tmp 100',
  'scoreboard players set #gt e2_state 0',
+ 'scoreboard players add #loadn e2_state 1',
+ 'bossbar add eiv2:quest {"text":"","italic":false}',
+ 'bossbar set eiv2:quest visible false',
  'execute unless entity @e[tag=e2_npc] run function eiv2:setup',
  'schedule function eiv2:loop_fast 10t replace',
  'function eiv2:load_reset']
@@ -500,6 +503,7 @@ F('player/gap_aura','\n'.join([
  'execute if score #gap e2_tmp matches 2 run effect give @s minecraft:weakness 2 1 true',
  'execute if score #gap e2_tmp matches 1 run effect give @s minecraft:weakness 2 0 true']))
 F('player/tick','\n'.join([
+ 'execute unless score @s e2_loadid = #loadn e2_state run function eiv2:player/reset',
  'execute unless score @s e2_lvl matches 1.. run function eiv2:player/init',
  'execute store result score @s e2_ph run data get entity @s Health 10',
  'execute if score @s e2_rc matches 1.. run function eiv2:npc/interact',
@@ -509,6 +513,7 @@ F('player/tick','\n'.join([
  'execute if score @s e2_trig matches 1.. run scoreboard players set @s e2_trig 0',
  'execute if score #gt e2_state matches 0 run function eiv2:player/tick20',
  'execute if score @s e2_hintcd matches 1.. run scoreboard players remove @s e2_hintcd 1']))
+F('player/reset','\n'.join(['clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
 F('player/tick20','\n'.join([
  'function eiv2:player/gear_stats',
  'function eiv2:player/gap_aura']))
@@ -647,7 +652,7 @@ _dl+=['execute if score @s e2_mtype matches 1..11 run function eiv2:player/rewar
  'tag @s add e2_vac','schedule function eiv2:combat/vacuum 2t','scoreboard players set @s e2_mtype 0']
 F('combat/death','\n'.join(_dl))
 F('combat/vacuum','\n'.join(['execute as @a[tag=e2_vac] at @s as @e[type=minecraft:item,distance=..6] run tp @s ~ ~1 ~','tag @a[tag=e2_vac] remove e2_vac']))
-F('combat/leash','execute as @e[tag=e2_mob,tag=!e2_boss] at @s unless entity @a[distance=..24] run function eiv2:combat/leash_home')
+F('combat/leash','execute as @e[tag=e2_mob,tag=!e2_boss] at @s unless entity @a[distance=..40] run function eiv2:combat/leash_home')
 F('combat/leash_home','\n'.join(['scoreboard players add @s e2_hx 0','execute if score @s e2_hx matches 0 run return run kill @s','execute store result entity @s Pos[0] double 0.1 run scoreboard players get @s e2_hx','execute store result entity @s Pos[1] double 0.1 run scoreboard players get @s e2_hy','execute store result entity @s Pos[2] double 0.1 run scoreboard players get @s e2_hz']))
 F('quest/progress','\n'.join([
  'scoreboard players add @s e2_qprog 1',
@@ -720,11 +725,10 @@ for _k in [m['key'] for m in ALLMOBS.values()]:
     for _i in range(8): _lr.append(f'kill @e[tag=e2_drop_{_k}_p{_i}]')
     _lr.append(f'kill @e[tag=e2_drop_{_k}]')
 for _k in ('mage','hybrid','phys','baron','raid'): _lr.append(f'function eiv2:boss/missing_{_k}')
-_lr+=['clear @a','execute as @a run function eiv2:player/init','execute as @a run scoreboard players set @s e2_hintcd 0']
 _lr.append('function eiv2:npc/ensure')
 F('load_reset','\n'.join(_lr))
 F('admin/give','\n'.join('give @s '+give_str(_iid,0,1) for _iid in ['sword_t1','sword_t2l','sword_t2m','sword_t3','sword_leg','sword_art']))
-F('npc/tick20','\n'.join(['execute as @e[tag=e2_npc] at @s facing entity @a[sort=nearest,limit=1,distance=..14] feet run tp @s ~ ~ ~','weather clear 1000000','execute as @e[tag=e2_mob] run function eiv2:combat/nameplate_prep','function eiv2:combat/leash']))
+F('npc/tick20','\n'.join(['execute as @e[tag=e2_npc] at @s facing entity @a[sort=nearest,limit=1,distance=..14] feet run tp @s ~ ~ ~','weather clear 1000000','execute as @e[tag=e2_mob] run function eiv2:combat/nameplate_prep','effect give @e[tag=e2_npc] minecraft:fire_resistance 25 0 true','effect give @e[tag=e2_mob] minecraft:fire_resistance 25 0 true','function eiv2:combat/leash']))
 _int=['scoreboard players set #done e2_tmp 0']
 for key,*_ in NPCS:
     _int.append(f'execute if score #done e2_tmp matches 0 if entity @e[tag=e2_{key},sort=nearest,limit=1,distance=..5] run function eiv2:npc/{key}')
@@ -1059,7 +1063,8 @@ for _bid,_b in sorted(BOSSES.items()):
     _k=_b['key']; _pt=BOSS_PTS[_k]
     _ta.append(f'execute positioned {_pt[0]} {_pt[1]} {_pt[2]} if entity @a[distance=..80] if score #alive_{_k} e2_state matches 1 unless entity @e[tag=e2_boss_{_k}] run function eiv2:boss/missing_{_k}')
     _ta.append(f'execute if score #gt e2_state matches 0 if score #alive_{_k} e2_state matches 0 run scoreboard players remove #t_{_k} e2_state 1')
-    _ta.append(f'execute if score #gt e2_state matches 0 if score #alive_{_k} e2_state matches 0 if score #t_{_k} e2_state matches ..0 run function eiv2:boss/spawn_{_k}')
+    _ta.append(f'execute as @e[tag=e2_boss_{_k},limit=1] unless entity @a[distance=..40] run function eiv2:boss/missing_{_k}')
+    _ta.append(f'execute positioned {_pt[0]} {_pt[1]} {_pt[2]} if entity @a[distance=..30] if score #gt e2_state matches 0 if score #alive_{_k} e2_state matches 0 if score #t_{_k} e2_state matches ..0 run function eiv2:boss/spawn_{_k}')
     _ta.append(f'execute as @e[tag=e2_boss_{_k},limit=1] at @s run function eiv2:boss/ai_{_k}')
     F(f'boss/death_{_k}','\n'.join([
      f'scoreboard players set #alive_{_k} e2_state 0',
@@ -1114,11 +1119,11 @@ _sp=[]
 _wt=[1,2,3,4,5,6,1,3]
 for i,pt in enumerate(PTS['white']):
     mid=_wt[i]; spawn_at(mid,pt,i)
-    _sp.append(f'execute positioned {pt[0]} {pt[1]} {pt[2]} unless entity @e[type=minecraft:{ALLMOBS[mid]["et"]},tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_{ALLMOBS[mid]["key"]}_p{i},distance=..40] run function eiv2:mob/spawn_{ALLMOBS[mid]["key"]}_p{i}')
+    _sp.append(f'execute positioned {pt[0]} {pt[1]} {pt[2]} if entity @a[distance=..30] unless entity @e[type=minecraft:{ALLMOBS[mid]["et"]},tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_{ALLMOBS[mid]["key"]}_p{i},distance=..40] run function eiv2:mob/spawn_{ALLMOBS[mid]["key"]}_p{i}')
 _et2=[8,7,9,10,11,8]
 for i,pt in enumerate(PTS['elite']):
     mid=_et2[i]; spawn_at(mid,pt,i)
-    _sp.append(f'execute positioned {pt[0]} {pt[1]} {pt[2]} unless entity @e[type=minecraft:{ALLMOBS[mid]["et"]},tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_{ALLMOBS[mid]["key"]}_p{i},distance=..40] run function eiv2:mob/spawn_{ALLMOBS[mid]["key"]}_p{i}')
+    _sp.append(f'execute positioned {pt[0]} {pt[1]} {pt[2]} if entity @a[distance=..30] unless entity @e[type=minecraft:{ALLMOBS[mid]["et"]},tag=e2_mob,distance=..32] unless entity @e[tag=e2_drop_{ALLMOBS[mid]["key"]}_p{i},distance=..40] run function eiv2:mob/spawn_{ALLMOBS[mid]["key"]}_p{i}')
 F('spawner/tick','\n'.join(_sp))
 
 # ---------- узлы сбора ----------
@@ -1311,6 +1316,14 @@ try:
     _HINT={'elder':'кликни по окну у меня на груди — там задания.','trainer':'кликни по окну у меня на груди и выбери класс.','merchant':'кликни по окну у меня на груди.','smith':'кликни по окну у меня на груди.','crafter':'кликни по окну у меня на груди.'}
     for _k,(_nm,_col) in _GT.items():
         F(f'npc/{_k}','\n'.join([f'advancement revoke @s only eiv2:npc/{_k}',f'function eiv2:gui_open_{_k}','execute if score @s e2_hintcd matches 0 run tellraw @s '+J_([{'text':_nm+': ','color':_col,'bold':True},{'text':_HINT[_k],'color':'white'}]),'scoreboard players set @s e2_hintcd 600']))
+    _tp3=os.path.join(ROOT,'data/eiv2/function/tick.mcfunction')
+    _tt3=open(_tp3,encoding='utf-8').read()
+    if 'tag=e2_gui_elder] 988' not in _tt3:
+        _pins='\n'.join([f'tp @e[type=minecraft:chest_minecart,tag=e2_gui_{k}] {x} {y+0.85:.2f} {z}' for k,_,_,x,y,z,_,_ in NPCS]+[f'tp @e[tag=e2_{k},type=minecraft:zombie_villager] {x} {y} {z}' for k,_,_,x,y,z,_,_ in NPCS])
+        _a3='execute if score #gt e2_state matches 0 run function eiv2:npc_ensure'
+        assert _a3 in _tt3, 'tick anchor missing'
+        _tt3=_tt3.replace(_a3,_pins+'\n'+_a3,1)
+        open(_tp3,'w',encoding='utf-8').write(_tt3)
     _lrp=os.path.join(ROOT,'data/eiv2/function/load_reset.mcfunction')
     _lrt=open(_lrp,encoding='utf-8').read()
     for _k in ('elder','merchant','trainer','smith','crafter'):
@@ -1359,8 +1372,8 @@ try:
      'execute if score @s e2_qneed matches 1.. run scoreboard players operation #qpc e2_tmp *= #c100 e2_tmp',
      'execute if score @s e2_qneed matches 1.. run scoreboard players operation #qpc e2_tmp /= @s e2_qneed',
      'execute store result bossbar eiv2:quest value run scoreboard players get #qpc e2_tmp',
-     'execute if score @s e2_qstage matches 0..8 run bossbar set eiv2:quest players @s',
-     'execute if score @s e2_qstage matches 0..8 run bossbar set eiv2:quest visible true',
+     'execute if score @s e2_qstage matches 1..8 run bossbar set eiv2:quest players @s',
+     'execute if score @s e2_qstage matches 1..8 run bossbar set eiv2:quest visible true',
      'execute unless score @s e2_qstage matches 0..8 run bossbar set eiv2:quest visible false',
      'execute if score @s e2_qstage matches 0 run bossbar set eiv2:quest name ["",{"text":"Первые шаги","color":"yellow","italic":false},{"text":": возьми квест у Брана","color":"white","italic":false}]',
      'execute if score @s e2_qstage matches 1 run bossbar set eiv2:quest name ["",{"text":"Выбор класса","color":"yellow","italic":false},{"text":": Тренер Олаф на площади","color":"white","italic":false}]',

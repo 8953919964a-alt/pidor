@@ -157,9 +157,6 @@ function eiv2:boss_missing_hybrid
 function eiv2:boss_missing_phys
 function eiv2:boss_missing_baron
 function eiv2:boss_missing_raid
-clear @a
-execute as @a run function eiv2:player_init
-execute as @a run scoreboard players set @s e2_hintcd 0
 function eiv2:npc_ensure
 
 advancement revoke @a only eiv2:npc/elder
