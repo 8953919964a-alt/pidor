@@ -6,7 +6,7 @@ def W(rel, text):
     p=os.path.join(ROOT,rel); os.makedirs(os.path.dirname(p),exist_ok=True)
     open(p,'w',encoding='utf-8').write(text)
 def F(name, text):  # mcfunction
-    W(f'data/eiv2/functions/{name}.mcfunction', text.rstrip('\n')+'\n')
+    W(f'data/eiv2/function/{name}.mcfunction', text.rstrip('\n')+'\n')
 def J(rel, obj):
     W(rel, json.dumps(obj, ensure_ascii=False, indent=1))
 
@@ -262,7 +262,7 @@ def white_entries(mob):
        L('lake_ore',.14),L('bay_flower',.12),L('lake_iron',.05),L('flower_essence',.04),
        L('star_s',.06)]
     k=mob['key']
-    if k=='boar': e+=[L('axe_t2l',.004),L('helm_t2p',.004),LV('raw_porkchop',.8)]
+    if k=='boar': e+=[L('axe_t2l',.004),L('helm_t2p',.004),LV('porkchop',.8)]
     if k=='slime': e+=[L('chest_t2m',.004),L('staff_t2m',.004)]
     if k=='drowner': e+=[L('sword_t2l',.004),L('scep_t2',.004),L('rec_living_gold',.008)]
     if k=='vor': e+=[LV('leather',.3)]
@@ -453,9 +453,9 @@ F('player/reward','\n'.join([
 F('player/reward_half','scoreboard players add @s e2_xp $(xp)\nscoreboard players add @s e2_money $(money)\nfunction eiv2:player/levelup_check')
 # constants c1,c2,c4,c20
 load_extra=['scoreboard players set #c1 e2_tmp 1','scoreboard players set #c2 e2_tmp 2','scoreboard players set #c4 e2_tmp 4','scoreboard players set #c20 e2_tmp 20']
-_t=open(os.path.join(ROOT,'data/eiv2/functions/load.mcfunction')).read()
+_t=open(os.path.join(ROOT,'data/eiv2/function/load.mcfunction')).read()
 _t=_t.replace('scoreboard players set #c3 e2_tmp 3', 'scoreboard players set #c3 e2_tmp 3\n'+'\n'.join(load_extra))
-open(os.path.join(ROOT,'data/eiv2/functions/load.mcfunction'),'w').write(_t)
+open(os.path.join(ROOT,'data/eiv2/function/load.mcfunction'),'w').write(_t)
 
 gear=['scoreboard players set @s e2_marm 0','scoreboard players set @s e2_gres 0']
 for slot in (103,102,101,100,-106):
@@ -621,7 +621,7 @@ for _rid,_bi in RECBITS.items():
     pass # рецепты проверяются hasitem-ом в player/tick20
 
 # рецепты: проверка наличия предмета-рецепта в tick20 (без адвансментов)
-_t20p=os.path.join(ROOT,'data/eiv2/functions/player/tick20.mcfunction')
+_t20p=os.path.join(ROOT,'data/eiv2/function/player/tick20.mcfunction')
 _t20l=open(_t20p,encoding='utf-8').read().split('\n')
 for _rid,_bi in sorted(RECBITS.items()):
     _t20l+=['execute store result score #bits e2_tmp run scoreboard players get @s e2_recipes',
@@ -1008,8 +1008,8 @@ F('boss/tick_all','\n'.join(_ta))
 # ---------- спавнер по точкам ----------
 def spawn_at(mid, point, idx):
     spawn_fn(mid, point)
-    src=os.path.join(ROOT,f'data/eiv2/functions/mob/spawn_{ALLMOBS[mid]["key"]}.mcfunction')
-    dst=os.path.join(ROOT,f'data/eiv2/functions/mob/spawn_{ALLMOBS[mid]["key"]}_p{idx}.mcfunction')
+    src=os.path.join(ROOT,f'data/eiv2/function/mob/spawn_{ALLMOBS[mid]["key"]}.mcfunction')
+    dst=os.path.join(ROOT,f'data/eiv2/function/mob/spawn_{ALLMOBS[mid]["key"]}_p{idx}.mcfunction')
     if os.path.exists(src): os.rename(src,dst)
 _sp=[]
 _wt=[1,2,3,4,5,6,1,3]
@@ -1051,7 +1051,7 @@ for p in allfiles:
     if p.endswith('.json'):
         try: json.load(open(p,encoding='utf-8'))
         except Exception as e: badjson.append((p,str(e)[:80]))
-fnfiles={os.path.relpath(p,os.path.join(ROOT,'data/eiv2/functions'))[:-len('.mcfunction')].replace(os.sep,'/') for p in allfiles if '/functions/' in p and p.endswith('.mcfunction')}
+fnfiles={os.path.relpath(p,os.path.join(ROOT,'data/eiv2/function'))[:-len('.mcfunction')].replace(os.sep,'/') for p in allfiles if '/function/' in p and p.endswith('.mcfunction')}
 refs=set()
 for p in allfiles:
     if p.endswith('.mcfunction'):

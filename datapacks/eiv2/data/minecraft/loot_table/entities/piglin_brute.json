@@ -614,7 +614,7 @@
     },
     {
      "type": "minecraft:item",
-     "name": "minecraft:raw_porkchop",
+     "name": "minecraft:porkchop",
      "conditions": [
       {
        "condition": "minecraft:random_chance",
