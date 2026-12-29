@@ -11,6 +11,9 @@ attribute @e[tag=e2_tmp,limit=1] minecraft:scale base set 1.2
 execute store result entity @e[tag=e2_tmp,limit=1] Health double 1 run scoreboard players set #v e2_tmp 240
 execute store result score @e[tag=e2_tmp,limit=1] e2_typeid run scoreboard players set #v e2_tmp 10
 execute store result score @e[tag=e2_tmp,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 6
+execute store result score @e[tag=e2_tmp,limit=1] e2_hx run data get entity @e[tag=e2_tmp,limit=1] Pos[0] 10
+execute store result score @e[tag=e2_tmp,limit=1] e2_hy run data get entity @e[tag=e2_tmp,limit=1] Pos[1] 10
+execute store result score @e[tag=e2_tmp,limit=1] e2_hz run data get entity @e[tag=e2_tmp,limit=1] Pos[2] 10
 execute as @e[tag=e2_tmp,limit=1] run function eiv2:combat_nameplate_prep
 tag @e[tag=e2_tmp,limit=1] remove e2_tmp
 summon minecraft:zombie_villager ~ ~ ~ {Tags:["e2_tmp","e2_mob","e2_raid_add","e2_elite"],PersistenceRequired:1b,Silent:1b}
@@ -22,6 +25,9 @@ attribute @e[tag=e2_tmp,limit=1] minecraft:scale base set 1.2
 execute store result entity @e[tag=e2_tmp,limit=1] Health double 1 run scoreboard players set #v e2_tmp 240
 execute store result score @e[tag=e2_tmp,limit=1] e2_typeid run scoreboard players set #v e2_tmp 10
 execute store result score @e[tag=e2_tmp,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 6
+execute store result score @e[tag=e2_tmp,limit=1] e2_hx run data get entity @e[tag=e2_tmp,limit=1] Pos[0] 10
+execute store result score @e[tag=e2_tmp,limit=1] e2_hy run data get entity @e[tag=e2_tmp,limit=1] Pos[1] 10
+execute store result score @e[tag=e2_tmp,limit=1] e2_hz run data get entity @e[tag=e2_tmp,limit=1] Pos[2] 10
 execute as @e[tag=e2_tmp,limit=1] run function eiv2:combat_nameplate_prep
 tag @e[tag=e2_tmp,limit=1] remove e2_tmp
 summon minecraft:zombie_villager ~ ~ ~ {Tags:["e2_tmp","e2_mob","e2_raid_add","e2_elite"],PersistenceRequired:1b,Silent:1b}
@@ -33,5 +39,8 @@ attribute @e[tag=e2_tmp,limit=1] minecraft:scale base set 1.2
 execute store result entity @e[tag=e2_tmp,limit=1] Health double 1 run scoreboard players set #v e2_tmp 240
 execute store result score @e[tag=e2_tmp,limit=1] e2_typeid run scoreboard players set #v e2_tmp 10
 execute store result score @e[tag=e2_tmp,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 6
+execute store result score @e[tag=e2_tmp,limit=1] e2_hx run data get entity @e[tag=e2_tmp,limit=1] Pos[0] 10
+execute store result score @e[tag=e2_tmp,limit=1] e2_hy run data get entity @e[tag=e2_tmp,limit=1] Pos[1] 10
+execute store result score @e[tag=e2_tmp,limit=1] e2_hz run data get entity @e[tag=e2_tmp,limit=1] Pos[2] 10
 execute as @e[tag=e2_tmp,limit=1] run function eiv2:combat_nameplate_prep
 tag @e[tag=e2_tmp,limit=1] remove e2_tmp

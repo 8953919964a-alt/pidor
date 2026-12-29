@@ -24,6 +24,12 @@ scoreboard objectives add e2_bk dummy
 scoreboard objectives add e2_hpd dummy
 scoreboard objectives add e2_mhpd dummy
 scoreboard objectives add e2_heal100 dummy
+scoreboard objectives add e2_heal10 dummy
+scoreboard objectives add e2_healw dummy
+scoreboard objectives add e2_healf dummy
+scoreboard objectives add e2_hx dummy
+scoreboard objectives add e2_hy dummy
+scoreboard objectives add e2_hz dummy
 scoreboard objectives add e2_trig trigger
 scoreboard objectives add e2_rc minecraft.used:minecraft.carrot_on_a_stick
 scoreboard objectives add e2_pit_mage dummy

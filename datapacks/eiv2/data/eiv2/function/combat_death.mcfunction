@@ -1,4 +1,8 @@
-execute if score @s e2_mtype matches 21..25 run return 0
+execute if score @s e2_mtype matches 21 run return run function eiv2:boss_death_mage
+execute if score @s e2_mtype matches 22 run return run function eiv2:boss_death_hybrid
+execute if score @s e2_mtype matches 23 run return run function eiv2:boss_death_phys
+execute if score @s e2_mtype matches 24 run return run function eiv2:boss_death_baron
+execute if score @s e2_mtype matches 25 run return run function eiv2:boss_death_raid
 execute if score @s e2_mtype matches 1 run data modify storage e2:tmp xp set value 12
 execute if score @s e2_mtype matches 1 run data modify storage e2:tmp money set value 5
 execute if score @s e2_mtype matches 2 run data modify storage e2:tmp xp set value 18
