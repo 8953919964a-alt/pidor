@@ -14,4 +14,4 @@ scoreboard players set #baroness spin 0
 scoreboard players set #baroness spinheal 0
 scoreboard players set #baroness servcd 22
 execute as @e[tag=b_baroness] at @s run function eivar:boss/baroness/adds
-scoreboard players set #ph tmp 2700
+scoreboard players set #baroness prevh 2700

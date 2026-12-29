@@ -18,8 +18,8 @@ bossbar set eivar:baroness visible true
 execute at @e[tag=b_baroness,limit=1] run bossbar set eivar:baroness players @a[distance=..30]
 execute store result score #h tmp run data get entity @e[tag=b_baroness,limit=1] Health
 execute store result bossbar eivar:baroness value run scoreboard players get #h tmp
-execute unless score #ph tmp matches 1.. run scoreboard players operation #ph tmp = #h tmp
-execute if score #h tmp matches ..1350 if score #by tmp matches -10.. if score #ph tmp matches 1351.. as @e[tag=b_baroness,limit=1] unless entity @s[tag=p2] at @s run function eivar:boss/baroness/phase2
+execute unless score #baroness prevh matches 1.. run scoreboard players operation #baroness prevh = #h tmp
+execute if score #h tmp matches ..1349 if score #by tmp matches -10.. if score #baroness prevh matches 1350.. as @e[tag=b_baroness,limit=1] unless entity @s[tag=p2] at @s if entity @a[distance=..32] run function eivar:boss/baroness/phase2
 execute if score #h tmp matches ..810 as @e[tag=b_baroness,limit=1] unless entity @s[tag=healed30] at @s run function eivar:boss/baroness/heal30
 execute store result score #h tmp run data get entity @e[tag=b_baroness,limit=1] Health
 execute if score #h tmp matches ..134 as @e[tag=b_baroness,limit=1] unless entity @s[tag=rage] at @s run function eivar:boss/baroness/rage
@@ -39,4 +39,4 @@ execute if entity @e[tag=add_baroness] unless entity @e[tag=b_baroness,tag=p2] r
 execute unless entity @e[tag=add_baroness] run scoreboard players remove #baroness servcd 1
 execute if score #baroness servcd matches ..0 unless entity @e[tag=add_baroness] as @e[tag=b_baroness,limit=1] at @s run function eivar:boss/baroness/adds
 
-scoreboard players operation #ph tmp = #h tmp
+scoreboard players operation #baroness prevh = #h tmp
