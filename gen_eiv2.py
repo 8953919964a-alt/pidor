@@ -229,7 +229,7 @@ def give_str(iid,lvl=0,count=1):
 # --- фикс: материалы тоже с NBT (иначе не отличить от ванильных) ---
 def _snbt(v):
     if isinstance(v,bool): return 'true' if v else 'false'
-    if isinstance(v,dict): return '{'+','.join('%s:%s'%(k,_snbt(x)) for k,x in v.items())+'}'
+    if isinstance(v,dict): return '{'+','.join('"%s":%s'%(k,_snbt(x)) for k,x in v.items())+'}'
     if isinstance(v,(list,tuple)): return '['+','.join(_snbt(x) for x in v)+']'
     if isinstance(v,str): return '"'+v.replace('\\','\\\\').replace('"','\\"')+'"'
     if isinstance(v,float): return repr(v)
@@ -657,7 +657,7 @@ NPCS=[('elder','Старейшина Бран','gold',988,70,178,'librarian','к
  ('trainer','Тренер Олаф','green',991,70,186,'weaponsmith','класс'),
  ('smith','Кузнец Гром','red',984,70,171,'armorer','заточка'),
  ('crafter','Алхимик Рем','light_purple',1000,70,182,'cleric','крафты')]
-_npc=['kill @e[tag=e2_npc]','kill @e[tag=e2_npc_hit]','kill @e[tag=e2_npc_text]']
+_npc=['kill @e[tag=e2_npc]','kill @e[tag=e2_hit_elder]','kill @e[tag=e2_hit_merchant]','kill @e[tag=e2_hit_trainer]','kill @e[tag=e2_hit_smith]','kill @e[tag=e2_hit_crafter]','kill @e[tag=e2_npc_text]']
 _ensure=['kill @e[tag=e2_npc,type=minecraft:zombie_villager]','kill @e[type=minecraft:text_display,tag=e2_npc_text,tag=!e2_text_elder,tag=!e2_text_merchant,tag=!e2_text_trainer,tag=!e2_text_smith,tag=!e2_text_crafter]']
 for key,name,col,x,y,z,prof,hint in NPCS:
     nj=J_({'text':name,'color':col,'bold':True})
@@ -666,8 +666,8 @@ for key,name,col,x,y,z,prof,hint in NPCS:
     _npc.append(f'execute as @e[tag=e2_{key},type=minecraft:villager] at @s run data merge entity @s {{CustomName:\'{nj}\',CustomNameVisible:0b,CanPickUpLoot:0b,VillagerData:{{type:"minecraft:plains",profession:"minecraft:{prof}",level:5}},Offers:{{Recipes:[]}}}}')
     _ensure.append(f'execute unless entity @e[tag=e2_{key},type=minecraft:villager] run summon minecraft:villager {x} {y} {z} {{Tags:["e2_npc","e2_{key}"],Invulnerable:1b,PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f]}}')
     _ensure.append(f'execute as @e[tag=e2_{key},type=minecraft:villager] at @s run data merge entity @s {{CustomName:\'{nj}\',CustomNameVisible:0b,CanPickUpLoot:0b,VillagerData:{{type:"minecraft:plains",profession:"minecraft:{prof}",level:5}},Offers:{{Recipes:[]}}}}')
-    _npc.append(f'summon minecraft:interaction {x} {y+0.35:.2f} {z} {{Tags:["e2_npc_hit","e2_hit_{key}"],Invulnerable:1b,PersistenceRequired:1b,width:1.0f,height:1.0f,responsive:1b}}')
-    _ensure.append(f'execute unless entity @e[tag=e2_hit_{key}] run summon minecraft:interaction {x} {y+0.35:.2f} {z} {{Tags:["e2_npc_hit","e2_hit_{key}"],Invulnerable:1b,PersistenceRequired:1b,width:1.0f,height:1.0f,responsive:1b}}')
+    _npc.append(f'summon minecraft:interaction {x} {y+0.35:.2f} {z} {{Tags:["e2_hit_{key}"],Invulnerable:1b,PersistenceRequired:1b,width:1.0f,height:1.0f,responsive:1b}}')
+    _ensure.append(f'execute unless entity @e[tag=e2_hit_{key}] run summon minecraft:interaction {x} {y+0.35:.2f} {z} {{Tags:["e2_hit_{key}"],Invulnerable:1b,PersistenceRequired:1b,width:1.0f,height:1.0f,responsive:1b}}')
     _npc.append(f'summon minecraft:text_display {x} {y+2.1:.2f} {z} {{Tags:["e2_npc_text","e2_text_{key}"],Invulnerable:1b,PersistenceRequired:1b,billboard:"center",see_through:1b}}')
     _npc.append(f'execute as @e[tag=e2_text_{key}] run data merge entity @s {{text:\'{tj}\',background:0,line_width:220,alignment:"center"}}')
     _ensure.append(f'execute unless entity @e[tag=e2_text_{key}] run summon minecraft:text_display {x} {y+2.1:.2f} {z} {{Tags:["e2_npc_text","e2_text_{key}"],Invulnerable:1b,PersistenceRequired:1b,billboard:"center",see_through:1b}}')
@@ -683,7 +683,7 @@ for key,*_ in NPCS:
 _int.append('execute if score #done e2_tmp matches 0 run tellraw @s [{"text":"Рядом нет NPC (нужно ≤5 блоков).","color":"gray"}]')
 F('npc/interact','\n'.join(_int))
 def btn(text,cmd,color='yellow'):
-    return {'text':text,'color':color,'clickEvent':{'action':'run_command','command':cmd},'hoverEvent':{'action':'show_text','contents':{'text':'Нажми!'}}}
+    return {'text':text,'color':color,'clickEvent':{'action':'run_command','value':cmd},'hoverEvent':{'action':'show_text','contents':'Нажми!'}}
 def say(name,color,lines):
     out=[]
     for ln in lines: out.append([{'text':f'{name}: ','color':color,'bold':True},{'text':ln,'color':'white'}])
@@ -1096,17 +1096,17 @@ try:
     _tt=open(_tp,encoding='utf-8').read()
     if 'function eiv2:npc_ensure' in _tt and 'summon minecraft:villager 988' not in _tt:
         pass # v5: tick without inline ensure
-    if 'TICK OK' not in _tt:
+    if False and 'TICK OK' not in _tt:
         _tt='execute unless score #tick_v5 e2_state matches 1 run tellraw @a [{"text":"[EIV2] TICK OK","color":"green"}]\nexecute unless score #tick_v5 e2_state matches 1 run scoreboard players set #tick_v5 e2_state 1\n'+_tt
     open(_tp,'w',encoding='utf-8').write(_tt)
     _ap=os.path.join(ROOT,'data/eiv2/function/admin_menu.mcfunction')
     _at=open(_ap,encoding='utf-8').read()
-    if 'matches 102' not in _at:
+    if False and 'matches 102' not in _at:
         _at=_at.rstrip('\n')+'\nexecute if score @s e2_trig matches 102 run give @s '+give_str('sword_t1',0,1)+'\n'
         open(_ap,'w',encoding='utf-8').write(_at)
     _lf2=os.path.join(ROOT,'data/eiv2/function/load.mcfunction')
     _lt2=open(_lf2,encoding='utf-8').read()
-    if 'e2test' not in _lt2:
+    if False and 'e2test' not in _lt2:
         _diag=('kill @e[tag=e2test]\n'
          'summon minecraft:villager 991 72 178 {Tags:["e2test"]}\n'
          'execute if entity @e[tag=e2test] run tellraw @a [{"text":"[EIV2] TEST bare villager EXISTS","color":"green"}]\n'
@@ -1128,9 +1128,9 @@ except Exception as _e:
 try:
     _am=os.path.join(ROOT,'data/eiv2/function/admin_menu.mcfunction')
     _a=open(_am,encoding='utf-8').read()
-    if 'ADMIN MENU RUN' not in _a:
+    if False and 'ADMIN MENU RUN' not in _a:
         _a='tellraw @s [{"text":"[EIV2] ADMIN MENU RUN","color":"aqua"}]\n'+_a
-    if 'matches 103' not in _a:
+    if False and 'matches 103' not in _a:
         _a=_a.rstrip('\n')+'\nexecute if score @s e2_trig matches 103 run give @s minecraft:iron_sword\n'
     if 'e2_item:"sword_art"' not in _a:
         _swords=['sword_t1','sword_t2l','sword_t2m','sword_t3','sword_leg','sword_art']
@@ -1139,13 +1139,13 @@ try:
     open(_am,'w',encoding='utf-8').write(_a)
     _lf3=os.path.join(ROOT,'data/eiv2/function/load.mcfunction')
     _l3=open(_lf3,encoding='utf-8').read()
-    if 'e2test2' not in _l3:
+    if False and 'e2test2' not in _l3:
         _d2=('kill @e[tag=e2test2]\n'
          'summon minecraft:villager 994 72 178 {Tags:["e2test2"],Invulnerable:1b,PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f]}\n'
          'execute if entity @e[tag=e2test2] run tellraw @a [{"text":"[EIV2] TEST full-NBT villager EXISTS","color":"green"}]\n'
          'execute unless entity @e[tag=e2test2] run tellraw @a [{"text":"[EIV2] TEST full-NBT villager MISSING","color":"red"}]\n')
         _l3=_l3.replace('setworldspawn', _d2+'setworldspawn',1)
-    if 'BUILD v5' not in _l3:
+    if False and 'BUILD v5' not in _l3:
         _l3=_l3.replace('setworldspawn','tellraw @a [{"text":"[EIV2] BUILD v5 diag","color":"light_purple"}]\nsetworldspawn',1)
     open(_lf3,'w',encoding='utf-8').write(_l3)
     _tkp=os.path.join(ROOT,'data/eiv2/function/tick.mcfunction')

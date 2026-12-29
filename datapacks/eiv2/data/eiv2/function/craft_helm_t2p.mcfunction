@@ -12,6 +12,6 @@ execute unless entity @s[hasitem={item=minecraft:emerald,components={"minecraft:
 clear @s minecraft:iron_ingot 5
 clear @s minecraft:glow_berries 2
 clear @s minecraft:emerald 1
-give @s minecraft:iron_helmet[minecraft:custom_data={e2_item:"helm_t2p",e2_tier:2,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:3,e2_marm:0,e2_res:1},minecraft:custom_model_data={floats:[1021.0]},minecraft:custom_name={text:"Морской армет",color:"blue",bold:false},minecraft:lore=[{text:"Броня",color:"gray"},{text:"Физ. броня: +3",color:"white"},{text:"Сопротивление: +1",color:"gray"},{text:"Здоровье: +4",color:"green"}]] 1
+give @s minecraft:iron_helmet[minecraft:custom_data={"e2_item":"helm_t2p","e2_tier":2,"e2_enh":0,"e2_dp":0,"e2_dm":0,"e2_crit":0,"e2_vamp":0,"e2_tag":0,"e2_par":3,"e2_marm":0,"e2_res":1},minecraft:custom_model_data={"floats":[1021.0]},minecraft:custom_name={"text":"Морской армет","color":"blue","bold":false},minecraft:lore=[{"text":"Броня","color":"gray"},{"text":"Физ. броня: +3","color":"white"},{"text":"Сопротивление: +1","color":"gray"},{"text":"Здоровье: +4","color":"green"}]] 1
 tellraw @s [{"text":"✔ Создано: Морской армет","color":"green"}]
 playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.7 1.2

@@ -12,6 +12,6 @@ execute unless entity @s[hasitem={item=minecraft:emerald,components={"minecraft:
 clear @s minecraft:iron_ingot 6
 clear @s minecraft:glow_berries 3
 clear @s minecraft:emerald 2
-give @s minecraft:iron_chestplate[minecraft:custom_data={e2_item:"chest_t2p",e2_tier:2,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:8,e2_marm:1,e2_res:2},minecraft:custom_model_data={floats:[1022.0]},minecraft:custom_name={text:"Морская кираса",color:"blue",bold:false},minecraft:lore=[{text:"Броня",color:"gray"},{text:"Физ. броня: +8",color:"white"},{text:"Маг. броня: +1",color:"blue"},{text:"Сопротивление: +2",color:"gray"},{text:"Здоровье: +8",color:"green"}]] 1
+give @s minecraft:iron_chestplate[minecraft:custom_data={"e2_item":"chest_t2p","e2_tier":2,"e2_enh":0,"e2_dp":0,"e2_dm":0,"e2_crit":0,"e2_vamp":0,"e2_tag":0,"e2_par":8,"e2_marm":1,"e2_res":2},minecraft:custom_model_data={"floats":[1022.0]},minecraft:custom_name={"text":"Морская кираса","color":"blue","bold":false},minecraft:lore=[{"text":"Броня","color":"gray"},{"text":"Физ. броня: +8","color":"white"},{"text":"Маг. броня: +1","color":"blue"},{"text":"Сопротивление: +2","color":"gray"},{"text":"Здоровье: +8","color":"green"}]] 1
 tellraw @s [{"text":"✔ Создано: Морская кираса","color":"green"}]
 playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.7 1.2
