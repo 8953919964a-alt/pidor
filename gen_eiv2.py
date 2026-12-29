@@ -661,7 +661,7 @@ _npc=['kill @e[tag=e2_npc]','kill @e[tag=e2_npc_hit]','kill @e[tag=e2_npc_text]'
 _ensure=['kill @e[tag=e2_npc,type=minecraft:zombie_villager]','kill @e[type=minecraft:text_display,tag=e2_npc_text,tag=!e2_text_elder,tag=!e2_text_merchant,tag=!e2_text_trainer,tag=!e2_text_smith,tag=!e2_text_crafter]']
 for key,name,col,x,y,z,prof,hint in NPCS:
     nj=J_({'text':name,'color':col,'bold':True})
-    tj=J_({'text':name,'color':col,'bold':True,'extra':[{'text':'\nПКМ — '+hint,'color':'gray','bold':False}]})
+    tj=J_({'text':name,'color':col,'bold':True,'extra':[{'text':' — ПКМ: '+hint,'color':'gray','bold':False}]})
     _npc.append(f'summon minecraft:villager {x} {y} {z} {{Tags:["e2_npc","e2_{key}"],Invulnerable:1b,PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f]}}')
     _npc.append(f'execute as @e[tag=e2_{key},type=minecraft:villager] at @s run data merge entity @s {{CustomName:\'{nj}\',CustomNameVisible:0b,CanPickUpLoot:0b,VillagerData:{{type:"minecraft:plains",profession:"minecraft:{prof}",level:5}},Offers:{{Recipes:[]}}}}')
     _ensure.append(f'execute unless entity @e[tag=e2_{key},type=minecraft:villager] run summon minecraft:villager {x} {y} {z} {{Tags:["e2_npc","e2_{key}"],Invulnerable:1b,PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f]}}')
@@ -1095,9 +1095,9 @@ try:
     _tp=os.path.join(ROOT,'data/eiv2/function/tick.mcfunction')
     _tt=open(_tp,encoding='utf-8').read()
     if 'function eiv2:npc_ensure' in _tt and 'summon minecraft:villager 988' not in _tt:
-        _tt=_tt.replace('function eiv2:npc_ensure', _ens.rstrip('\n'))
+        pass # v5: tick without inline ensure
     if 'TICK OK' not in _tt:
-        _tt='execute unless score #tick_seen e2_state matches 1 run tellraw @a [{"text":"[EIV2] TICK OK","color":"green"}]\nexecute unless score #tick_seen e2_state matches 1 run scoreboard players set #tick_seen e2_state 1\n'+_tt
+        _tt='execute unless score #tick_v5 e2_state matches 1 run tellraw @a [{"text":"[EIV2] TICK OK","color":"green"}]\nexecute unless score #tick_v5 e2_state matches 1 run scoreboard players set #tick_v5 e2_state 1\n'+_tt
     open(_tp,'w',encoding='utf-8').write(_tt)
     _ap=os.path.join(ROOT,'data/eiv2/function/admin_menu.mcfunction')
     _at=open(_ap,encoding='utf-8').read()
@@ -1145,13 +1145,13 @@ try:
          'execute if entity @e[tag=e2test2] run tellraw @a [{"text":"[EIV2] TEST full-NBT villager EXISTS","color":"green"}]\n'
          'execute unless entity @e[tag=e2test2] run tellraw @a [{"text":"[EIV2] TEST full-NBT villager MISSING","color":"red"}]\n')
         _l3=_l3.replace('setworldspawn', _d2+'setworldspawn',1)
-    if 'BUILD v4' not in _l3:
-        _l3=_l3.replace('setworldspawn','tellraw @a [{"text":"[EIV2] BUILD v4 diag","color":"light_purple"}]\nsetworldspawn',1)
+    if 'BUILD v5' not in _l3:
+        _l3=_l3.replace('setworldspawn','tellraw @a [{"text":"[EIV2] BUILD v5 diag","color":"light_purple"}]\nsetworldspawn',1)
     open(_lf3,'w',encoding='utf-8').write(_l3)
     _tkp=os.path.join(ROOT,'data/eiv2/function/tick.mcfunction')
     _tk=open(_tkp,encoding='utf-8').read()
-    if 'TICK OK v4' not in _tk:
-        _tk=_tk.replace('[EIV2] TICK OK','[EIV2] TICK OK v4')
+    if 'TICK OK v5' not in _tk:
+        _tk=_tk.replace('[EIV2] TICK OK','[EIV2] TICK OK v5')
         open(_tkp,'w',encoding='utf-8').write(_tk)
     print('v4 diag done')
 except Exception as _e:
