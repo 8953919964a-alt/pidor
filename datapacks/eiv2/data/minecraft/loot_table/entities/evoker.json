@@ -242,20 +242,6 @@
          "{\"text\":\"Физ. урон: 6\",\"color\":\"red\"}",
          "{\"text\":\"Крит: 22%\",\"color\":\"yellow\"}",
          "{\"text\":\"Вампиризм: 4%\",\"color\":\"dark_red\"}"
-        ],
-        "minecraft:attribute_modifiers": [
-         {
-          "type": "minecraft:attack_damage",
-          "amount": 6.0,
-          "operation": "add_value",
-          "id": "e2:sword_t2l_atk"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": -2.4,
-          "operation": "add_value",
-          "id": "e2:sword_t2l_spd"
-         }
         ]
        }
       }
@@ -294,20 +280,6 @@
          "{\"text\":\"Маг. урон: 6.2\",\"color\":\"light_purple\"}",
          "{\"text\":\"Крит: 20%\",\"color\":\"yellow\"}",
          "{\"text\":\"Вампиризм: 6%\",\"color\":\"dark_red\"}"
-        ],
-        "minecraft:attribute_modifiers": [
-         {
-          "type": "minecraft:attack_damage",
-          "amount": 6.2,
-          "operation": "add_value",
-          "id": "e2:staff_t2m_mag"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": -2.4,
-          "operation": "add_value",
-          "id": "e2:staff_t2m_spd"
-         }
         ]
        }
       }
@@ -347,26 +319,6 @@
          "{\"text\":\"Маг. урон: 3.5\",\"color\":\"light_purple\"}",
          "{\"text\":\"Крит: 8%\",\"color\":\"yellow\"}",
          "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\"}"
-        ],
-        "minecraft:attribute_modifiers": [
-         {
-          "type": "minecraft:attack_damage",
-          "amount": 5.0,
-          "operation": "add_value",
-          "id": "e2:axe_t2m_atk"
-         },
-         {
-          "type": "minecraft:attack_damage",
-          "amount": 3.5,
-          "operation": "add_value",
-          "id": "e2:axe_t2m_mag"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": -3.1,
-          "operation": "add_value",
-          "id": "e2:axe_t2m_spd"
-         }
         ]
        }
       }
@@ -405,20 +357,6 @@
          "{\"text\":\"Физ. урон: 7.2\",\"color\":\"red\"}",
          "{\"text\":\"Крит: 14%\",\"color\":\"yellow\"}",
          "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\"}"
-        ],
-        "minecraft:attribute_modifiers": [
-         {
-          "type": "minecraft:attack_damage",
-          "amount": 7.2,
-          "operation": "add_value",
-          "id": "e2:sword_t3_atk"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": -2.4,
-          "operation": "add_value",
-          "id": "e2:sword_t3_spd"
-         }
         ]
        }
       }
@@ -457,20 +395,6 @@
          "{\"text\":\"Маг. урон: 7.2\",\"color\":\"light_purple\"}",
          "{\"text\":\"Крит: 12%\",\"color\":\"yellow\"}",
          "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\"}"
-        ],
-        "minecraft:attribute_modifiers": [
-         {
-          "type": "minecraft:attack_damage",
-          "amount": 7.2,
-          "operation": "add_value",
-          "id": "e2:staff_t3_mag"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": -2.4,
-          "operation": "add_value",
-          "id": "e2:staff_t3_spd"
-         }
         ]
        }
       }
@@ -543,20 +467,6 @@
          "{\"text\":\"Маг. урон: 7.2\",\"color\":\"light_purple\"}",
          "{\"text\":\"Крит: 12%\",\"color\":\"yellow\"}",
          "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\"}"
-        ],
-        "minecraft:attribute_modifiers": [
-         {
-          "type": "minecraft:attack_damage",
-          "amount": 7.2,
-          "operation": "add_value",
-          "id": "e2:staff_t3_mag"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": -2.4,
-          "operation": "add_value",
-          "id": "e2:staff_t3_spd"
-         }
         ]
        }
       }
@@ -630,20 +540,6 @@
          "{\"text\":\"Маг. броня: +12\",\"color\":\"blue\"}",
          "{\"text\":\"Сопротивление: +3\",\"color\":\"gray\"}",
          "{\"text\":\"Здоровье: +10\",\"color\":\"green\"}"
-        ],
-        "minecraft:attribute_modifiers": [
-         {
-          "type": "minecraft:armor",
-          "amount": 4.0,
-          "operation": "add_value",
-          "id": "e2:leg_boots_arm"
-         },
-         {
-          "type": "minecraft:max_health",
-          "amount": 10.0,
-          "operation": "add_value",
-          "id": "e2:leg_boots_hp"
-         }
         ]
        }
       }

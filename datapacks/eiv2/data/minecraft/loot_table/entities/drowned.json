@@ -36,20 +36,6 @@
          "{\"text\":\"Физ. урон: 5\",\"color\":\"red\"}",
          "{\"text\":\"Крит: 12%\",\"color\":\"yellow\"}",
          "{\"text\":\"Вампиризм: 4%\",\"color\":\"dark_red\"}"
-        ],
-        "minecraft:attribute_modifiers": [
-         {
-          "type": "minecraft:attack_damage",
-          "amount": 5.0,
-          "operation": "add_value",
-          "id": "e2:sword_t1_atk"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": -2.4,
-          "operation": "add_value",
-          "id": "e2:sword_t1_spd"
-         }
         ]
        }
       }
@@ -88,20 +74,6 @@
          "{\"text\":\"Физ. урон: 6\",\"color\":\"red\"}",
          "{\"text\":\"Крит: 8%\",\"color\":\"yellow\"}",
          "{\"text\":\"Вампиризм: 6%\",\"color\":\"dark_red\"}"
-        ],
-        "minecraft:attribute_modifiers": [
-         {
-          "type": "minecraft:attack_damage",
-          "amount": 6.0,
-          "operation": "add_value",
-          "id": "e2:axe_t1_atk"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": -3.0,
-          "operation": "add_value",
-          "id": "e2:axe_t1_spd"
-         }
         ]
        }
       }
@@ -140,20 +112,6 @@
          "{\"text\":\"Физ. урон: 4.2\",\"color\":\"red\"}",
          "{\"text\":\"Крит: 10%\",\"color\":\"yellow\"}",
          "{\"text\":\"Вампиризм: 4%\",\"color\":\"dark_red\"}"
-        ],
-        "minecraft:attribute_modifiers": [
-         {
-          "type": "minecraft:attack_damage",
-          "amount": 4.2,
-          "operation": "add_value",
-          "id": "e2:wand_t1_atk"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": -2.4,
-          "operation": "add_value",
-          "id": "e2:wand_t1_spd"
-         }
         ]
        }
       }
@@ -228,20 +186,6 @@
          "{\"text\":\"Физ. броня: +1\",\"color\":\"white\"}",
          "{\"text\":\"Маг. броня: +2\",\"color\":\"blue\"}",
          "{\"text\":\"Здоровье: +2\",\"color\":\"green\"}"
-        ],
-        "minecraft:attribute_modifiers": [
-         {
-          "type": "minecraft:armor",
-          "amount": 1.0,
-          "operation": "add_value",
-          "id": "e2:helm_t1_arm"
-         },
-         {
-          "type": "minecraft:max_health",
-          "amount": 2.0,
-          "operation": "add_value",
-          "id": "e2:helm_t1_hp"
-         }
         ]
        }
       }
@@ -280,20 +224,6 @@
          "{\"text\":\"Физ. броня: +3\",\"color\":\"white\"}",
          "{\"text\":\"Маг. броня: +3\",\"color\":\"blue\"}",
          "{\"text\":\"Здоровье: +4\",\"color\":\"green\"}"
-        ],
-        "minecraft:attribute_modifiers": [
-         {
-          "type": "minecraft:armor",
-          "amount": 3.0,
-          "operation": "add_value",
-          "id": "e2:chest_t1_arm"
-         },
-         {
-          "type": "minecraft:max_health",
-          "amount": 4.0,
-          "operation": "add_value",
-          "id": "e2:chest_t1_hp"
-         }
         ]
        }
       }
@@ -332,20 +262,6 @@
          "{\"text\":\"Физ. броня: +2\",\"color\":\"white\"}",
          "{\"text\":\"Маг. броня: +3\",\"color\":\"blue\"}",
          "{\"text\":\"Здоровье: +3\",\"color\":\"green\"}"
-        ],
-        "minecraft:attribute_modifiers": [
-         {
-          "type": "minecraft:armor",
-          "amount": 2.0,
-          "operation": "add_value",
-          "id": "e2:legs_t1_arm"
-         },
-         {
-          "type": "minecraft:max_health",
-          "amount": 3.0,
-          "operation": "add_value",
-          "id": "e2:legs_t1_hp"
-         }
         ]
        }
       }
@@ -384,20 +300,6 @@
          "{\"text\":\"Физ. броня: +1\",\"color\":\"white\"}",
          "{\"text\":\"Маг. броня: +2\",\"color\":\"blue\"}",
          "{\"text\":\"Здоровье: +2\",\"color\":\"green\"}"
-        ],
-        "minecraft:attribute_modifiers": [
-         {
-          "type": "minecraft:armor",
-          "amount": 1.0,
-          "operation": "add_value",
-          "id": "e2:boots_t1_arm"
-         },
-         {
-          "type": "minecraft:max_health",
-          "amount": 2.0,
-          "operation": "add_value",
-          "id": "e2:boots_t1_hp"
-         }
         ]
        }
       }
@@ -601,20 +503,6 @@
          "{\"text\":\"Физ. урон: 6\",\"color\":\"red\"}",
          "{\"text\":\"Крит: 22%\",\"color\":\"yellow\"}",
          "{\"text\":\"Вампиризм: 4%\",\"color\":\"dark_red\"}"
-        ],
-        "minecraft:attribute_modifiers": [
-         {
-          "type": "minecraft:attack_damage",
-          "amount": 6.0,
-          "operation": "add_value",
-          "id": "e2:sword_t2l_atk"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": -2.4,
-          "operation": "add_value",
-          "id": "e2:sword_t2l_spd"
-         }
         ]
        }
       }
@@ -654,20 +542,6 @@
          "{\"text\":\"Крит: 20%\",\"color\":\"yellow\"}",
          "{\"text\":\"Вампиризм: 5%\",\"color\":\"dark_red\"}",
          "{\"text\":\"Метка: 10%\",\"color\":\"aqua\"}"
-        ],
-        "minecraft:attribute_modifiers": [
-         {
-          "type": "minecraft:attack_damage",
-          "amount": 4.8,
-          "operation": "add_value",
-          "id": "e2:scep_t2_atk"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": -2.8,
-          "operation": "add_value",
-          "id": "e2:scep_t2_spd"
-         }
         ]
        }
       }

@@ -220,7 +220,7 @@ def comp_item(iid, lvl=0):
     comp={'minecraft:custom_data':cd,'minecraft:custom_model_data':cmd,
           'minecraft:custom_name':J_({'text':nm,'color':it['color'],'bold':it['tier']>=4}),
           'minecraft:lore':[J_(l) for l in lore]}
-    if mods: comp['minecraft:attribute_modifiers']=mods
+    # attribute_modifiers в лут не кладём: надёжность загрузки важнее, урон — через custom_data
     if iid=='potion_hp': comp['minecraft:potion_contents']={'potion':'minecraft:strong_healing'}
     return comp
 def give_str(iid,lvl=0,count=1):
@@ -364,7 +364,7 @@ print('part2: items',len(ITEMS),'loot tables + spawns + enhance written')
 J('pack.mcmeta', {'pack':{'pack_format':61,'description':'Эйвара II — локация 1: Портовый город'}})
 J('data/minecraft/tags/function/load.json', {'values':['eiv2:load']})
 J('data/minecraft/tags/function/tick.json', {'values':['eiv2:tick']})
-J('data/eiv2/damage_type/magic.json', {'message_id':'magic_eiv2','scaling':'when_caused_by_living_non_player'})
+J('data/eiv2/damage_type/magic.json', {'message_id':'magic_eiv2','exhaustion':0.1,'scaling':'when_caused_by_living_non_player','death_message_type':'default','effects':'hurt','damage_type_tags':['eiv2:magic_dmg']})
 J('data/eiv2/tags/damage_type/magic_dmg.json', {'values':['eiv2:magic','minecraft:magic','minecraft:indirect_magic','minecraft:evoker_fangs','minecraft:sonic_boom','minecraft:fireball','minecraft:wither_skull']})
 
 # ---------- load / tick ----------
