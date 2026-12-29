@@ -12,6 +12,6 @@ execute unless entity @s[hasitem={item=minecraft:glow_berries,components={"minec
 clear @s minecraft:emerald 2
 clear @s minecraft:netherite_ingot 1
 clear @s minecraft:glow_berries 1
-give @s minecraft:diamond_leggings[minecraft:custom_data={"e2_item":"legs_t3","e2_tier":3,"e2_enh":0,"e2_dp":0,"e2_dm":0,"e2_crit":0,"e2_vamp":0,"e2_tag":0,"e2_par":7,"e2_marm":4,"e2_res":2},minecraft:custom_model_data={"floats":[1031.0]},minecraft:custom_name={"text":"Поножи шторма","color":"gold","bold":false},minecraft:lore=[{"text":"Броня","color":"gray"},{"text":"Физ. броня: +7","color":"white"},{"text":"Маг. броня: +4","color":"blue"},{"text":"Сопротивление: +2","color":"gray"},{"text":"Здоровье: +9","color":"green"}]] 1
+give @s minecraft:diamond_leggings[minecraft:custom_data={"e2_item":"legs_t3","e2_tier":3,"e2_enh":0,"e2_dp":0,"e2_dm":0,"e2_crit":0,"e2_vamp":0,"e2_tag":0,"e2_par":7,"e2_marm":4,"e2_res":2},minecraft:custom_model_data={"floats":[1031.0f]},minecraft:custom_name={"text":"Поножи шторма","color":"gold"},minecraft:lore=[{"text":"Броня","color":"gray"},{"text":"Физ. броня: +7","color":"white"},{"text":"Маг. броня: +4","color":"blue"},{"text":"Сопротивление: +2","color":"gray"},{"text":"Здоровье: +9","color":"green"}]] 1
 tellraw @s [{"text":"✔ Создано: Поножи шторма","color":"green"}]
 playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.7 1.2

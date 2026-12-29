@@ -12,6 +12,6 @@ execute unless entity @s[hasitem={item=minecraft:emerald,components={"minecraft:
 clear @s minecraft:iron_ingot 6
 clear @s minecraft:glow_berries 3
 clear @s minecraft:emerald 1
-give @s minecraft:diamond_axe[minecraft:custom_data={"e2_item":"axe_t2m","e2_tier":2,"e2_enh":0,"e2_dp":50,"e2_dm":35,"e2_crit":8,"e2_vamp":14,"e2_tag":0,"e2_par":0,"e2_marm":0,"e2_res":0},minecraft:custom_model_data={"floats":[1008.0]},minecraft:custom_name={"text":"Булава глубин","color":"dark_purple","bold":false},minecraft:lore=[{"text":"Топор • Танк","color":"gray"},{"text":"Физ. урон: 5","color":"red"},{"text":"Маг. урон: 3.5","color":"light_purple"},{"text":"Крит: 8%","color":"yellow"},{"text":"Вампиризм: 14%","color":"dark_red"}]] 1
+give @s minecraft:diamond_axe[minecraft:custom_data={"e2_item":"axe_t2m","e2_tier":2,"e2_enh":0,"e2_dp":50,"e2_dm":35,"e2_crit":8,"e2_vamp":14,"e2_tag":0,"e2_par":0,"e2_marm":0,"e2_res":0},minecraft:custom_model_data={"floats":[1008.0f]},minecraft:custom_name={"text":"Булава глубин","color":"dark_purple"},minecraft:lore=[{"text":"Топор • Танк","color":"gray"},{"text":"Физ. урон: 5","color":"red"},{"text":"Маг. урон: 3.5","color":"light_purple"},{"text":"Крит: 8%","color":"yellow"},{"text":"Вампиризм: 14%","color":"dark_red"}]] 1
 tellraw @s [{"text":"✔ Создано: Булава глубин","color":"green"}]
 playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.7 1.2

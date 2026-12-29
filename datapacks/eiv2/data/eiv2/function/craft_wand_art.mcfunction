@@ -12,6 +12,6 @@ execute unless entity @s[hasitem={item=minecraft:emerald,components={"minecraft:
 clear @s minecraft:blaze_rod 1
 clear @s minecraft:echo_shard 2
 clear @s minecraft:emerald 3
-give @s minecraft:blaze_rod[minecraft:custom_data={"e2_item":"wand_art","e2_tier":5,"e2_enh":0,"e2_dp":74,"e2_dm":0,"e2_crit":24,"e2_vamp":16,"e2_tag":0,"e2_par":0,"e2_marm":0,"e2_res":0},minecraft:custom_model_data={"floats":[1016.0]},minecraft:custom_name={"text":"Воля Бездны","color":"light_purple","bold":true},minecraft:lore=[{"text":"Посох • Маг","color":"gray"},{"text":"Физ. урон: 7.4","color":"red"},{"text":"Крит: 24%","color":"yellow"},{"text":"Вампиризм: 16%","color":"dark_red"}]] 1
+give @s minecraft:blaze_rod[minecraft:custom_data={"e2_item":"wand_art","e2_tier":5,"e2_enh":0,"e2_dp":74,"e2_dm":0,"e2_crit":24,"e2_vamp":16,"e2_tag":0,"e2_par":0,"e2_marm":0,"e2_res":0},minecraft:custom_model_data={"floats":[1016.0f]},minecraft:custom_name={"text":"Воля Бездны","color":"light_purple"},minecraft:lore=[{"text":"Посох • Маг","color":"gray"},{"text":"Физ. урон: 7.4","color":"red"},{"text":"Крит: 24%","color":"yellow"},{"text":"Вампиризм: 16%","color":"dark_red"}]] 1
 tellraw @s [{"text":"✔ Создано: Воля Бездны","color":"green"}]
 playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.7 1.2

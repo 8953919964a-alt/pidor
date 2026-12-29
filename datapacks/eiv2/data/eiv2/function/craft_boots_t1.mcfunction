@@ -4,6 +4,6 @@ execute unless entity @s[hasitem={item=minecraft:glow_berries,components={"minec
 execute unless entity @s[hasitem={item=minecraft:glow_berries,components={"minecraft:custom_data":{e2_item:"flower_essence"}}},count=1..}] run return 0
 clear @s minecraft:iron_ingot 2
 clear @s minecraft:glow_berries 1
-give @s minecraft:leather_boots[minecraft:custom_data={"e2_item":"boots_t1","e2_tier":1,"e2_enh":0,"e2_dp":0,"e2_dm":0,"e2_crit":0,"e2_vamp":0,"e2_tag":0,"e2_par":1,"e2_marm":2,"e2_res":0},minecraft:custom_model_data={"floats":[1020.0]},minecraft:custom_name={"text":"Прибрежные боты","color":"green","bold":false},minecraft:lore=[{"text":"Броня","color":"gray"},{"text":"Физ. броня: +1","color":"white"},{"text":"Маг. броня: +2","color":"blue"},{"text":"Здоровье: +2","color":"green"}]] 1
+give @s minecraft:leather_boots[minecraft:custom_data={"e2_item":"boots_t1","e2_tier":1,"e2_enh":0,"e2_dp":0,"e2_dm":0,"e2_crit":0,"e2_vamp":0,"e2_tag":0,"e2_par":1,"e2_marm":2,"e2_res":0},minecraft:custom_model_data={"floats":[1020.0f]},minecraft:custom_name={"text":"Прибрежные боты","color":"green"},minecraft:lore=[{"text":"Броня","color":"gray"},{"text":"Физ. броня: +1","color":"white"},{"text":"Маг. броня: +2","color":"blue"},{"text":"Здоровье: +2","color":"green"}]] 1
 tellraw @s [{"text":"✔ Создано: Прибрежные боты","color":"green"}]
 playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.7 1.2

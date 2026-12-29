@@ -34,7 +34,7 @@
           1000.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Прибрежный клинок\",\"color\":\"green\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Прибрежный клинок\",\"color\":\"green\"}",
         "minecraft:lore": [
          "{\"text\":\"Меч • Мечник\",\"color\":\"gray\"}",
          "{\"text\":\"Физ. урон: 5\",\"color\":\"red\"}",
@@ -76,7 +76,7 @@
           1006.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Прибрежный тесак\",\"color\":\"green\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Прибрежный тесак\",\"color\":\"green\"}",
         "minecraft:lore": [
          "{\"text\":\"Топор • Танк\",\"color\":\"gray\"}",
          "{\"text\":\"Физ. урон: 6\",\"color\":\"red\"}",
@@ -118,7 +118,7 @@
           1012.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Прибрежная палочка\",\"color\":\"green\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Прибрежная палочка\",\"color\":\"green\"}",
         "minecraft:lore": [
          "{\"text\":\"Посох • Маг\",\"color\":\"gray\"}",
          "{\"text\":\"Физ. урон: 4.2\",\"color\":\"red\"}",
@@ -160,7 +160,7 @@
           1037.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Прибрежный щит\",\"color\":\"green\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Прибрежный щит\",\"color\":\"green\"}",
         "minecraft:lore": [
          "{\"text\":\"Маг. броня: +2\",\"color\":\"blue\"}",
          "{\"text\":\"Сопротивление: +1\",\"color\":\"gray\"}"
@@ -200,7 +200,7 @@
           1017.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Прибрежный берет\",\"color\":\"green\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Прибрежный берет\",\"color\":\"green\"}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\"}",
          "{\"text\":\"Физ. броня: +1\",\"color\":\"white\"}",
@@ -242,7 +242,7 @@
           1018.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Прибрежный мундир\",\"color\":\"green\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Прибрежный мундир\",\"color\":\"green\"}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\"}",
          "{\"text\":\"Физ. броня: +3\",\"color\":\"white\"}",
@@ -284,7 +284,7 @@
           1019.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Прибрежные поножи\",\"color\":\"green\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Прибрежные поножи\",\"color\":\"green\"}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\"}",
          "{\"text\":\"Физ. броня: +2\",\"color\":\"white\"}",
@@ -326,7 +326,7 @@
           1020.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Прибрежные боты\",\"color\":\"green\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Прибрежные боты\",\"color\":\"green\"}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\"}",
          "{\"text\":\"Физ. броня: +1\",\"color\":\"white\"}",
@@ -368,7 +368,7 @@
           2038.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Озёрная руда\",\"color\":\"white\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Озёрная руда\",\"color\":\"white\"}",
         "minecraft:lore": []
        }
       }
@@ -405,7 +405,7 @@
           2040.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Цветок залива\",\"color\":\"white\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Цветок залива\",\"color\":\"white\"}",
         "minecraft:lore": []
        }
       }
@@ -442,7 +442,7 @@
           2039.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Озёрное железо\",\"color\":\"white\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Озёрное железо\",\"color\":\"white\"}",
         "minecraft:lore": []
        }
       }
@@ -479,7 +479,7 @@
           2041.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Эссенция цветка\",\"color\":\"white\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Эссенция цветка\",\"color\":\"white\"}",
         "minecraft:lore": []
        }
       }
@@ -516,7 +516,7 @@
           2042.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Свеча маяка\",\"color\":\"white\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Свеча маяка\",\"color\":\"white\"}",
         "minecraft:lore": []
        }
       }
@@ -553,7 +553,7 @@
           2043.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Жемчужина левиафана\",\"color\":\"aqua\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Жемчужина левиафана\",\"color\":\"aqua\"}",
         "minecraft:lore": []
        }
       }
@@ -590,7 +590,7 @@
           2048.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Звезда заточки\",\"color\":\"white\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Звезда заточки\",\"color\":\"white\"}",
         "minecraft:lore": []
        }
       }
@@ -627,7 +627,7 @@
           2049.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Благословенная звезда заточки\",\"color\":\"aqua\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Благословенная звезда заточки\",\"color\":\"aqua\"}",
         "minecraft:lore": []
        }
       }
@@ -664,7 +664,7 @@
           1001.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Катана стража залива\",\"color\":\"blue\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Катана стража залива\",\"color\":\"blue\"}",
         "minecraft:lore": [
          "{\"text\":\"Меч • Мечник\",\"color\":\"gray\"}",
          "{\"text\":\"Физ. урон: 6\",\"color\":\"red\"}",
@@ -706,7 +706,7 @@
           1021.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Морской армет\",\"color\":\"blue\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Морской армет\",\"color\":\"blue\"}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\"}",
          "{\"text\":\"Физ. броня: +3\",\"color\":\"white\"}",
@@ -749,7 +749,7 @@
           2053.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Рецепт: Катана стража залива\",\"color\":\"yellow\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Рецепт: Катана стража залива\",\"color\":\"yellow\"}",
         "minecraft:lore": []
        }
       }
@@ -787,7 +787,7 @@
           2059.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Рецепт: Морской армет\",\"color\":\"yellow\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Рецепт: Морской армет\",\"color\":\"yellow\"}",
         "minecraft:lore": []
        }
       }

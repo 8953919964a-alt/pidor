@@ -29,7 +29,7 @@
           2040.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Цветок залива\",\"color\":\"white\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Цветок залива\",\"color\":\"white\"}",
         "minecraft:lore": []
        }
       }

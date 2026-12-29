@@ -1,6 +1,10 @@
 scoreboard players add #gt e2_state 1
 execute if score #gt e2_state matches 20.. run scoreboard players set #gt e2_state 0
 execute as @a at @s run function eiv2:player_tick
+execute as @a at @s if items entity @s player.cursor *[custom_data~{e2_gui:1b}] run function eiv2:gui_click
+execute as @a at @s if items entity @s container.* *[custom_data~{e2_gui:1b}] run function eiv2:gui_click
+execute as @a at @s if items entity @s armor.* *[custom_data~{e2_gui:1b}] run function eiv2:gui_click
+execute as @a at @s if items entity @s weapon.offhand *[custom_data~{e2_gui:1b}] run function eiv2:gui_click
 function eiv2:npc_ensure
 function eiv2:boss_tick_all
 execute if score #gt e2_state matches 0 run function eiv2:spawner_tick

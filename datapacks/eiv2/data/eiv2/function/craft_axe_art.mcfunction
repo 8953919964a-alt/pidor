@@ -12,6 +12,6 @@ execute unless entity @s[hasitem={item=minecraft:emerald,components={"minecraft:
 clear @s minecraft:netherite_axe 1
 clear @s minecraft:echo_shard 2
 clear @s minecraft:emerald 3
-give @s minecraft:netherite_axe[minecraft:custom_data={"e2_item":"axe_art","e2_tier":5,"e2_enh":0,"e2_dp":96,"e2_dm":0,"e2_crit":18,"e2_vamp":20,"e2_tag":0,"e2_par":0,"e2_marm":0,"e2_res":0},minecraft:custom_model_data={"floats":[1011.0]},minecraft:custom_name={"text":"Жатва Бездны","color":"light_purple","bold":true},minecraft:lore=[{"text":"Топор • Танк","color":"gray"},{"text":"Физ. урон: 9.6","color":"red"},{"text":"Крит: 18%","color":"yellow"},{"text":"Вампиризм: 20%","color":"dark_red"}]] 1
+give @s minecraft:netherite_axe[minecraft:custom_data={"e2_item":"axe_art","e2_tier":5,"e2_enh":0,"e2_dp":96,"e2_dm":0,"e2_crit":18,"e2_vamp":20,"e2_tag":0,"e2_par":0,"e2_marm":0,"e2_res":0},minecraft:custom_model_data={"floats":[1011.0f]},minecraft:custom_name={"text":"Жатва Бездны","color":"light_purple"},minecraft:lore=[{"text":"Топор • Танк","color":"gray"},{"text":"Физ. урон: 9.6","color":"red"},{"text":"Крит: 18%","color":"yellow"},{"text":"Вампиризм: 20%","color":"dark_red"}]] 1
 tellraw @s [{"text":"✔ Создано: Жатва Бездны","color":"green"}]
 playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.7 1.2

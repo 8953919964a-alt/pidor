@@ -29,7 +29,7 @@
           2038.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Озёрная руда\",\"color\":\"white\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Озёрная руда\",\"color\":\"white\"}",
         "minecraft:lore": []
        }
       },
@@ -74,7 +74,7 @@
           2039.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Озёрное железо\",\"color\":\"white\",\"bold\":false}",
+        "minecraft:custom_name": "{\"text\":\"Озёрное железо\",\"color\":\"white\"}",
         "minecraft:lore": []
        }
       }

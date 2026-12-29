@@ -12,6 +12,6 @@ execute unless entity @s[hasitem={item=minecraft:emerald,components={"minecraft:
 clear @s minecraft:iron_ingot 6
 clear @s minecraft:glow_berries 3
 clear @s minecraft:emerald 1
-give @s minecraft:diamond_sword[minecraft:custom_data={"e2_item":"sword_t2m","e2_tier":2,"e2_enh":0,"e2_dp":40,"e2_dm":30,"e2_crit":10,"e2_vamp":12,"e2_tag":0,"e2_par":0,"e2_marm":0,"e2_res":0},minecraft:custom_model_data={"floats":[1002.0]},minecraft:custom_name={"text":"Двуруч глубин","color":"dark_purple","bold":false},minecraft:lore=[{"text":"Меч • Мечник","color":"gray"},{"text":"Физ. урон: 4","color":"red"},{"text":"Маг. урон: 3","color":"light_purple"},{"text":"Крит: 10%","color":"yellow"},{"text":"Вампиризм: 12%","color":"dark_red"}]] 1
+give @s minecraft:diamond_sword[minecraft:custom_data={"e2_item":"sword_t2m","e2_tier":2,"e2_enh":0,"e2_dp":40,"e2_dm":30,"e2_crit":10,"e2_vamp":12,"e2_tag":0,"e2_par":0,"e2_marm":0,"e2_res":0},minecraft:custom_model_data={"floats":[1002.0f]},minecraft:custom_name={"text":"Двуруч глубин","color":"dark_purple"},minecraft:lore=[{"text":"Меч • Мечник","color":"gray"},{"text":"Физ. урон: 4","color":"red"},{"text":"Маг. урон: 3","color":"light_purple"},{"text":"Крит: 10%","color":"yellow"},{"text":"Вампиризм: 12%","color":"dark_red"}]] 1
 tellraw @s [{"text":"✔ Создано: Двуруч глубин","color":"green"}]
 playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.7 1.2

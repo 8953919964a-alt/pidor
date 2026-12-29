@@ -218,7 +218,7 @@ def comp_item(iid, lvl=0):
     if iid in RECIPE_ITEMS: cd['e2_recipe']=iid
     cmd=1000+ITORDER.index(iid) if iid in ITORDER else 2000+list(ITEMS).index(iid)
     comp={'minecraft:custom_data':cd,'minecraft:custom_model_data':{'floats':[float(cmd)]},
-          'minecraft:custom_name':J_({'text':nm,'color':it['color'],'bold':it['tier']>=4}),
+          'minecraft:custom_name':J_({'text':nm,'color':it['color']}),
           'minecraft:lore':[J_(l) for l in lore]}
     # attribute_modifiers в лут не кладём: надёжность загрузки важнее, урон — через custom_data
     if iid=='potion_hp': comp['minecraft:potion_contents']={'potion':'minecraft:strong_healing'}
@@ -232,7 +232,7 @@ def _snbt(v):
     if isinstance(v,dict): return '{'+','.join('"%s":%s'%(k,_snbt(x)) for k,x in v.items())+'}'
     if isinstance(v,(list,tuple)): return '['+','.join(_snbt(x) for x in v)+']'
     if isinstance(v,str): return '"'+v.replace('\\','\\\\').replace('"','\\"')+'"'
-    if isinstance(v,float): return repr(v)
+    if isinstance(v,float): return repr(v)+'f'
     return str(v)
 def give_str(iid,lvl=0,count=1):
     # 1.21.4: выдачи компонентным синтаксисом (старый NBT {CustomModelData:..} в /give не работает)
@@ -1156,6 +1156,110 @@ try:
     print('v4 diag done')
 except Exception as _e:
     print('v4 diag skipped:',_e)
+
+
+# ---------- GUI в стиле eivar: окно-вагонетка у NPC, кнопки-предметы ----------
+try:
+    _GT={'elder':('Старейшина Бран','gold'),'merchant':('Торговка Мира','aqua'),'trainer':('Тренер Олаф','green'),'smith':('Кузнец Гром','red'),'crafter':('Алхимик Рем','light_purple')}
+    _ALLACTS=[]
+    def _fill():
+        return [f'item replace entity @s container.{i} with minecraft:black_stained_glass_pane[custom_data={{e2_gui:1b}},hide_tooltip={{}}]' for i in range(27)]
+    def _item(icon,name,color,act,lore=None):
+        _l=f",lore=['{J_({'text':lore,'color':'gray','italic':False})}']" if lore else ''
+        return f"minecraft:{icon}[custom_data={{e2_gui:1b,e2_act:{act}}},custom_name='{J_({'text':name,'color':color,'italic':False,'bold':True})}']{_l},max_stack_size=1]"
+    def _btn(slot,icon,name,color,act,lore=None):
+        return f'item replace entity @s container.{slot} with '+_item(icon,name,color,act,lore)
+    def _iname(iid,fb): return ITEMS.get(iid,{}).get('name',fb)
+    def _imat(iid,fb): return ITEMS.get(iid,{}).get('mat',fb)
+    def _ga(act,body,close=False):
+        _ALLACTS.append(act)
+        L=['clear @s *[custom_data~{e2_gui:1b}]']+body
+        if close: L.append('kill @e[type=minecraft:chest_minecart,tag=e2_gui]')
+        else: L.append('execute as @e[type=minecraft:chest_minecart,tag=e2_gui,distance=..8,sort=nearest,limit=1] run function eiv2:gui_draw')
+        F(f'gui/a_{act}','\n'.join(L))
+    _ga(900,[])
+    # тренер: выбор класса (закрывает окно)
+    F('gui/draw_trainer','\n'.join(_fill()+[_btn(4,'paper','Выбери класс','yellow',900,'Нажми на оружие ниже'),_btn(11,'iron_sword','Мечник (крит)','green',101,'Стартовый комплект мечника'),_btn(13,'blaze_rod','Маг','light_purple',102,'Стартовый комплект мага'),_btn(15,'iron_axe','Танк с топором','red',103,'Стартовый комплект танка')]))
+    _ga(101,['function eiv2:class_choose_1'],close=True)
+    _ga(102,['function eiv2:class_choose_2'],close=True)
+    _ga(103,['function eiv2:class_choose_3'],close=True)
+    # старейшина: динамическая кнопка по стадии
+    _d=_fill()+[_btn(4,'writable_book','Задания','yellow',900,'Текущий квест')]
+    for _st,_act,_fx,_lb in [(0,201,'quest_q1a','Взять квест: Первые шаги'),(2,202,'quest_q2a','Взять квест: Руки из озера'),(3,203,'quest_q3turn','Завершить квест'),(4,204,'quest_q4turn','Завершить квест'),(5,205,'quest_q5turn','Завершить квест'),(6,206,'quest_q6turn','Завершить квест'),(7,207,'quest_raid_gate','Открыть врата (3 осколка)')]:
+        _d.append(f"execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches {_st} run item replace entity @e[type=minecraft:chest_minecart,tag=e2_gui_elder] container.13 with "+_item('writable_book',_lb,'yellow',_act))
+        _ga(_act,[f'function eiv2:{_fx}'])
+    _d.append("execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 1 run item replace entity @e[type=minecraft:chest_minecart,tag=e2_gui_elder] container.13 with "+_item('paper','Сначала выбери класс у Олафа','gray',900))
+    F('gui/draw_elder','\n'.join(_d))
+    # лавка: покупка (верх) и продажа (низ)
+    _d=_fill()+[_btn(4,'paper','Лавка Миры','aqua',900,'Покупка — верхний ряд, продажа — нижний')]
+    _buy=[('potion_hp',301,'12 монет'),('star_s',302,'60 монет'),('star_b',303,'250 монет'),('bread2',304,'3 монеты')]
+    for _i,(_iid,_act,_pr) in enumerate(_buy):
+        _d.append(_btn(10+_i,_imat(_iid,'paper'),_iname(_iid,'Товар'),"yellow",_act,f'Купить — {_pr}'))
+        _ga(_act,[f'function eiv2:shop_buy_{_iid}'])
+    _sell=[('lake_ore',311),('bay_flower',312),('lake_iron',313),('flower_essence',314),('pearl',315),('candle',316)]
+    for _i,(_iid,_act) in enumerate(_sell):
+        _d.append(_btn(19+_i,_imat(_iid,'paper'),'Продать: '+_iname(_iid,'ресурс'),'green',_act,'Нажми — продать всё, что есть'))
+        _ga(_act,[f'function eiv2:shop_sell_{_iid}'])
+    F('gui/draw_merchant','\n'.join(_d))
+    # кузнец
+    F('gui/draw_smith','\n'.join(_fill()+[_btn(4,'paper','Заточка Грома','red',900,'Цена: 10+15 за уровень'),_btn(13,'anvil','Заточить предмет в руке','red',401,'Нужна звезда. Провал ломает предмет!')]))
+    _ga(401,['function eiv2:enhance_start'])
+    # крафты: страницы по 18 рецептов
+    _res_list=[]
+    for _c in CREC:
+        _r=None
+        for _a in ('out','res','result','item','iid','id'):
+            _v=getattr(_c,_a,None)
+            if isinstance(_v,str): _r=_v; break
+        if _r and _r in ITEMS: _res_list.append((_r,_c))
+    if not _res_list:
+        _fd=os.path.join(ROOT,'data/eiv2/function')
+        for _fn in sorted(os.listdir(_fd)):
+            if _fn.startswith('craft_') and _fn.endswith('.mcfunction'):
+                _r=_fn[6:-12]
+                if _r in ITEMS: _res_list.append((_r,None))
+        print('v7 craft fallback list:',len(_res_list))
+    _maxp=(len(_res_list)-1)//18 if _res_list else 0
+    _d=_fill()+[_btn(0,'paper','< Назад','gray',590),_btn(8,'paper','Вперёд >','gray',591),_btn(4,'crafting_table','Крафты Рема','light_purple',900,'Клик — создать предмет')]
+    for _i,(_r,_c) in enumerate(_res_list):
+        _slot=9+(_i%18); _pg=_i//18
+        _cost=', '.join(f"{ITEMS[m]['name']} x{n}" for m,n in _c.mats) if _c is not None else 'Нажми — создать'
+        _d.append(f"execute if score #gui_page e2_state matches {_pg} run "+_btn(_slot,ITEMS[_r]['mat'],ITEMS[_r]['name'],'yellow',500+_i,_cost))
+        _ga(500+_i,[f'function eiv2:craft_{_r}'])
+    _ga(590,['scoreboard players set #gui_page e2_state 0'])
+    _ga(591,[f'scoreboard players set #gui_page e2_state {_maxp}'])
+    F('gui/draw_crafter','\n'.join(_d))
+    print('v7 craft recipes in GUI:',len(_res_list),'pages:',_maxp+1)
+    # диспетчер отрисовки + открытие окон
+    F('gui/draw','\n'.join(f'execute if entity @s[tag=e2_gui_{k}] run function eiv2:gui_draw_{k}' for k in _GT))
+    for _k,(_nm,_col) in _GT.items():
+        F(f'gui/open_{_k}','\n'.join([
+            'kill @e[type=minecraft:chest_minecart,tag=e2_gui]',
+            f"execute at @e[tag=e2_{_k},type=minecraft:villager] run summon minecraft:chest_minecart ~ ~0.85 ~ {{Tags:[\"e2_gui\",\"e2_gui_{_k}\"],NoGravity:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,CustomName:'{{\"text\":\"{_nm}\",\"color\":\"{_col}\"}}',CustomNameVisible:1b}}",
+            f'execute as @e[type=minecraft:chest_minecart,tag=e2_gui_{_k}] run function eiv2:gui_draw',
+            'playsound minecraft:entity.villager.yes master @s ~ ~ ~ 0.6 1.1']))
+    # клик-обработчик (паттерн eivar gui/click)
+    _cl=[]
+    for _act in _ALLACTS:
+        for _slot in ('player.cursor','container.*','armor.*','weapon.offhand'):
+            _cl.append(f'execute if items entity @s {_slot} *[custom_data~{{e2_act:{_act}}}] run return run function eiv2:gui_a_{_act}')
+    _cl+=['clear @s *[custom_data~{e2_gui:1b}]','execute as @e[type=minecraft:chest_minecart,tag=e2_gui,distance=..8,sort=nearest,limit=1] run function eiv2:gui_draw']
+    F('gui/click','\n'.join(_cl))
+    # вход по NPC: окно + подсказка вместо чат-меню
+    _HINT={'elder':'кликни по окну у меня на груди — там задания.','trainer':'кликни по окну у меня на груди и выбери класс.','merchant':'кликни по окну у меня на груди.','smith':'кликни по окну у меня на груди.','crafter':'кликни по окну у меня на груди.'}
+    for _k,(_nm,_col) in _GT.items():
+        F(f'npc/{_k}','\n'.join([f'advancement revoke @s only eiv2:npc_{_k}',f'function eiv2:gui_open_{_k}','tellraw @s '+J_([{'text':_nm+': ','color':_col,'bold':True},{'text':_HINT[_k],'color':'white'}])]))
+    # строки детекта GUI в tick (как eivar tick)
+    _tp=os.path.join(ROOT,'data/eiv2/function/tick.mcfunction')
+    _t=open(_tp,encoding='utf-8').read()
+    _anchor='execute as @a at @s run function eiv2:player_tick'
+    if 'gui_click' not in _t and _anchor in _t:
+        _ins=_anchor+'\n'+'\n'.join([f"execute as @a at @s if items entity @s {_s} *[custom_data~{{e2_gui:1b}}] run function eiv2:gui_click" for _s in ('player.cursor','container.*','armor.*','weapon.offhand')])
+        _t=_t.replace(_anchor,_ins,1)
+        open(_tp,'w',encoding='utf-8').write(_t)
+    print('v7 GUI done, acts:',len(_ALLACTS))
+except Exception as _e:
+    print('v7 GUI skipped:',_e)
 
 # ---------- аудит, ZIP, баланс ----------
 import re
