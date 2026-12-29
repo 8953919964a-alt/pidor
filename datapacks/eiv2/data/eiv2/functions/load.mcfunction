@@ -1,4 +1,3 @@
-gamerule sendCommandFeedback false
 setworldspawn 991 70 178
 scoreboard objectives add e2_lvl dummy
 scoreboard objectives add e2_xp dummy
