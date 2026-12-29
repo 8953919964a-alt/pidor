@@ -340,10 +340,10 @@ def spawn_fn(mid, point=None):
     if key=='slime': sy=',Size:1'
     tags='e2_mob,e2_boss,e2_boss_%s'%key if boss else ('e2_mob,e2_elite' if m.get('elite') else 'e2_mob,e2_white')
     lines=[]
-    lines.append(f"summon minecraft:{m['et']} {x} {y} {z} {{CustomName:'{namej}',CustomNameVisible:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"e2_tmp\",{','.join(chr(34)+t+chr(34) for t in tags.split(','))}],HandItems:[{hand},{{}}],ArmorItems:[{{}},{{}},{chest},{{}}]{sy}}}")
+    lines.append(f"summon minecraft:{m['et']} {x} {y} {z} {{CustomName:'{namej}',CustomNameVisible:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"e2_tmp\",{','.join(chr(34)+t+chr(34) for t in tags.split(','))}]{sy}}}")
     for attr,val in [('minecraft:max_health',m['hp']),('minecraft:attack_damage',m['pd']),('minecraft:armor',m['arm']),
                      ('minecraft:movement_speed',str(m['spd'])),('minecraft:scale',m['scale'])]:
-        lines.append(f"attribute @e[tag=e2_tmp,limit=1] minecraft:{attr} base set {val}")
+        lines.append(f"attribute @e[tag=e2_tmp,limit=1] {attr} base set {val}")
     lines.append(f"execute store result entity @e[tag=e2_tmp,limit=1] Health double 1 run scoreboard players set #v e2_tmp {m['hp']}")
     lines.append(f"execute store result score @e[tag=e2_tmp,limit=1] e2_typeid run scoreboard players set #v e2_tmp {mid}")
     lines.append(f"execute store result score @e[tag=e2_tmp,limit=1] e2_mlvl run scoreboard players set #v e2_tmp {m['lvl']}")
@@ -487,7 +487,9 @@ F('player/tick','\n'.join([
  'execute unless score @s e2_trig matches 1.. run scoreboard players enable @s e2_trig',
  'execute if score @s e2_trig matches 1.. run function eiv2:admin/menu',
  'execute if score @s e2_trig matches 1.. run scoreboard players set @s e2_trig 0',
- 'execute if score #gt e2_state matches 0 run function eiv2:player/tick20']))
+ 'execute if score #gt e2_state matches 0 run function eiv2:player/tick20',
+ 'execute if score #gt e2_state matches 0 run function eiv2:hud_bar',
+ 'execute if score #gt e2_state matches 0 run function eiv2:hud_quest']))
 F('player/tick20','\n'.join([
  'function eiv2:player/gear_stats',
  'function eiv2:player/gap_aura',
@@ -653,7 +655,7 @@ for _rid,_bi in sorted(RECBITS.items()):
     _t20l+=['execute store result score #bits e2_tmp run scoreboard players get @s e2_recipes',
      f'scoreboard players set #bit{_bi} e2_tmp {1<<_bi}',
      f'scoreboard players operation #bits e2_tmp &= #bit{_bi} e2_tmp',
-     f'execute if score #bits e2_tmp matches 0 if entity @s[hasitem={{item=minecraft:paper,components={{"minecraft:custom_data":{{e2_recipe:"{_rid}"}}}}}}] run function eiv2:unlock/{_rid}']
+     f'execute if score #bits e2_tmp matches 0 if data entity @s Inventory[{{components:{{"minecraft:custom_data":{{e2_recipe:"{_rid}"}}}}}}] run function eiv2:unlock/{_rid}']
 open(_t20p,'w',encoding='utf-8').write('\n'.join(_t20l))
 # ---------- NPC ----------
 NPCS=[('elder','Старейшина Бран','gold',988,70,178,'librarian','квесты'),
@@ -662,7 +664,7 @@ NPCS=[('elder','Старейшина Бран','gold',988,70,178,'librarian','к
  ('smith','Кузнец Гром','red',984,70,171,'armorer','заточка'),
  ('crafter','Алхимик Рем','light_purple',1000,70,182,'cleric','крафты')]
 _npc=['kill @e[tag=e2_npc]','kill @e[tag=e2_hit_elder]','kill @e[tag=e2_hit_merchant]','kill @e[tag=e2_hit_trainer]','kill @e[tag=e2_hit_smith]','kill @e[tag=e2_hit_crafter]','kill @e[tag=e2_npc_text]']
-_ensure=['kill @e[tag=e2_npc,type=minecraft:zombie_villager]','kill @e[type=minecraft:text_display,tag=e2_npc_text,tag=!e2_text_elder,tag=!e2_text_merchant,tag=!e2_text_trainer,tag=!e2_text_smith,tag=!e2_text_crafter]']
+_ensure=['kill @e[tag=e2_npc,type=minecraft:zombie_villager]','kill @e[type=minecraft:text_display,tag=e2_npc_text,tag=!e2_text_elder,tag=!e2_text_merchant,tag=!e2_text_trainer,tag=!e2_text_smith,tag=!e2_text_crafter]','execute as @e[type=minecraft:chest_minecart,tag=e2_gui] unless entity @a[distance=..8] run kill @s']
 for key,name,col,x,y,z,prof,hint in NPCS:
     nj=J_({'text':name,'color':col,'bold':True})
     tj=J_({'text':name,'color':col,'bold':True,'extra':[{'text':' — ПКМ: '+hint,'color':'gray','bold':False}]})
@@ -672,7 +674,7 @@ for key,name,col,x,y,z,prof,hint in NPCS:
     _ensure.append(f'execute as @e[tag=e2_{key},type=minecraft:villager] at @s run data merge entity @s {{CustomName:\'{nj}\',CustomNameVisible:0b,CanPickUpLoot:0b,VillagerData:{{type:"minecraft:plains",profession:"minecraft:{prof}",level:5}},Offers:{{Recipes:[]}}}}')
     _npc.append(f'summon minecraft:interaction {x} {y} {z} {{Tags:["e2_hit_{key}"],Invulnerable:1b,PersistenceRequired:1b,width:1.0f,height:2.0f,responsive:1b}}')
     _ensure.append(f'kill @e[tag=e2_hit_{key}]')
-    _ensure.append(f'summon minecraft:interaction {x} {y} {z} {{Tags:["e2_hit_{key}"],Invulnerable:1b,PersistenceRequired:1b,width:1.0f,height:2.0f,responsive:1b}}')
+    _ensure.append(f'execute unless entity @e[type=minecraft:chest_minecart,tag=e2_gui_{key}] run summon minecraft:interaction {x} {y} {z} {{Tags:["e2_hit_{key}"],Invulnerable:1b,PersistenceRequired:1b,width:1.0f,height:2.0f,responsive:1b}}')
     _npc.append(f'summon minecraft:text_display {x} {y+2.1:.2f} {z} {{Tags:["e2_npc_text","e2_text_{key}"],Invulnerable:1b,PersistenceRequired:1b,billboard:"center",see_through:1b}}')
     _npc.append(f'execute as @e[tag=e2_text_{key}] run data merge entity @s {{text:\'{tj}\',background:0,line_width:220,alignment:"center"}}')
     _ensure.append(f'execute unless entity @e[tag=e2_text_{key}] run summon minecraft:text_display {x} {y+2.1:.2f} {z} {{Tags:["e2_npc_text","e2_text_{key}"],Invulnerable:1b,PersistenceRequired:1b,billboard:"center",see_through:1b}}')
@@ -1248,6 +1250,7 @@ try:
     for _k,(_nm,_col) in _GT.items():
         F(f'gui/open_{_k}','\n'.join([
             'kill @e[type=minecraft:chest_minecart,tag=e2_gui]',
+            f'kill @e[type=minecraft:interaction,tag=e2_hit_{_k}]',
             f"execute at @e[tag=e2_{_k},type=minecraft:villager] run summon minecraft:chest_minecart ~ ~0.85 ~ {{Tags:[\"e2_gui\",\"e2_gui_{_k}\"],NoGravity:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,CustomName:'{{\"text\":\"{_nm}\",\"color\":\"{_col}\"}}',CustomNameVisible:1b}}",
             f'execute as @e[type=minecraft:chest_minecart,tag=e2_gui_{_k}] run function eiv2:gui_draw',
             'playsound minecraft:entity.villager.yes master @s ~ ~ ~ 0.6 1.1']))
@@ -1317,7 +1320,8 @@ try:
      'execute if score @s e2_qstage matches 7 run bossbar set eiv2:quest name ["",{"text":"Хозяйка Глубин","color":"yellow","italic":false},{"text":": убей босса на южном берегу","color":"white","italic":false}]',
      'execute if score @s e2_qstage matches 8 run bossbar set eiv2:quest name ["",{"text":"Врата в Бездну","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"e2_qprog"},"color":"green"},{"text":"/3  осколка","color":"green","italic":false}]',
     ]
-    F('hud/bar','\n'.join(_HUDL))
+    F('hud/bar','\n'.join(_HUDL[:11]))
+    F('hud/quest','\n'.join(_HUDL[11:]))
     F('combat/popup','$summon minecraft:text_display ~$(off) ~1.7 ~ {billboard:"center",Tags:["e2_pop"],background:0,alignment:"center",shadow:1b,see_through:1b,text:\'{"text":"$(sign)$(d)","color":"$(c)","bold":true}\'}')
     F('combat/pop_float','\n'.join(['tp @s ~ ~0.07 ~','scoreboard players add @s e2_tmp 1','execute if score @s e2_tmp matches 14.. run kill @s']))
     F('combat/popup_normal','\n'.join([
@@ -1372,7 +1376,7 @@ try:
     if 'hud_bar' not in _t:
         _ls=_t.split('\n')
         for _i,_l in enumerate(_ls):
-            if _l.startswith('title @s actionbar'): _ls[_i]='function eiv2:hud_bar'
+            if _l.startswith('title @s actionbar'): _ls[_i]='# hud вынесен в player_tick (v13)'
         open(_p,'w',encoding='utf-8').write('\n'.join(_ls))
     _p=os.path.join(_FD,'tick.mcfunction'); _t=open(_p,encoding='utf-8').read()
     _anchor='execute as @a at @s run function eiv2:player_tick'

@@ -1,9 +1,9 @@
-summon minecraft:vindicator 910 52 -28 {CustomName:'{"text":"Lv7 👑 Страж Карьера","color":"red","bold":true}',CustomNameVisible:1b,Silent:1b,PersistenceRequired:1b,Tags:["e2_tmp","e2_mob","e2_boss","e2_boss_hybrid"],HandItems:[{},{}],ArmorItems:[{},{},{},{}]}
-attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:max_health base set 1500
-attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:attack_damage base set 9
-attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:armor base set 8
-attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:movement_speed base set 0.3
-attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:scale base set 1.2
+summon minecraft:vindicator 910 52 -28 {CustomName:'{"text":"Lv7 👑 Страж Карьера","color":"red","bold":true}',CustomNameVisible:1b,Silent:1b,PersistenceRequired:1b,Tags:["e2_tmp","e2_mob","e2_boss","e2_boss_hybrid"]}
+attribute @e[tag=e2_tmp,limit=1] minecraft:max_health base set 1500
+attribute @e[tag=e2_tmp,limit=1] minecraft:attack_damage base set 9
+attribute @e[tag=e2_tmp,limit=1] minecraft:armor base set 8
+attribute @e[tag=e2_tmp,limit=1] minecraft:movement_speed base set 0.3
+attribute @e[tag=e2_tmp,limit=1] minecraft:scale base set 1.2
 execute store result entity @e[tag=e2_tmp,limit=1] Health double 1 run scoreboard players set #v e2_tmp 1500
 execute store result score @e[tag=e2_tmp,limit=1] e2_typeid run scoreboard players set #v e2_tmp 22
 execute store result score @e[tag=e2_tmp,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 7
