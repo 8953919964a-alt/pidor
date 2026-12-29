@@ -1,4 +1,4 @@
-tellraw @a [{"text":"[EIV2] LOAD OK flat","color":"green"}]
+tellraw @a [{"text":"[EIV2] v18 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
 function eiv2:npc_ensure
 scoreboard objectives add e2_state dummy
 setworldspawn 991 70 178

@@ -1,0 +1,33 @@
+tellraw @s [{"text":"=== DIAG v18 ===","color":"gold","bold":true}]
+tellraw @s ["loop: ",{"score":{"name":"#loopn","objective":"e2_state"}}," tick20: ",{"score":{"name":"#t20n","objective":"e2_state"}}," loadn: ",{"score":{"name":"#loadn","objective":"e2_state"}}]
+tellraw @s ["ты: lvl ",{"score":{"name":"@s","objective":"e2_lvl"}}," cls ",{"score":{"name":"@s","objective":"e2_cls"}}," stage ",{"score":{"name":"@s","objective":"e2_qstage"}}," loadid ",{"score":{"name":"@s","objective":"e2_loadid"}}," hp ",{"score":{"name":"@s","objective":"e2_hpd"}}," heal10 ",{"score":{"name":"@s","objective":"e2_heal10"}}]
+execute if entity @e[tag=e2_elder,type=minecraft:zombie_villager] run tellraw @s [{"text":"Бран: тело OK","color":"green"}]
+execute unless entity @e[tag=e2_elder,type=minecraft:zombie_villager] run tellraw @s [{"text":"Бран: НЕТ тела","color":"red"}]
+execute if entity @e[type=minecraft:chest_minecart,tag=e2_gui_elder] run tellraw @s [{"text":"Бран: вагонетка OK","color":"green"}]
+execute unless entity @e[type=minecraft:chest_minecart,tag=e2_gui_elder] run tellraw @s [{"text":"Бран: НЕТ вагонетки","color":"red"}]
+execute store result score #by e2_tmp run data get entity @e[tag=e2_elder,type=minecraft:zombie_villager,limit=1] Pos[1] 1
+tellraw @s ["Бран тело Y: ",{"score":{"name":"#by","objective":"e2_tmp"}}]
+execute if entity @e[tag=e2_merchant,type=minecraft:zombie_villager] run tellraw @s [{"text":"Мира: тело OK","color":"green"}]
+execute unless entity @e[tag=e2_merchant,type=minecraft:zombie_villager] run tellraw @s [{"text":"Мира: НЕТ тела","color":"red"}]
+execute if entity @e[type=minecraft:chest_minecart,tag=e2_gui_merchant] run tellraw @s [{"text":"Мира: вагонетка OK","color":"green"}]
+execute unless entity @e[type=minecraft:chest_minecart,tag=e2_gui_merchant] run tellraw @s [{"text":"Мира: НЕТ вагонетки","color":"red"}]
+execute store result score #by e2_tmp run data get entity @e[tag=e2_merchant,type=minecraft:zombie_villager,limit=1] Pos[1] 1
+tellraw @s ["Мира тело Y: ",{"score":{"name":"#by","objective":"e2_tmp"}}]
+execute if entity @e[tag=e2_trainer,type=minecraft:zombie_villager] run tellraw @s [{"text":"Олаф: тело OK","color":"green"}]
+execute unless entity @e[tag=e2_trainer,type=minecraft:zombie_villager] run tellraw @s [{"text":"Олаф: НЕТ тела","color":"red"}]
+execute if entity @e[type=minecraft:chest_minecart,tag=e2_gui_trainer] run tellraw @s [{"text":"Олаф: вагонетка OK","color":"green"}]
+execute unless entity @e[type=minecraft:chest_minecart,tag=e2_gui_trainer] run tellraw @s [{"text":"Олаф: НЕТ вагонетки","color":"red"}]
+execute store result score #by e2_tmp run data get entity @e[tag=e2_trainer,type=minecraft:zombie_villager,limit=1] Pos[1] 1
+tellraw @s ["Олаф тело Y: ",{"score":{"name":"#by","objective":"e2_tmp"}}]
+execute if entity @e[tag=e2_smith,type=minecraft:zombie_villager] run tellraw @s [{"text":"Гром: тело OK","color":"green"}]
+execute unless entity @e[tag=e2_smith,type=minecraft:zombie_villager] run tellraw @s [{"text":"Гром: НЕТ тела","color":"red"}]
+execute if entity @e[type=minecraft:chest_minecart,tag=e2_gui_smith] run tellraw @s [{"text":"Гром: вагонетка OK","color":"green"}]
+execute unless entity @e[type=minecraft:chest_minecart,tag=e2_gui_smith] run tellraw @s [{"text":"Гром: НЕТ вагонетки","color":"red"}]
+execute store result score #by e2_tmp run data get entity @e[tag=e2_smith,type=minecraft:zombie_villager,limit=1] Pos[1] 1
+tellraw @s ["Гром тело Y: ",{"score":{"name":"#by","objective":"e2_tmp"}}]
+execute if entity @e[tag=e2_crafter,type=minecraft:zombie_villager] run tellraw @s [{"text":"Рем: тело OK","color":"green"}]
+execute unless entity @e[tag=e2_crafter,type=minecraft:zombie_villager] run tellraw @s [{"text":"Рем: НЕТ тела","color":"red"}]
+execute if entity @e[type=minecraft:chest_minecart,tag=e2_gui_crafter] run tellraw @s [{"text":"Рем: вагонетка OK","color":"green"}]
+execute unless entity @e[type=minecraft:chest_minecart,tag=e2_gui_crafter] run tellraw @s [{"text":"Рем: НЕТ вагонетки","color":"red"}]
+execute store result score #by e2_tmp run data get entity @e[tag=e2_crafter,type=minecraft:zombie_villager,limit=1] Pos[1] 1
+tellraw @s ["Рем тело Y: ",{"score":{"name":"#by","objective":"e2_tmp"}}]

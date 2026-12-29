@@ -1,4 +1,5 @@
 schedule function eiv2:loop_fast 10t replace
+scoreboard players add #loopn e2_state 1
 execute as @a[scores={e2_lvl=1..}] run function eiv2:hud_bar
 execute as @a[scores={e2_lvl=1..}] run function eiv2:hud_quest
 execute as @a[scores={e2_lvl=1..}] at @s as @e[type=minecraft:chest_minecart,tag=e2_gui,distance=..7] run function eiv2:gui_draw

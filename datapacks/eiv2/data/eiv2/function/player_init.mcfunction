@@ -17,5 +17,5 @@ tp @s 991 71 178
 give @s minecraft:carrot_on_a_stick[minecraft:custom_data={e2_menu:1b},minecraft:custom_name={"text":"Меню Эйвары","color":"yellow"},minecraft:lore=[{"text":"ПКМ рядом с NPC","color":"gray"}]] 1
 give @s minecraft:bread[minecraft:custom_data={"e2_item":"bread2","e2_tier":0,"e2_enh":0,"e2_dp":0,"e2_dm":0,"e2_crit":0,"e2_vamp":0,"e2_tag":0,"e2_par":0,"e2_marm":0,"e2_res":0},minecraft:custom_model_data={"floats":[2051.0f]},minecraft:custom_name={"text":"Хлеб","color":"white","italic":false},minecraft:lore=[]] 6
 tellraw @s [{"text":"⚓ Эйвара II: Портовый город","color":"gold","bold":true}]
-tellraw @s [{"text":"ПКМ по груди NPC — диалог (подсказка над головой). /trigger e2_trig — меню: /trigger e2_trig set 9","color":"gray"}]
+tellraw @s [{"text":"ПКМ по груди NPC. v18 · diag: /trigger e2_trig set 200","color":"gray"}]
 playsound minecraft:ui.button.click master @s
