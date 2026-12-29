@@ -260,7 +260,7 @@ def block_loot(iid, extra=None):
     if extra: e+=extra
     J(f'data/minecraft/loot_tables/blocks/{iid}.json', {'type':'minecraft:block','pools':[{'rolls':1,'entries':e}]})
 # (файлы блоков ниже именованы по ванильным блокам)
-J('data/minecraft/loot_tables/blocks/popppy.json', {'type':'minecraft:block','pools':[{'rolls':1,'entries':[L('bay_flower',1.0)]}]})
+J('data/minecraft/loot_tables/blocks/poppy.json', {'type':'minecraft:block','pools':[{'rolls':1,'entries':[L('bay_flower',1.0)]}]})
 J('data/minecraft/loot_tables/blocks/dandelion.json', {'type':'minecraft:block','pools':[{'rolls':1,'entries':[L('bay_flower',1.0),L('flower_essence',.08)]}]})
 J('data/minecraft/loot_tables/blocks/iron_ore.json', {'type':'minecraft:block','pools':[{'rolls':1,'entries':[L('lake_ore',1.0,(1,2))]}]})
 J('data/minecraft/loot_tables/blocks/copper_ore.json', {'type':'minecraft:block','pools':[{'rolls':1,'entries':[L('lake_ore',1.0,(1,2)),L('lake_iron',.12)]}]})
