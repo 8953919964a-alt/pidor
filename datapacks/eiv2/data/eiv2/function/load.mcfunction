@@ -1,8 +1,16 @@
 tellraw @a [{"text":"[EIV2] LOAD OK flat","color":"green"}]
 function eiv2:npc_ensure
 scoreboard objectives add e2_state dummy
-execute store result score #npcs e2_state if entity @e[tag=e2_npc,type=minecraft:villager]
-tellraw @a [{"text":"[EIV2] NPC villagers present: ","color":"yellow"},{"score":{"name":"#npcs","objective":"e2_state"}}]
+kill @e[tag=e2test]
+summon minecraft:villager 991 72 178 {Tags:["e2test"]}
+execute if entity @e[tag=e2test] run tellraw @a [{"text":"[EIV2] TEST bare villager EXISTS","color":"green"}]
+execute unless entity @e[tag=e2test] run tellraw @a [{"text":"[EIV2] TEST bare villager MISSING","color":"red"}]
+execute unless entity @e[tag=e2_elder,type=minecraft:villager] run tellraw @a [{"text":"[EIV2] missing: elder","color":"red"}]
+execute unless entity @e[tag=e2_merchant,type=minecraft:villager] run tellraw @a [{"text":"[EIV2] missing: merchant","color":"red"}]
+execute unless entity @e[tag=e2_trainer,type=minecraft:villager] run tellraw @a [{"text":"[EIV2] missing: trainer","color":"red"}]
+execute unless entity @e[tag=e2_smith,type=minecraft:villager] run tellraw @a [{"text":"[EIV2] missing: smith","color":"red"}]
+execute unless entity @e[tag=e2_crafter,type=minecraft:villager] run tellraw @a [{"text":"[EIV2] missing: crafter","color":"red"}]
+execute if entity @e[tag=e2_elder,type=minecraft:villager] run tellraw @a [{"text":"[EIV2] elder OK","color":"green"}]
 setworldspawn 991 70 178
 scoreboard objectives add e2_lvl dummy
 scoreboard objectives add e2_xp dummy

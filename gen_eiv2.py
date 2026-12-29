@@ -1087,7 +1087,42 @@ for _dp,_dn,_fs in os.walk(os.path.join(ROOT,'data')):
 _lf=os.path.join(ROOT,'data/eiv2/function/load.mcfunction')
 _lt=open(_lf,encoding='utf-8').read()
 if 'EIV2 LOAD OK' not in _lt:
-    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] LOAD OK flat","color":"green"}]\nfunction eiv2:npc_ensure\nscoreboard objectives add e2_state dummy\nexecute store result score #npcs e2_state if entity @e[tag=e2_npc,type=minecraft:villager]\ntellraw @a [{"text":"[EIV2] NPC villagers present: ","color":"yellow"},{"score":{"name":"#npcs","objective":"e2_state"}}]\n'+_lt)
+    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] LOAD OK flat","color":"green"}]\nfunction eiv2:npc_ensure\nscoreboard objectives add e2_state dummy\n'+_lt)
+
+# ---------- инлайн ensure в tick + диагностика в чат ----------
+try:
+    _ens=open(os.path.join(ROOT,'data/eiv2/function/npc_ensure.mcfunction'),encoding='utf-8').read()
+    _tp=os.path.join(ROOT,'data/eiv2/function/tick.mcfunction')
+    _tt=open(_tp,encoding='utf-8').read()
+    if 'function eiv2:npc_ensure' in _tt and 'summon minecraft:villager 988' not in _tt:
+        _tt=_tt.replace('function eiv2:npc_ensure', _ens.rstrip('\n'))
+    if 'TICK OK' not in _tt:
+        _tt='execute unless score #tick_seen e2_state matches 1 run tellraw @a [{"text":"[EIV2] TICK OK","color":"green"}]\nexecute unless score #tick_seen e2_state matches 1 run scoreboard players set #tick_seen e2_state 1\n'+_tt
+    open(_tp,'w',encoding='utf-8').write(_tt)
+    _ap=os.path.join(ROOT,'data/eiv2/function/admin_menu.mcfunction')
+    _at=open(_ap,encoding='utf-8').read()
+    if 'matches 102' not in _at:
+        _at=_at.rstrip('\n')+'\nexecute if score @s e2_trig matches 102 run give @s '+give_str('sword_t1',0,1)+'\n'
+        open(_ap,'w',encoding='utf-8').write(_at)
+    _lf2=os.path.join(ROOT,'data/eiv2/function/load.mcfunction')
+    _lt2=open(_lf2,encoding='utf-8').read()
+    if 'e2test' not in _lt2:
+        _diag=('kill @e[tag=e2test]\n'
+         'summon minecraft:villager 991 72 178 {Tags:["e2test"]}\n'
+         'execute if entity @e[tag=e2test] run tellraw @a [{"text":"[EIV2] TEST bare villager EXISTS","color":"green"}]\n'
+         'execute unless entity @e[tag=e2test] run tellraw @a [{"text":"[EIV2] TEST bare villager MISSING","color":"red"}]\n'
+         'execute unless entity @e[tag=e2_elder,type=minecraft:villager] run tellraw @a [{"text":"[EIV2] missing: elder","color":"red"}]\n'
+         'execute unless entity @e[tag=e2_merchant,type=minecraft:villager] run tellraw @a [{"text":"[EIV2] missing: merchant","color":"red"}]\n'
+         'execute unless entity @e[tag=e2_trainer,type=minecraft:villager] run tellraw @a [{"text":"[EIV2] missing: trainer","color":"red"}]\n'
+         'execute unless entity @e[tag=e2_smith,type=minecraft:villager] run tellraw @a [{"text":"[EIV2] missing: smith","color":"red"}]\n'
+         'execute unless entity @e[tag=e2_crafter,type=minecraft:villager] run tellraw @a [{"text":"[EIV2] missing: crafter","color":"red"}]\n'
+         'execute if entity @e[tag=e2_elder,type=minecraft:villager] run tellraw @a [{"text":"[EIV2] elder OK","color":"green"}]\n')
+        _lt2=_lt2.replace('setworldspawn', _diag+'setworldspawn', 1)
+        open(_lf2,'w',encoding='utf-8').write(_lt2)
+    print('inline+diag postprocess done')
+except Exception as _e:
+    print('inline+diag skipped:',_e)
+
 # ---------- аудит, ZIP, баланс ----------
 import re
 allfiles=[]
