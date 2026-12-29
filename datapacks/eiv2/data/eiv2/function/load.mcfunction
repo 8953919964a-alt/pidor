@@ -1,3 +1,5 @@
+tellraw @a [{"text":"[EIV2] LOAD OK flat","color":"green"}]
+function eiv2:npc_ensure
 setworldspawn 991 70 178
 scoreboard objectives add e2_lvl dummy
 scoreboard objectives add e2_xp dummy

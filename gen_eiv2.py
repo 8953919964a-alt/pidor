@@ -1078,6 +1078,10 @@ for _dp,_dn,_fs in os.walk(os.path.join(ROOT,'data')):
             _p=os.path.join(_dp,_f); _t=open(_p,encoding='utf-8').read(); _o=_t
             for _fd in _FOLDERS: _t=_t.replace(f'eiv2:{_fd}/',f'eiv2:{_fd}_')
             if _t!=_o: open(_p,'w',encoding='utf-8').write(_t)
+_lf=os.path.join(ROOT,'data/eiv2/function/load.mcfunction')
+_lt=open(_lf,encoding='utf-8').read()
+if 'EIV2 LOAD OK' not in _lt:
+    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] LOAD OK flat","color":"green"}]\nfunction eiv2:npc_ensure\n'+_lt)
 # ---------- аудит, ZIP, баланс ----------
 import re
 allfiles=[]
