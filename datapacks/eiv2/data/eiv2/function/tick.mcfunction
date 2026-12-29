@@ -16,6 +16,9 @@ tp @e[tag=e2_merchant,type=minecraft:zombie_villager] 996 70 174
 tp @e[tag=e2_trainer,type=minecraft:zombie_villager] 991 70 186
 tp @e[tag=e2_smith,type=minecraft:zombie_villager] 984 70 171
 tp @e[tag=e2_crafter,type=minecraft:zombie_villager] 1000 70 182
+execute as @e[type=minecraft:chest_minecart,tag=e2_gui_trainer,limit=1] unless items entity @s container.11 [] if items entity @s container.4 [] run function eiv2:gui_a_101
+execute as @e[type=minecraft:chest_minecart,tag=e2_gui_trainer,limit=1] unless items entity @s container.13 [] if items entity @s container.4 [] run function eiv2:gui_a_102
+execute as @e[type=minecraft:chest_minecart,tag=e2_gui_trainer,limit=1] unless items entity @s container.15 [] if items entity @s container.4 [] run function eiv2:gui_a_103
 execute if score #gt e2_state matches 0 run function eiv2:npc_ensure
 function eiv2:boss_labels
 function eiv2:boss_tick_all

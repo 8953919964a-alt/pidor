@@ -439,7 +439,7 @@ F('player/init','\n'.join([
  'give @s minecraft:carrot_on_a_stick'+CARROT_NBT+' 1',
  'give @s '+give_str('bread2',0,6),
  'tellraw @s [{"text":"⚓ Эйвара II: Портовый город","color":"gold","bold":true}]',
- 'tellraw @s [{"text":"ПКМ по груди NPC. v18 · diag: /trigger e2_trig set 200","color":"gray"}]',
+ 'tellraw @s [{"text":"ПКМ по груди NPC. v19 · diag: /trigger e2_trig set 200","color":"gray"}]',
  'playsound minecraft:ui.button.click master @s']))
 lines=['execute if score @s e2_xp < @s e2_need run return 0',
  'scoreboard players operation @s e2_xp -= @s e2_need',
@@ -515,7 +515,7 @@ F('player/tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:hud_bar',
  'execute if score #gt e2_state matches 0 run function eiv2:hud_quest',
  'execute if score @s e2_hintcd matches 1.. run scoreboard players remove @s e2_hintcd 1']))
-F('player/reset','\n'.join(['clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
+F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v19","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v19: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
 F('player/tick20','\n'.join([
  'function eiv2:player/gear_stats',
  'function eiv2:player/gap_aura']))
@@ -734,7 +734,7 @@ for _k in ('mage','hybrid','phys','baron','raid'): _lr.append(f'function eiv2:bo
 _lr.append('function eiv2:npc/ensure')
 F('load_reset','\n'.join(_lr))
 F('admin/give','\n'.join('give @s '+give_str(_iid,0,1) for _iid in ['sword_t1','sword_t2l','sword_t2m','sword_t3','sword_leg','sword_art']))
-_diag=['tellraw @s [{"text":"=== DIAG v18 ===","color":"gold","bold":true}]',
+_diag=['tellraw @s [{"text":"=== DIAG v19 ===","color":"gold","bold":true}]',
  'tellraw @s ["loop: ",{"score":{"name":"#loopn","objective":"e2_state"}}," tick20: ",{"score":{"name":"#t20n","objective":"e2_state"}}," loadn: ",{"score":{"name":"#loadn","objective":"e2_state"}}]',
  'tellraw @s ["ты: lvl ",{"score":{"name":"@s","objective":"e2_lvl"}}," cls ",{"score":{"name":"@s","objective":"e2_cls"}}," stage ",{"score":{"name":"@s","objective":"e2_qstage"}}," loadid ",{"score":{"name":"@s","objective":"e2_loadid"}}," hp ",{"score":{"name":"@s","objective":"e2_hpd"}}," heal10 ",{"score":{"name":"@s","objective":"e2_heal10"}}]']
 for _nm3,_tg3 in (('Бран','elder'),('Мира','merchant'),('Олаф','trainer'),('Гром','smith'),('Рем','crafter')):
@@ -1173,7 +1173,7 @@ for _dp,_dn,_fs in os.walk(os.path.join(ROOT,'data')):
 _lf=os.path.join(ROOT,'data/eiv2/function/load.mcfunction')
 _lt=open(_lf,encoding='utf-8').read()
 if 'EIV2 LOAD OK' not in _lt:
-    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v18 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\nfunction eiv2:npc_ensure\nscoreboard objectives add e2_state dummy\n'+_lt)
+    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v19 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\nfunction eiv2:npc_ensure\nscoreboard objectives add e2_state dummy\n'+_lt)
 
 # ---------- инлайн ensure в tick + диагностика в чат ----------
 try:
@@ -1337,9 +1337,10 @@ try:
     _tt3=open(_tp3,encoding='utf-8').read()
     if 'tag=e2_gui_elder] 988' not in _tt3:
         _pins='\n'.join([f'tp @e[type=minecraft:chest_minecart,tag=e2_gui_{k}] {x} {y+0.85:.2f} {z}' for k,_,_,x,y,z,_,_ in NPCS]+[f'tp @e[tag=e2_{k},type=minecraft:zombie_villager] {x} {y} {z}' for k,_,_,x,y,z,_,_ in NPCS])
+        _det='\n'.join(['execute as @e[type=minecraft:chest_minecart,tag=e2_gui_trainer,limit=1] unless items entity @s container.11 [] if items entity @s container.4 [] run function eiv2:gui_a_101','execute as @e[type=minecraft:chest_minecart,tag=e2_gui_trainer,limit=1] unless items entity @s container.13 [] if items entity @s container.4 [] run function eiv2:gui_a_102','execute as @e[type=minecraft:chest_minecart,tag=e2_gui_trainer,limit=1] unless items entity @s container.15 [] if items entity @s container.4 [] run function eiv2:gui_a_103'])
         _a3='execute if score #gt e2_state matches 0 run function eiv2:npc_ensure'
         assert _a3 in _tt3, 'tick anchor missing'
-        _tt3=_tt3.replace(_a3,_pins+'\n'+_a3,1)
+        _tt3=_tt3.replace(_a3,_pins+'\n'+_det+'\n'+_a3,1)
         open(_tp3,'w',encoding='utf-8').write(_tt3)
     _lrp=os.path.join(ROOT,'data/eiv2/function/load_reset.mcfunction')
     _lrt=open(_lrp,encoding='utf-8').read()
@@ -1404,6 +1405,10 @@ try:
     ]
     F('hud/bar','\n'.join(_HUDL[:12]))
     F('hud/quest','\n'.join(_HUDL[12:]))
+    _lfp=os.path.join(ROOT,'data/eiv2/function/loop_fast.mcfunction')
+    _lft=open(_lfp,encoding='utf-8').read()
+    _lft+='\n'+'\n'.join('execute as @a[scores={e2_lvl=1..}] '+_l for _l in _HUDL[:12])
+    open(_lfp,'w',encoding='utf-8').write(_lft)
     F('combat/popup','$summon minecraft:text_display ~$(off) ~1.7 ~ {billboard:"center",Tags:["e2_pop"],background:0,alignment:"center",shadow:1b,see_through:1b,text:\'{"text":"$(sign)$(d)","color":"$(c)","bold":true}\'}')
     F('combat/pop_float','\n'.join(['tp @s ~ ~0.07 ~','scoreboard players add @s e2_tmp 1','execute if score @s e2_tmp matches 14.. run kill @s']))
     F('combat/popup_normal','\n'.join([

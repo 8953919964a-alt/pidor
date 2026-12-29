@@ -13,3 +13,16 @@ tp @e[tag=e2_merchant,type=minecraft:zombie_villager] 996 70 174
 tp @e[tag=e2_trainer,type=minecraft:zombie_villager] 991 70 186
 tp @e[tag=e2_smith,type=minecraft:zombie_villager] 984 70 171
 tp @e[tag=e2_crafter,type=minecraft:zombie_villager] 1000 70 182
+
+execute as @a[scores={e2_lvl=1..}] execute store result score @s e2_mhpd run attribute @s minecraft:max_health get 1
+execute as @a[scores={e2_lvl=1..}] scoreboard players operation @s e2_hpd = @s e2_ph
+execute as @a[scores={e2_lvl=1..}] scoreboard players operation @s e2_hpd /= #c10 e2_tmp
+execute as @a[scores={e2_lvl=1..}] scoreboard players operation @s e2_heal10 = @s e2_heal100
+execute as @a[scores={e2_lvl=1..}] scoreboard players operation @s e2_heal10 += #c5 e2_tmp
+execute as @a[scores={e2_lvl=1..}] scoreboard players operation @s e2_heal10 /= #c10 e2_tmp
+execute as @a[scores={e2_lvl=1..}] scoreboard players operation @s e2_healw = @s e2_heal10
+execute as @a[scores={e2_lvl=1..}] scoreboard players operation @s e2_healw /= #c10 e2_tmp
+execute as @a[scores={e2_lvl=1..}] scoreboard players operation @s e2_healf = @s e2_heal10
+execute as @a[scores={e2_lvl=1..}] scoreboard players operation @s e2_healf %= #c10 e2_tmp
+execute as @a[scores={e2_lvl=1..}] execute if score @s e2_heal10 matches ..9 run title @s actionbar ["",{"text":"+0.","color":"green","bold":true,"italic":false},{"score":{"name":"@s","objective":"e2_heal10"},"color":"green","bold":true},{"text":"  ❤ ","color":"red","italic":false},{"score":{"name":"@s","objective":"e2_hpd"},"color":"red"},{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_mhpd"},"color":"red"},{"text":"  Ур.","color":"aqua","italic":false},{"score":{"name":"@s","objective":"e2_lvl"},"color":"yellow"},{"text":"  XP ","color":"green","italic":false},{"score":{"name":"@s","objective":"e2_xp"},"color":"green"},{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_need"},"color":"green"}]
+execute as @a[scores={e2_lvl=1..}] execute unless score @s e2_heal10 matches ..9 run title @s actionbar ["",{"text":"+","color":"green","bold":true,"italic":false},{"score":{"name":"@s","objective":"e2_healw"},"color":"green","bold":true},{"text":".","color":"green","bold":true,"italic":false},{"score":{"name":"@s","objective":"e2_healf"},"color":"green","bold":true},{"text":"  ❤ ","color":"red","italic":false},{"score":{"name":"@s","objective":"e2_hpd"},"color":"red"},{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_mhpd"},"color":"red"},{"text":"  Ур.","color":"aqua","italic":false},{"score":{"name":"@s","objective":"e2_lvl"},"color":"yellow"},{"text":"  XP ","color":"green","italic":false},{"score":{"name":"@s","objective":"e2_xp"},"color":"green"},{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_need"},"color":"green"}]
