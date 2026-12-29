@@ -11,7 +11,10 @@ def J(rel, obj):
     W(rel, json.dumps(obj, ensure_ascii=False, indent=1))
 
 # ---------- точки с рельефа ----------
-PTS=json.load(open('/tmp/loc1_points.json'))
+try:
+    PTS=json.load(open('design/loc1_points.json'))
+except Exception:
+    PTS=json.load(open('/tmp/loc1_points.json'))
 SURF={}
 try: SURF=json.load(open('/tmp/city_surf.json'))
 except Exception: pass
@@ -663,12 +666,13 @@ _ensure=['kill @e[tag=e2_npc,type=minecraft:zombie_villager]','kill @e[type=mine
 for key,name,col,x,y,z,prof,hint in NPCS:
     nj=J_({'text':name,'color':col,'bold':True})
     tj=J_({'text':name,'color':col,'bold':True,'extra':[{'text':' — ПКМ: '+hint,'color':'gray','bold':False}]})
-    _npc.append(f'summon minecraft:villager {x} {y} {z} {{Tags:["e2_npc","e2_{key}"],Invulnerable:1b,PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f]}}')
+    _npc.append(f'summon minecraft:villager {x} {y} {z} {{Tags:["e2_npc","e2_{key}"],Invulnerable:1b,PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f],VillagerData:{{type:"minecraft:plains",profession:"minecraft:{prof}",level:5}},Offers:{{Recipes:[]}},CanPickUpLoot:0b}}')
     _npc.append(f'execute as @e[tag=e2_{key},type=minecraft:villager] at @s run data merge entity @s {{CustomName:\'{nj}\',CustomNameVisible:0b,CanPickUpLoot:0b,VillagerData:{{type:"minecraft:plains",profession:"minecraft:{prof}",level:5}},Offers:{{Recipes:[]}}}}')
-    _ensure.append(f'execute unless entity @e[tag=e2_{key},type=minecraft:villager] run summon minecraft:villager {x} {y} {z} {{Tags:["e2_npc","e2_{key}"],Invulnerable:1b,PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f]}}')
+    _ensure.append(f'execute unless entity @e[tag=e2_{key},type=minecraft:villager] run summon minecraft:villager {x} {y} {z} {{Tags:["e2_npc","e2_{key}"],Invulnerable:1b,PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f],VillagerData:{{type:"minecraft:plains",profession:"minecraft:{prof}",level:5}},Offers:{{Recipes:[]}},CanPickUpLoot:0b}}')
     _ensure.append(f'execute as @e[tag=e2_{key},type=minecraft:villager] at @s run data merge entity @s {{CustomName:\'{nj}\',CustomNameVisible:0b,CanPickUpLoot:0b,VillagerData:{{type:"minecraft:plains",profession:"minecraft:{prof}",level:5}},Offers:{{Recipes:[]}}}}')
-    _npc.append(f'summon minecraft:interaction {x} {y+0.35:.2f} {z} {{Tags:["e2_hit_{key}"],Invulnerable:1b,PersistenceRequired:1b,width:1.0f,height:1.0f,responsive:1b}}')
-    _ensure.append(f'execute unless entity @e[tag=e2_hit_{key}] run summon minecraft:interaction {x} {y+0.35:.2f} {z} {{Tags:["e2_hit_{key}"],Invulnerable:1b,PersistenceRequired:1b,width:1.0f,height:1.0f,responsive:1b}}')
+    _npc.append(f'summon minecraft:interaction {x} {y} {z} {{Tags:["e2_hit_{key}"],Invulnerable:1b,PersistenceRequired:1b,width:1.0f,height:2.0f,responsive:1b}}')
+    _ensure.append(f'kill @e[tag=e2_hit_{key}]')
+    _ensure.append(f'summon minecraft:interaction {x} {y} {z} {{Tags:["e2_hit_{key}"],Invulnerable:1b,PersistenceRequired:1b,width:1.0f,height:2.0f,responsive:1b}}')
     _npc.append(f'summon minecraft:text_display {x} {y+2.1:.2f} {z} {{Tags:["e2_npc_text","e2_text_{key}"],Invulnerable:1b,PersistenceRequired:1b,billboard:"center",see_through:1b}}')
     _npc.append(f'execute as @e[tag=e2_text_{key}] run data merge entity @s {{text:\'{tj}\',background:0,line_width:220,alignment:"center"}}')
     _ensure.append(f'execute unless entity @e[tag=e2_text_{key}] run summon minecraft:text_display {x} {y+2.1:.2f} {z} {{Tags:["e2_npc_text","e2_text_{key}"],Invulnerable:1b,PersistenceRequired:1b,billboard:"center",see_through:1b}}')
