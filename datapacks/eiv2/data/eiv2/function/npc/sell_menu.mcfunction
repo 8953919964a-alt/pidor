@@ -1,3 +1,4 @@
+advancement revoke @s only eiv2:npc/sell_menu
 tellraw @s [{"text":"Торговка Мира: ","color":"aqua","bold":true},{"text":"Скупаю по честной цене:","color":"white"}]
 tellraw @s [{"text":"Продать Озёрную руду (4)","color":"green","clickEvent":{"action":"run_command","command":"/function eiv2:shop/sell_lake_ore"},"hoverEvent":{"action":"show_text","contents":{"text":"Нажми!"}}}]
 tellraw @s [{"text":"Продать Цветок залива (3)","color":"green","clickEvent":{"action":"run_command","command":"/function eiv2:shop/sell_bay_flower"},"hoverEvent":{"action":"show_text","contents":{"text":"Нажми!"}}}]

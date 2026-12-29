@@ -419,7 +419,7 @@ F('player/init','\n'.join([
  'give @s minecraft:carrot_on_a_stick'+CARROT_NBT+' 1',
  'give @s '+give_str('bread2',0,6),
  'tellraw @s [{"text":"⚓ Эйвара II: Портовый город","color":"gold","bold":true}]',
- 'tellraw @s [{"text":"ПКМ палочкой по NPC — диалог. /trigger e2_trig — меню: /trigger e2_trig set 9","color":"gray"}]',
+ 'tellraw @s [{"text":"ПКМ по груди NPC — диалог (подсказка над головой). /trigger e2_trig — меню: /trigger e2_trig set 9","color":"gray"}]',
  'playsound minecraft:ui.button.click master @s']))
 lines=['execute if score @s e2_xp < @s e2_need run return 0',
  'scoreboard players operation @s e2_xp -= @s e2_need',
@@ -606,9 +606,9 @@ F('quest/progress','\n'.join([
 J('data/eiv2/advancement/combat/hurt_entity.json', {'criteria':{'hit':{'trigger':'minecraft:player_hurt_entity'}},'rewards':{'function':'eiv2:combat/hurt_entity'}})
 J('data/eiv2/advancement/combat/death.json', {'criteria':{'kill':{'trigger':'minecraft:player_killed_entity'}},'rewards':{'function':'eiv2:combat/death'}})
 J('data/eiv2/advancement/combat/hurt_magic.json', {'criteria':{'hurt':{'trigger':'minecraft:entity_hurt_player','conditions':{}}},'rewards':{'function':'eiv2:combat/player_hurt_magic'}})
-# клик палочкой именно по телу NPC: used-стат клик по сущности не ловит, нужен player_interacted_with_entity
-J('data/eiv2/advancement/interact.json', {'criteria':{'click':{'trigger':'minecraft:player_interacted_with_entity','conditions':{'entity':{'type':'minecraft:zombie_villager'},'item':{'items':['minecraft:carrot_on_a_stick']}}}},'rewards':{'function':'eiv2:npc/interact_flag'}})
-F('npc/interact_flag','advancement revoke @s only eiv2:interact\nexecute if entity @e[tag=e2_npc,distance=..6] run scoreboard players set @s e2_rc 1')
+# клик по хитбоксу на груди NPC (как в eivar): interaction-сущность + player_interacted_with_entity
+for _k in ['elder','merchant','trainer','smith','crafter']:
+    J(f'data/eiv2/advancement/npc/{_k}.json', {'criteria':{'a':{'trigger':'minecraft:player_interacted_with_entity','conditions':{'entity':{'type':'minecraft:interaction','nbt':'{Tags:["e2_hit_'+_k+'"]}'}}}},'rewards':{'function':f'eiv2:npc/{_k}'}})
 
 # ---------- рецепты-предметы (разблокировки) ----------
 RECBITS={}
@@ -633,20 +633,22 @@ for _rid,_bi in sorted(RECBITS.items()):
      f'execute if score #bits e2_tmp matches 0 if entity @s[hasitem={{item=minecraft:paper,components={{"minecraft:custom_data":{{e2_recipe:"{_rid}"}}}}}}] run function eiv2:unlock/{_rid}']
 open(_t20p,'w',encoding='utf-8').write('\n'.join(_t20l))
 # ---------- NPC ----------
-NPCS=[('elder','Старейшина Бран','gold',988,70,178,'iron_chestplate','iron_helmet'),
- ('merchant','Торговка Мира','aqua',996,70,174,'leather_chestplate','leather_helmet'),
- ('trainer','Тренер Олаф','green',991,70,186,'chainmail_chestplate','chainmail_helmet'),
- ('smith','Кузнец Гром','red',984,70,171,'iron_chestplate','None'),
- ('crafter','Алхимик Рем','light_purple',1000,70,182,'golden_chestplate','golden_helmet')]
-_npc=['kill @e[tag=e2_npc]']
-for key,name,col,x,y,z,chest,helm in NPCS:
+NPCS=[('elder','Старейшина Бран','gold',988,70,178,'librarian','квесты'),
+ ('merchant','Торговка Мира','aqua',996,70,174,'farmer','лавка'),
+ ('trainer','Тренер Олаф','green',991,70,186,'weaponsmith','класс'),
+ ('smith','Кузнец Гром','red',984,70,171,'armorer','заточка'),
+ ('crafter','Алхимик Рем','light_purple',1000,70,182,'cleric','крафты')]
+_npc=['kill @e[tag=e2_npc]','kill @e[tag=e2_npc_hit]','kill @e[tag=e2_npc_text]']
+for key,name,col,x,y,z,prof,hint in NPCS:
     nj=J_({'text':name,'color':col,'bold':True})
-    arm='['+','.join(['{}','{}','{id:"minecraft:%s",Count:1b}'%chest if chest!='None' else '{}','{id:"minecraft:%s",Count:1b}'%helm if helm!='None' else '{}'])+']'
-    _npc.append(f'summon minecraft:zombie_villager {x} {y} {z} {{CustomName:\'{nj}\',CustomNameVisible:1b,NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,Tags:["e2_npc","e2_{key}"],ArmorItems:{arm}}}')
+    tj=J_({'text':name,'color':col,'bold':True,'extra':[{'text':'\nПКМ — '+hint,'color':'gray','bold':False}]})
+    _npc.append(f'summon minecraft:villager {x} {y} {z} {{CustomName:\'{nj}\',CustomNameVisible:0b,NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,CanPickUpLoot:0b,VillagerData:{{type:"minecraft:plains",profession:"minecraft:{prof}",level:5}},Tags:["e2_npc","e2_{key}"]}}')
+    _npc.append(f'summon minecraft:interaction {x} {y+0.35:.2f} {z} {{Tags:["e2_npc_hit","e2_hit_{key}"],Invulnerable:1b,PersistenceRequired:1b,width:0.9f,height:1.1f,responsive:1b}}')
+    _npc.append(f'summon minecraft:text_display {x} {y+2.1:.2f} {z} {{Tags:["e2_npc_text"],Invulnerable:1b,PersistenceRequired:1b,billboard:"center",alignment:"center",see_through:1b,background:0,line_width:220,scale:[0.85f,0.85f,0.85f],text:\'{tj}\'}}')
 F('npc/spawn_all','\n'.join(_npc))
 F('npc/tick20','execute unless entity @e[tag=e2_elder] run function eiv2:npc/spawn_all\nexecute as @e[tag=e2_npc] at @s facing entity @a[sort=nearest,limit=1,distance=..14] feet run tp @s ~ ~ ~')
 _int=['scoreboard players set #done e2_tmp 0']
-for key,_,_,_,_,_,_,_ in NPCS:
+for key,*_ in NPCS:
     _int.append(f'execute if score #done e2_tmp matches 0 if entity @e[tag=e2_{key},sort=nearest,limit=1,distance=..5] run function eiv2:npc/{key}')
     _int.append(f'execute if score #done e2_tmp matches 0 if entity @e[tag=e2_{key},sort=nearest,limit=1,distance=..5] run scoreboard players set #done e2_tmp 1')
 _int.append('execute if score #done e2_tmp matches 0 run tellraw @s [{"text":"Рядом нет NPC (нужно ≤5 блоков).","color":"gray"}]')
@@ -659,6 +661,7 @@ def say(name,color,lines):
     return out
 def emit_tell(fn,parts):
     lines=[]
+    if fn.startswith('npc/'): lines.append(f'advancement revoke @s only eiv2:{fn}')
     for p in parts:
         if isinstance(p,list): lines.append('tellraw @s '+J_(p))
         else: lines.append('tellraw @s '+J_([p]))
@@ -673,7 +676,7 @@ _el=['execute if score @s e2_qstage matches 0 run function eiv2:npc/elder_s0',
  'execute if score @s e2_qstage matches 5 run function eiv2:npc/elder_s5',
  'execute if score @s e2_qstage matches 6 run function eiv2:npc/elder_s6',
  'execute if score @s e2_qstage matches 7 run function eiv2:npc/elder_s7']
-F('npc/elder','\n'.join(_el))
+F('npc/elder','advancement revoke @s only eiv2:npc/elder\n'+'\n'.join(_el))
 emit_tell('npc/elder_s0', say('Старейшина Бран','gold',['Залив кишит тварями, а подгород молчит о Хозяйке. Нам нужны сильные руки.'])+[[btn('▶ Взять квест «Первые шаги»','/function eiv2:quest/q1a')]])
 emit_tell('npc/elder_s2', say('Старейшина Бран','gold',['Хорошо. Теперь дело простое: цветы залива нужны для зелий и крафта. Собери 8 Цветков залива (ломаются красные маки у города).'])+[[btn('▶ Взять квест «Руки из озера»','/function eiv2:quest/q2a')]])
 emit_tell('npc/elder_s21', say('Старейшина Бран','gold',['Собери 8 Цветков залива и принеси мне.'])+[[btn('✔ Сдать цветы (8)','/function eiv2:quest/q2turn')]])
@@ -1068,7 +1071,7 @@ README='''ЭЙВАРА II — локация 1: Портовый город (д�
 УСТАНОВКА: распаковать папку eiv2 в <мир>/datapacks/ и сделать /reload в игре.
 Игроки при первом входе телепортируются на площадь города №1 (991, 70, 178).
 
-ИГРА: ПКМ палочкой рядом с NPC — диалоги. Старейшина Бран (квесты) → Тренер Олаф (класс) →
+ИГРА: ПКМ по груди NPC — диалоги (подсказка над головой). Старейшина Бран (квесты) → Тренер Олаф (класс) →
 фарм белых мобов у воды/полей (Прибрежный сет 3-5%) → красные элиты (порт север, холмы запад)
 → крафт у Алхимика Рема → заточка у Кузнеца Грома → 3 босса → Хозяйка Глубин → рейд.
 

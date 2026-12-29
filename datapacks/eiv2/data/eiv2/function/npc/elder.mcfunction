@@ -1,3 +1,4 @@
+advancement revoke @s only eiv2:npc/elder
 execute if score @s e2_qstage matches 0 run function eiv2:npc/elder_s0
 execute if score @s e2_qstage matches 1 run tellraw @s [{"text":"Старейшина Бран: ","color":"gold","bold":true},{"text":"Тренер Олаф ждёт у южного края площади. Выбери класс — без класса меч не поднимешься.","color":"white"}]
 execute if score @s e2_qstage matches 2 run function eiv2:npc/elder_s2

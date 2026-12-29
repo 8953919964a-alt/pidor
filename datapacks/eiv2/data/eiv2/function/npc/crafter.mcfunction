@@ -1,3 +1,4 @@
+advancement revoke @s only eiv2:npc/crafter
 tellraw @s [{"text":"Алхимик Рем: ","color":"light_purple","bold":true},{"text":"Крафт по рецептам. Рецепты-предметы падают с элит и боссов.","color":"white"}]
 tellraw @s [{"text":"⚒ Озёрное железо (Озёрная руда×2)","color":"aqua","clickEvent":{"action":"run_command","command":"/function eiv2:craft/lake_iron"},"hoverEvent":{"action":"show_text","contents":{"text":"Нажми!"}}}]
 tellraw @s [{"text":"⚒ Эссенция цветка (Цветок залива×2)","color":"aqua","clickEvent":{"action":"run_command","command":"/function eiv2:craft/flower_essence"},"hoverEvent":{"action":"show_text","contents":{"text":"Нажми!"}}}]
