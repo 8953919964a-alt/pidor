@@ -646,7 +646,7 @@ for key,name,col,x,y,z,prof,hint in NPCS:
     _npc.append(f'summon minecraft:interaction {x} {y+0.35:.2f} {z} {{Tags:["e2_npc_hit","e2_hit_{key}"],Invulnerable:1b,PersistenceRequired:1b,width:0.9f,height:1.1f,responsive:1b}}')
     _npc.append(f'summon minecraft:text_display {x} {y+2.1:.2f} {z} {{Tags:["e2_npc_text"],Invulnerable:1b,PersistenceRequired:1b,billboard:"center",alignment:"center",see_through:1b,background:0,line_width:220,scale:[0.85f,0.85f,0.85f],text:\'{tj}\'}}')
 F('npc/spawn_all','\n'.join(_npc))
-F('npc/tick20','execute unless entity @e[tag=e2_elder] run function eiv2:npc/spawn_all\nexecute as @e[tag=e2_npc] at @s facing entity @a[sort=nearest,limit=1,distance=..14] feet run tp @s ~ ~ ~')
+F('npc/tick20','execute unless entity @e[tag=e2_elder,type=minecraft:villager] run function eiv2:npc/spawn_all\nexecute unless entity @e[tag=e2_npc_hit] run function eiv2:npc/spawn_all\nexecute unless entity @e[tag=e2_npc_text] run function eiv2:npc/spawn_all\nexecute as @e[tag=e2_npc] at @s facing entity @a[sort=nearest,limit=1,distance=..14] feet run tp @s ~ ~ ~')
 _int=['scoreboard players set #done e2_tmp 0']
 for key,*_ in NPCS:
     _int.append(f'execute if score #done e2_tmp matches 0 if entity @e[tag=e2_{key},sort=nearest,limit=1,distance=..5] run function eiv2:npc/{key}')
