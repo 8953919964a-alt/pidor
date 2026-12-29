@@ -1,4 +1,4 @@
-execute unless score #tick_seen e2_state matches 1 run tellraw @a [{"text":"[EIV2] TICK OK","color":"green"}]
+execute unless score #tick_seen e2_state matches 1 run tellraw @a [{"text":"[EIV2] TICK OK v4","color":"green"}]
 execute unless score #tick_seen e2_state matches 1 run scoreboard players set #tick_seen e2_state 1
 scoreboard players add #gt e2_state 1
 execute if score #gt e2_state matches 20.. run scoreboard players set #gt e2_state 0

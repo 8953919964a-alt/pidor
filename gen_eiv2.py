@@ -1123,6 +1123,40 @@ try:
 except Exception as _e:
     print('inline+diag skipped:',_e)
 
+
+# ---------- v4 диагностика: маркеры билда, тесты призыва, инлайн мечей ----------
+try:
+    _am=os.path.join(ROOT,'data/eiv2/function/admin_menu.mcfunction')
+    _a=open(_am,encoding='utf-8').read()
+    if 'ADMIN MENU RUN' not in _a:
+        _a='tellraw @s [{"text":"[EIV2] ADMIN MENU RUN","color":"aqua"}]\n'+_a
+    if 'matches 103' not in _a:
+        _a=_a.rstrip('\n')+'\nexecute if score @s e2_trig matches 103 run give @s minecraft:iron_sword\n'
+    if 'e2_item:"sword_art"' not in _a:
+        _swords=['sword_t1','sword_t2l','sword_t2m','sword_t3','sword_leg','sword_art']
+        _rep='\n'.join('execute if score @s e2_trig matches 101 run give @s '+give_str(_i,0,1) for _i in _swords)
+        _a=_a.replace('execute if score @s e2_trig matches 101 run function eiv2:admin_give', _rep)
+    open(_am,'w',encoding='utf-8').write(_a)
+    _lf3=os.path.join(ROOT,'data/eiv2/function/load.mcfunction')
+    _l3=open(_lf3,encoding='utf-8').read()
+    if 'e2test2' not in _l3:
+        _d2=('kill @e[tag=e2test2]\n'
+         'summon minecraft:villager 994 72 178 {Tags:["e2test2"],Invulnerable:1b,PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f]}\n'
+         'execute if entity @e[tag=e2test2] run tellraw @a [{"text":"[EIV2] TEST full-NBT villager EXISTS","color":"green"}]\n'
+         'execute unless entity @e[tag=e2test2] run tellraw @a [{"text":"[EIV2] TEST full-NBT villager MISSING","color":"red"}]\n')
+        _l3=_l3.replace('setworldspawn', _d2+'setworldspawn',1)
+    if 'BUILD v4' not in _l3:
+        _l3=_l3.replace('setworldspawn','tellraw @a [{"text":"[EIV2] BUILD v4 diag","color":"light_purple"}]\nsetworldspawn',1)
+    open(_lf3,'w',encoding='utf-8').write(_l3)
+    _tkp=os.path.join(ROOT,'data/eiv2/function/tick.mcfunction')
+    _tk=open(_tkp,encoding='utf-8').read()
+    if 'TICK OK v4' not in _tk:
+        _tk=_tk.replace('[EIV2] TICK OK','[EIV2] TICK OK v4')
+        open(_tkp,'w',encoding='utf-8').write(_tk)
+    print('v4 diag done')
+except Exception as _e:
+    print('v4 diag skipped:',_e)
+
 # ---------- аудит, ZIP, баланс ----------
 import re
 allfiles=[]
