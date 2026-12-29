@@ -1,3 +1,4 @@
+scoreboard players set #critf e2_tmp 0
 execute store result score @a[tag=e2_atk,limit=1] e2_mlvl run scoreboard players get @s e2_mlvl
 execute store result score @a[tag=e2_atk,limit=1] e2_mtype run scoreboard players get @s e2_typeid
 execute store result score #wdp e2_tmp run data get entity @a[tag=e2_atk,limit=1] SelectedItem.components."minecraft:custom_data".e2_dp 1
@@ -17,4 +18,5 @@ scoreboard players operation #heal e2_tmp *= #wvamp e2_tmp
 scoreboard players operation #heal e2_tmp /= #c100 e2_tmp
 execute if score #wvamp e2_tmp matches 1.. if score #heal e2_tmp matches 1.. run function eiv2:combat_heal_attacker
 execute if score @s e2_typeid matches 10 if score @s e2_tmp matches 0 run function eiv2:combat_captain_summon
+execute unless score #critf e2_tmp matches 1 run function eiv2:combat_popup_normal
 function eiv2:combat_nameplate_prep

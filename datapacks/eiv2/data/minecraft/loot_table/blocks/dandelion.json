@@ -29,7 +29,7 @@
           2040.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Цветок залива\",\"color\":\"white\"}",
+        "minecraft:custom_name": "{\"text\":\"Цветок залива\",\"color\":\"white\",\"italic\":false}",
         "minecraft:lore": []
        }
       }
@@ -66,7 +66,7 @@
           2041.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Эссенция цветка\",\"color\":\"white\"}",
+        "minecraft:custom_name": "{\"text\":\"Эссенция цветка\",\"color\":\"white\",\"italic\":false}",
         "minecraft:lore": []
        }
       }

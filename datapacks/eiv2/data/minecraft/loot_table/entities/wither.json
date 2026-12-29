@@ -34,7 +34,7 @@
           2048.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Звезда заточки\",\"color\":\"white\"}",
+        "minecraft:custom_name": "{\"text\":\"Звезда заточки\",\"color\":\"white\",\"italic\":false}",
         "minecraft:lore": []
        }
       },
@@ -79,7 +79,7 @@
           2049.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Благословенная звезда заточки\",\"color\":\"aqua\"}",
+        "minecraft:custom_name": "{\"text\":\"Благословенная звезда заточки\",\"color\":\"aqua\",\"italic\":false}",
         "minecraft:lore": []
        }
       }
@@ -116,7 +116,7 @@
           2044.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Штормовой сплав\",\"color\":\"gold\"}",
+        "minecraft:custom_name": "{\"text\":\"Штормовой сплав\",\"color\":\"gold\",\"italic\":false}",
         "minecraft:lore": []
        }
       }
@@ -153,7 +153,7 @@
           2042.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Свеча маяка\",\"color\":\"white\"}",
+        "minecraft:custom_name": "{\"text\":\"Свеча маяка\",\"color\":\"white\",\"italic\":false}",
         "minecraft:lore": []
        }
       }
@@ -190,7 +190,7 @@
           2043.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Жемчужина левиафана\",\"color\":\"aqua\"}",
+        "minecraft:custom_name": "{\"text\":\"Жемчужина левиафана\",\"color\":\"aqua\",\"italic\":false}",
         "minecraft:lore": []
        }
       }
@@ -227,7 +227,7 @@
           2046.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Осколок врат\",\"color\":\"light_purple\"}",
+        "minecraft:custom_name": "{\"text\":\"Осколок врат\",\"color\":\"light_purple\",\"italic\":false}",
         "minecraft:lore": []
        }
       }
@@ -264,12 +264,12 @@
           1001.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Катана стража залива\",\"color\":\"blue\"}",
+        "minecraft:custom_name": "{\"text\":\"Катана стража залива\",\"color\":\"blue\",\"italic\":false}",
         "minecraft:lore": [
-         "{\"text\":\"Меч • Мечник\",\"color\":\"gray\"}",
-         "{\"text\":\"Физ. урон: 6\",\"color\":\"red\"}",
-         "{\"text\":\"Крит: 22%\",\"color\":\"yellow\"}",
-         "{\"text\":\"Вампиризм: 4%\",\"color\":\"dark_red\"}"
+         "{\"text\":\"Меч • Мечник\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"Физ. урон: 6\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"Крит: 22%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"Вампиризм: 4%\",\"color\":\"dark_red\",\"italic\":false}"
         ]
        }
       }
@@ -306,12 +306,12 @@
           1014.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Великий посох глубин\",\"color\":\"dark_purple\"}",
+        "minecraft:custom_name": "{\"text\":\"Великий посох глубин\",\"color\":\"dark_purple\",\"italic\":false}",
         "minecraft:lore": [
-         "{\"text\":\"Посох • Маг\",\"color\":\"gray\"}",
-         "{\"text\":\"Маг. урон: 6.2\",\"color\":\"light_purple\"}",
-         "{\"text\":\"Крит: 20%\",\"color\":\"yellow\"}",
-         "{\"text\":\"Вампиризм: 6%\",\"color\":\"dark_red\"}"
+         "{\"text\":\"Посох • Маг\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"Маг. урон: 6.2\",\"color\":\"light_purple\",\"italic\":false}",
+         "{\"text\":\"Крит: 20%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"Вампиризм: 6%\",\"color\":\"dark_red\",\"italic\":false}"
         ]
        }
       }
@@ -348,13 +348,13 @@
           1008.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Булава глубин\",\"color\":\"dark_purple\"}",
+        "minecraft:custom_name": "{\"text\":\"Булава глубин\",\"color\":\"dark_purple\",\"italic\":false}",
         "minecraft:lore": [
-         "{\"text\":\"Топор • Танк\",\"color\":\"gray\"}",
-         "{\"text\":\"Физ. урон: 5\",\"color\":\"red\"}",
-         "{\"text\":\"Маг. урон: 3.5\",\"color\":\"light_purple\"}",
-         "{\"text\":\"Крит: 8%\",\"color\":\"yellow\"}",
-         "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\"}"
+         "{\"text\":\"Топор • Танк\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"Физ. урон: 5\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"Маг. урон: 3.5\",\"color\":\"light_purple\",\"italic\":false}",
+         "{\"text\":\"Крит: 8%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
         ]
        }
       }
@@ -391,12 +391,12 @@
           1003.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Клеймор шторма\",\"color\":\"gold\"}",
+        "minecraft:custom_name": "{\"text\":\"Клеймор шторма\",\"color\":\"gold\",\"italic\":false}",
         "minecraft:lore": [
-         "{\"text\":\"Меч • Мечник\",\"color\":\"gray\"}",
-         "{\"text\":\"Физ. урон: 7.2\",\"color\":\"red\"}",
-         "{\"text\":\"Крит: 14%\",\"color\":\"yellow\"}",
-         "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\"}"
+         "{\"text\":\"Меч • Мечник\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"Физ. урон: 7.2\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"Крит: 14%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
         ]
        }
       }
@@ -433,12 +433,12 @@
           1015.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Посох архимага шторма\",\"color\":\"gold\"}",
+        "minecraft:custom_name": "{\"text\":\"Посох архимага шторма\",\"color\":\"gold\",\"italic\":false}",
         "minecraft:lore": [
-         "{\"text\":\"Посох • Маг\",\"color\":\"gray\"}",
-         "{\"text\":\"Маг. урон: 7.2\",\"color\":\"light_purple\"}",
-         "{\"text\":\"Крит: 12%\",\"color\":\"yellow\"}",
-         "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\"}"
+         "{\"text\":\"Посох • Маг\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"Маг. урон: 7.2\",\"color\":\"light_purple\",\"italic\":false}",
+         "{\"text\":\"Крит: 12%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
         ]
        }
       }
@@ -475,13 +475,13 @@
           1004.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Парацесис Залива\",\"color\":\"gold\"}",
+        "minecraft:custom_name": "{\"text\":\"Парацесис Залива\",\"color\":\"gold\",\"italic\":false}",
         "minecraft:lore": [
-         "{\"text\":\"Меч • Мечник\",\"color\":\"gray\"}",
-         "{\"text\":\"Физ. урон: 5.5\",\"color\":\"red\"}",
-         "{\"text\":\"Маг. урон: 2.3\",\"color\":\"light_purple\"}",
-         "{\"text\":\"Крит: 24%\",\"color\":\"yellow\"}",
-         "{\"text\":\"Вампиризм: 8%\",\"color\":\"dark_red\"}"
+         "{\"text\":\"Меч • Мечник\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"Физ. урон: 5.5\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"Маг. урон: 2.3\",\"color\":\"light_purple\",\"italic\":false}",
+         "{\"text\":\"Крит: 24%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"Вампиризм: 8%\",\"color\":\"dark_red\",\"italic\":false}"
         ]
        }
       }
@@ -519,7 +519,7 @@
           2067.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Рецепт: Клеймор шторма\",\"color\":\"yellow\"}",
+        "minecraft:custom_name": "{\"text\":\"Рецепт: Клеймор шторма\",\"color\":\"yellow\",\"italic\":false}",
         "minecraft:lore": []
        }
       }
@@ -556,13 +556,13 @@
           1033.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Корона Бездны\",\"color\":\"gold\"}",
+        "minecraft:custom_name": "{\"text\":\"Корона Бездны\",\"color\":\"gold\",\"italic\":false}",
         "minecraft:lore": [
-         "{\"text\":\"Броня\",\"color\":\"gray\"}",
-         "{\"text\":\"Физ. броня: +8\",\"color\":\"white\"}",
-         "{\"text\":\"Маг. броня: +16\",\"color\":\"blue\"}",
-         "{\"text\":\"Сопротивление: +4\",\"color\":\"gray\"}",
-         "{\"text\":\"Здоровье: +14\",\"color\":\"green\"}"
+         "{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"Физ. броня: +8\",\"color\":\"white\",\"italic\":false}",
+         "{\"text\":\"Маг. броня: +16\",\"color\":\"blue\",\"italic\":false}",
+         "{\"text\":\"Сопротивление: +4\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"Здоровье: +14\",\"color\":\"green\",\"italic\":false}"
         ]
        }
       }
@@ -599,7 +599,7 @@
           2049.0
          ]
         },
-        "minecraft:custom_name": "{\"text\":\"Благословенная звезда заточки\",\"color\":\"aqua\"}",
+        "minecraft:custom_name": "{\"text\":\"Благословенная звезда заточки\",\"color\":\"aqua\",\"italic\":false}",
         "minecraft:lore": []
        }
       }

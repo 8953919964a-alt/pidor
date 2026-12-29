@@ -42,3 +42,13 @@ scoreboard players set #c75 e2_tmp 75
 scoreboard players set #c100 e2_tmp 100
 scoreboard players set #gt e2_state 0
 execute unless entity @e[tag=e2_npc] run function eiv2:setup
+scoreboard objectives add e2_vshow dummy
+scoreboard objectives add e2_critv dummy
+scoreboard objectives add e2_vampv dummy
+scoreboard objectives add e2_hpm dummy
+scoreboard players set #10 e2_state 10
+scoreboard players set #15 e2_state 15
+bossbar add eiv2:quest {"text":"Квест","color":"yellow","italic":false}
+bossbar set eiv2:quest color yellow
+bossbar set eiv2:quest max 100
+bossbar set eiv2:quest value 0

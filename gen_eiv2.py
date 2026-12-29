@@ -206,6 +206,7 @@ def comp_item(iid, lvl=0):
     if hp: lore.append({'text':f'Здоровье: +{hp}','color':'green'})
     if lvl: lore.append({'text':f'Заточка: +{lvl}','color':'gold'})
     for extra in it['lore']: lore.append(extra)
+    lore=[{**_l,'italic':False} for _l in lore]
     mods=[]
     def mod(attr,amt,sfx):
         mods.append({'type':attr,'amount':float(amt),'operation':'add_value','id':f'e2:{iid}_{sfx}'})
@@ -218,7 +219,7 @@ def comp_item(iid, lvl=0):
     if iid in RECIPE_ITEMS: cd['e2_recipe']=iid
     cmd=1000+ITORDER.index(iid) if iid in ITORDER else 2000+list(ITEMS).index(iid)
     comp={'minecraft:custom_data':cd,'minecraft:custom_model_data':{'floats':[float(cmd)]},
-          'minecraft:custom_name':J_({'text':nm,'color':it['color']}),
+          'minecraft:custom_name':J_({'text':nm,'color':it['color'],'italic':False}),
           'minecraft:lore':[J_(l) for l in lore]}
     # attribute_modifiers в лут не кладём: надёжность загрузки важнее, урон — через custom_data
     if iid=='potion_hp': comp['minecraft:potion_contents']={'potion':'minecraft:strong_healing'}
@@ -1260,6 +1261,129 @@ try:
     print('v7 GUI done, acts:',len(_ALLACTS))
 except Exception as _e:
     print('v7 GUI skipped:',_e)
+
+
+# ---------- HUD как в eivar: actionbar, боссбар квеста, всплывающий урон ----------
+try:
+    _SEG=('{"text":"❤ ","color":"red","italic":false},{"score":{"name":"@s","objective":"e2_ph"},"color":"red"},'
+     '{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_hpm"},"color":"red"},'
+     '{"text":"  Ур.","color":"aqua","italic":false},{"score":{"name":"@s","objective":"e2_lvl"},"color":"yellow"},'
+     '{"text":"  XP ","color":"green","italic":false},{"score":{"name":"@s","objective":"e2_xp"},"color":"green"},'
+     '{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_need"},"color":"green"},'
+     '{"text":"  ◆ ","color":"gold","italic":false},{"score":{"name":"@s","objective":"e2_money"},"color":"gold"},'
+     '{"text":"  ⚔","color":"red","italic":false},{"score":{"name":"#wd_h","objective":"e2_tmp"},"color":"red"},'
+     '{"text":"  крит ","color":"yellow","italic":false},{"score":{"name":"@s","objective":"e2_critv"},"color":"yellow"},'
+     '{"text":"% вамп ","color":"dark_red","italic":false},{"score":{"name":"@s","objective":"e2_vampv"},"color":"dark_red"},'
+     '{"text":"%","color":"dark_red","italic":false}')
+    _HUDL=[
+     'execute store result score @s e2_hpm run attribute @s minecraft:max_health get 10',
+     'execute store result score #wdp_h e2_tmp run data get entity @s SelectedItem.components."minecraft:custom_data".e2_dp 1',
+     'execute store result score #wdm_h e2_tmp run data get entity @s SelectedItem.components."minecraft:custom_data".e2_dm 1',
+     'scoreboard players operation #wd_h e2_tmp = #wdp_h e2_tmp',
+     'scoreboard players operation #wd_h e2_tmp += #wdm_h e2_tmp',
+     'scoreboard players operation #wd_h e2_tmp /= #10 e2_state',
+     'execute store result score @s e2_critv run data get entity @s SelectedItem.components."minecraft:custom_data".e2_crit 1',
+     'execute store result score @s e2_vampv run data get entity @s SelectedItem.components."minecraft:custom_data".e2_vamp 1',
+     'execute if score @s e2_vshow matches 1.. run title @s actionbar ["",{"text":"+","color":"green","bold":true,"italic":false},{"score":{"name":"@s","objective":"e2_vshow"},"color":"green","bold":true},{"text":"  ","italic":false},'+_SEG+']',
+     'execute unless score @s e2_vshow matches 1.. run title @s actionbar ["",'+_SEG+']',
+     'scoreboard players set @s e2_vshow 0',
+     'scoreboard players set #qpc e2_tmp 0',
+     'execute if score @s e2_qneed matches 1.. run scoreboard players operation #qpc e2_tmp = @s e2_qprog',
+     'execute if score @s e2_qneed matches 1.. run scoreboard players operation #qpc e2_tmp *= #c100 e2_tmp',
+     'execute if score @s e2_qneed matches 1.. run scoreboard players operation #qpc e2_tmp /= @s e2_qneed',
+     'execute store result bossbar eiv2:quest value run scoreboard players get #qpc e2_tmp',
+     'execute if score @s e2_qstage matches 0..8 run bossbar set eiv2:quest players @s',
+     'execute if score @s e2_qstage matches 0..8 run bossbar set eiv2:quest visible true',
+     'execute unless score @s e2_qstage matches 0..8 run bossbar set eiv2:quest visible false',
+     'execute if score @s e2_qstage matches 0 run bossbar set eiv2:quest name ["",{"text":"Первые шаги","color":"yellow","italic":false},{"text":": возьми квест у Брана","color":"white","italic":false}]',
+     'execute if score @s e2_qstage matches 1 run bossbar set eiv2:quest name ["",{"text":"Выбор класса","color":"yellow","italic":false},{"text":": Тренер Олаф на площади","color":"white","italic":false}]',
+     'execute if score @s e2_qstage matches 2 run bossbar set eiv2:quest name ["",{"text":"Руки из озера","color":"yellow","italic":false},{"text":": возьми у Брана","color":"white","italic":false}]',
+     'execute if score @s e2_qstage matches 3 run bossbar set eiv2:quest name ["",{"text":"Руки из озера","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"e2_qprog"},"color":"green"},{"text":"/","color":"green","italic":false},{"score":{"name":"@s","objective":"e2_qneed"},"color":"green"},{"text":"  Цветок залива","color":"gray","italic":false}]',
+     'execute if score @s e2_qstage matches 4 run bossbar set eiv2:quest name ["",{"text":"Берег зачисти","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"e2_qprog"},"color":"green"},{"text":"/","color":"green","italic":false},{"score":{"name":"@s","objective":"e2_qneed"},"color":"green"},{"text":"  обычных тварей","color":"gray","italic":false}]',
+     'execute if score @s e2_qstage matches 5 run bossbar set eiv2:quest name ["",{"text":"Охотник на элиту","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"e2_qprog"},"color":"green"},{"text":"/","color":"green","italic":false},{"score":{"name":"@s","objective":"e2_qneed"},"color":"green"},{"text":"  элитных тварей","color":"gray","italic":false}]',
+     'execute if score @s e2_qstage matches 6 run bossbar set eiv2:quest name ["",{"text":"Сила шторма","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"e2_qprog"},"color":"green"},{"text":"/","color":"green","italic":false},{"score":{"name":"@s","objective":"e2_qneed"},"color":"green"},{"text":"  боссов","color":"gray","italic":false}]',
+     'execute if score @s e2_qstage matches 7 run bossbar set eiv2:quest name ["",{"text":"Хозяйка Глубин","color":"yellow","italic":false},{"text":": убей босса на южном берегу","color":"white","italic":false}]',
+     'execute if score @s e2_qstage matches 8 run bossbar set eiv2:quest name ["",{"text":"Врата в Бездну","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"e2_qprog"},"color":"green"},{"text":"/3  осколка","color":"green","italic":false}]',
+    ]
+    F('hud/bar','\n'.join(_HUDL))
+    F('combat/popup','$summon minecraft:text_display ~$(off) ~1.7 ~ {billboard:"center",Tags:["e2_pop"],background:0,alignment:"center",shadow:1b,see_through:1b,text:\'{"text":"$(sign)$(d)","color":"$(c)","bold":true}\'}')
+    F('combat/pop_float','\n'.join(['tp @s ~ ~0.07 ~','scoreboard players add @s e2_tmp 1','execute if score @s e2_tmp matches 14.. run kill @s']))
+    F('combat/popup_normal','\n'.join([
+     'scoreboard players operation #pd e2_tmp = #wdp e2_tmp',
+     'scoreboard players operation #pd e2_tmp += #wdm e2_tmp',
+     'scoreboard players operation #pd e2_tmp /= #10 e2_state',
+     'execute if score #pd e2_tmp matches ..0 run scoreboard players set #pd e2_tmp 1',
+     'execute store result storage e2:tmppop d int 1 run scoreboard players get #pd e2_tmp',
+     'data modify storage e2:tmppop sign set value "-"',
+     'data modify storage e2:tmppop c set value "white"',
+     'execute store result storage e2:tmppop off float 0.1 run random value -5..5',
+     'execute at @s run function eiv2:combat_popup with storage e2:tmppop']))
+    F('combat/popup_heal','\n'.join([
+     'scoreboard players operation #pd e2_tmp = #heal e2_tmp',
+     'scoreboard players operation #pd e2_tmp /= #10 e2_state',
+     'execute store result storage e2:tmppop d int 1 run scoreboard players get #pd e2_tmp',
+     'data modify storage e2:tmppop sign set value "+"',
+     'data modify storage e2:tmppop c set value "green"',
+     'execute store result storage e2:tmppop off float 0.1 run random value -5..5',
+     'execute at @a[tag=e2_atk,limit=1] run function eiv2:combat_popup with storage e2:tmppop',
+     'particle minecraft:heart ~ ~1.9 ~ 0.3 0.2 0.3 0 1']))
+    _FD=os.path.join(ROOT,'data/eiv2/function')
+    _p=os.path.join(_FD,'combat_hit.mcfunction'); _t=open(_p,encoding='utf-8').read()
+    if 'combat_popup_normal' not in _t:
+        _t='scoreboard players set #critf e2_tmp 0\n'+_t
+        _t=_t.replace('function eiv2:combat_nameplate_prep','execute unless score #critf e2_tmp matches 1 run function eiv2:combat_popup_normal\nfunction eiv2:combat_nameplate_prep',1)
+        open(_p,'w',encoding='utf-8').write(_t)
+    _p=os.path.join(_FD,'combat_crit.mcfunction'); _t=open(_p,encoding='utf-8').read()
+    if 'e2:tmppop' not in _t:
+        _t=_t.rstrip('\n')+'\n'+'\n'.join([
+         'scoreboard players set #critf e2_tmp 1',
+         'scoreboard players operation #pd e2_tmp = #wdp e2_tmp',
+         'scoreboard players operation #pd e2_tmp += #wdm e2_tmp',
+         'scoreboard players operation #pd e2_tmp *= #15 e2_state',
+         'scoreboard players operation #pd e2_tmp /= #c100 e2_tmp',
+         'execute if score #pd e2_tmp matches ..0 run scoreboard players set #pd e2_tmp 1',
+         'execute store result storage e2:tmppop d int 1 run scoreboard players get #pd e2_tmp',
+         'data modify storage e2:tmppop sign set value "-"',
+         'data modify storage e2:tmppop c set value "gold"',
+         'execute store result storage e2:tmppop off float 0.1 run random value -5..5',
+         'execute at @s run function eiv2:combat_popup with storage e2:tmppop'])+'\n'
+        open(_p,'w',encoding='utf-8').write(_t)
+    _p=os.path.join(_FD,'combat_heal_attacker.mcfunction'); _t=open(_p,encoding='utf-8').read()
+    if 'e2_vshow' not in _t:
+        _t=_t.rstrip('\n')+'\n'+'\n'.join([
+         'scoreboard players operation #hv e2_tmp = #heal e2_tmp',
+         'scoreboard players operation #hv e2_tmp /= #10 e2_state',
+         'execute if score #hv e2_tmp matches 1.. run scoreboard players operation @a[tag=e2_atk,limit=1] e2_vshow += #hv e2_tmp',
+         'execute if score #hv e2_tmp matches 1.. at @a[tag=e2_atk,limit=1] run function eiv2:combat_popup_heal'])+'\n'
+        open(_p,'w',encoding='utf-8').write(_t)
+    _p=os.path.join(_FD,'player_tick20.mcfunction'); _t=open(_p,encoding='utf-8').read()
+    if 'hud_bar' not in _t:
+        _ls=_t.split('\n')
+        for _i,_l in enumerate(_ls):
+            if _l.startswith('title @s actionbar'): _ls[_i]='function eiv2:hud_bar'
+        open(_p,'w',encoding='utf-8').write('\n'.join(_ls))
+    _p=os.path.join(_FD,'tick.mcfunction'); _t=open(_p,encoding='utf-8').read()
+    _anchor='execute as @a at @s run function eiv2:player_tick'
+    if 'combat_pop_float' not in _t and _anchor in _t:
+        _t=_t.replace(_anchor,'execute as @e[type=minecraft:text_display,tag=e2_pop] at @s run function eiv2:combat_pop_float\n'+_anchor,1)
+        open(_p,'w',encoding='utf-8').write(_t)
+    _p=os.path.join(_FD,'load.mcfunction'); _t=open(_p,encoding='utf-8').read()
+    if 'e2_vshow' not in _t:
+        _t=_t.rstrip('\n')+'\n'+'\n'.join([
+         'scoreboard objectives add e2_vshow dummy',
+         'scoreboard objectives add e2_critv dummy',
+         'scoreboard objectives add e2_vampv dummy',
+         'scoreboard objectives add e2_hpm dummy',
+         'scoreboard players set #10 e2_state 10',
+         'scoreboard players set #15 e2_state 15',
+         'bossbar add eiv2:quest {"text":"Квест","color":"yellow","italic":false}',
+         'bossbar set eiv2:quest color yellow',
+         'bossbar set eiv2:quest max 100',
+         'bossbar set eiv2:quest value 0'])+'\n'
+        open(_p,'w',encoding='utf-8').write(_t)
+    print('v9 HUD done')
+except Exception as _e:
+    print('v9 HUD skipped:',_e)
 
 # ---------- аудит, ZIP, баланс ----------
 import re

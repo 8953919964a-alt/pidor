@@ -1,5 +1,6 @@
 scoreboard players add #gt e2_state 1
 execute if score #gt e2_state matches 20.. run scoreboard players set #gt e2_state 0
+execute as @e[type=minecraft:text_display,tag=e2_pop] at @s run function eiv2:combat_pop_float
 execute as @a at @s run function eiv2:player_tick
 execute as @a at @s if items entity @s player.cursor *[custom_data~{e2_gui:1b}] run function eiv2:gui_click
 execute as @a at @s if items entity @s container.* *[custom_data~{e2_gui:1b}] run function eiv2:gui_click
