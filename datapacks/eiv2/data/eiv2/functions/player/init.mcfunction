@@ -1,0 +1,20 @@
+scoreboard players set @s e2_lvl 1
+scoreboard players set @s e2_xp 0
+scoreboard players set @s e2_need 60
+scoreboard players set @s e2_money 50
+scoreboard players set @s e2_cls 0
+scoreboard players set @s e2_qstage 0
+scoreboard players set @s e2_qprog 0
+scoreboard players set @s e2_qneed 0
+scoreboard players set @s e2_recipes 0
+scoreboard players set @s e2_raidkills 0
+scoreboard players set @s e2_mtype 0
+attribute @s minecraft:generic.max_health base set 20
+gamemode survival @s
+spawnpoint @s 991 71 178
+tp @s 991 71 178
+give @s minecraft:carrot_on_a_stick{display:{Name:'{"text":"Меню Эйвары","color":"yellow"}',Lore:['{"text":"ПКМ рядом с NPC","color":"gray"}']},e2_menu:1b} 1
+give @s minecraft:bread{e2_item:"bread2",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2051,display:'{"Name":"{\"text\":\"Хлеб\",\"color\":\"white\",\"bold\":false}","Lore":[]}'} 6
+tellraw @s [{"text":"⚓ Эйвара II: Портовый город","color":"gold","bold":true}]
+tellraw @s [{"text":"ПКМ палочкой по NPC — диалог. /trigger e2_trig — меню: /trigger e2_trig set 9","color":"gray"}]
+playsound minecraft:ui.button.click master @s

@@ -1,0 +1,404 @@
+{
+ "type": "minecraft:entity",
+ "pools": [
+  {
+   "rolls": 1,
+   "conditions": [
+    {
+     "condition": "minecraft:killed_by_player"
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:nether_star",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"star_s\",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2048,display:'{\"Name\":\"{\\\"text\\\":\\\"Звезда заточки\\\",\\\"color\\\":\\\"white\\\",\\\"bold\\\":false}\",\"Lore\":[]}'}"
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 2,
+        "max": 4
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.65
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:dragon_head",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"star_b\",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2049,display:'{\"Name\":\"{\\\"text\\\":\\\"Благословенная звезда заточки\\\",\\\"color\\\":\\\"aqua\\\",\\\"bold\\\":false}\",\"Lore\":[]}'}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.25
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:netherite_ingot",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"alloy\",e2_tier:3,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2044,display:'{\"Name\":\"{\\\"text\\\":\\\"Штормовой сплав\\\",\\\"color\\\":\\\"gold\\\",\\\"bold\\\":false}\",\"Lore\":[]}'}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.18
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:candle",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"candle\",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2042,display:'{\"Name\":\"{\\\"text\\\":\\\"Свеча маяка\\\",\\\"color\\\":\\\"white\\\",\\\"bold\\\":false}\",\"Lore\":[]}'}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.1
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:ender_pearl",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"pearl\",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2043,display:'{\"Name\":\"{\\\"text\\\":\\\"Жемчужина левиафана\\\",\\\"color\\\":\\\"aqua\\\",\\\"bold\\\":false}\",\"Lore\":[]}'}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.1
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:amethyst_shard",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"shard\",e2_tier:3,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2046,display:'{\"Name\":\"{\\\"text\\\":\\\"Осколок врат\\\",\\\"color\\\":\\\"light_purple\\\",\\\"bold\\\":false}\",\"Lore\":[]}'}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.3
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:diamond_sword",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"sword_t2l\",e2_tier:2,e2_enh:0,e2_dp:60,e2_dm:0,e2_crit:22,e2_vamp:4,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:1001,display:'{\"Name\":\"{\\\"text\\\":\\\"Катана стража залива\\\",\\\"color\\\":\\\"blue\\\",\\\"bold\\\":false}\",\"Lore\":[\"{\\\"text\\\":\\\"Меч • Мечник\\\",\\\"color\\\":\\\"gray\\\"}\",\"{\\\"text\\\":\\\"Физ. урон: 6\\\",\\\"color\\\":\\\"red\\\"}\",\"{\\\"text\\\":\\\"Крит: 22%\\\",\\\"color\\\":\\\"yellow\\\"}\",\"{\\\"text\\\":\\\"Вампиризм: 4%\\\",\\\"color\\\":\\\"dark_red\\\"}\"]}',AttributeModifiers:[{AttributeName:\"generic.attack_damage\",Name:\"e2_sword_t2l\",Amount:6.0,Operation:0,UUID:[I;-1582836365,-1689233000,552823516,-1149776721]},{AttributeName:\"generic.attack_speed\",Name:\"e2_sword_t2l\",Amount:-2.40,Operation:0,UUID:[I;-984558322,-1981599268,-74439309,256896785]}]}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.003
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:blaze_rod",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"staff_t2m\",e2_tier:2,e2_enh:0,e2_dp:0,e2_dm:62,e2_crit:20,e2_vamp:6,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:1014,display:'{\"Name\":\"{\\\"text\\\":\\\"Великий посох глубин\\\",\\\"color\\\":\\\"dark_purple\\\",\\\"bold\\\":false}\",\"Lore\":[\"{\\\"text\\\":\\\"Посох • Маг\\\",\\\"color\\\":\\\"gray\\\"}\",\"{\\\"text\\\":\\\"Маг. урон: 6.2\\\",\\\"color\\\":\\\"light_purple\\\"}\",\"{\\\"text\\\":\\\"Крит: 20%\\\",\\\"color\\\":\\\"yellow\\\"}\",\"{\\\"text\\\":\\\"Вампиризм: 6%\\\",\\\"color\\\":\\\"dark_red\\\"}\"]}',AttributeModifiers:[{AttributeName:\"generic.attack_damage\",Name:\"e2_staff_t2m\",Amount:6.2,Operation:0,UUID:[I;459386210,1111537860,-391180101,-2010597796]},{AttributeName:\"generic.attack_speed\",Name:\"e2_staff_t2m\",Amount:-2.40,Operation:0,UUID:[I;220993846,-190240170,68962812,-638683579]}]}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.003
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:diamond_axe",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"axe_t2m\",e2_tier:2,e2_enh:0,e2_dp:50,e2_dm:35,e2_crit:8,e2_vamp:14,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:1008,display:'{\"Name\":\"{\\\"text\\\":\\\"Булава глубин\\\",\\\"color\\\":\\\"dark_purple\\\",\\\"bold\\\":false}\",\"Lore\":[\"{\\\"text\\\":\\\"Топор • Танк\\\",\\\"color\\\":\\\"gray\\\"}\",\"{\\\"text\\\":\\\"Физ. урон: 5\\\",\\\"color\\\":\\\"red\\\"}\",\"{\\\"text\\\":\\\"Маг. урон: 3.5\\\",\\\"color\\\":\\\"light_purple\\\"}\",\"{\\\"text\\\":\\\"Крит: 8%\\\",\\\"color\\\":\\\"yellow\\\"}\",\"{\\\"text\\\":\\\"Вампиризм: 14%\\\",\\\"color\\\":\\\"dark_red\\\"}\"]}',AttributeModifiers:[{AttributeName:\"generic.attack_damage\",Name:\"e2_axe_t2m\",Amount:5.0,Operation:0,UUID:[I;-369487129,1711714886,-196293180,979270064]},{AttributeName:\"generic.attack_damage\",Name:\"e2_axe_t2m\",Amount:3.5,Operation:0,UUID:[I;-369487129,1711714886,-196293180,979270064]},{AttributeName:\"generic.attack_speed\",Name:\"e2_axe_t2m\",Amount:-3.10,Operation:0,UUID:[I;-1987523917,1933397909,1336526274,-93140656]}]}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.003
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:netherite_sword",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"sword_t3\",e2_tier:3,e2_enh:0,e2_dp:72,e2_dm:0,e2_crit:14,e2_vamp:14,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:1003,display:'{\"Name\":\"{\\\"text\\\":\\\"Клеймор шторма\\\",\\\"color\\\":\\\"gold\\\",\\\"bold\\\":false}\",\"Lore\":[\"{\\\"text\\\":\\\"Меч • Мечник\\\",\\\"color\\\":\\\"gray\\\"}\",\"{\\\"text\\\":\\\"Физ. урон: 7.2\\\",\\\"color\\\":\\\"red\\\"}\",\"{\\\"text\\\":\\\"Крит: 14%\\\",\\\"color\\\":\\\"yellow\\\"}\",\"{\\\"text\\\":\\\"Вампиризм: 14%\\\",\\\"color\\\":\\\"dark_red\\\"}\"]}',AttributeModifiers:[{AttributeName:\"generic.attack_damage\",Name:\"e2_sword_t3\",Amount:7.2,Operation:0,UUID:[I;1886755766,-1045311100,1264002068,-1545409777]},{AttributeName:\"generic.attack_speed\",Name:\"e2_sword_t3\",Amount:-2.40,Operation:0,UUID:[I;908959308,-1088217768,-1757997648,-2132920180]}]}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.0006
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:blaze_rod",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"staff_t3\",e2_tier:3,e2_enh:0,e2_dp:0,e2_dm:72,e2_crit:12,e2_vamp:14,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:1015,display:'{\"Name\":\"{\\\"text\\\":\\\"Посох архимага шторма\\\",\\\"color\\\":\\\"gold\\\",\\\"bold\\\":false}\",\"Lore\":[\"{\\\"text\\\":\\\"Посох • Маг\\\",\\\"color\\\":\\\"gray\\\"}\",\"{\\\"text\\\":\\\"Маг. урон: 7.2\\\",\\\"color\\\":\\\"light_purple\\\"}\",\"{\\\"text\\\":\\\"Крит: 12%\\\",\\\"color\\\":\\\"yellow\\\"}\",\"{\\\"text\\\":\\\"Вампиризм: 14%\\\",\\\"color\\\":\\\"dark_red\\\"}\"]}',AttributeModifiers:[{AttributeName:\"generic.attack_damage\",Name:\"e2_staff_t3\",Amount:7.2,Operation:0,UUID:[I;-2126728848,64633038,-1936118639,-282509221]},{AttributeName:\"generic.attack_speed\",Name:\"e2_staff_t3\",Amount:-2.40,Operation:0,UUID:[I;-160932012,-1745493056,-514061295,2118778553]}]}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.0006
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:echo_shard",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"essence_fallen\",e2_tier:5,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2047,display:'{\"Name\":\"{\\\"text\\\":\\\"Эссенция падшего\\\",\\\"color\\\":\\\"light_purple\\\",\\\"bold\\\":true}\",\"Lore\":[]}'}"
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 2,
+        "max": 2
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 1.0
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:netherite_helmet",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"leg_helm\",e2_tier:4,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:8,e2_marm:16,e2_res:4,CustomModelData:1033,display:'{\"Name\":\"{\\\"text\\\":\\\"Корона Бездны\\\",\\\"color\\\":\\\"gold\\\",\\\"bold\\\":true}\",\"Lore\":[\"{\\\"text\\\":\\\"Броня\\\",\\\"color\\\":\\\"gray\\\"}\",\"{\\\"text\\\":\\\"Физ. броня: +8\\\",\\\"color\\\":\\\"white\\\"}\",\"{\\\"text\\\":\\\"Маг. броня: +16\\\",\\\"color\\\":\\\"blue\\\"}\",\"{\\\"text\\\":\\\"Сопротивление: +4\\\",\\\"color\\\":\\\"gray\\\"}\",\"{\\\"text\\\":\\\"Здоровье: +14\\\",\\\"color\\\":\\\"green\\\"}\"]}',AttributeModifiers:[{AttributeName:\"generic.armor\",Name:\"e2_leg_helm\",Amount:8,Operation:0,UUID:[I;-1458144650,-1566067740,-702530807,-38076313]},{AttributeName:\"generic.max_health\",Name:\"e2_leg_helm\",Amount:14,Operation:0,UUID:[I;-500812075,1054456937,-889547335,-2093166543]}]}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.35
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:netherite_chestplate",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"leg_chest\",e2_tier:4,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:14,e2_marm:14,e2_res:4,CustomModelData:1034,display:'{\"Name\":\"{\\\"text\\\":\\\"Нагрудник Стража\\\",\\\"color\\\":\\\"gold\\\",\\\"bold\\\":true}\",\"Lore\":[\"{\\\"text\\\":\\\"Броня\\\",\\\"color\\\":\\\"gray\\\"}\",\"{\\\"text\\\":\\\"Физ. броня: +14\\\",\\\"color\\\":\\\"white\\\"}\",\"{\\\"text\\\":\\\"Маг. броня: +14\\\",\\\"color\\\":\\\"blue\\\"}\",\"{\\\"text\\\":\\\"Сопротивление: +4\\\",\\\"color\\\":\\\"gray\\\"}\",\"{\\\"text\\\":\\\"Здоровье: +20\\\",\\\"color\\\":\\\"green\\\"}\"]}',AttributeModifiers:[{AttributeName:\"generic.armor\",Name:\"e2_leg_chest\",Amount:14,Operation:0,UUID:[I;-1637830655,-154192606,2018682679,-656073897]},{AttributeName:\"generic.max_health\",Name:\"e2_leg_chest\",Amount:20,Operation:0,UUID:[I;-580445798,-1982383668,-1460404480,866793776]}]}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.35
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:netherite_leggings",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"leg_legs\",e2_tier:4,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:16,e2_marm:6,e2_res:3,CustomModelData:1035,display:'{\"Name\":\"{\\\"text\\\":\\\"Поножи Колосса\\\",\\\"color\\\":\\\"gold\\\",\\\"bold\\\":true}\",\"Lore\":[\"{\\\"text\\\":\\\"Броня\\\",\\\"color\\\":\\\"gray\\\"}\",\"{\\\"text\\\":\\\"Физ. броня: +16\\\",\\\"color\\\":\\\"white\\\"}\",\"{\\\"text\\\":\\\"Маг. броня: +6\\\",\\\"color\\\":\\\"blue\\\"}\",\"{\\\"text\\\":\\\"Сопротивление: +3\\\",\\\"color\\\":\\\"gray\\\"}\",\"{\\\"text\\\":\\\"Здоровье: +16\\\",\\\"color\\\":\\\"green\\\"}\"]}',AttributeModifiers:[{AttributeName:\"generic.armor\",Name:\"e2_leg_legs\",Amount:16,Operation:0,UUID:[I;-717357077,1388980578,-1073565578,-1634111091]},{AttributeName:\"generic.max_health\",Name:\"e2_leg_legs\",Amount:16,Operation:0,UUID:[I;-312972920,-450269506,-1632955247,-994254392]}]}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.35
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:netherite_boots",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"leg_boots\",e2_tier:4,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:4,e2_marm:12,e2_res:3,CustomModelData:1036,display:'{\"Name\":\"{\\\"text\\\":\\\"Боты Хранителя\\\",\\\"color\\\":\\\"gold\\\",\\\"bold\\\":true}\",\"Lore\":[\"{\\\"text\\\":\\\"Броня\\\",\\\"color\\\":\\\"gray\\\"}\",\"{\\\"text\\\":\\\"Физ. броня: +4\\\",\\\"color\\\":\\\"white\\\"}\",\"{\\\"text\\\":\\\"Маг. броня: +12\\\",\\\"color\\\":\\\"blue\\\"}\",\"{\\\"text\\\":\\\"Сопротивление: +3\\\",\\\"color\\\":\\\"gray\\\"}\",\"{\\\"text\\\":\\\"Здоровье: +10\\\",\\\"color\\\":\\\"green\\\"}\"]}',AttributeModifiers:[{AttributeName:\"generic.armor\",Name:\"e2_leg_boots\",Amount:4,Operation:0,UUID:[I;886157983,-571890530,1329019128,-1541268257]},{AttributeName:\"generic.max_health\",Name:\"e2_leg_boots\",Amount:10,Operation:0,UUID:[I;-1705948603,1256397129,-423667252,-1916914995]}]}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.35
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:dragon_head",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"star_b\",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2049,display:'{\"Name\":\"{\\\"text\\\":\\\"Благословенная звезда заточки\\\",\\\"color\\\":\\\"aqua\\\",\\\"bold\\\":false}\",\"Lore\":[]}'}"
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.5
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:netherite_ingot",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"alloy\",e2_tier:3,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2044,display:'{\"Name\":\"{\\\"text\\\":\\\"Штормовой сплав\\\",\\\"color\\\":\\\"gold\\\",\\\"bold\\\":false}\",\"Lore\":[]}'}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.4
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:emerald",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"living_gold\",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2045,display:'{\"Name\":\"{\\\"text\\\":\\\"Живое злато\\\",\\\"color\\\":\\\"gold\\\",\\\"bold\\\":false}\",\"Lore\":[]}'}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.3
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:netherite_sword",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"sword_leg\",e2_tier:4,e2_enh:0,e2_dp:55,e2_dm:23,e2_crit:24,e2_vamp:8,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:1004,display:'{\"Name\":\"{\\\"text\\\":\\\"Парацесис Залива\\\",\\\"color\\\":\\\"gold\\\",\\\"bold\\\":true}\",\"Lore\":[\"{\\\"text\\\":\\\"Меч • Мечник\\\",\\\"color\\\":\\\"gray\\\"}\",\"{\\\"text\\\":\\\"Физ. урон: 5.5\\\",\\\"color\\\":\\\"red\\\"}\",\"{\\\"text\\\":\\\"Маг. урон: 2.3\\\",\\\"color\\\":\\\"light_purple\\\"}\",\"{\\\"text\\\":\\\"Крит: 24%\\\",\\\"color\\\":\\\"yellow\\\"}\",\"{\\\"text\\\":\\\"Вампиризм: 8%\\\",\\\"color\\\":\\\"dark_red\\\"}\"]}',AttributeModifiers:[{AttributeName:\"generic.attack_damage\",Name:\"e2_sword_leg\",Amount:5.5,Operation:0,UUID:[I;-781298146,678076966,-524496741,1985756130]},{AttributeName:\"generic.attack_damage\",Name:\"e2_sword_leg\",Amount:2.3,Operation:0,UUID:[I;-781298146,678076966,-524496741,1985756130]},{AttributeName:\"generic.attack_speed\",Name:\"e2_sword_leg\",Amount:-2.40,Operation:0,UUID:[I;-1514511117,-1554969053,-615990435,888456784]}]}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.01
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:paper",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"rec_helm_t3\",e2_tier:2,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,e2_recipe:\"rec_helm_t3\",CustomModelData:2070,display:'{\"Name\":\"{\\\"text\\\":\\\"Рецепт: Корона шторма\\\",\\\"color\\\":\\\"yellow\\\",\\\"bold\\\":false}\",\"Lore\":[]}'}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.03
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:paper",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"rec_legs_t3\",e2_tier:2,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,e2_recipe:\"rec_legs_t3\",CustomModelData:2072,display:'{\"Name\":\"{\\\"text\\\":\\\"Рецепт: Поножи шторма\\\",\\\"color\\\":\\\"yellow\\\",\\\"bold\\\":false}\",\"Lore\":[]}'}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.03
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:paper",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"rec_boots_t3\",e2_tier:2,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,e2_recipe:\"rec_boots_t3\",CustomModelData:2073,display:'{\"Name\":\"{\\\"text\\\":\\\"Рецепт: Ботфорты шторма\\\",\\\"color\\\":\\\"yellow\\\",\\\"bold\\\":false}\",\"Lore\":[]}'}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.03
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

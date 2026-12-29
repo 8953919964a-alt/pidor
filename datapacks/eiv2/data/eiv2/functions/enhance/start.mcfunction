@@ -1,0 +1,68 @@
+scoreboard players set #c15 e2_tmp 15
+execute unless entity @e[tag=e2_smith,distance=..4] run tellraw @s [{"text":"Нужен кузнец рядом (4 блока).","color":"red"}]
+execute unless entity @e[tag=e2_smith,distance=..4] run return 0
+execute unless data entity @s SelectedItem.tag.e2_enh run tellraw @s [{"text":"Держи в руке предмет Эйвары для заточки.","color":"red"}]
+execute unless data entity @s SelectedItem.tag.e2_enh run return 0
+execute store result score #el e2_tmp run data get entity @s SelectedItem.tag.e2_enh 1
+execute if score #el e2_tmp matches 10.. run tellraw @s [{"text":"Предел заточки +10.","color":"red"}]
+execute if score #el e2_tmp matches 10.. run return 0
+scoreboard players operation #cost e2_tmp = #el e2_tmp
+scoreboard players operation #cost e2_tmp *= #c15 e2_tmp
+scoreboard players operation #cost e2_tmp += #c10 e2_tmp
+execute unless score @s e2_money >= #cost e2_tmp run tellraw @s [{"text":"Не хватает монет на заточку.","color":"red"}]
+execute unless score @s e2_money >= #cost e2_tmp run return 0
+scoreboard players set #starok e2_tmp 0
+scoreboard players set #bonus e2_tmp 0
+execute if entity @s[hasitem={item=minecraft:nether_star,nbt={e2_item:"star_s"}}] run scoreboard players set #starok e2_tmp 1
+execute if score #starok e2_tmp matches 1 run clear @s minecraft:nether_star 1
+execute if score #starok e2_tmp matches 0 if entity @s[hasitem={item=minecraft:dragon_head,nbt={e2_item:"star_b"}}] run clear @s minecraft:dragon_head 1
+execute if score #starok e2_tmp matches 0 if entity @s[hasitem={item=minecraft:dragon_head,nbt={e2_item:"star_b"}}] run scoreboard players set #bonus e2_tmp 12
+execute if score #starok e2_tmp matches 0 if entity @s[hasitem={item=minecraft:dragon_head,nbt={e2_item:"star_b"}}] run scoreboard players set #starok e2_tmp 1
+execute if score #starok e2_tmp matches 0 run tellraw @s [{"text":"Нужна Звезда заточки (с мобов/боссов или у Миры).","color":"red"}]
+execute if score #starok e2_tmp matches 0 run return 0
+scoreboard players operation @s e2_money -= #cost e2_tmp
+execute store result score #roll e2_tmp run random value 1..100
+scoreboard players operation #roll e2_tmp -= #bonus e2_tmp
+scoreboard players set #succeed e2_tmp 0
+execute if data entity @s SelectedItem.tag{e2_item:"sword_t1"} run function eiv2:enhance/sword_t1
+execute if data entity @s SelectedItem.tag{e2_item:"sword_t2l"} run function eiv2:enhance/sword_t2l
+execute if data entity @s SelectedItem.tag{e2_item:"sword_t2m"} run function eiv2:enhance/sword_t2m
+execute if data entity @s SelectedItem.tag{e2_item:"sword_t3"} run function eiv2:enhance/sword_t3
+execute if data entity @s SelectedItem.tag{e2_item:"sword_leg"} run function eiv2:enhance/sword_leg
+execute if data entity @s SelectedItem.tag{e2_item:"sword_art"} run function eiv2:enhance/sword_art
+execute if data entity @s SelectedItem.tag{e2_item:"axe_t1"} run function eiv2:enhance/axe_t1
+execute if data entity @s SelectedItem.tag{e2_item:"axe_t2l"} run function eiv2:enhance/axe_t2l
+execute if data entity @s SelectedItem.tag{e2_item:"axe_t2m"} run function eiv2:enhance/axe_t2m
+execute if data entity @s SelectedItem.tag{e2_item:"axe_t3"} run function eiv2:enhance/axe_t3
+execute if data entity @s SelectedItem.tag{e2_item:"axe_leg"} run function eiv2:enhance/axe_leg
+execute if data entity @s SelectedItem.tag{e2_item:"axe_art"} run function eiv2:enhance/axe_art
+execute if data entity @s SelectedItem.tag{e2_item:"wand_t1"} run function eiv2:enhance/wand_t1
+execute if data entity @s SelectedItem.tag{e2_item:"scep_t2"} run function eiv2:enhance/scep_t2
+execute if data entity @s SelectedItem.tag{e2_item:"staff_t2m"} run function eiv2:enhance/staff_t2m
+execute if data entity @s SelectedItem.tag{e2_item:"staff_t3"} run function eiv2:enhance/staff_t3
+execute if data entity @s SelectedItem.tag{e2_item:"wand_art"} run function eiv2:enhance/wand_art
+execute if data entity @s SelectedItem.tag{e2_item:"helm_t1"} run function eiv2:enhance/helm_t1
+execute if data entity @s SelectedItem.tag{e2_item:"chest_t1"} run function eiv2:enhance/chest_t1
+execute if data entity @s SelectedItem.tag{e2_item:"legs_t1"} run function eiv2:enhance/legs_t1
+execute if data entity @s SelectedItem.tag{e2_item:"boots_t1"} run function eiv2:enhance/boots_t1
+execute if data entity @s SelectedItem.tag{e2_item:"helm_t2p"} run function eiv2:enhance/helm_t2p
+execute if data entity @s SelectedItem.tag{e2_item:"chest_t2p"} run function eiv2:enhance/chest_t2p
+execute if data entity @s SelectedItem.tag{e2_item:"legs_t2p"} run function eiv2:enhance/legs_t2p
+execute if data entity @s SelectedItem.tag{e2_item:"boots_t2p"} run function eiv2:enhance/boots_t2p
+execute if data entity @s SelectedItem.tag{e2_item:"helm_t2m"} run function eiv2:enhance/helm_t2m
+execute if data entity @s SelectedItem.tag{e2_item:"chest_t2m"} run function eiv2:enhance/chest_t2m
+execute if data entity @s SelectedItem.tag{e2_item:"legs_t2m"} run function eiv2:enhance/legs_t2m
+execute if data entity @s SelectedItem.tag{e2_item:"boots_t2m"} run function eiv2:enhance/boots_t2m
+execute if data entity @s SelectedItem.tag{e2_item:"helm_t3"} run function eiv2:enhance/helm_t3
+execute if data entity @s SelectedItem.tag{e2_item:"chest_t3"} run function eiv2:enhance/chest_t3
+execute if data entity @s SelectedItem.tag{e2_item:"legs_t3"} run function eiv2:enhance/legs_t3
+execute if data entity @s SelectedItem.tag{e2_item:"boots_t3"} run function eiv2:enhance/boots_t3
+execute if data entity @s SelectedItem.tag{e2_item:"leg_helm"} run function eiv2:enhance/leg_helm
+execute if data entity @s SelectedItem.tag{e2_item:"leg_chest"} run function eiv2:enhance/leg_chest
+execute if data entity @s SelectedItem.tag{e2_item:"leg_legs"} run function eiv2:enhance/leg_legs
+execute if data entity @s SelectedItem.tag{e2_item:"leg_boots"} run function eiv2:enhance/leg_boots
+execute if score #succeed e2_tmp matches 0 run item replace entity @s weapon.mainhand with minecraft:air
+execute if score #succeed e2_tmp matches 0 run tellraw @s [{"text":"💥 Предмет СЛОМАЛСЯ при заточке!","color":"red","bold":true}]
+execute if score #succeed e2_tmp matches 0 run playsound minecraft:entity.item.break master @s
+execute if score #succeed e2_tmp matches 1 run tellraw @s [{"text":"✔ Заточка успешна!","color":"green"}]
+execute if score #succeed e2_tmp matches 1 run playsound minecraft:entity.player.levelup master @s ~ ~ ~ 0.5 1.4

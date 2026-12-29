@@ -1,0 +1,17 @@
+execute store result score #bits e2_tmp run scoreboard players get @s e2_recipes
+scoreboard players set #bit0 e2_tmp 1
+scoreboard players operation #bits e2_tmp &= #bit0 e2_tmp
+execute unless score #bits e2_tmp matches 1 run tellraw @s [{"text":"Сначала изучи рецепт (предмет с элит/боссов).","color":"red"}]
+execute unless score #bits e2_tmp matches 1 run return 0
+execute unless entity @s[hasitem={item=minecraft:iron_ingot,nbt={e2_item:"lake_iron"},count=2..}] run tellraw @s [{"text":"Не хватает: Озёрное железо ×2","color":"red"}]
+execute unless entity @s[hasitem={item=minecraft:iron_ingot,nbt={e2_item:"lake_iron"},count=2..}] run return 0
+execute unless entity @s[hasitem={item=minecraft:glow_berries,nbt={e2_item:"flower_essence"},count=1..}] run tellraw @s [{"text":"Не хватает: Эссенция цветка ×1","color":"red"}]
+execute unless entity @s[hasitem={item=minecraft:glow_berries,nbt={e2_item:"flower_essence"},count=1..}] run return 0
+execute unless entity @s[hasitem={item=minecraft:candle,nbt={e2_item:"candle"},count=1..}] run tellraw @s [{"text":"Не хватает: Свеча маяка ×1","color":"red"}]
+execute unless entity @s[hasitem={item=minecraft:candle,nbt={e2_item:"candle"},count=1..}] run return 0
+clear @s minecraft:iron_ingot 2
+clear @s minecraft:glow_berries 1
+clear @s minecraft:candle 1
+give @s minecraft:emerald{e2_item:"living_gold",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2045,display:'{"Name":"{\"text\":\"Живое злато\",\"color\":\"gold\",\"bold\":false}","Lore":[]}'} 1
+tellraw @s [{"text":"✔ Создано: Живое злато","color":"green"}]
+playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.7 1.2

@@ -1,0 +1,18 @@
+{
+ "criteria": {
+  "got": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "item": {
+     "items": [
+      "minecraft:paper"
+     ],
+     "nbt": "{e2_recipe:\\\"rec_axe_t3\\\"}"
+    }
+   }
+  }
+ },
+ "rewards": {
+  "function": "eiv2:unlock/rec_axe_t3"
+ }
+}

@@ -1,0 +1,43 @@
+gamerule sendCommandFeedback false
+setworldspawn 991 70 178
+scoreboard objectives add e2_lvl dummy
+scoreboard objectives add e2_xp dummy
+scoreboard objectives add e2_need dummy
+scoreboard objectives add e2_money dummy
+scoreboard objectives add e2_cls dummy
+scoreboard objectives add e2_state dummy
+scoreboard objectives add e2_tmp dummy
+scoreboard objectives add e2_mlvl dummy
+scoreboard objectives add e2_mtype dummy
+scoreboard objectives add e2_bossdmg dummy
+scoreboard objectives add e2_ph dummy
+scoreboard objectives add e2_marm dummy
+scoreboard objectives add e2_gres dummy
+scoreboard objectives add e2_qstage dummy
+scoreboard objectives add e2_qprog dummy
+scoreboard objectives add e2_qneed dummy
+scoreboard objectives add e2_recipes dummy
+scoreboard objectives add e2_raidkills dummy
+scoreboard objectives add e2_trig trigger
+scoreboard objectives add e2_rc minecraft.used:minecraft.carrot_on_a_stick
+scoreboard objectives add e2_pit_mage dummy
+scoreboard objectives add e2_pit_hybrid dummy
+scoreboard objectives add e2_pit_phys dummy
+scoreboard objectives add e2_pit_baron dummy
+scoreboard objectives add e2_pit_raid dummy
+bossbar add e2_bossbar {"text":"Эйвара II","color":"red"}
+bossbar set e2_bossbar max 100
+bossbar set e2_bossbar style progress
+bossbar set e2_bossbar visible false
+scoreboard players set #c3 e2_tmp 3
+scoreboard players set #c1 e2_tmp 1
+scoreboard players set #c2 e2_tmp 2
+scoreboard players set #c4 e2_tmp 4
+scoreboard players set #c20 e2_tmp 20
+scoreboard players set #c5 e2_tmp 5
+scoreboard players set #c10 e2_tmp 10
+scoreboard players set #c75 e2_tmp 75
+scoreboard players set #c100 e2_tmp 100
+scoreboard players set #gt e2_state 0
+execute unless score #init_done e2_state matches 1 run function eiv2:setup
+scoreboard players set #init_done e2_state 1

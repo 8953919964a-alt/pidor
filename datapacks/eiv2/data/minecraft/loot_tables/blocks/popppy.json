@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:poppy",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{e2_item:\"bay_flower\",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2040,display:'{\"Name\":\"{\\\"text\\\":\\\"Цветок залива\\\",\\\"color\\\":\\\"white\\\",\\\"bold\\\":false}\",\"Lore\":[]}'}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 1.0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

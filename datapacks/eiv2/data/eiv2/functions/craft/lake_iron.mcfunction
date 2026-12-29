@@ -1,0 +1,6 @@
+execute unless entity @s[hasitem={item=minecraft:raw_iron,nbt={e2_item:"lake_ore"},count=2..}] run tellraw @s [{"text":"Не хватает: Озёрная руда ×2","color":"red"}]
+execute unless entity @s[hasitem={item=minecraft:raw_iron,nbt={e2_item:"lake_ore"},count=2..}] run return 0
+clear @s minecraft:raw_iron 2
+give @s minecraft:iron_ingot{e2_item:"lake_iron",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2039,display:'{"Name":"{\"text\":\"Озёрное железо\",\"color\":\"white\",\"bold\":false}","Lore":[]}'} 1
+tellraw @s [{"text":"✔ Создано: Озёрное железо","color":"green"}]
+playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.7 1.2

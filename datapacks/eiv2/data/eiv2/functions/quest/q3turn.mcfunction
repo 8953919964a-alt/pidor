@@ -1,0 +1,11 @@
+execute unless score @s e2_qprog >= @s e2_qneed run tellraw @s [{"text":"Цель ещё не выполнена (убийства 0/10).","color":"red"}]
+execute unless score @s e2_qprog >= @s e2_qneed run return 0
+scoreboard players set @s e2_qstage 4
+scoreboard players set @s e2_qneed 1
+scoreboard players set @s e2_qprog 0
+scoreboard players add @s e2_xp 250
+scoreboard players add @s e2_money 100
+give @s minecraft:nether_star{e2_item:"star_s",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2048,display:'{"Name":"{\"text\":\"Звезда заточки\",\"color\":\"white\",\"bold\":false}","Lore":[]}'} 1
+give @s minecraft:bread{e2_item:"bread2",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2051,display:'{"Name":"{\"text\":\"Хлеб\",\"color\":\"white\",\"bold\":false}","Lore":[]}'} 4
+function eiv2:player/levelup_check
+tellraw @s [{"text":"✔ Берег зачищается! Теперь элитка: Страж маяка.","color":"green"}]
