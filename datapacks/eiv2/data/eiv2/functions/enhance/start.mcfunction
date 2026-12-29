@@ -1,9 +1,9 @@
 scoreboard players set #c15 e2_tmp 15
 execute unless entity @e[tag=e2_smith,distance=..4] run tellraw @s [{"text":"Нужен кузнец рядом (4 блока).","color":"red"}]
 execute unless entity @e[tag=e2_smith,distance=..4] run return 0
-execute unless data entity @s SelectedItem.tag.e2_enh run tellraw @s [{"text":"Держи в руке предмет Эйвары для заточки.","color":"red"}]
-execute unless data entity @s SelectedItem.tag.e2_enh run return 0
-execute store result score #el e2_tmp run data get entity @s SelectedItem.tag.e2_enh 1
+execute unless data entity @s SelectedItem.components."minecraft:custom_data".e2_enh run tellraw @s [{"text":"Держи в руке предмет Эйвары для заточки.","color":"red"}]
+execute unless data entity @s SelectedItem.components."minecraft:custom_data".e2_enh run return 0
+execute store result score #el e2_tmp run data get entity @s SelectedItem.components."minecraft:custom_data".e2_enh 1
 execute if score #el e2_tmp matches 10.. run tellraw @s [{"text":"Предел заточки +10.","color":"red"}]
 execute if score #el e2_tmp matches 10.. run return 0
 scoreboard players operation #cost e2_tmp = #el e2_tmp
@@ -13,11 +13,11 @@ execute unless score @s e2_money >= #cost e2_tmp run tellraw @s [{"text":"Не �
 execute unless score @s e2_money >= #cost e2_tmp run return 0
 scoreboard players set #starok e2_tmp 0
 scoreboard players set #bonus e2_tmp 0
-execute if entity @s[hasitem={item=minecraft:nether_star,nbt={e2_item:"star_s"}}] run scoreboard players set #starok e2_tmp 1
+execute if entity @s[hasitem={item=minecraft:nether_star,components={"minecraft:custom_data":{e2_item:"star_s"}}] run scoreboard players set #starok e2_tmp 1
 execute if score #starok e2_tmp matches 1 run clear @s minecraft:nether_star 1
-execute if score #starok e2_tmp matches 0 if entity @s[hasitem={item=minecraft:dragon_head,nbt={e2_item:"star_b"}}] run clear @s minecraft:dragon_head 1
-execute if score #starok e2_tmp matches 0 if entity @s[hasitem={item=minecraft:dragon_head,nbt={e2_item:"star_b"}}] run scoreboard players set #bonus e2_tmp 12
-execute if score #starok e2_tmp matches 0 if entity @s[hasitem={item=minecraft:dragon_head,nbt={e2_item:"star_b"}}] run scoreboard players set #starok e2_tmp 1
+execute if score #starok e2_tmp matches 0 if entity @s[hasitem={item=minecraft:dragon_head,components={"minecraft:custom_data":{e2_item:"star_b"}}] run clear @s minecraft:dragon_head 1
+execute if score #starok e2_tmp matches 0 if entity @s[hasitem={item=minecraft:dragon_head,components={"minecraft:custom_data":{e2_item:"star_b"}}] run scoreboard players set #bonus e2_tmp 12
+execute if score #starok e2_tmp matches 0 if entity @s[hasitem={item=minecraft:dragon_head,components={"minecraft:custom_data":{e2_item:"star_b"}}] run scoreboard players set #starok e2_tmp 1
 execute if score #starok e2_tmp matches 0 run tellraw @s [{"text":"Нужна Звезда заточки (с мобов/боссов или у Миры).","color":"red"}]
 execute if score #starok e2_tmp matches 0 run return 0
 scoreboard players operation @s e2_money -= #cost e2_tmp

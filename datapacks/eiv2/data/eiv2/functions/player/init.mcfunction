@@ -9,7 +9,7 @@ scoreboard players set @s e2_qneed 0
 scoreboard players set @s e2_recipes 0
 scoreboard players set @s e2_raidkills 0
 scoreboard players set @s e2_mtype 0
-attribute @s minecraft:generic.max_health base set 20
+attribute @s minecraft:max_health base set 20
 gamemode survival @s
 spawnpoint @s 991 71 178
 tp @s 991 71 178

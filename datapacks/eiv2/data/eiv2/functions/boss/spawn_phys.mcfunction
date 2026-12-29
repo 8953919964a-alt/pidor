@@ -1,9 +1,9 @@
 summon minecraft:ravager 921 51 -144 {CustomName:'{"text":"Lv8 👑 Громила Залива","color":"red","bold":true}',CustomNameVisible:1b,Silent:1b,PersistenceRequired:1b,Tags:["e2_tmp","e2_mob","e2_boss","e2_boss_phys"],HandItems:[{},{}],ArmorItems:[{},{},{},{}]}
-attribute @e[tag=e2_tmp,limit=1] minecraft:generic.max_health base set 2145
-attribute @e[tag=e2_tmp,limit=1] minecraft:generic.attack_damage base set 13
-attribute @e[tag=e2_tmp,limit=1] minecraft:generic.armor base set 3
-attribute @e[tag=e2_tmp,limit=1] minecraft:generic.movement_speed base set 0.28
-attribute @e[tag=e2_tmp,limit=1] minecraft:generic.scale base set 1.35
+attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:max_health base set 2145
+attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:attack_damage base set 13
+attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:armor base set 3
+attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:movement_speed base set 0.28
+attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:scale base set 1.35
 execute store result entity @e[tag=e2_tmp,limit=1] Health double 1 run scoreboard players set #v e2_tmp 2145
 execute store result score @e[tag=e2_tmp,limit=1] e2_typeid run scoreboard players set #v e2_tmp 23
 execute store result score @e[tag=e2_tmp,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 8

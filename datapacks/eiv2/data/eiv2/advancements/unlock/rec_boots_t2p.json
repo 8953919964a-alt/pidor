@@ -7,7 +7,11 @@
      "items": [
       "minecraft:paper"
      ],
-     "nbt": "{e2_recipe:\\\"rec_boots_t2p\\\"}"
+     "components": {
+      "minecraft:custom_data": {
+       "e2_recipe": "rec_boots_t2p"
+      }
+     }
     }
    }
   }

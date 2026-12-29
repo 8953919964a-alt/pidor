@@ -1,6 +1,6 @@
 scoreboard players add #ab_raid e2_state 1
 execute store result score #hp e2_tmp run data get entity @s Health 1
-execute store result score #mh e2_tmp run attribute @s minecraft:generic.max_health get
+execute store result score #mh e2_tmp run attribute @s minecraft:max_health get
 scoreboard players operation #pct e2_tmp = #hp e2_tmp
 scoreboard players operation #pct e2_tmp *= #c100 e2_tmp
 execute if score #mh e2_tmp matches 1.. run scoreboard players operation #pct e2_tmp /= #mh e2_tmp

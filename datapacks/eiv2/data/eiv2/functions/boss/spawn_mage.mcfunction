@@ -1,9 +1,9 @@
 summon minecraft:evoker 972 60 -211 {CustomName:'{"text":"Lv6 👑 Хранитель Маяка","color":"red","bold":true}',CustomNameVisible:1b,Silent:1b,PersistenceRequired:1b,Tags:["e2_tmp","e2_mob","e2_boss","e2_boss_mage"],HandItems:[{},{}],ArmorItems:[{},{},{},{}]}
-attribute @e[tag=e2_tmp,limit=1] minecraft:generic.max_health base set 1500
-attribute @e[tag=e2_tmp,limit=1] minecraft:generic.attack_damage base set 3
-attribute @e[tag=e2_tmp,limit=1] minecraft:generic.armor base set 18
-attribute @e[tag=e2_tmp,limit=1] minecraft:generic.movement_speed base set 0.26
-attribute @e[tag=e2_tmp,limit=1] minecraft:generic.scale base set 1.15
+attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:max_health base set 1500
+attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:attack_damage base set 3
+attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:armor base set 18
+attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:movement_speed base set 0.26
+attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:scale base set 1.15
 execute store result entity @e[tag=e2_tmp,limit=1] Health double 1 run scoreboard players set #v e2_tmp 1500
 execute store result score @e[tag=e2_tmp,limit=1] e2_typeid run scoreboard players set #v e2_tmp 21
 execute store result score @e[tag=e2_tmp,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 6

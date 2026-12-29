@@ -1,5 +1,5 @@
-execute unless entity @s[hasitem={item=minecraft:poppy,nbt={e2_item:"bay_flower"},count=8..}] run tellraw @s [{"text":"Не хватает Цветков залива (нужно 8).","color":"red"}]
-execute unless entity @s[hasitem={item=minecraft:poppy,nbt={e2_item:"bay_flower"},count=8..}] run return 0
+execute unless entity @s[hasitem={item=minecraft:poppy,components={"minecraft:custom_data":{e2_item:"bay_flower"},count=8..}] run tellraw @s [{"text":"Не хватает Цветков залива (нужно 8).","color":"red"}]
+execute unless entity @s[hasitem={item=minecraft:poppy,components={"minecraft:custom_data":{e2_item:"bay_flower"},count=8..}] run return 0
 clear @s minecraft:poppy 8
 scoreboard players add @s e2_xp 150
 scoreboard players add @s e2_money 60
