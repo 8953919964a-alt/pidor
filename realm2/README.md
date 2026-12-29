@@ -9,7 +9,7 @@
 
 ## Установка в сборку (два способа)
 
-**A. Просто закинуть датапак** — `realm2/dist/eivar2-realm2-1.0.zip`
+**A. Просто закинуть датапак** — `realm2/releases/eivar2-realm2-1.0.zip`
 (внутри `pack.mcmeta` + `data/`, ~1 МБ).
 
 ```
@@ -22,7 +22,7 @@
 - создать мир с галочкой «Датапаки» и включить там, либо
 - в мире с включёнными читами: `/datapack enable "file/eivar2-realm2-1.0.zip"`,
 - либо не заморачиваться и взять готовый мир из
-  `realm2/dist/Oskolki_Eivara_7_realm2.zip` — в нём пак уже включён
+  `realm2/releases/Oskolki_Eivara_7_realm2.zip` — в нём пак уже включён
   (`DataPacks.Enabled` содержит `file/eivar2`), а мир переименован в
   «Осколки Эйвара 7».
 
@@ -77,7 +77,7 @@ python3 docs.py       # -> ../docs
 
 ```bash
 python3 install.py /path/to/Oskolki_Eivara_6 --name "Осколки Эйвара 7" \
-                   --zip ../dist/Oskolki_Eivara_7_realm2.zip
+                   --zip ../releases/Oskolki_Eivara_7_realm2.zip
 ```
 
 `install.py` копирует пак в `<мир>/datapacks/eivar2` и добавляет
