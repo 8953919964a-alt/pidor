@@ -1,0 +1,51 @@
+{
+  "structures": [
+    {
+      "structure": "eivar2:r1_ruins",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r1_shrine",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r2_ruins",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r2_shrine",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r3_ruins",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r3_shrine",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r4_ruins",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r4_shrine",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r5_ruins",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r5_shrine",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 17,
+    "separation": 7,
+    "salt": 424242,
+    "spread_type": "linear"
+  }
+}

@@ -1,0 +1,5 @@
+tag @s remove r2q181a
+tag @s add r2q181d
+function eivar2:xp/award_pct {pct:2600}
+scoreboard players add @s money 420
+tellraw @s ["",{"text":"✔ Задание выполнено: ","color":"green"},{"text":"Охота: Забытый Король Эйвар","color":"red","bold":true},{"text":"  +420 монет","color":"gold"}]

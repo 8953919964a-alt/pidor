@@ -1,0 +1,1 @@
+execute unless items entity @s container minecraft:written_book run give @s minecraft:written_book[minecraft:written_book_content={title:"Задания Реалма",author:"Эйвар",pages:['{"text":"ПКМ — открыть меню заданий Реалма II."}']},minecraft:custom_data={r2book:1b}]

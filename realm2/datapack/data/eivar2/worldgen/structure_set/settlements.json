@@ -1,0 +1,111 @@
+{
+  "structures": [
+    {
+      "structure": "eivar2:r1_village",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r1_town",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r1_city",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r1_capital",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r1_camp",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r2_village",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r2_town",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r2_city",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r2_capital",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r2_camp",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r3_village",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r3_town",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r3_city",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r3_capital",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r3_camp",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r4_village",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r4_town",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r4_city",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r4_capital",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r4_camp",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r5_village",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r5_town",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r5_city",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r5_capital",
+      "weight": 1
+    },
+    {
+      "structure": "eivar2:r5_camp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 13,
+    "separation": 5,
+    "salt": 20261229,
+    "spread_type": "linear"
+  }
+}
