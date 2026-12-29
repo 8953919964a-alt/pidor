@@ -1,3 +1,4 @@
+execute unless damage entity @s #eiv2:magic_dmg run return 0
 execute store result score #cur e2_tmp run data get entity @s Health 10
 scoreboard players operation #taken e2_tmp = @s e2_ph
 scoreboard players operation #taken e2_tmp -= #cur e2_tmp

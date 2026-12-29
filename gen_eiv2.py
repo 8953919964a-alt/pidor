@@ -195,12 +195,12 @@ def give_str(iid,lvl=0,count=1):
 def L(iid, chance, cnt=1):
     e={'type':'minecraft:item','name':'minecraft:'+ITEMS[iid]['mat'],
        'functions':[{'function':'minecraft:set_nbt','tag':snbt_item(iid)}]}
-    if cnt!=1: e['functions'].append({'function':'minecraft:set_count','count':{'min':cnt[0],'max':cnt[1]}})
+    if cnt!=1: e['functions'].append({'function':'minecraft:set_count','count':{'type':'minecraft:uniform','min':cnt[0],'max':cnt[1]}})
     if chance is not None: e['conditions']=[{'condition':'minecraft:random_chance','chance':chance}]
     return e
 def LV(iid, chance, cnt=1):  # ванильный предмет без NBT
     e={'type':'minecraft:item','name':'minecraft:'+iid}
-    if cnt!=1: e['functions']=[{'function':'minecraft:set_count','count':{'min':cnt[0],'max':cnt[1]}}]
+    if cnt!=1: e['functions']=[{'function':'minecraft:set_count','count':{'type':'minecraft:uniform','min':cnt[0],'max':cnt[1]}}]
     if chance is not None: e['conditions']=[{'condition':'minecraft:random_chance','chance':chance}]
     return e
 def loot_table(entries):
@@ -511,6 +511,7 @@ F('combat/heal_attacker','\n'.join([
  'scoreboard players operation @a[tag=e2_atk,limit=1] e2_ph += #heal e2_tmp',
  'execute store result entity @a[tag=e2_atk,limit=1] Health double 0.1 run scoreboard players get @a[tag=e2_atk,limit=1] e2_ph']))
 F('combat/player_hurt_magic','\n'.join([
+ 'execute unless damage entity @s #eiv2:magic_dmg run return 0',
  'execute store result score #cur e2_tmp run data get entity @s Health 10',
  'scoreboard players operation #taken e2_tmp = @s e2_ph',
  'scoreboard players operation #taken e2_tmp -= #cur e2_tmp',
@@ -551,9 +552,9 @@ F('quest/progress','\n'.join([
  'execute if score @s e2_qprog >= @s e2_qneed run tellraw @s [{"text":"✔ Цель квеста выполнена! Возвращайся к Старейшине.","color":"green","bold":true}]',
  'execute if score @s e2_qprog >= @s e2_qneed run playsound minecraft:ui.toast.challenge_complete master @s']))
 # адвансменты боя
-J('data/eiv2/advancements/combat/hurt_entity.json', {'criteria':{'hit':{'trigger':'minecraft:player_hurt_entity'}},'rewards':{'function':'eiv2:combat/hurt_entity'}})
-J('data/eiv2/advancements/combat/death.json', {'criteria':{'kill':{'trigger':'minecraft:player_killed_entity'}},'rewards':{'function':'eiv2:combat/death'}})
-J('data/eiv2/advancements/combat/hurt_magic.json', {'criteria':{'hurt':{'trigger':'minecraft:entity_hurt','conditions':{'entity':{'condition':'minecraft:entity_properties','entity':'this','predicate':{'type':'minecraft:player'}},'damage':{'type':'#eiv2:magic_dmg'}}}},'rewards':{'function':'eiv2:combat/player_hurt_magic'}})
+J('data/eiv2/advancement/combat/hurt_entity.json', {'criteria':{'hit':{'trigger':'minecraft:player_hurt_entity'}},'rewards':{'function':'eiv2:combat/hurt_entity'}})
+J('data/eiv2/advancement/combat/death.json', {'criteria':{'kill':{'trigger':'minecraft:player_killed_entity'}},'rewards':{'function':'eiv2:combat/death'}})
+J('data/eiv2/advancement/combat/hurt_magic.json', {'criteria':{'hurt':{'trigger':'minecraft:entity_hurt_player','conditions':{}}},'rewards':{'function':'eiv2:combat/player_hurt_magic'}})
 
 # ---------- рецепты-предметы (разблокировки) ----------
 RECBITS={}
@@ -566,7 +567,7 @@ for _rid,_bi in RECBITS.items():
      f'scoreboard players operation @s e2_recipes |= #bit{_bi} e2_tmp',
      'tellraw @s [{"text":"📜 Изучен рецепт: %s","color":"yellow"}]'%ITEMS[_rid]['name'].replace('Рецепт: ',''),
      'playsound minecraft:entity.experience_orb.pickup master @s ~ ~ ~ 0.7 1.2']))
-    J(f'data/eiv2/advancements/unlock/{_rid}.json', {'criteria':{'got':{'trigger':'minecraft:inventory_changed','conditions':{'item':{'items':['minecraft:paper'],'components':{'minecraft:custom_data':{'e2_recipe':_rid}}}}}},'rewards':{'function':'eiv2:unlock/%s'%_rid}})
+    J(f'data/eiv2/advancement/unlock/{_rid}.json', {'criteria':{'got':{'trigger':'minecraft:inventory_changed','conditions':{'item':{'items':['minecraft:paper'],'components':{'minecraft:custom_data':{'e2_recipe':_rid}}}}}},'rewards':{'function':'eiv2:unlock/%s'%_rid}})
 
 # ---------- NPC ----------
 NPCS=[('elder','Старейшина Бран','gold',988,70,178,'iron_chestplate','iron_helmet'),

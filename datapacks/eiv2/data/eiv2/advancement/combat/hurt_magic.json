@@ -1,0 +1,11 @@
+{
+ "criteria": {
+  "hurt": {
+   "trigger": "minecraft:entity_hurt_player",
+   "conditions": {}
+  }
+ },
+ "rewards": {
+  "function": "eiv2:combat/player_hurt_magic"
+ }
+}
