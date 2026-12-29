@@ -11,6 +11,6 @@
   }
  },
  "rewards": {
-  "function": "eiv2:npc/crafter"
+  "function": "eiv2:npc_crafter"
  }
 }

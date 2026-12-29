@@ -11,6 +11,6 @@
   }
  },
  "rewards": {
-  "function": "eiv2:npc/elder"
+  "function": "eiv2:npc_elder"
  }
 }

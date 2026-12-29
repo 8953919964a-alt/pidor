@@ -11,6 +11,6 @@
   }
  },
  "rewards": {
-  "function": "eiv2:npc/merchant"
+  "function": "eiv2:npc_merchant"
  }
 }

@@ -5,6 +5,6 @@
   }
  },
  "rewards": {
-  "function": "eiv2:combat/hurt_entity"
+  "function": "eiv2:combat_hurt_entity"
  }
 }

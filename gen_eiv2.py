@@ -6,7 +6,7 @@ def W(rel, text):
     p=os.path.join(ROOT,rel); os.makedirs(os.path.dirname(p),exist_ok=True)
     open(p,'w',encoding='utf-8').write(text)
 def F(name, text):  # mcfunction
-    W(f'data/eiv2/function/{name}.mcfunction', text.rstrip('\n')+'\n')
+    W('data/eiv2/function/%s.mcfunction'%name.replace('/','_'), text.rstrip('\n')+'\n')
 def J(rel, obj):
     W(rel, json.dumps(obj, ensure_ascii=False, indent=1))
 
@@ -642,7 +642,7 @@ for _rid,_bi in RECBITS.items():
     pass # рецепты проверяются hasitem-ом в player/tick20
 
 # рецепты: проверка наличия предмета-рецепта в tick20 (без адвансментов)
-_t20p=os.path.join(ROOT,'data/eiv2/function/player/tick20.mcfunction')
+_t20p=os.path.join(ROOT,'data/eiv2/function/player_tick20.mcfunction')
 _t20l=open(_t20p,encoding='utf-8').read().split('\n')
 for _rid,_bi in sorted(RECBITS.items()):
     _t20l+=['execute store result score #bits e2_tmp run scoreboard players get @s e2_recipes',
@@ -1037,8 +1037,8 @@ F('boss/tick_all','\n'.join(_ta))
 # ---------- спавнер по точкам ----------
 def spawn_at(mid, point, idx):
     spawn_fn(mid, point)
-    src=os.path.join(ROOT,f'data/eiv2/function/mob/spawn_{ALLMOBS[mid]["key"]}.mcfunction')
-    dst=os.path.join(ROOT,f'data/eiv2/function/mob/spawn_{ALLMOBS[mid]["key"]}_p{idx}.mcfunction')
+    src=os.path.join(ROOT,f'data/eiv2/function/mob_spawn_{ALLMOBS[mid]["key"]}.mcfunction')
+    dst=os.path.join(ROOT,f'data/eiv2/function/mob_spawn_{ALLMOBS[mid]["key"]}_p{idx}.mcfunction')
     if os.path.exists(src): os.rename(src,dst)
 _sp=[]
 _wt=[1,2,3,4,5,6,1,3]
@@ -1070,6 +1070,14 @@ F('gather/init','\n'.join([f'scoreboard players set #node{i} e2_state 0' for i i
 F('gather/tick','\n'.join(_gt))
 print('part3c done')
 
+# flatten: все функции плоско в корне function/ (без подпапок), ссылки eiv2:<folder>/ -> eiv2:<folder>_
+_FOLDERS=['admin','boss','class','combat','craft','enhance','gather','mob','npc','player','quest','shop','spawner','unlock']
+for _dp,_dn,_fs in os.walk(os.path.join(ROOT,'data')):
+    for _f in _fs:
+        if _f.endswith(('.mcfunction','.json')):
+            _p=os.path.join(_dp,_f); _t=open(_p,encoding='utf-8').read(); _o=_t
+            for _fd in _FOLDERS: _t=_t.replace(f'eiv2:{_fd}/',f'eiv2:{_fd}_')
+            if _t!=_o: open(_p,'w',encoding='utf-8').write(_t)
 # ---------- аудит, ZIP, баланс ----------
 import re
 allfiles=[]

@@ -6,6 +6,6 @@
   }
  },
  "rewards": {
-  "function": "eiv2:combat/player_hurt_magic"
+  "function": "eiv2:combat_player_hurt_magic"
  }
 }

@@ -5,6 +5,6 @@
   }
  },
  "rewards": {
-  "function": "eiv2:combat/death"
+  "function": "eiv2:combat_death"
  }
 }
