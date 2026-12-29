@@ -1,8 +1,8 @@
 # idle-reset stale boss stats
 execute as @e[tag=b_tyrant,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:max_health base set 338
 execute as @e[tag=b_tyrant,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:attack_damage base set 19.8
-execute as @e[tag=b_tyrant,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor base set 0
-execute as @e[tag=b_tyrant,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor_toughness base set 0
+execute as @e[tag=b_tyrant,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor base set 16
+execute as @e[tag=b_tyrant,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:armor_toughness base set 6
 execute as @e[tag=b_tyrant,limit=1] at @s unless entity @a[distance=..32] store result entity @s Health float 1 run attribute @s minecraft:max_health get 1
 execute as @e[tag=b_tyrant,limit=1] unless entity @s[x=135,y=0,z=-155,distance=..30] run tp @s 135 0 -155
 bossbar set eivar:tyrant visible true

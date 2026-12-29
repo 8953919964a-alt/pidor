@@ -22,7 +22,7 @@ execute at @a[tag=hitter,limit=1] if block ~ ~0.2 ~ minecraft:water run return r
 data modify storage eivar:tmp c set value "white"
 execute store result score #r tmp run random value 1..100
 execute if score #r tmp <= @a[tag=hitter,limit=1] crit run function eivar:hp/crit
-execute if score @s mlvl > @a[tag=hitter,limit=1] lvl run function eivar:hp/gap
+execute if entity @s[tag=!boss] if score @s mlvl > @a[tag=hitter,limit=1] lvl run function eivar:hp/gap
 scoreboard players operation #s tmp = #d tmp
 scoreboard players operation #s tmp *= @s mul
 scoreboard players operation @a[tag=hitter,limit=1,scores={curse=1..}] curd += #s tmp
