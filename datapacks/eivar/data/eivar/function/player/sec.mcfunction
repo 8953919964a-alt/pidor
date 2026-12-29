@@ -63,8 +63,7 @@ execute positioned 148 0 -75 unless entity @s[distance=..24] run tag @s remove z
 execute if entity @s[tag=z_village] run effect give @s saturation 2 0 true
 execute if entity @s[tag=z_city] run effect give @s saturation 2 0 true
 execute if entity @s[tag=z_crypt] run effect give @s night_vision 15 0 true
-execute if score @s q22 matches 0 positioned 0 0 -118 if entity @s[distance=..4] run title @s actionbar {"text":"Врата молчат. Нужны шесть осколков (задание летописца).","color":"dark_purple","italic":false}
-execute if score @s q22 matches 1.. positioned 0 0 -118 if entity @s[distance=..3] run function eivar:crypt/down
+execute positioned 0 0 -118 if entity @s[distance=..3] run function eivar:crypt/down
 execute positioned 0 -20 -112 if entity @s[distance=..2.5] run tp @s 0 0 -108 0 0
 attribute @s minecraft:attack_speed base set 1024
 execute store result score #a tmp run data get entity @s Inventory[{Slot:100b}].components."minecraft:custom_data".req
