@@ -48,9 +48,9 @@ execute if entity @s[tag=b_baroness] run data modify storage eivar:tmp name set 
 execute if entity @s[tag=elite] run data modify storage eivar:tmp name.c set value "gold"
 execute if entity @s[tag=elite] run function eivar:elite/title
 scoreboard players operation #h tmp2 = @s cur
-scoreboard players set #10 tmp 10
-scoreboard players operation #h tmp2 /= #10 tmp
-execute store result score #m tmp2 run attribute @s minecraft:max_health get 1
+scoreboard players operation #h tmp2 *= @s mul
+execute store result score #m tmp2 run attribute @s minecraft:max_health get 10
+scoreboard players operation #m tmp2 *= @s mul
 execute store result storage eivar:tmp name.h int 1 run scoreboard players get #h tmp2
 execute store result storage eivar:tmp name.m int 1 run scoreboard players get #m tmp2
 function eivar:hp/setname with storage eivar:tmp name
