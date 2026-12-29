@@ -39,5 +39,4 @@ scoreboard players set #c10 e2_tmp 10
 scoreboard players set #c75 e2_tmp 75
 scoreboard players set #c100 e2_tmp 100
 scoreboard players set #gt e2_state 0
-execute unless score #init_done e2_state matches 1 run function eiv2:setup
-scoreboard players set #init_done e2_state 1
+execute unless entity @e[tag=e2_npc] run function eiv2:setup

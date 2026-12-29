@@ -343,8 +343,7 @@ load+=['bossbar add e2_bossbar {"text":"Эйвара II","color":"red"}',
  'scoreboard players set #c3 e2_tmp 3','scoreboard players set #c5 e2_tmp 5','scoreboard players set #c10 e2_tmp 10',
  'scoreboard players set #c75 e2_tmp 75','scoreboard players set #c100 e2_tmp 100',
  'scoreboard players set #gt e2_state 0',
- 'execute unless score #init_done e2_state matches 1 run function eiv2:setup',
- 'scoreboard players set #init_done e2_state 1']
+ 'execute unless entity @e[tag=e2_npc] run function eiv2:setup']
 F('load','\n'.join(load))
 F('setup','function eiv2:npc/spawn_all\nfunction eiv2:gather/init\nscoreboard players set #t_mage e2_state 8\nscoreboard players set #t_hybrid e2_state 14\nscoreboard players set #t_phys e2_state 20\nscoreboard players set #t_baron e2_state 30\nscoreboard players set #t_raid e2_state 40')
 F('tick','\n'.join([
@@ -581,7 +580,7 @@ for key,name,col,x,y,z,chest,helm in NPCS:
     arm='['+','.join(['{}','{}','{id:"minecraft:%s",Count:1b}'%chest if chest!='None' else '{}','{id:"minecraft:%s",Count:1b}'%helm if helm!='None' else '{}'])+']'
     _npc.append(f'summon minecraft:zombie_villager {x} {y} {z} {{CustomName:\'{nj}\',CustomNameVisible:1b,NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,Tags:["e2_npc","e2_{key}"],ArmorItems:{arm}}}')
 F('npc/spawn_all','\n'.join(_npc))
-F('npc/tick20','execute as @e[tag=e2_npc] at @s facing entity @a[sort=nearest,limit=1,distance=..14] feet run tp @s ~ ~ ~')
+F('npc/tick20','execute unless entity @e[tag=e2_elder] run function eiv2:npc/spawn_all\nexecute as @e[tag=e2_npc] at @s facing entity @a[sort=nearest,limit=1,distance=..14] feet run tp @s ~ ~ ~')
 _int=['scoreboard players set #done e2_tmp 0']
 for key,_,_,_,_,_,_,_ in NPCS:
     _int.append(f'execute if score #done e2_tmp matches 0 if entity @e[tag=e2_{key},sort=nearest,limit=1,distance=..5] run function eiv2:npc/{key}')
