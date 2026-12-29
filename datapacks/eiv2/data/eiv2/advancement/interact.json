@@ -1,0 +1,20 @@
+{
+ "criteria": {
+  "click": {
+   "trigger": "minecraft:player_interacted_with_entity",
+   "conditions": {
+    "entity": {
+     "type": "minecraft:zombie_villager"
+    },
+    "item": {
+     "items": [
+      "minecraft:carrot_on_a_stick"
+     ]
+    }
+   }
+  }
+ },
+ "rewards": {
+  "function": "eiv2:npc/interact_flag"
+ }
+}

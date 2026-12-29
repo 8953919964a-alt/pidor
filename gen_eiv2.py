@@ -606,6 +606,9 @@ F('quest/progress','\n'.join([
 J('data/eiv2/advancement/combat/hurt_entity.json', {'criteria':{'hit':{'trigger':'minecraft:player_hurt_entity'}},'rewards':{'function':'eiv2:combat/hurt_entity'}})
 J('data/eiv2/advancement/combat/death.json', {'criteria':{'kill':{'trigger':'minecraft:player_killed_entity'}},'rewards':{'function':'eiv2:combat/death'}})
 J('data/eiv2/advancement/combat/hurt_magic.json', {'criteria':{'hurt':{'trigger':'minecraft:entity_hurt_player','conditions':{}}},'rewards':{'function':'eiv2:combat/player_hurt_magic'}})
+# клик палочкой именно по телу NPC: used-стат клик по сущности не ловит, нужен player_interacted_with_entity
+J('data/eiv2/advancement/interact.json', {'criteria':{'click':{'trigger':'minecraft:player_interacted_with_entity','conditions':{'entity':{'type':'minecraft:zombie_villager'},'item':{'items':['minecraft:carrot_on_a_stick']}}}},'rewards':{'function':'eiv2:npc/interact_flag'}})
+F('npc/interact_flag','advancement revoke @s only eiv2:interact\nexecute if entity @e[tag=e2_npc,distance=..6] run scoreboard players set @s e2_rc 1')
 
 # ---------- рецепты-предметы (разблокировки) ----------
 RECBITS={}
