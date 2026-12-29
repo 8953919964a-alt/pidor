@@ -124,18 +124,18 @@ MOBS={
  4:dict(key='slime',  et='slime',         name='Озёрный слизень',     lvl=3,hp=64, pd=3, md=0, arm=0, spd=0.22,xp=26, money=3, scale=1.6),
  5:dict(key='boar',   et='piglin_brute',        name='Дикий вепрь',         lvl=3,hp=56, pd=6, md=0, arm=2, spd=0.30,xp=30, money=7, scale=1.0),
  6:dict(key='drowner',et='drowned',       name='Утопленник-рыбак',    lvl=4,hp=60, pd=5, md=0, arm=1, spd=0.26,xp=36, money=9, scale=1.0),
- 7:dict(key='overseer',et='pillager',     name='Портовый надзиратель',lvl=4,hp=150,pd=5, md=0, arm=4, spd=0.26,xp=95, money=26,scale=1.05, elite=True),
- 8:dict(key='keeper', et='witch',         name='Страж маяка',         lvl=5,hp=120,pd=2, md=5, arm=2, spd=0.24,xp=115,money=32,scale=1.0, elite=True),
- 9:dict(key='shadow', et='stray',         name='Тень под пирсом',     lvl=5,hp=135,pd=7, md=0, arm=3, spd=0.36,xp=125,money=30,scale=1.05, elite=True),
- 10:dict(key='captain',et='zombie_villager',name='Капитан утопленников',lvl=6,hp=240,pd=8, md=2, arm=5, spd=0.25,xp=185,money=48,scale=1.2, elite=True),
- 11:dict(key='leviathan',et='zombified_piglin',name='Левиафан-молодняк',lvl=7,hp=420,pd=10,md=0, arm=6, spd=0.24,xp=270,money=65,scale=1.3, elite=True),
+ 7:dict(key='overseer',et='pillager',     name='Портовый надзиратель',lvl=4,hp=150,pd=5, md=0, arm=4, spd=0.26,xp=30, money=18,scale=1.05, elite=True),
+ 8:dict(key='keeper', et='witch',         name='Страж маяка',         lvl=5,hp=120,pd=2, md=5, arm=2, spd=0.24,xp=40,money=22,scale=1.0, elite=True),
+ 9:dict(key='shadow', et='stray',         name='Тень под пирсом',     lvl=5,hp=135,pd=7, md=0, arm=3, spd=0.36,xp=45,money=24,scale=1.05, elite=True),
+ 10:dict(key='captain',et='zombie_villager',name='Капитан утопленников',lvl=6,hp=240,pd=8, md=2, arm=5, spd=0.25,xp=80,money=34,scale=1.2, elite=True),
+ 11:dict(key='leviathan',et='zombified_piglin',name='Левиафан-молодняк',lvl=7,hp=420,pd=10,md=0, arm=6, spd=0.24,xp=120,money=45,scale=1.3, elite=True),
 }
 BOSSES={
- 21:dict(key='mage',  et='evoker',    name='Хранитель Маяка',   lvl=6, hp=1500,pd=3, md=6, arm=18, marm=3, spd=0.26,xp=3200, money=900, scale=1.15, resp=300, leg='leg_boots', sig=['staff_t3','rec_staff_t3']),
- 22:dict(key='hybrid',et='vindicator',name='Страж Карьера',     lvl=7, hp=1500,pd=9, md=5, arm=8,  marm=8, spd=0.30,xp=4000, money=1200,scale=1.2,  resp=300, leg='leg_chest', sig=['sword_t3','rec_chest_t3']),
- 23:dict(key='phys',  et='ravager',   name='Громила Залива',    lvl=8, hp=2145,pd=13,md=0, arm=3,  marm=18,spd=0.28,xp=5000, money=1500,scale=1.35, resp=300, leg='leg_legs',  sig=['axe_leg','rec_axe_t3']),
- 24:dict(key='baron', et='wither',    name='Хозяйка Глубин',    lvl=10,hp=3300,pd=10,md=11,arm=10, marm=10,spd=0.32,xp=9500, money=3000,scale=1.0,  resp=600, leg='leg_helm',  sig=['sword_leg','rec_sword_t3']),
- 25:dict(key='raid',  et='warden',    name='Архаэль, Утопший Бог',lvl=12,hp=8250,pd=12,md=12,arm=12, marm=12,spd=0.30,xp=22000,money=8000,scale=1.2, resp=1200,leg=None,       sig=['essence_fallen']),
+ 21:dict(key='mage',  et='evoker',    name='Хранитель Маяка',   lvl=6, hp=1500,pd=3, md=6, arm=18, marm=3, spd=0.26,xp=500, money=300, scale=1.15, resp=300, leg='leg_boots', sig=['staff_t3','rec_staff_t3']),
+ 22:dict(key='hybrid',et='vindicator',name='Страж Карьера',     lvl=7, hp=1500,pd=9, md=5, arm=8,  marm=8, spd=0.30,xp=650, money=400,scale=1.2,  resp=300, leg='leg_chest', sig=['sword_t3','rec_chest_t3']),
+ 23:dict(key='phys',  et='ravager',   name='Громила Залива',    lvl=8, hp=2145,pd=13,md=0, arm=3,  marm=18,spd=0.28,xp=800, money=550,scale=1.35, resp=300, leg='leg_legs',  sig=['axe_leg','rec_axe_t3']),
+ 24:dict(key='baron', et='wither',    name='Хозяйка Глубин',    lvl=10,hp=3300,pd=10,md=11,arm=10, marm=10,spd=0.32,xp=1400, money=1000,scale=1.0,  resp=600, leg='leg_helm',  sig=['sword_leg','rec_sword_t3']),
+ 25:dict(key='raid',  et='warden',    name='Архаэль, Утопший Бог',lvl=12,hp=8250,pd=12,md=12,arm=12, marm=12,spd=0.30,xp=2500,money=3000,scale=1.2, resp=1200,leg=None,       sig=['essence_fallen']),
 }
 ALLMOBS={**MOBS,**BOSSES}
 
@@ -382,7 +382,7 @@ J('data/eiv2/tags/damage_type/magic_dmg.json', {'values':['eiv2:magic','minecraf
 
 # ---------- load / tick ----------
 OBJ=['e2_lvl','e2_xp','e2_need','e2_money','e2_cls','e2_state','e2_tmp','e2_mlvl','e2_mtype','e2_bossdmg',
-     'e2_ph','e2_marm','e2_gres','e2_qstage','e2_qprog','e2_qneed','e2_recipes','e2_raidkills']
+     'e2_ph','e2_marm','e2_gres','e2_qstage','e2_qprog','e2_qneed','e2_recipes','e2_raidkills','e2_bk']
 load=[
  'setworldspawn 991 70 178']
 for o in OBJ: load.append('scoreboard objectives add %s dummy'%o)
@@ -409,13 +409,13 @@ F('tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:npc/tick20']))
 
 # ---------- игрок ----------
-NEEDTAB={l:round(60*(l**1.6)) for l in range(1,31)}
+NEEDTAB={1:200,2:500,3:1500,4:2800,5:4500,6:4300,7:1800,8:1800,9:1200,10:1800,11:1600}  # своя таблица e2 (кап 12)
 CARROT_NBT='[minecraft:custom_data={e2_menu:1b},minecraft:custom_name={"text":"Меню Эйвары","color":"yellow"},minecraft:lore=[{"text":"ПКМ рядом с NPC","color":"gray"}]]'
 F('player/init','\n'.join([
  'scoreboard players set @s e2_lvl 1','scoreboard players set @s e2_xp 0','scoreboard players set @s e2_need %d'%NEEDTAB[1],
  'scoreboard players set @s e2_money 50','scoreboard players set @s e2_cls 0','scoreboard players set @s e2_qstage 0',
  'scoreboard players set @s e2_qprog 0','scoreboard players set @s e2_qneed 0','scoreboard players set @s e2_recipes 0',
- 'scoreboard players set @s e2_raidkills 0','scoreboard players set @s e2_mtype 0',
+ 'scoreboard players set @s e2_raidkills 0','scoreboard players set @s e2_mtype 0','scoreboard players set @s e2_bk 0',
  'attribute @s minecraft:max_health base set 20',
  'gamemode survival @s','spawnpoint @s 991 71 178','tp @s 991 71 178',
  'give @s minecraft:carrot_on_a_stick'+CARROT_NBT+' 1',
@@ -426,8 +426,8 @@ F('player/init','\n'.join([
 lines=['execute if score @s e2_xp < @s e2_need run return 0',
  'scoreboard players operation @s e2_xp -= @s e2_need',
  'scoreboard players add @s e2_lvl 1']
-for l in range(2,31):
-    lines.append(f'execute if score @s e2_lvl matches {l} run scoreboard players set @s e2_need {NEEDTAB[l]}')
+for l in range(2,13):
+    lines.append(f'execute if score @s e2_lvl matches {l} run scoreboard players set @s e2_need {NEEDTAB.get(l,2000000000)}')
 lines+=['scoreboard players operation #hp e2_tmp = @s e2_lvl',
  'scoreboard players operation #hp e2_tmp -= #c1 e2_tmp',
  'scoreboard players operation #hp e2_tmp *= #c4 e2_tmp',
@@ -753,8 +753,8 @@ def turn_fn(fn,need_stage,chk,stage,need,rewards,give=None,msg=''):
     F('quest/'+fn,'\n'.join(L))
 turn_fn('q3turn',3,'убийства 0/10',4,1,[('xp',250),('money',100)],[('star_s',1),('bread2',4)],'✔ Берег зачищается! Теперь элитка: Страж маяка.')
 turn_fn('q4turn',4,'Страж маяка',5,3,[('xp',400),('money',150)],[('star_b',1)],'✔ Элитка готова. Следующее: три босса залива.')
-turn_fn('q5turn',5,'боссы 0/3',6,1,[('xp',1500),('money',600)],[('star_b',1)],'✔ Три стража пали. Осталась Хозяйка Глубин.')
-turn_fn('q6turn',6,'Хозяйка Глубин',7,0,[('xp',3000),('money',1200)],[('star_b',2)],'✔ Врата в Бездну ждут на Кольцевой арене.')
+turn_fn('q5turn',5,'боссы 0/3',6,1,[('xp',500),('money',300)],[('star_b',1)],'✔ Три стража пали. Осталась Хозяйка Глубин.')
+turn_fn('q6turn',6,'Хозяйка Глубин',7,0,[('xp',900),('money',600)],[('star_b',2)],'✔ Врата в Бездну ждут на Кольцевой арене.')
 F('quest/raid_gate','\n'.join([
  'execute unless entity @s[hasitem={item=minecraft:amethyst_shard,components={"minecraft:custom_data":{e2_item:"shard"},count=3..}] run tellraw @s [{"text":"Нужно 3 Осколка врат (падают с боссов).","color":"red"}]',
  'execute unless entity @s[hasitem={item=minecraft:amethyst_shard,components={"minecraft:custom_data":{e2_item:"shard"},count=3..}] run return 0',
@@ -1023,8 +1023,16 @@ for _bid,_b in sorted(BOSSES.items()):
      f'execute positioned {_pt[0]} {_pt[1]} {_pt[2]} as @a[distance=..45] run function eiv2:boss/reward_{_k}',
      f'tellraw @a[distance=..90] [{{"text":"🏆 Босс повержен: {_b["name"]} !","color":"gold","bold":true}}]',
      f'playsound minecraft:ui.toast.challenge_complete master @a[distance=..45] {_pt[0]} {_pt[1]} {_pt[2]}']))
-    _rw=[f'scoreboard players add @s e2_xp {_b["xp"]}', f'scoreboard players add @s e2_money {_b["money"]}',
-         f'scoreboard players add @s e2_pit_{_k} 1',
+    _bit={'mage':1,'hybrid':2,'phys':4,'baron':8,'raid':16}[_k]
+    _rw=[f'scoreboard players set #bk e2_tmp {_bit}',
+         'scoreboard players operation #bk e2_tmp &= @s e2_bk',
+         f'execute if score #bk e2_tmp matches 0 run scoreboard players add @s e2_xp {_b["xp"]}',
+         f'execute if score #bk e2_tmp matches 0 run scoreboard players add @s e2_money {_b["money"]}',
+         f'execute if score #bk e2_tmp matches 1.. run scoreboard players add @s e2_xp {_b["xp"]//5}',
+         f'execute if score #bk e2_tmp matches 1.. run scoreboard players add @s e2_money {_b["money"]//3}',
+         f'scoreboard players set #bk e2_tmp {_bit}',
+         'scoreboard players operation @s e2_bk |= #bk e2_tmp',
+         f'scoreboard players add @s e2_pit_{_k} e2_state 1',
          f'execute if score @s e2_pit_{_k} e2_state matches 8.. run function eiv2:boss/pity_{_k}']
     if _k in ('mage','hybrid','phys'): _rw.append('execute if score @s e2_qstage matches 5 run function eiv2:quest/progress')
     if _k=='baron': _rw.append('execute if score @s e2_qstage matches 6 run function eiv2:quest/progress')

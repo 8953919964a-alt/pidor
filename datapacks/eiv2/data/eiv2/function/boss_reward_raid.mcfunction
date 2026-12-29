@@ -1,6 +1,12 @@
-scoreboard players add @s e2_xp 22000
-scoreboard players add @s e2_money 8000
-scoreboard players add @s e2_pit_raid 1
+scoreboard players set #bk e2_tmp 16
+scoreboard players operation #bk e2_tmp &= @s e2_bk
+execute if score #bk e2_tmp matches 0 run scoreboard players add @s e2_xp 2500
+execute if score #bk e2_tmp matches 0 run scoreboard players add @s e2_money 3000
+execute if score #bk e2_tmp matches 1.. run scoreboard players add @s e2_xp 500
+execute if score #bk e2_tmp matches 1.. run scoreboard players add @s e2_money 1000
+scoreboard players set #bk e2_tmp 16
+scoreboard players operation @s e2_bk |= #bk e2_tmp
+scoreboard players add @s e2_pit_raid e2_state 1
 execute if score @s e2_pit_raid e2_state matches 8.. run function eiv2:boss_pity_raid
 scoreboard players add @s e2_raidkills 1
 scoreboard players set #bit22 e2_tmp 4194304

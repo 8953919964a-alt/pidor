@@ -20,6 +20,7 @@ scoreboard objectives add e2_qprog dummy
 scoreboard objectives add e2_qneed dummy
 scoreboard objectives add e2_recipes dummy
 scoreboard objectives add e2_raidkills dummy
+scoreboard objectives add e2_bk dummy
 scoreboard objectives add e2_trig trigger
 scoreboard objectives add e2_rc minecraft.used:minecraft.carrot_on_a_stick
 scoreboard objectives add e2_pit_mage dummy

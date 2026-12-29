@@ -13,7 +13,7 @@ KS=1.25 — поправка на промахи/бегание. Соло (бе�
 """
 import random
 
-NEED = {l: round(60 * l ** 1.6) for l in range(1, 31)}
+NEED = {1:200,2:500,3:1500,4:2800,5:4500,6:4300,7:1800,8:1800,9:1200,10:1800,11:1600}  # своя таблица e2, кап 12
 ENH_CHANCE = [85, 78, 70, 60, 50, 42, 34, 26, 18, 12]
 KS = 1.25
 
@@ -24,18 +24,18 @@ MOBS = {  # hp, arm, xp, money, lvl, elite?
     'slime':     dict(hp=64,  arm=0, xp=26,  money=3,  lvl=3, elite=False),
     'boar':      dict(hp=56,  arm=2, xp=30,  money=7,  lvl=3, elite=False),
     'drowner':   dict(hp=60,  arm=1, xp=36,  money=9,  lvl=4, elite=False),
-    'overseer':  dict(hp=150, arm=4, xp=95,  money=26, lvl=4, elite=True),
-    'keeper':    dict(hp=120, arm=2, xp=115, money=32, lvl=5, elite=True),
-    'shadow':    dict(hp=135, arm=3, xp=125, money=30, lvl=5, elite=True),
-    'captain':   dict(hp=240, arm=5, xp=185, money=48, lvl=6, elite=True),
-    'leviathan': dict(hp=420, arm=6, xp=270, money=65, lvl=7, elite=True),
+    'overseer':  dict(hp=150, arm=4, xp=30,  money=18, lvl=4, elite=True),
+    'keeper':    dict(hp=120, arm=2, xp=40, money=22, lvl=5, elite=True),
+    'shadow':    dict(hp=135, arm=3, xp=45, money=24, lvl=5, elite=True),
+    'captain':   dict(hp=240, arm=5, xp=80, money=34, lvl=6, elite=True),
+    'leviathan': dict(hp=420, arm=6, xp=120, money=45, lvl=7, elite=True),
 }
 BOSSES = {
-    'mage':   dict(hp=1500, arm=18, xp=3200, money=900,  lvl=6,  resp=300, leg='leg_boots', name='Хранитель Маяка'),
-    'hybrid': dict(hp=1500, arm=8,  xp=4000, money=1200, lvl=7,  resp=300, leg='leg_chest', name='Страж Карьера'),
-    'phys':   dict(hp=2145, arm=3,  xp=5000, money=1500, lvl=8,  resp=300, leg='leg_legs',  name='Громила Залива'),
-    'baron':  dict(hp=3300, arm=10, xp=9500, money=3000, lvl=10, resp=600, leg='leg_helm',  name='Хозяйка Глубин'),
-    'raid':   dict(hp=8250, arm=12, xp=22000, money=8000, lvl=12, resp=1200, leg=None, name='Архаэль, Утопший Бог'),
+    'mage':   dict(hp=1500, arm=18, xp=500, money=300,  lvl=6,  resp=300, leg='leg_boots', name='Хранитель Маяка'),
+    'hybrid': dict(hp=1500, arm=8,  xp=650, money=400, lvl=7,  resp=300, leg='leg_chest', name='Страж Карьера'),
+    'phys':   dict(hp=2145, arm=3,  xp=800, money=550, lvl=8,  resp=300, leg='leg_legs',  name='Громила Залива'),
+    'baron':  dict(hp=3300, arm=10, xp=1400, money=1000, lvl=10, resp=600, leg='leg_helm',  name='Хозяйка Глубин'),
+    'raid':   dict(hp=8250, arm=12, xp=2500, money=3000, lvl=12, resp=1200, leg=None, name='Архаэль, Утопший Бог'),
 }
 WEAPONS = {  # dp, dm (x10), crit, vamp, spd, имя
     'sword_t1':   dict(dp=50, dm=0,  crit=12, vamp=4,  spd=1.6, name='Прибрежный клинок'),
@@ -135,6 +135,10 @@ class Player:
         self.boss_kills = {k: 0 for k in BOSSES}
         self.ready = {k: 0.0 for k in BOSSES}
         self.breaks = 0
+        self.boss_first = set()
+        self.lvl_at_boss = {}
+        self.total_xp = 0
+        self.xp_at_boss = {}
         self.potions = 0
         self.waited = 0.0
         self.log = []
@@ -146,8 +150,9 @@ class Player:
         self.log.append('[%s] %s' % (fmt_t(self.t), msg))
 
     def gain_xp(self, n):
+        self.total_xp += n
         self.xp += n
-        while self.lvl < 30 and self.xp >= NEED[self.lvl]:
+        while self.lvl < 12 and self.xp >= NEED[self.lvl]:
             self.xp -= NEED[self.lvl]
             self.lvl += 1
             self.say('уровень %d! (HP базы %d)' % (self.lvl, 20 + 4 * (self.lvl - 1)))
@@ -394,10 +399,15 @@ class Player:
         fight = b['hp'] / self.cur_dps(b['arm']) * KS
         self.t += fight + 15
         self.ready[key] = self.t + b['resp']
+        if key not in self.lvl_at_boss:
+            self.lvl_at_boss[key] = self.lvl
+            self.xp_at_boss[key] = self.total_xp
         self.boss_kills[key] += 1
         self.kills[key] = self.kills.get(key, 0) + 1
-        self.gain_xp(b['xp'])
-        self.money += b['money']
+        first = key not in self.boss_first
+        self.boss_first.add(key)
+        self.gain_xp(b['xp'] if first else b['xp'] // 5)
+        self.money += b['money'] if first else b['money'] // 3
         self.roll_drops(key, BOSS_COMMON)
         if self.rnd.random() < 0.65:
             self.mats['star_s'] += self.rnd.randint(2, 4)
@@ -474,12 +484,12 @@ class Player:
             self.top_up_potions(5)
             f = self.kill_boss(b)
             self.say('убит %s за %.0f с боя' % (BOSSES[b]['name'], f))
-        self.gain_xp(1500); self.money += 600; self.mats['star_b'] += 1
+        self.gain_xp(500); self.money += 300; self.mats['star_b'] += 1
         self.mark('q5 три босса сданы')
         self.top_up_potions(8)
         f = self.kill_boss('baron')
         self.say('убита Хозяйка Глубин за %.0f с боя' % f)
-        self.gain_xp(3000); self.money += 1200; self.mats['star_b'] += 2
+        self.gain_xp(900); self.money += 600; self.mats['star_b'] += 2
         self.mark('q6 Хозяйка Глубин сдана, врата открываются за 3 осколка')
 
         # ротация боссов: осколки (+ пити-лег сет в полном режиме)
@@ -525,7 +535,7 @@ def summarize(p, raid_fight):
     w = WEAPONS.get(wid)
     lines = []
     lines.append('ИТОГО ПРОХОЖДЕНИЕ: %s (%.0f сек)' % (fmt_short(p.t), p.t))
-    lines.append('Уровень: %d (12-й получен в %s), опыта сверх: %d' % (p.lvl, fmt_t(p.lvl12_time or 0), p.xp))
+    lines.append('Уровень: %d (%s), опыта сверх порога: %d' % (p.lvl, ('12-й получен в '+fmt_t(p.lvl12_time)) if p.lvl12_time else '12-й не достигнут', p.xp))
     if w:
         dp, dm, crit, vamp, spd = enh_stats(wid, enh)
         lines.append('Оружие: %s +%d — физ %s, маг %s, крит %d%%, вамп %d%%, скорость %s' % (
@@ -539,6 +549,8 @@ def summarize(p, raid_fight):
     lines.append('Итог брони: физ %d, маг %d, +HP от шмота %d; макс. HP персонажа ~%d' % (
         par, marm, hp_b, 20 + 4 * (p.lvl - 1) + hp_b))
     lines.append('Монет осталось: %d; зелий: %d; поломок при заточке: %d' % (p.money, p.potions, p.breaks))
+    lines.append('Уровни игрока в боях: ' + ', '.join('%s ур.%s (босс ур.%d)' % (BOSSES[k]['name'], p.lvl_at_boss.get(k, '?'), BOSSES[k]['lvl']) for k in ['mage', 'hybrid', 'phys', 'baron', 'raid']))
+    lines.append('XP накоплено к боям: ' + ', '.join('%s=%d' % (BOSSES[k]['name'], p.xp_at_boss.get(k, 0)) for k in ['mage', 'hybrid', 'phys', 'baron', 'raid']) + '; всего %d' % p.total_xp)
     lines.append('Убийств боссов: ' + ', '.join('%s=%d' % (BOSSES[k]['name'], p.boss_kills[k]) for k in ['mage', 'hybrid', 'phys', 'baron', 'raid']))
     tot_mob = sum(v for k, v in p.kills.items() if k in MOBS)
     lines.append('Убийств мобов (белые+элита): %d; ожидание респавнов боссов: %s' % (tot_mob, fmt_t(p.waited)))
@@ -568,7 +580,7 @@ def expected_block():
     out.append('Заточка +6 -> +10 без поломки: %.3f%% (со старшей звездой +12%%: %.2f%%) — практически недостижимо, потолок +6/+7' % (
         p610 * 100, p610b * 100))
     out.append('XP до 12 уровня: %d; квесты дают %d; боссы по квесту до Хозяйки: %d' % (
-        sum(NEED[i] for i in range(1, 12)), 5370, 3200 + 4000 + 5000 + 9500))
+        sum(NEED[i] for i in range(1, 12)), 2240, 500 + 650 + 800 + 1400))
     return out
 
 

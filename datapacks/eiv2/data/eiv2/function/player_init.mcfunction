@@ -1,6 +1,6 @@
 scoreboard players set @s e2_lvl 1
 scoreboard players set @s e2_xp 0
-scoreboard players set @s e2_need 60
+scoreboard players set @s e2_need 200
 scoreboard players set @s e2_money 50
 scoreboard players set @s e2_cls 0
 scoreboard players set @s e2_qstage 0
@@ -9,6 +9,7 @@ scoreboard players set @s e2_qneed 0
 scoreboard players set @s e2_recipes 0
 scoreboard players set @s e2_raidkills 0
 scoreboard players set @s e2_mtype 0
+scoreboard players set @s e2_bk 0
 attribute @s minecraft:max_health base set 20
 gamemode survival @s
 spawnpoint @s 991 71 178
