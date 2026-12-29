@@ -53,3 +53,8 @@ bossbar add eiv2:quest {"text":"Квест","color":"yellow","italic":false}
 bossbar set eiv2:quest color yellow
 bossbar set eiv2:quest max 100
 bossbar set eiv2:quest value 0
+advancement revoke @a only eiv2:npc/elder
+advancement revoke @a only eiv2:npc/merchant
+advancement revoke @a only eiv2:npc/trainer
+advancement revoke @a only eiv2:npc/smith
+advancement revoke @a only eiv2:npc/crafter

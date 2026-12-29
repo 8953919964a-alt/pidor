@@ -1257,7 +1257,7 @@ try:
     # вход по NPC: окно + подсказка вместо чат-меню
     _HINT={'elder':'кликни по окну у меня на груди — там задания.','trainer':'кликни по окну у меня на груди и выбери класс.','merchant':'кликни по окну у меня на груди.','smith':'кликни по окну у меня на груди.','crafter':'кликни по окну у меня на груди.'}
     for _k,(_nm,_col) in _GT.items():
-        F(f'npc/{_k}','\n'.join([f'advancement revoke @s only eiv2:npc_{_k}',f'function eiv2:gui_open_{_k}','tellraw @s '+J_([{'text':_nm+': ','color':_col,'bold':True},{'text':_HINT[_k],'color':'white'}])]))
+        F(f'npc/{_k}','\n'.join([f'advancement revoke @s only eiv2:npc/{_k}',f'function eiv2:gui_open_{_k}','tellraw @s '+J_([{'text':_nm+': ','color':_col,'bold':True},{'text':_HINT[_k],'color':'white'}])]))
     # строки детекта GUI в tick (как eivar tick)
     _tp=os.path.join(ROOT,'data/eiv2/function/tick.mcfunction')
     _t=open(_tp,encoding='utf-8').read()
@@ -1392,6 +1392,18 @@ try:
     print('v9 HUD done')
 except Exception as _e:
     print('v9 HUD skipped:',_e)
+
+
+# ---------- v11: фикс отзыва npc-адвансментов (id со слэшем) + сброс зависших в load ----------
+try:
+    _p=os.path.join(ROOT,'data/eiv2/function/load.mcfunction')
+    _t=open(_p,encoding='utf-8').read()
+    if 'advancement revoke @a only eiv2:npc/trainer' not in _t:
+        _t=_t.rstrip('\n')+'\n'+'\n'.join('advancement revoke @a only eiv2:npc/%s'%_k for _k in ['elder','merchant','trainer','smith','crafter'])+'\n'
+        open(_p,'w',encoding='utf-8').write(_t)
+    print('v11 npc revoke fix done')
+except Exception as _e:
+    print('v11 skipped:',_e)
 
 # ---------- аудит, ZIP, баланс ----------
 import re
