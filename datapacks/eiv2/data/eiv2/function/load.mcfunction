@@ -30,6 +30,7 @@ scoreboard objectives add e2_healf dummy
 scoreboard objectives add e2_hx dummy
 scoreboard objectives add e2_hy dummy
 scoreboard objectives add e2_hz dummy
+scoreboard objectives add e2_hintcd dummy
 scoreboard objectives add e2_trig trigger
 scoreboard objectives add e2_rc minecraft.used:minecraft.carrot_on_a_stick
 scoreboard objectives add e2_pit_mage dummy
@@ -56,6 +57,8 @@ scoreboard players set #c75 e2_tmp 75
 scoreboard players set #c100 e2_tmp 100
 scoreboard players set #gt e2_state 0
 execute unless entity @e[tag=e2_npc] run function eiv2:setup
+schedule function eiv2:loop_fast 10t replace
+function eiv2:load_reset
 scoreboard objectives add e2_vshow dummy
 scoreboard objectives add e2_critv dummy
 scoreboard objectives add e2_vampv dummy

@@ -4,8 +4,8 @@
    "trigger": "minecraft:player_interacted_with_entity",
    "conditions": {
     "entity": {
-     "type": "minecraft:interaction",
-     "nbt": "{Tags:[\"e2_hit_merchant\"]}"
+     "type": "minecraft:chest_minecart",
+     "nbt": "{Tags:[\"e2_gui_merchant\"]}"
     }
    }
   }
