@@ -24,7 +24,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2038,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2038.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Озёрная руда\",\"color\":\"white\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -65,7 +69,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2039,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2039.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Озёрное железо\",\"color\":\"white\",\"bold\":false}",
         "minecraft:lore": []
        }

@@ -12,6 +12,6 @@ execute unless entity @s[hasitem={item=minecraft:emerald,components={"minecraft:
 clear @s minecraft:netherite_sword 1
 clear @s minecraft:echo_shard 2
 clear @s minecraft:emerald 3
-give @s minecraft:netherite_sword{e2_item:"sword_art",e2_tier:5,e2_enh:0,e2_dp:86,e2_dm:0,e2_crit:26,e2_vamp:18,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:1005,display:'{"Name":"{\"text\":\"Кисть Падшего\",\"color\":\"light_purple\",\"bold\":true}","Lore":["{\"text\":\"Меч • Мечник\",\"color\":\"gray\"}","{\"text\":\"Физ. урон: 8.6\",\"color\":\"red\"}","{\"text\":\"Крит: 26%\",\"color\":\"yellow\"}","{\"text\":\"Вампиризм: 18%\",\"color\":\"dark_red\"}"]}',AttributeModifiers:[{AttributeName:"minecraft:attack_damage",Name:"e2_sword_art",Amount:8.6,Operation:0,UUID:[I;1086369703,804584890,401917599,-938125168]},{AttributeName:"minecraft:attack_speed",Name:"e2_sword_art",Amount:-2.40,Operation:0,UUID:[I;1769241136,-1691371250,751913523,-1138985316]}]} 1
+give @s minecraft:netherite_sword[minecraft:custom_data={e2_item:"sword_art",e2_tier:5,e2_enh:0,e2_dp:86,e2_dm:0,e2_crit:26,e2_vamp:18,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0},minecraft:custom_model_data={floats:[1005.0]},minecraft:custom_name={text:"Кисть Падшего",color:"light_purple",bold:true},minecraft:lore=[{text:"Меч • Мечник",color:"gray"},{text:"Физ. урон: 8.6",color:"red"},{text:"Крит: 26%",color:"yellow"},{text:"Вампиризм: 18%",color:"dark_red"}]] 1
 tellraw @s [{"text":"✔ Создано: Кисть Падшего","color":"green"}]
 playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.7 1.2

@@ -29,7 +29,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 1000,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1000.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Прибрежный клинок\",\"color\":\"green\",\"bold\":false}",
         "minecraft:lore": [
          "{\"text\":\"Меч • Мечник\",\"color\":\"gray\"}",
@@ -67,7 +71,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 1006,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1006.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Прибрежный тесак\",\"color\":\"green\",\"bold\":false}",
         "minecraft:lore": [
          "{\"text\":\"Топор • Танк\",\"color\":\"gray\"}",
@@ -105,7 +113,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 1012,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1012.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Прибрежная палочка\",\"color\":\"green\",\"bold\":false}",
         "minecraft:lore": [
          "{\"text\":\"Посох • Маг\",\"color\":\"gray\"}",
@@ -143,7 +155,11 @@
          "e2_marm": 2,
          "e2_res": 1
         },
-        "minecraft:custom_model_data": 1037,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1037.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Прибрежный щит\",\"color\":\"green\",\"bold\":false}",
         "minecraft:lore": [
          "{\"text\":\"Маг. броня: +2\",\"color\":\"blue\"}",
@@ -179,7 +195,11 @@
          "e2_marm": 2,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 1017,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1017.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Прибрежный берет\",\"color\":\"green\",\"bold\":false}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\"}",
@@ -217,7 +237,11 @@
          "e2_marm": 3,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 1018,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1018.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Прибрежный мундир\",\"color\":\"green\",\"bold\":false}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\"}",
@@ -255,7 +279,11 @@
          "e2_marm": 3,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 1019,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1019.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Прибрежные поножи\",\"color\":\"green\",\"bold\":false}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\"}",
@@ -293,7 +321,11 @@
          "e2_marm": 2,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 1020,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1020.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Прибрежные боты\",\"color\":\"green\",\"bold\":false}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\"}",
@@ -331,7 +363,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2038,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2038.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Озёрная руда\",\"color\":\"white\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -364,7 +400,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2040,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2040.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Цветок залива\",\"color\":\"white\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -397,7 +437,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2039,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2039.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Озёрное железо\",\"color\":\"white\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -430,7 +474,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2041,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2041.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Эссенция цветка\",\"color\":\"white\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -463,7 +511,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2042,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2042.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Свеча маяка\",\"color\":\"white\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -496,7 +548,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2043,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2043.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Жемчужина левиафана\",\"color\":\"aqua\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -529,7 +585,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2048,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2048.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Звезда заточки\",\"color\":\"white\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -562,7 +622,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2049,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2049.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Благословенная звезда заточки\",\"color\":\"aqua\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -595,7 +659,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 1001,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1001.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Катана стража залива\",\"color\":\"blue\",\"bold\":false}",
         "minecraft:lore": [
          "{\"text\":\"Меч • Мечник\",\"color\":\"gray\"}",
@@ -633,7 +701,11 @@
          "e2_marm": 0,
          "e2_res": 1
         },
-        "minecraft:custom_model_data": 1021,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1021.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Морской армет\",\"color\":\"blue\",\"bold\":false}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\"}",
@@ -672,7 +744,11 @@
          "e2_res": 0,
          "e2_recipe": "rec_sword_t2l"
         },
-        "minecraft:custom_model_data": 2053,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2053.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Рецепт: Катана стража залива\",\"color\":\"yellow\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -706,7 +782,11 @@
          "e2_res": 0,
          "e2_recipe": "rec_helm_t2p"
         },
-        "minecraft:custom_model_data": 2059,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2059.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Рецепт: Морской армет\",\"color\":\"yellow\",\"bold\":false}",
         "minecraft:lore": []
        }

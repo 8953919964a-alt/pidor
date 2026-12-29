@@ -12,6 +12,6 @@ execute unless entity @s[hasitem={item=minecraft:emerald,components={"minecraft:
 clear @s minecraft:iron_ingot 6
 clear @s minecraft:glow_berries 3
 clear @s minecraft:emerald 1
-give @s minecraft:diamond_axe{e2_item:"axe_t2l",e2_tier:2,e2_enh:0,e2_dp:72,e2_dm:0,e2_crit:16,e2_vamp:6,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:1007,display:'{"Name":"{\"text\":\"Дробитель глубин\",\"color\":\"blue\",\"bold\":false}","Lore":["{\"text\":\"Топор • Танк\",\"color\":\"gray\"}","{\"text\":\"Физ. урон: 7.2\",\"color\":\"red\"}","{\"text\":\"Крит: 16%\",\"color\":\"yellow\"}","{\"text\":\"Вампиризм: 6%\",\"color\":\"dark_red\"}"]}',AttributeModifiers:[{AttributeName:"minecraft:attack_damage",Name:"e2_axe_t2l",Amount:7.2,Operation:0,UUID:[I;-955153081,-446358209,-108875361,-216324927]},{AttributeName:"minecraft:attack_speed",Name:"e2_axe_t2l",Amount:-3.00,Operation:0,UUID:[I;1694075791,-1104802960,166684628,-1347946560]}]} 1
+give @s minecraft:diamond_axe[minecraft:custom_data={e2_item:"axe_t2l",e2_tier:2,e2_enh:0,e2_dp:72,e2_dm:0,e2_crit:16,e2_vamp:6,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0},minecraft:custom_model_data={floats:[1007.0]},minecraft:custom_name={text:"Дробитель глубин",color:"blue",bold:false},minecraft:lore=[{text:"Топор • Танк",color:"gray"},{text:"Физ. урон: 7.2",color:"red"},{text:"Крит: 16%",color:"yellow"},{text:"Вампиризм: 6%",color:"dark_red"}]] 1
 tellraw @s [{"text":"✔ Создано: Дробитель глубин","color":"green"}]
 playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.7 1.2

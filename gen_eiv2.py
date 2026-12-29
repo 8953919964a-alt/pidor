@@ -217,7 +217,7 @@ def comp_item(iid, lvl=0):
     cd={'e2_item':iid,'e2_tier':it['tier'],'e2_enh':lvl,'e2_dp':dp,'e2_dm':dm,'e2_crit':crit,'e2_vamp':vamp,'e2_tag':it['tag'],'e2_par':par,'e2_marm':marm,'e2_res':res}
     if iid in RECIPE_ITEMS: cd['e2_recipe']=iid
     cmd=1000+ITORDER.index(iid) if iid in ITORDER else 2000+list(ITEMS).index(iid)
-    comp={'minecraft:custom_data':cd,'minecraft:custom_model_data':cmd,
+    comp={'minecraft:custom_data':cd,'minecraft:custom_model_data':{'floats':[float(cmd)]},
           'minecraft:custom_name':J_({'text':nm,'color':it['color'],'bold':it['tier']>=4}),
           'minecraft:lore':[J_(l) for l in lore]}
     # attribute_modifiers в лут не кладём: надёжность загрузки важнее, урон — через custom_data
@@ -227,8 +227,20 @@ def give_str(iid,lvl=0,count=1):
     return 'minecraft:%s%s %d'%(ITEMS[iid]['mat'], snbt_item(iid,lvl) if ITEMS[iid]['kind']!='mat' or iid in RECIPE_ITEMS or iid=='potion_hp' else '', count)
 
 # --- фикс: материалы тоже с NBT (иначе не отличить от ванильных) ---
+def _snbt(v):
+    if isinstance(v,bool): return 'true' if v else 'false'
+    if isinstance(v,dict): return '{'+','.join('%s:%s'%(k,_snbt(x)) for k,x in v.items())+'}'
+    if isinstance(v,(list,tuple)): return '['+','.join(_snbt(x) for x in v)+']'
+    if isinstance(v,str): return '"'+v.replace('\\','\\\\').replace('"','\\"')+'"'
+    if isinstance(v,float): return repr(v)
+    return str(v)
 def give_str(iid,lvl=0,count=1):
-    return 'minecraft:%s%s %d'%(ITEMS[iid]['mat'], snbt_item(iid,lvl), count)
+    # 1.21.4: выдачи компонентным синтаксисом (старый NBT {CustomModelData:..} в /give не работает)
+    comp=comp_item(iid,lvl)
+    comp['minecraft:custom_name']=json.loads(comp['minecraft:custom_name'])
+    comp['minecraft:lore']=[json.loads(x) for x in comp['minecraft:lore']]
+    body=','.join('%s=%s'%(k,_snbt(v)) for k,v in comp.items())
+    return 'minecraft:%s[%s] %d'%(ITEMS[iid]['mat'],body,count)
 
 # ---------- лутовые таблицы ----------
 def L(iid, chance, cnt=1):
@@ -396,7 +408,7 @@ F('tick','\n'.join([
 
 # ---------- игрок ----------
 NEEDTAB={l:round(60*(l**1.6)) for l in range(1,31)}
-CARROT_NBT='{display:{Name:\'{"text":"Меню Эйвары","color":"yellow"}\',Lore:[\'{"text":"ПКМ рядом с NPC","color":"gray"}\']},e2_menu:1b}'
+CARROT_NBT='[minecraft:custom_data={e2_menu:1b},minecraft:custom_name={"text":"Меню Эйвары","color":"yellow"},minecraft:lore=[{"text":"ПКМ рядом с NPC","color":"gray"}]]'
 F('player/init','\n'.join([
  'scoreboard players set @s e2_lvl 1','scoreboard players set @s e2_xp 0','scoreboard players set @s e2_need %d'%NEEDTAB[1],
  'scoreboard players set @s e2_money 50','scoreboard players set @s e2_cls 0','scoreboard players set @s e2_qstage 0',

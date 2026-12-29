@@ -24,7 +24,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2040,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2040.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Цветок залива\",\"color\":\"white\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -57,7 +61,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2041,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2041.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Эссенция цветка\",\"color\":\"white\",\"bold\":false}",
         "minecraft:lore": []
        }

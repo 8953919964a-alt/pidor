@@ -6,6 +6,6 @@ scoreboard players add @s e2_money 60
 scoreboard players set @s e2_qstage 3
 scoreboard players set @s e2_qprog 0
 scoreboard players set @s e2_qneed 10
-give @s minecraft:nether_star{e2_item:"star_s",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2048,display:'{"Name":"{\"text\":\"Звезда заточки\",\"color\":\"white\",\"bold\":false}","Lore":[]}'} 1
+give @s minecraft:nether_star[minecraft:custom_data={e2_item:"star_s",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0},minecraft:custom_model_data={floats:[2048.0]},minecraft:custom_name={text:"Звезда заточки",color:"white",bold:false},minecraft:lore=[]] 1
 function eiv2:player/levelup_check
 tellraw @s [{"text":"✔ «Руки из озера» сдано! Дальше: убей 10 обычных тварей.","color":"green"}]

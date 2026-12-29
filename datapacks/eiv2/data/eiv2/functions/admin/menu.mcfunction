@@ -1,7 +1,7 @@
 execute if score @s e2_trig matches 1 run effect give @s minecraft:instant_health 1 4 true
 execute if score @s e2_trig matches 1 run effect give @s minecraft:saturation 1 10 true
-execute if score @s e2_trig matches 2 run give @s minecraft:nether_star{e2_item:"star_s",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2048,display:'{"Name":"{\"text\":\"Звезда заточки\",\"color\":\"white\",\"bold\":false}","Lore":[]}'} 3
-execute if score @s e2_trig matches 2 run give @s minecraft:dragon_head{e2_item:"star_b",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2049,display:'{"Name":"{\"text\":\"Благословенная звезда заточки\",\"color\":\"aqua\",\"bold\":false}","Lore":[]}'} 1
+execute if score @s e2_trig matches 2 run give @s minecraft:nether_star[minecraft:custom_data={e2_item:"star_s",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0},minecraft:custom_model_data={floats:[2048.0]},minecraft:custom_name={text:"Звезда заточки",color:"white",bold:false},minecraft:lore=[]] 3
+execute if score @s e2_trig matches 2 run give @s minecraft:dragon_head[minecraft:custom_data={e2_item:"star_b",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0},minecraft:custom_model_data={floats:[2049.0]},minecraft:custom_name={text:"Благословенная звезда заточки",color:"aqua",bold:false},minecraft:lore=[]] 1
 execute if score @s e2_trig matches 3 run scoreboard players add @s e2_money 500
 execute if score @s e2_trig matches 4 run tp @s 991 71 178
 execute if score @s e2_trig matches 5 run function eiv2:boss/spawn_mage

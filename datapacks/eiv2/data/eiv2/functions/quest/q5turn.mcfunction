@@ -5,6 +5,6 @@ scoreboard players set @s e2_qneed 1
 scoreboard players set @s e2_qprog 0
 scoreboard players add @s e2_xp 1500
 scoreboard players add @s e2_money 600
-give @s minecraft:dragon_head{e2_item:"star_b",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2049,display:'{"Name":"{\"text\":\"Благословенная звезда заточки\",\"color\":\"aqua\",\"bold\":false}","Lore":[]}'} 1
+give @s minecraft:dragon_head[minecraft:custom_data={e2_item:"star_b",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0},minecraft:custom_model_data={floats:[2049.0]},minecraft:custom_name={text:"Благословенная звезда заточки",color:"aqua",bold:false},minecraft:lore=[]] 1
 function eiv2:player/levelup_check
 tellraw @s [{"text":"✔ Три стража пали. Осталась Хозяйка Глубин.","color":"green"}]

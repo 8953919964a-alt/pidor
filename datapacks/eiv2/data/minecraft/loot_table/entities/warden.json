@@ -29,7 +29,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2048,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2048.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Звезда заточки\",\"color\":\"white\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -70,7 +74,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2049,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2049.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Благословенная звезда заточки\",\"color\":\"aqua\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -103,7 +111,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2044,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2044.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Штормовой сплав\",\"color\":\"gold\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -136,7 +148,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2042,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2042.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Свеча маяка\",\"color\":\"white\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -169,7 +185,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2043,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2043.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Жемчужина левиафана\",\"color\":\"aqua\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -202,7 +222,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2046,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2046.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Осколок врат\",\"color\":\"light_purple\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -235,7 +259,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 1001,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1001.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Катана стража залива\",\"color\":\"blue\",\"bold\":false}",
         "minecraft:lore": [
          "{\"text\":\"Меч • Мечник\",\"color\":\"gray\"}",
@@ -273,7 +301,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 1014,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1014.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Великий посох глубин\",\"color\":\"dark_purple\",\"bold\":false}",
         "minecraft:lore": [
          "{\"text\":\"Посох • Маг\",\"color\":\"gray\"}",
@@ -311,7 +343,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 1008,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1008.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Булава глубин\",\"color\":\"dark_purple\",\"bold\":false}",
         "minecraft:lore": [
          "{\"text\":\"Топор • Танк\",\"color\":\"gray\"}",
@@ -350,7 +386,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 1003,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1003.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Клеймор шторма\",\"color\":\"gold\",\"bold\":false}",
         "minecraft:lore": [
          "{\"text\":\"Меч • Мечник\",\"color\":\"gray\"}",
@@ -388,7 +428,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 1015,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1015.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Посох архимага шторма\",\"color\":\"gold\",\"bold\":false}",
         "minecraft:lore": [
          "{\"text\":\"Посох • Маг\",\"color\":\"gray\"}",
@@ -426,7 +470,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2047,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2047.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Эссенция падшего\",\"color\":\"light_purple\",\"bold\":true}",
         "minecraft:lore": []
        }
@@ -467,7 +515,11 @@
          "e2_marm": 16,
          "e2_res": 4
         },
-        "minecraft:custom_model_data": 1033,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1033.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Корона Бездны\",\"color\":\"gold\",\"bold\":true}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\"}",
@@ -506,7 +558,11 @@
          "e2_marm": 14,
          "e2_res": 4
         },
-        "minecraft:custom_model_data": 1034,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1034.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Нагрудник Стража\",\"color\":\"gold\",\"bold\":true}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\"}",
@@ -545,7 +601,11 @@
          "e2_marm": 6,
          "e2_res": 3
         },
-        "minecraft:custom_model_data": 1035,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1035.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Поножи Колосса\",\"color\":\"gold\",\"bold\":true}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\"}",
@@ -584,7 +644,11 @@
          "e2_marm": 12,
          "e2_res": 3
         },
-        "minecraft:custom_model_data": 1036,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1036.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Боты Хранителя\",\"color\":\"gold\",\"bold\":true}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\"}",
@@ -623,7 +687,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2049,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2049.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Благословенная звезда заточки\",\"color\":\"aqua\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -664,7 +732,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2044,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2044.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Штормовой сплав\",\"color\":\"gold\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -697,7 +769,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 2045,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2045.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Живое злато\",\"color\":\"gold\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -730,7 +806,11 @@
          "e2_marm": 0,
          "e2_res": 0
         },
-        "minecraft:custom_model_data": 1004,
+        "minecraft:custom_model_data": {
+         "floats": [
+          1004.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Парацесис Залива\",\"color\":\"gold\",\"bold\":true}",
         "minecraft:lore": [
          "{\"text\":\"Меч • Мечник\",\"color\":\"gray\"}",
@@ -770,7 +850,11 @@
          "e2_res": 0,
          "e2_recipe": "rec_helm_t3"
         },
-        "minecraft:custom_model_data": 2070,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2070.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Рецепт: Корона шторма\",\"color\":\"yellow\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -804,7 +888,11 @@
          "e2_res": 0,
          "e2_recipe": "rec_legs_t3"
         },
-        "minecraft:custom_model_data": 2072,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2072.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Рецепт: Поножи шторма\",\"color\":\"yellow\",\"bold\":false}",
         "minecraft:lore": []
        }
@@ -838,7 +926,11 @@
          "e2_res": 0,
          "e2_recipe": "rec_boots_t3"
         },
-        "minecraft:custom_model_data": 2073,
+        "minecraft:custom_model_data": {
+         "floats": [
+          2073.0
+         ]
+        },
         "minecraft:custom_name": "{\"text\":\"Рецепт: Ботфорты шторма\",\"color\":\"yellow\",\"bold\":false}",
         "minecraft:lore": []
        }
