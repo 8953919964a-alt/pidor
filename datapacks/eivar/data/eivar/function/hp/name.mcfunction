@@ -1,5 +1,22 @@
 execute if entity @s[tag=totem] run data modify storage eivar:tmp name set value {n:"Тотем исцеления",c:"green"}
 execute unless score @s mul matches 1.. run scoreboard players set @s mul 1
+execute if entity @s[tag=b_arkh] run scoreboard players set @s mul 5
+execute if entity @s[tag=b_baroness] run scoreboard players set @s mul 5
+execute if entity @s[tag=b_bog] run scoreboard players set @s mul 1
+execute if entity @s[tag=b_fang] run scoreboard players set @s mul 1
+execute if entity @s[tag=b_king] run scoreboard players set @s mul 5
+execute if entity @s[tag=b_mirror] run scoreboard players set @s mul 1
+execute if entity @s[tag=b_morra] run scoreboard players set @s mul 1
+execute if entity @s[tag=b_plague] run scoreboard players set @s mul 5
+execute if entity @s[tag=b_rena] run scoreboard players set @s mul 1
+execute if entity @s[tag=b_rook] run scoreboard players set @s mul 1
+execute if entity @s[tag=b_selga] run scoreboard players set @s mul 5
+execute if entity @s[tag=b_shaman] run scoreboard players set @s mul 5
+execute if entity @s[tag=b_shepherd] run scoreboard players set @s mul 5
+execute if entity @s[tag=b_stone] run scoreboard players set @s mul 1
+execute if entity @s[tag=b_straw_king] run scoreboard players set @s mul 1
+execute if entity @s[tag=b_thunder] run scoreboard players set @s mul 5
+execute if entity @s[tag=b_tyrant] run scoreboard players set @s mul 5
 execute if entity @s[tag=m_boar] run data modify storage eivar:tmp name set value {n:"Дикий кабанчик [1]",c:"white"}
 execute if entity @s[tag=m_bandit] run data modify storage eivar:tmp name set value {n:"Разбойник [3]",c:"white"}
 execute if entity @s[tag=m_poacher] run data modify storage eivar:tmp name set value {n:"Браконьер [4]",c:"white"}

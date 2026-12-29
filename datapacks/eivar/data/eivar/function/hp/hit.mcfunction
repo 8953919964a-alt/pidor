@@ -6,6 +6,23 @@ execute on attacker run tag @s add hitter
 execute if entity @s[tag=mirror] run damage @a[tag=hitter,limit=1] 5.5 minecraft:magic
 execute if entity @s[tag=mirror] run particle minecraft:end_rod ~ ~1.2 ~ 0.5 0.8 0.5 0.1 30
 execute unless score @s mul matches 1.. run scoreboard players set @s mul 1
+execute if entity @s[tag=b_arkh] run scoreboard players set @s mul 5
+execute if entity @s[tag=b_baroness] run scoreboard players set @s mul 5
+execute if entity @s[tag=b_bog] run scoreboard players set @s mul 1
+execute if entity @s[tag=b_fang] run scoreboard players set @s mul 1
+execute if entity @s[tag=b_king] run scoreboard players set @s mul 5
+execute if entity @s[tag=b_mirror] run scoreboard players set @s mul 1
+execute if entity @s[tag=b_morra] run scoreboard players set @s mul 1
+execute if entity @s[tag=b_plague] run scoreboard players set @s mul 5
+execute if entity @s[tag=b_rena] run scoreboard players set @s mul 1
+execute if entity @s[tag=b_rook] run scoreboard players set @s mul 1
+execute if entity @s[tag=b_selga] run scoreboard players set @s mul 5
+execute if entity @s[tag=b_shaman] run scoreboard players set @s mul 5
+execute if entity @s[tag=b_shepherd] run scoreboard players set @s mul 5
+execute if entity @s[tag=b_stone] run scoreboard players set @s mul 1
+execute if entity @s[tag=b_straw_king] run scoreboard players set @s mul 1
+execute if entity @s[tag=b_thunder] run scoreboard players set @s mul 5
+execute if entity @s[tag=b_tyrant] run scoreboard players set @s mul 5
 scoreboard players operation #d tmp = @s mhp
 scoreboard players operation #d tmp -= @s cur
 execute if entity @s[tag=!aoe] run function eivar:abuse/arm
