@@ -1,5 +1,8 @@
 tellraw @a [{"text":"[EIV2] LOAD OK flat","color":"green"}]
 function eiv2:npc_ensure
+scoreboard objectives add e2_state dummy
+execute store result score #npcs e2_state if entity @e[tag=e2_npc,type=minecraft:villager]
+tellraw @a [{"text":"[EIV2] NPC villagers present: ","color":"yellow"},{"score":{"name":"#npcs","objective":"e2_state"}}]
 setworldspawn 991 70 178
 scoreboard objectives add e2_lvl dummy
 scoreboard objectives add e2_xp dummy

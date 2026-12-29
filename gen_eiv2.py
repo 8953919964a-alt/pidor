@@ -498,6 +498,7 @@ F('admin/menu','\n'.join([
  'execute if score @s e2_trig matches 5 run function eiv2:boss/spawn_mage',
  'execute if score @s e2_trig matches 6 run scoreboard players set @s e2_lvl 8',
  'execute if score @s e2_trig matches 100 run function eiv2:npc/ensure',
+ 'execute if score @s e2_trig matches 101 run function eiv2:admin/give',
  'execute if score @s e2_trig matches 100 unless entity @e[tag=e2_elder,type=minecraft:villager] run tellraw @s [{"text":"DIAG нет тела: elder","color":"red"}]',
  'execute if score @s e2_trig matches 100 unless entity @e[tag=e2_hit_elder] run tellraw @s [{"text":"DIAG нет хитбокса: elder","color":"red"}]',
  'execute if score @s e2_trig matches 100 unless entity @e[tag=e2_text_elder] run tellraw @s [{"text":"DIAG нет текста: elder","color":"red"}]',
@@ -514,7 +515,7 @@ F('admin/menu','\n'.join([
  'execute if score @s e2_trig matches 100 unless entity @e[tag=e2_hit_crafter] run tellraw @s [{"text":"DIAG нет хитбокса: crafter","color":"red"}]',
  'execute if score @s e2_trig matches 100 unless entity @e[tag=e2_text_crafter] run tellraw @s [{"text":"DIAG нет текста: crafter","color":"red"}]',
  'execute if score @s e2_trig matches 100 if entity @e[tag=e2_elder,type=minecraft:villager] if entity @e[tag=e2_hit_elder] if entity @e[tag=e2_text_elder] run tellraw @s [{"text":"DIAG: NPC-комплект Брана на месте","color":"green"}]',
- 'execute if score @s e2_trig matches 0 run tellraw @s [{"text":"Админ: /trigger e2_trig set 1=хил 2=звёзды 3=+500 монет 4=ТФ на площадь 5=спавн маг-босса 6=ур.8","color":"gray"}]']))
+ 'execute if score @s e2_trig matches 0 run tellraw @s [{"text":"Админ: /trigger e2_trig set 1=хил 2=звёзды 3=+500 монет 4=ТФ на площадь 5=спавн маг-босса 6=ур.8 101=все мечи","color":"gray"}]']))
 print('part3a done')
 
 # ---------- бой ----------
@@ -661,14 +662,19 @@ _ensure=['kill @e[tag=e2_npc,type=minecraft:zombie_villager]','kill @e[type=mine
 for key,name,col,x,y,z,prof,hint in NPCS:
     nj=J_({'text':name,'color':col,'bold':True})
     tj=J_({'text':name,'color':col,'bold':True,'extra':[{'text':'\nПКМ — '+hint,'color':'gray','bold':False}]})
-    _npc.append(f'summon minecraft:villager {x} {y} {z} {{CustomName:\'{nj}\',CustomNameVisible:0b,NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,CanPickUpLoot:0b,VillagerData:{{type:"minecraft:plains",profession:"minecraft:{prof}",level:5}},Offers:{{Recipes:[]}},Tags:["e2_npc","e2_{key}"]}}')
-    _ensure.append(f'execute unless entity @e[tag=e2_{key},type=minecraft:villager] run summon minecraft:villager {x} {y} {z} {{CustomName:\'{nj}\',CustomNameVisible:0b,NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,CanPickUpLoot:0b,VillagerData:{{type:"minecraft:plains",profession:"minecraft:{prof}",level:5}},Offers:{{Recipes:[]}},Tags:["e2_npc","e2_{key}"]}}')
-    _npc.append(f'summon minecraft:interaction {x} {y+0.35:.2f} {z} {{Tags:["e2_npc_hit","e2_hit_{key}"],Invulnerable:1b,PersistenceRequired:1b,width:0.9f,height:1.1f,responsive:1b}}')
-    _ensure.append(f'execute unless entity @e[tag=e2_hit_{key}] run summon minecraft:interaction {x} {y+0.35:.2f} {z} {{Tags:["e2_npc_hit","e2_hit_{key}"],Invulnerable:1b,PersistenceRequired:1b,width:0.9f,height:1.1f,responsive:1b}}')
-    _npc.append(f'summon minecraft:text_display {x} {y+2.1:.2f} {z} {{Tags:["e2_npc_text","e2_text_{key}"],Invulnerable:1b,PersistenceRequired:1b,billboard:"center",alignment:"center",see_through:1b,background:0,line_width:220,scale:[0.85f,0.85f,0.85f],text:\'{tj}\'}}')
-    _ensure.append(f'execute unless entity @e[tag=e2_text_{key}] run summon minecraft:text_display {x} {y+2.1:.2f} {z} {{Tags:["e2_npc_text","e2_text_{key}"],Invulnerable:1b,PersistenceRequired:1b,billboard:"center",alignment:"center",see_through:1b,background:0,line_width:220,scale:[0.85f,0.85f,0.85f],text:\'{tj}\'}}')
+    _npc.append(f'summon minecraft:villager {x} {y} {z} {{Tags:["e2_npc","e2_{key}"],Invulnerable:1b,PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f]}}')
+    _npc.append(f'execute as @e[tag=e2_{key},type=minecraft:villager] at @s run data merge entity @s {{CustomName:\'{nj}\',CustomNameVisible:0b,CanPickUpLoot:0b,VillagerData:{{type:"minecraft:plains",profession:"minecraft:{prof}",level:5}},Offers:{{Recipes:[]}}}}')
+    _ensure.append(f'execute unless entity @e[tag=e2_{key},type=minecraft:villager] run summon minecraft:villager {x} {y} {z} {{Tags:["e2_npc","e2_{key}"],Invulnerable:1b,PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f]}}')
+    _ensure.append(f'execute as @e[tag=e2_{key},type=minecraft:villager] at @s run data merge entity @s {{CustomName:\'{nj}\',CustomNameVisible:0b,CanPickUpLoot:0b,VillagerData:{{type:"minecraft:plains",profession:"minecraft:{prof}",level:5}},Offers:{{Recipes:[]}}}}')
+    _npc.append(f'summon minecraft:interaction {x} {y+0.35:.2f} {z} {{Tags:["e2_npc_hit","e2_hit_{key}"],Invulnerable:1b,PersistenceRequired:1b,width:1.0f,height:1.0f,responsive:1b}}')
+    _ensure.append(f'execute unless entity @e[tag=e2_hit_{key}] run summon minecraft:interaction {x} {y+0.35:.2f} {z} {{Tags:["e2_npc_hit","e2_hit_{key}"],Invulnerable:1b,PersistenceRequired:1b,width:1.0f,height:1.0f,responsive:1b}}')
+    _npc.append(f'summon minecraft:text_display {x} {y+2.1:.2f} {z} {{Tags:["e2_npc_text","e2_text_{key}"],Invulnerable:1b,PersistenceRequired:1b,billboard:"center",see_through:1b}}')
+    _npc.append(f'execute as @e[tag=e2_text_{key}] run data merge entity @s {{text:\'{tj}\',background:0,line_width:220,alignment:"center"}}')
+    _ensure.append(f'execute unless entity @e[tag=e2_text_{key}] run summon minecraft:text_display {x} {y+2.1:.2f} {z} {{Tags:["e2_npc_text","e2_text_{key}"],Invulnerable:1b,PersistenceRequired:1b,billboard:"center",see_through:1b}}')
+    _ensure.append(f'execute as @e[tag=e2_text_{key}] run data merge entity @s {{text:\'{tj}\',background:0,line_width:220,alignment:"center"}}')
 F('npc/spawn_all','\n'.join(_npc))
 F('npc/ensure','\n'.join(_ensure))
+F('admin/give','\n'.join('give @s '+give_str(_iid,0,1) for _iid in ['sword_t1','sword_t2l','sword_t2m','sword_t3','sword_leg','sword_art']))
 F('npc/tick20','execute as @e[tag=e2_npc] at @s facing entity @a[sort=nearest,limit=1,distance=..14] feet run tp @s ~ ~ ~')
 _int=['scoreboard players set #done e2_tmp 0']
 for key,*_ in NPCS:
@@ -1081,7 +1087,7 @@ for _dp,_dn,_fs in os.walk(os.path.join(ROOT,'data')):
 _lf=os.path.join(ROOT,'data/eiv2/function/load.mcfunction')
 _lt=open(_lf,encoding='utf-8').read()
 if 'EIV2 LOAD OK' not in _lt:
-    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] LOAD OK flat","color":"green"}]\nfunction eiv2:npc_ensure\n'+_lt)
+    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] LOAD OK flat","color":"green"}]\nfunction eiv2:npc_ensure\nscoreboard objectives add e2_state dummy\nexecute store result score #npcs e2_state if entity @e[tag=e2_npc,type=minecraft:villager]\ntellraw @a [{"text":"[EIV2] NPC villagers present: ","color":"yellow"},{"score":{"name":"#npcs","objective":"e2_state"}}]\n'+_lt)
 # ---------- аудит, ZIP, баланс ----------
 import re
 allfiles=[]
@@ -1145,3 +1151,13 @@ B.append('\n## География: маг — порт север '+str(BOSS_PTS
 os.makedirs('design',exist_ok=True)
 open('design/balance_loc1.md','w',encoding='utf-8').write('\n'.join(B))
 print('balance doc written')
+
+# ---------- файл команд выдачи мечей ----------
+try:
+    with open('give_swords.txt','w',encoding='utf-8') as _f:
+        _f.write('# Команды выдачи мечей. Вставь строку целиком в чат игры.\n# Или в игре: /trigger e2_trig set 101 — все мечи сразу.\n\n')
+        for _iid in ['sword_t1','sword_t2l','sword_t2m','sword_t3','sword_leg','sword_art']:
+            _f.write('# '+ITEMS[_iid]['name']+' (тир '+str(ITEMS[_iid]['tier'])+')\n/give @s '+give_str(_iid,0,1)+'\n\n')
+    print('give_swords.txt written')
+except Exception as _e:
+    print('give_swords skipped:',_e)
