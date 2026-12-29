@@ -8,6 +8,7 @@ execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run 
 execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run tag @s remove healed30
 execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run tag @s remove rage
 execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run attribute @s minecraft:movement_speed modifier remove eivar:baroness_p2
+execute as @e[tag=b_baroness,limit=1] at @s unless entity @a[distance=..32] run tp @s -156 0 -156
 execute at @e[tag=b_baroness,limit=1] unless entity @a[distance=..32] run kill @e[tag=add_baroness]
 kill @e[tag=mob,tag=!boss,tag=!add_baroness,tag=!totem,distance=..24]
 execute store result score #by tmp run data get entity @e[tag=b_baroness,limit=1] Pos[1] 10

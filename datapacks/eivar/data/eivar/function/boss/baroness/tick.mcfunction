@@ -2,6 +2,8 @@ scoreboard players remove #baroness bcd 1
 execute if score #baroness bcd matches ..0 if entity @a[distance=..16] unless entity @e[tag=b_baroness] run function eivar:boss/baroness/spawn
 execute if entity @a[x=-156,y=0,z=-156,distance=..16] if entity @e[tag=b_baroness] run function eivar:boss/baroness/rescuecheck
 execute store result score #h tmp run data get entity @e[tag=b_baroness,limit=1] Health
+execute store result score #by tmp run data get entity @e[tag=b_baroness,limit=1] Pos[1] 10
+execute if entity @a[x=-156,y=0,z=-156,distance=..32] unless score #baroness near matches 1.. if entity @e[tag=b_baroness,tag=!p2] if score #by tmp matches -10.. as @e[tag=b_baroness,limit=1] at @s run tp @s -156 0 -156
 execute if entity @a[x=-156,y=0,z=-156,distance=..32] unless score #baroness near matches 1.. if entity @e[tag=b_baroness,tag=!p2] if score #h tmp matches ..1349 as @e[tag=b_baroness,limit=1] at @s run function eivar:boss/baroness/reset
 execute if entity @a[x=-156,y=0,z=-156,distance=..32] run scoreboard players set #baroness near 1
 execute unless entity @a[x=-156,y=0,z=-156,distance=..32] run scoreboard players set #baroness near 0
