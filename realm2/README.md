@@ -33,16 +33,22 @@
 ## Команды
 
 ```
-/execute in eivar2:realm2 run tp @s 0 200 0      # телепорт во 2 реалм (центр)
-/function eivar2:realm/enter                     # вход + книга заданий + Осколок
+/function eivar2:realm/enter                     # вход: хаб + книга заданий + Осколок
+/function eivar2:realm/descend                   # спуск в мир с хаба (spreadplayers)
+/function eivar2:realm/hub                       # перестроить хаб в 0 200 0
 /function eivar2:menu/open                       # меню 300 квестов
 /function eivar2:menu/bosses                     # атлас боссов (кликабельный ТП)
-/function eivar2:boss/tp/1                       # арена босса по номеру (1–90)
+/function eivar2:boss/tp/1                       # арена босса 1: строит арену, зовёт босса
+/function eivar2:selftest                        # диагностика: хаб, боссы, мобы, уровень
 /function eivar2:help                            # шпаргалка в чат
 ```
 
+`/execute in eivar2:realm2 run tp @s 0 200 0` работает, но это просто перенос в
+пустое небо: хаб строит `realm/enter`, арену с боссом — `boss/tp/<id>`.
+
 У каждого босса есть фиксированная **небесная арена** на y=200 — координаты
-всех 90 в `docs/BOSSES.md` (и внутри игры в атласе).
+всех 90 в `docs/BOSSES.md` (и внутри игры в атласе). Босс появляется сам при
+заходе на арену; печать из квеста «Охота» — альтернативный способ.
 
 ## Что где лежит
 

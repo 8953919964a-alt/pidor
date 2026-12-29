@@ -1,0 +1,1 @@
+tellraw @s ["",{"text":"[ Спуститься в мир ] ","color":"green","click_event":{"action":"run_command","value":"function eivar2:realm/descend"}},{"text":"[ Атлас боссов ]","color":"red","click_event":{"action":"run_command","value":"function eivar2:menu/bosses"}}]

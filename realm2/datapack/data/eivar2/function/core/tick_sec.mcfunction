@@ -7,3 +7,4 @@ execute as @a if score @s lvl matches 30..99 if score @s xp >= @s need run funct
 execute in eivar2:realm2 as @a[tag=r2_in] run function eivar2:mob/spawner
 execute in eivar2:realm2 run function eivar2:boss/tick
 execute as @a[tag=r2_in] run function eivar2:quest/check_all
+execute in eivar2:realm2 as @a[tag=r2_in,y=..-56] at @s if block ~ ~-1 ~ minecraft:air run function eivar2:realm/hub_tp

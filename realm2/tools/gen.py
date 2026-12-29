@@ -288,6 +288,9 @@ def gen_core():
         "execute in eivar2:realm2 as @a[tag=r2_in] run function eivar2:mob/spawner",
         "execute in eivar2:realm2 run function eivar2:boss/tick",
         "execute as @a[tag=r2_in] run function eivar2:quest/check_all",
+        # страховка: ушёл в пустоту ниже мира — возвращаем в Хаб
+        "execute in eivar2:realm2 as @a[tag=r2_in,y=..-56] at @s "
+        "if block ~ ~-1 ~ minecraft:air run function eivar2:realm/hub_tp",
     ])
 
 
@@ -350,13 +353,87 @@ def _all_bases():
 
 # ------------------------------------------------------------------- realm core
 def gen_realm():
+    # хаб: маленький небесный остров в точке входа (строится, а не лежит в мире)
+    hub = [
+        "execute in eivar2:realm2 run fill -11 197 -11 11 197 11 "
+        "minecraft:deepslate_tiles replace",
+        "execute in eivar2:realm2 run fill -10 198 -10 10 198 10 "
+        "minecraft:polished_deepslate replace",
+        "execute in eivar2:realm2 run fill -10 198 -10 10 198 10 "
+        "minecraft:polished_deepslate replace",
+        "execute in eivar2:realm2 run fill -8 199 -8 8 199 8 minecraft:quartz_block replace",
+        "execute in eivar2:realm2 run fill -7 199 -7 7 199 7 minecraft:quartz_bricks replace",
+        "execute in eivar2:realm2 run fill -10 199 -10 -9 199 10 minecraft:polished_blackstone replace",
+        "execute in eivar2:realm2 run fill 9 199 -10 10 199 10 minecraft:polished_blackstone replace",
+        "execute in eivar2:realm2 run fill -10 199 -10 10 199 -9 minecraft:polished_blackstone replace",
+        "execute in eivar2:realm2 run fill -10 199 9 10 199 10 minecraft:polished_blackstone replace",
+        # парапет
+        "execute in eivar2:realm2 run fill -10 200 -10 10 200 -10 "
+        "minecraft:polished_blackstone_brick_wall replace",
+        "execute in eivar2:realm2 run fill -10 200 10 10 200 10 "
+        "minecraft:polished_blackstone_brick_wall replace",
+        "execute in eivar2:realm2 run fill -10 200 -10 -10 200 10 "
+        "minecraft:polished_blackstone_brick_wall replace",
+        "execute in eivar2:realm2 run fill 10 200 -10 10 200 10 "
+        "minecraft:polished_blackstone_brick_wall replace",
+        # фонари по углам
+        "execute in eivar2:realm2 run fill -9 200 -9 -9 202 -9 minecraft:polished_blackstone_brick_wall replace",
+        "execute in eivar2:realm2 run fill 9 200 -9 9 202 -9 minecraft:polished_blackstone_brick_wall replace",
+        "execute in eivar2:realm2 run fill -9 200 9 -9 202 9 minecraft:polished_blackstone_brick_wall replace",
+        "execute in eivar2:realm2 run fill 9 200 9 9 202 9 minecraft:polished_blackstone_brick_wall replace",
+        "execute in eivar2:realm2 run setblock -9 203 -9 minecraft:lantern",
+        "execute in eivar2:realm2 run setblock 9 203 -9 minecraft:lantern",
+        "execute in eivar2:realm2 run setblock -9 203 9 minecraft:lantern",
+        "execute in eivar2:realm2 run setblock 9 203 9 minecraft:lantern",
+        # алтарь-портал в центре
+        "execute in eivar2:realm2 run fill -1 199 -1 1 199 1 minecraft:gilded_blackstone replace",
+        "execute in eivar2:realm2 run fill 0 200 0 0 202 0 minecraft:amethyst_block replace",
+        "execute in eivar2:realm2 run setblock 0 203 0 minecraft:amethyst_cluster",
+        "execute in eivar2:realm2 run setblock 0 200 -2 minecraft:lodestone",
+        # табличка
+        "execute in eivar2:realm2 run summon minecraft:armor_stand 0 201 -2 "
+        '{"Tags":["r2hub"],"Invisible":1b,"Marker":1b,"Glowing":1b,'
+        '"CustomNameVisible":1b,"Invulnerable":1b,'
+        '"CustomName":{"text":"Хаб Реалма II","color":"light_purple","bold":true}}',
+        "execute in eivar2:realm2 run summon minecraft:armor_stand 0 200 -3 "
+        '{"Tags":["r2hub"],"Invisible":1b,"Marker":1b,"CustomNameVisible":1b,'
+        '"Invulnerable":1b,'
+        '"CustomName":{"text":"/function eivar2:menu/bosses — атлас","color":"gray"}}',
+    ]
+    emit_fn("realm/hub", hub)
+
+    emit_fn("realm/descend", [
+        "execute in eivar2:realm2 run spreadplayers 0 0 12 70 under 320 false @s",
+        "tag @s add r2_in",
+        "execute in eivar2:realm2 run effect give @s minecraft:slow_falling 20 0 true",
+        "tellraw @s " + '["",{"text":"Осколок опускает тебя в мир. ","color":"light_purple"},'
+        '{"text":"[Атлас боссов]","color":"red","click_event":{"action":"run_command",'
+        '"value":"function eivar2:menu/bosses"}}]',
+    ])
+
+    emit_fn("realm/hub_tp", [
+        "execute in eivar2:realm2 run tp @s 0 201 3 180 0",
+        "function eivar2:realm/hub",
+        "execute in eivar2:realm2 run effect give @s minecraft:slow_falling 6 0 true",
+        'tellraw @s ["",{"text":"Осколок Реалма подхватил тебя и вернул в Хаб.","color":"light_purple"}]',
+    ])
+
+    emit_fn("realm/hub_links", [
+        "tellraw @s " + '["",{"text":"[ Спуститься в мир ] ","color":"green",'
+        '"click_event":{"action":"run_command","value":"function eivar2:realm/descend"}},'
+        '{"text":"[ Атлас боссов ]","color":"red","click_event":'
+        '{"action":"run_command","value":"function eivar2:menu/bosses"}}]',
+    ])
+
     emit_fn("realm/enter", [
-        "execute in eivar2:realm2 run tp @s 0 200 0",
+        "execute in eivar2:realm2 run tp @s 0 201 3 180 0",
+        "function eivar2:realm/hub",
         "tag @s add r2_in",
         "execute in eivar2:realm2 run effect give @s minecraft:slow_falling 10 0 true",
         'tellraw @s ["",{"text":"Ты входишь в Реалм II. Осколки Эйвара дрожат.","color":"light_purple"}]',
         "function eivar2:realm/give_book",
         "function eivar2:realm/key_item",
+        "function eivar2:realm/hub_links",
     ])
     emit_fn("realm/leave", [
         "tag @s remove r2_in",
@@ -531,7 +608,7 @@ def gen_mobs():
     spawner = []
     for region in range(1, 6):
         spawner.append(
-            f"execute as @a[tag=r2_zone_{region}] at @s "
+            f"execute as @a[tag=r2_zone_{region},y=..150] at @s "
             f"unless entity @e[tag=r2m,distance=..56,limit=12] "
             f"run function eivar2:mob/pick/{region}")
     spawner += [
@@ -841,6 +918,8 @@ def gen_boss_arenas():
         pos = f"positioned {x} {y} {z}"
         marker_name = j({"text": b["name"], "color": "red"})
         lines = [
+            # сначала перенос — чанк арены загружается, дальше блоки ставятся гарантированно
+            f"execute in eivar2:realm2 run tp @s {x} {y + 2} {z} 0 0",
             f"execute in eivar2:realm2 {pos} run fill ~-7 ~-1 ~-7 ~7 ~-1 ~7 "
             f"minecraft:polished_blackstone_bricks replace",
             f"execute in eivar2:realm2 {pos} run fill ~-7 ~-2 ~-7 ~7 ~-2 ~7 "
@@ -855,9 +934,8 @@ def gen_boss_arenas():
             f"minecraft:polished_blackstone_brick_wall replace",
             f"execute in eivar2:realm2 {pos} run fill ~-1 ~ ~-1 ~1 ~ ~1 "
             f"minecraft:gilded_blackstone replace",
-            f"execute in eivar2:realm2 run tp @s {x} {y + 2} {z} 0 0",
             "tag @s add r2_in",
-            "execute in eivar2:realm2 run effect give @s minecraft:slow_falling 12 0 true",
+            "execute in eivar2:realm2 run effect give @s minecraft:slow_falling 30 0 true",
             "function eivar2:realm/give_book",
             f"execute in eivar2:realm2 {pos} run summon minecraft:armor_stand ~ ~5 ~ "
             + "{" + f'"Tags":["r2altar"],"Invisible":1b,"Marker":1b,"Glowing":1b,'
@@ -865,8 +943,12 @@ def gen_boss_arenas():
             "tellraw @s " + j([
                 "", T("Арена: ", "dark_gray"), T(b["name"], "red", bold=True),
                 T(f"  ур.{b['lvl']} · {b['hp']:,} HP · регион {b['region']}", "gray")]),
-            "tellraw @s " + j([
-                "", T("Брось «Печать» (огненный шар), чтобы призвать босса.", "yellow")]),
+            f"execute if score #b{b['id']} r2state matches 1 run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 1 1",
+            f"execute if score #b{b['id']} r2state matches 1 run tellraw @s " + j([
+                "", T(f"Босс уже здесь — {b['name']} ждёт на арене.", "red")]),
+            f"execute unless score #b{b['id']} r2state matches 1 "
+            f"in eivar2:realm2 positioned {x} {y + 2} {z} rotated 0 0 "
+            f"run function eivar2:boss/{b['id']}/spawn",
             "playsound minecraft:block.end_portal.spawn player @s ~ ~ ~ 1 1",
         ]
         emit_fn(f"boss/tp/{b['id']}", lines)
@@ -898,6 +980,32 @@ def gen_boss_arenas():
                 {"text": f"x{c['x']} z{c['z']}  ур.{b['lvl']}  {b['hp']:,} HP", "color": "gray"},
             ]))
         emit_fn(f"menu/bosses/{region['id']}", lines)
+
+    emit_fn("selftest", [
+        "tellraw @s " + j(["", T("Проверка пака eivar2", "gold", bold=True),
+                           T("  (v1.1)", "gray")]),
+        "scoreboard players set #h r2tmp 0",
+        "execute in eivar2:realm2 positioned 0 198 0 if block ~ ~ ~ minecraft:polished_deepslate "
+        "run scoreboard players set #h r2tmp 1",
+        'execute if score #h r2tmp matches 1 run tellraw @s '
+        + j(["", T("Хаб в 0 200 0: ", "gray"), T("построен", "green")]),
+        'execute if score #h r2tmp matches 0 run tellraw @s '
+        + j(["", T("Хаб в 0 200 0: ", "gray"), T("нет — /function eivar2:realm/hub", "red")]),
+        "execute in eivar2:realm2 store result score #nb r2tmp if entity @e[tag=r2_b]",
+        "tellraw @s " + j(["", T("Боссов сейчас в реалме: ", "gray"),
+                           {"score": {"name": "#nb", "objective": "r2tmp"}}]),
+        "execute in eivar2:realm2 store result score #nm r2tmp if entity @e[tag=r2m]",
+        "tellraw @s " + j(["", T("Мобов реалма: ", "gray"),
+                           {"score": {"name": "#nm", "objective": "r2tmp"}}]),
+        "execute in eivar2:realm2 store result score #np r2tmp if entity @a[tag=r2_in]",
+        "tellraw @s " + j(["", T("Игроков внутри реалма: ", "gray"),
+                           {"score": {"name": "#np", "objective": "r2tmp"}}]),
+        "execute store result score #lv r2tmp run scoreboard players get @s lvl",
+        "tellraw @s " + j(["", T("Твой уровень: ", "gray"),
+                           {"score": {"name": "#lv", "objective": "r2tmp"}}]),
+        "tellraw @s " + j(["", T("Если хаб «построен», а босс не появился — ", "gray"),
+                           T("зайди через /function eivar2:boss/tp/74", "aqua")]),
+    ])
 
     emit_fn("help", [
         "tellraw @s " + j(["", T("Реалм II — быстрые команды", "gold", bold=True)]),
