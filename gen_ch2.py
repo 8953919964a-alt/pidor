@@ -55,6 +55,8 @@ hills=fbm([(128,.6),(64,.4)],22)-0.5
 detail=fbm([(32,1.)],23)-0.5
 H=4.0 + base*8.0 + hills*5.0 + detail*1.8
 H += (fbm([(16,1.)],53)-0.5)*1.6
+H += (fbm([(24,1.)],54)-0.5)*1.5
+H += (fbm([(8,1.)],55)-0.5)*1.1
 H += w_snow*2.5
 H += w_forest*1.2
 H += w_lush*0.8
@@ -89,6 +91,8 @@ _bx=(XS-2285)/85.0; _bz=(ZS-2485)/85.0
 H += 17.0*np.exp(-(_bx*_bx+_bz*_bz)*1.3)
 _bx=(XS-2790)/95.0; _bz=(ZS-2650)/95.0
 H += 15.0*np.exp(-(_bx*_bx+_bz*_bz)*1.3)
+_bx=(XS-2755)/55.0; _bz=(ZS-2615)/55.0
+H += 13.0*np.exp(-(_bx*_bx+_bz*_bz)*1.3)
 del _bx,_bz
 R0=1008.0+(fbm([(500,1.)],61)-0.5)*520.0
 dx=(XS-CX)/R0; dz=(ZS-CZ)/R0
@@ -137,7 +141,7 @@ PATHS=[
  [(2440,2304),(2200,2220),(1950,1980),(1720,1720),(1664,1664)],
  [(2440,2304),(2400,2050),(2280,1800),(2140,1600),(2106,1556)],
  [(2440,2304),(2560,2050),(2750,1850),(2900,1700)],
- [(2440,2304),(2560,2380),(2640,2530),(2692,2548)],
+ [(2440,2304),(2560,2380),(2640,2530),(2712,2572)],
  [(2640,2530),(2760,2680),(2846,2846)],
 ]
 def path_samples(pts,step=4):
@@ -313,7 +317,7 @@ def tree_birch2(x,z,hs,rng):
     by=hs+1; th=rng.randint(12,16); cx,cz=x,z
     roots(x,z,hs,"birch_log","stripped_oak_log",rng,3,(2,4))
     for dy in range(th):
-        if dy>3 and rng.random()<0.30: cx+=rng.choice([-1,0,1]); cz+=rng.choice([-1,0,0])
+        if dy>3 and rng.random()<0.16 and abs(cx-x)<3: cx+=rng.choice([-1,0,1]); cz+=rng.choice([-1,0,0])
         put(cx,by+dy,cz,"birch_log",LOGP("y"))
         if dy==th//3: put(cx,by+dy,cz,"oak_log",LOGP("y"))
     for i in range(3):
@@ -326,21 +330,22 @@ def tree_birch2(x,z,hs,rng):
 def tree_pine_tall(x,z,hs,rng,snowy=False):
     by=hs+1; th=rng.randint(17,25); cx,cz=x,z
     for dy in range(th):
-        if dy>6 and rng.random()<0.22: cx+=rng.choice([-1,0,0,1])
+        if dy>6 and rng.random()<0.12 and abs(cx-x)<3: cx+=rng.choice([-1,0,0,1])
         put(cx,by+dy,cz,"spruce_log",LOGP("y"))
-        if dy<3: put(cx+1,by+dy,cz,"spruce_log",LOGP("y"))
+        if dy<6: put(cx+1,by+dy,cz,"spruce_log",LOGP("y"))
+        if dy<3: put(cx,by+dy,cz+1,"spruce_log",LOGP("y"))
     yy=by+4; r0=4
     while yy<by+th-2:
-        r=max(1,r0-(yy-by)//5)
+        r=max(1,r0-(yy-by)//4)
         for ddx in range(-r,r+1):
             for ddz in range(-r,r+1):
                 if (ddx*ddx+ddz*ddz)>r*r+1: continue
-                if rng.random()<0.28: continue
+                if rng.random()<0.16: continue
                 put(cx+ddx,yy,cz+ddz,"spruce_leaves",LEAFPROP)
                 if snowy and abs(ddx)<r and rng.random()<0.30: put(cx+ddx,yy+1,cz+ddz,"snow_block")
         if rng.random()<0.4:
             put(cx+r,yy,cz,"spruce_log",LOGP("x")); put(cx-r,yy,cz,"spruce_log",LOGP("x"))
-        yy+=rng.choice([2,2,3]); r0=max(r0, r)
+        yy+=rng.choice([1,2,2])
     put(cx,by+th-1,cz,"spruce_leaves",LEAFPROP); put(cx,by+th,cz,"spruce_leaves",LEAFPROP)
     if snowy: put(cx,by+th+1,cz,"snow_block")
 
@@ -396,7 +401,8 @@ def tree_acacia2(x,z,hs,rng):
         e=(top[0]+ex,top[1]+rng.randint(1,2),top[2]+ez); ends.append(e)
         thick_line(top,e,"acacia_log",LOGP("x"),thick=0)
     for (ex,ey,ez) in ends:
-        blob(ex,ey,ez,rng.randint(3,4),1,rng.randint(3,4),"acacia_leaves",None,rng,holep=0.28)
+        blob(ex,ey,ez,rng.randint(3,4),2,rng.randint(3,4),"acacia_leaves",None,rng,holep=0.18)
+        blob(ex,ey+2,ez,rng.randint(2,3),1,rng.randint(2,3),"acacia_leaves",None,rng,holep=0.22)
 
 def tree_palm2(x,z,hs,rng):
     by=hs+1; th=rng.randint(8,11); dx=rng.choice([-1,1]); dz=rng.choice([-1,0,1])
@@ -764,7 +770,12 @@ def cave_prep2(bbox,paths,chambers,seed,hbase,hvar,ent_paths,sinkholes=None,boxr
             ml=(q<1)&(dist<rad*1.3)
             lake|=ml
             floor_top=np.where(ml,(floor_top-ldep).astype(np.int16),floor_top)
-    fnoise=fbm_region(xa,za,xb-xa+1,zb-za+1,[(7,1.)],seed+77)
+    fnoise=fbm_region(xa,za,xb-xa+1,zb-za+1,[(22,.65),(7,.35)],seed+77)
+    _surf=H[za-Z0:zb-Z0+1, xa-X0:xb-X0+1].astype(np.int16)
+    if _surf.shape==ceil_top.shape:
+        ceil_top=np.minimum(ceil_top,(_surf-3).astype(np.int16))
+        ceil_top=np.maximum(ceil_top,(floor_top+3).astype(np.int16))
+    del _surf
     if sinkholes:
         for (sx_,sz_,sr_) in sinkholes:
             dm=np.sqrt((gx-sx_)**2+(gz-sz_)**2)
@@ -789,13 +800,13 @@ BR_B=[(2318,2426,surfE-12,4.5),(2290,2428,f1-1,6),(2260,2420,f1-2,7),(2242,2416,
 BR_C=[(2198,2568,f2,7),(2196,2592,f2-4,7)]
 BR_D=[(2248,2490,f2+2,6),(2270,2472,f1-3,6)]
 CH_B=[(2278,2462,f1,34,24,28),(2200,2540,f2,38,28,30),(2242,2416,f1-3,17,15,15),(2196,2602,f2-5,15,13,13),(2272,2468,f1-3,12,11,11)]
-CRACK=[(2346,2398,14),(2339,2414,14),(2332,2430,14),(2324,2446,15),(2316,2462,15),(2308,2478,16),(2296,2494,18),(2286,2508,17),(2246,2500,14),(2230,2380,11),(2250,2396,12),(2238,2398,11),(2242,2416,13)]
+CRACK=[(2346,2398,14),(2339,2414,14),(2332,2430,14),(2324,2446,13),(2316,2462,12),(2308,2478,13),(2296,2494,14),(2286,2508,17),(2246,2500,14),(2230,2380,11),(2250,2396,12),(2238,2398,11),(2242,2416,13)]
 LAKE_B=[(2228,2558,16,12,3)]
 caveB=cave_prep2((2140,2420,2320,2650),[ENT_B,MAIN_B,BR_B,BR_C,BR_D],CH_B,41,12,9,[ENT_B],sinkholes=CRACK+[(2242,2416,5)],lakes=LAKE_B)
 
 surfG=h_at(2728,2588)
 g1=surfG-8; g2=surfG-20; g3=surfG-24
-ENT_A=[(2696,2552,surfG-1,5.0),(2718,2572,surfG-4,5.0),(2748,2598,g1,6.0),(2775,2628,g1-6,8.0),(2805,2652,g2,10.0)]
+ENT_A=[(2696,2552,surfG-6,5.0),(2718,2572,surfG-8,5.0),(2748,2598,g1,6.0),(2775,2628,g1-6,8.0),(2805,2652,g2,10.0)]
 MAIN_A=[(2805,2652,g2,10),(2835,2668,g2,11),(2862,2688,g3,11),(2885,2705,g3,10)]
 BR_A1=[(2775,2628,g1-6,4),(2770,2632,g1-6,4)]
 BR_A2=[(2858,2684,g2,5),(2878,2682,g2,5)]
@@ -828,9 +839,9 @@ def path_interp(pts,step=3):
 def cone_down(x,z,ce,mat,ln):
     for s in range(ln):
         put(x,ce-1-s,z,mat)
-        if s<ln-2:
+        if s<2:
             for dx,dz in [(1,0),(-1,0),(0,1),(0,-1)]: put(x+dx,ce-1-s,z+dz,mat)
-        elif s==ln-2:
+        elif s==2:
             for dx,dz in [(1,0),(-1,0)]: put(x+dx,ce-1-s,z+dz,mat)
 def cone_up(x,z,fl,mat,ln):
     for s in range(ln):
@@ -1035,21 +1046,31 @@ def decor_caveA():
             if r<0.035: cone_down(xx,zz,ce,"basalt",crng.randint(3,7))
             elif r<0.055: cone_down(xx,zz,ce,"stone",crng.randint(2,5))
             elif r<0.075: put(xx,ce-1,zz,"glowstone")
-    # магмовые жилы по потолку
-    for pts in [[(2790,2620),(2820,2650),(2850,2670)],[(2810,2685),(2840,2655),(2872,2642)],[(2770,2635),(2800,2660),(2830,2685)]]:
+    # магмовые жилы по потолку: толстые линии ровно по потолку
+    for pts in [[(2790,2620),(2820,2650),(2850,2670)],[(2810,2685),(2840,2655),(2872,2642)],[(2770,2635),(2800,2660),(2830,2685)],[(2785,2695),(2825,2665),(2865,2648)]]:
         smp=[]
         for (x1,z1),(x2,z2) in zip(pts,pts[1:]):
             n=max(abs(x2-x1),abs(z2-z1),1)
-            for i in range(n): smp.append((round(x1+(x2-x1)*i/n),round(z1+(z2-z1)*i/n)))
+            for i2 in range(n): smp.append((round(x1+(x2-x1)*i2/n),round(z1+(z2-z1)*i2/n)))
         smp.append(pts[-1])
-        for (xx,zz) in smp:
+        for k,(xx,zz) in enumerate(smp):
             got=cav_at(caveA,xx,zz)
             if not got: continue
             fl,ce,dist,rad=got
-            if ce-fl>9:
-                put(xx,ce-1,zz,"magma_block")
-                if crng.random()<0.3: put(xx+crng.choice([-1,1]),ce-1,zz,"magma_block")
-                if crng.random()<0.08: put(xx,ce-1,zz,"glowstone")
+            if ce-fl<=9: continue
+            put(xx,ce-1,zz,"magma_block")
+            if crng.random()<0.75: put(xx,ce-2,zz,"magma_block")
+            ox,oz=(1,0) if k%2==0 else (0,1)
+            if crng.random()<0.8: put(xx+ox,ce-1,zz+oz,"magma_block")
+            if crng.random()<0.06: put(xx,ce-1,zz,"glowstone")
+            if k%17==8:
+                bx,bz=xx+3,zz+2
+                for s2 in range(9):
+                    bg=cav_at(caveA,bx,bz)
+                    if bg and bg[1]-bg[0]>9:
+                        put(bx,bg[1]-1,bz,"magma_block")
+                        if crng.random()<0.6: put(bx,bg[1]-2,bz,"magma_block")
+                    bx+=1; bz+=crng.choice([0,1])
     # боковые трещины от главной
     for (x1,z1,x2,z2) in [(2800,2642,2850,2680)]:
         n=max(abs(x2-x1),abs(z2-z1),1)
@@ -1085,10 +1106,19 @@ def vestibule_A():
             if abs(dx)+abs(dz)<=2: put(cx+dx,fy,cz+dz,"gold_block" if dx==0 and dz==0 else "polished_blackstone_bricks")
 
 def _columnA(px,pz,fl,hgt,cap=True):
-    put(px,fl+1,pz,"chiseled_polished_blackstone")
-    for yy in range(2,hgt): put(px,fl+yy,pz,"polished_blackstone_bricks")
-    if cap and hgt>=8:
-        put(px,fl+hgt,pz,"chiseled_polished_blackstone")
+    for dx in (0,1):
+        for dz in (0,1): put(px+dx,fl+1,pz+dz,"chiseled_polished_blackstone")
+    for yy in range(2,max(2,hgt)):
+        for dx in (0,1):
+            for dz in (0,1): put(px+dx,fl+yy,pz+dz,"polished_blackstone_bricks")
+    if cap and hgt>=7:
+        for dx in (-1,0,1,2):
+            for dz in (-1,0,1,2):
+                if dx in (0,1) and dz in (0,1): continue
+                if abs(dx-0.5)+abs(dz-0.5)>2.2: continue
+                put(px+dx,fl+hgt,pz+dz,"chiseled_polished_blackstone")
+        for dx in (0,1):
+            for dz in (0,1): put(px+dx,fl+hgt,pz+dz,"polished_blackstone_bricks")
     return fl+hgt
 
 def colonnade_A():
@@ -1099,23 +1129,27 @@ def colonnade_A():
             px,pz=cx+sgn*8,cz-sgn*8
             got=cav_at(caveA,px,pz)
             if not got: continue
-            fl=got[0]; h=hs[idx] if sgn<0 else hs[(idx+2)%6]
-            if h>=8: _columnA(px,pz,fl,h)
+            fl,ce2=got[0],got[1]
+            hs2=[999,6,999,5,999,7]
+            hh2=hs2[idx] if sgn<0 else hs2[(idx+2)%6]
+            if hh2>=900: _columnA(px,pz,fl,max(8,ce2-fl-2))
             else:
-                put(px,fl+1,pz,"chiseled_polished_blackstone")
-                for yy in range(2,h): put(px,fl+yy,pz,"blackstone")
-                line3d((px,fl+1,pz+sgn),(px+2,fl+1,pz+sgn),"polished_blackstone_bricks")
+                for dx in (0,1):
+                    for dz in (0,1): put(px+dx,fl+1,pz+dz,"chiseled_polished_blackstone")
+                for yy in range(2,hh2):
+                    for dx in (0,1):
+                        for dz in (0,1): put(px+dx,fl+yy,pz+dz,"blackstone")
 
 def bridge_A():
     dy=g2+2
     for s in range(-7,8):
         cx,cz=2825+s,2661-s
-        for (ox,oz) in [(0,0),(1,-1),(-1,1)]:
+        for (ox,oz) in [(0,0),(1,-1),(-1,1),(2,-2),(-2,2)]:
             put(cx+ox,dy,cz+oz,"stone_bricks")
         if s%2==0:
             put(cx+1,dy+1,cz-1,"oak_fence"); put(cx-1,dy+1,cz+1,"oak_fence")
     for (px,pz) in [(2819,2667),(2831,2655)]:
-        for (ox,oz) in [(0,0),(1,-1),(-1,1)]: put(px+ox,dy-1,pz+oz,"stone_bricks")
+        for (ox,oz) in [(0,0),(1,-1),(-1,1),(2,-2),(-2,2)]: put(px+ox,dy-1,pz+oz,"stone_bricks")
     for s in (-4,0,4):
         px,pz=2825+s,2661-s
         got=cav_at(caveA,px,pz)
@@ -1129,6 +1163,8 @@ def galleries_A():
             got=cav_at(caveA,xx,zz)
             if got and got[1]>g2+16 and got[2]>got[3]*0.5:
                 put(xx,g2+13,zz,"stone_bricks")
+                if xx%3==0:
+                    for yy in range(got[0]+1,g2+13): put(xx,yy,zz,"blackstone")
     for xx in range(2788,2812):
         put(xx,g2+14,2640,"oak_fence")
     for i in range(12):
@@ -1139,6 +1175,8 @@ def galleries_A():
             got=cav_at(caveA,xx,zz)
             if got and got[1]>g2+15 and got[2]>got[3]*0.5:
                 put(xx,g2+12,zz,"stone_bricks")
+                if xx%3==0:
+                    for yy in range(got[0]+1,g2+12): put(xx,yy,zz,"blackstone")
     for xx in range(2846,2866):
         put(xx,g2+13,2678,"oak_fence")
     for i in range(10):
@@ -1205,6 +1243,10 @@ def facade_A():
             px,pz=ccx+sgn*7+s,ccz-sgn*7+s
             hs=h_at(px,pz)
             for yy in range(1,hh2): put(px,hs+yy,pz,"blackstone_bricks")
+    for k in range(-4,5):
+        px,pz=ccx+k,ccz-k; hs=h_at(px,pz)
+        for yy in range(hs+1,hs+9): put(px,yy,pz,"air")
+        put(px,hs+1,pz,"stone_bricks")
     for d in (3,6,9):
         for k in range(-5,6):
             px,pz=ccx-d+k,ccz-d-k
@@ -1265,12 +1307,20 @@ def build_chunk(cx,cz):
         if kind=="lush":
             base_f=np.where(lakem, np.where(fnoise<0.5, bid("gravel"), bid("sand")), np.where(fnoise<0.38, bid("moss_block"), np.where(fnoise<0.58, bid("dirt"), np.where(fnoise<0.76, bid("calcite"), bid("stone")))))
         else:
-            base_f=np.where(fiss, bid("magma_block"), np.where(fnoise<0.4, bid("basalt"), np.where(fnoise<0.62, bid("blackstone"), bid("polished_basalt"))))
+            base_f=np.where(fiss, np.where(fnoise>0.55, bid("magma_block"), bid("blackstone")), np.where(fnoise<0.4, bid("basalt"), np.where(fnoise<0.62, bid("blackstone"), bid("polished_basalt"))))
         fids=np.where(ent, efids, base_f).ravel()
         flr=fl.ravel()
         rows=np.arange(hsub*wsub)//wsub; cols=np.arange(hsub*wsub)%wsub
-        valid=(flr>=-63)&(flr<63)&(dist.ravel()<rad.ravel())
+        surfsub=H[z0+sz0-Z0:z0+sz0+hsub-Z0, x0+sx0-X0:x0+sx0+wsub-X0].astype(np.int32)
+        valid=(flr>=-63)&(flr<63)&(dist.ravel()<rad.ravel())&(flr<surfsub.ravel())
         sub[flr[valid]+64, rows[valid], cols[valid]]=fids[valid]
+        if kind=="magma":
+            wallc=np.where(fnoise<0.5, bid("basalt"), bid("blackstone"))
+        else:
+            wallc=np.where(fnoise<0.30, bid("moss_block"), np.where(fnoise<0.45, bid("dirt"), bid("stone")))
+        sh=(dist3>=rad3)&(dist3<rad3+2.2)&(Yg>=fl3-1)&(Yg<=ce3+1)&(sub==STONE)
+        if sh.any():
+            sub[sh]=np.broadcast_to(wallc,(128,hsub,wsub))[sh]
         arr[:,sz0:sz0+hsub,sx0:sx0+wsub]=sub
     for (lx,yy,lz,b) in stamps.get((cx,cz),()):
         if -64<=yy<64: arr[yy+64,lz,lx]=b
@@ -1398,7 +1448,8 @@ if TEST:
            ("rift-out",2346,2394),("rift-tunnel",2322,2415),("hallB1",2278,2462),
            ("lakeB",2228,2558),("templeB",2188,2532),("sinkB",2242,2416),
            ("facadeA",2728,2588),("vestibuleA",2750,2603),("hallA",2820,2660),
-           ("shrineA",2885,2705),("bridgeA",2825,2661)]
+           ("shrineA",2885,2705),("bridgeA",2825,2661),("rimB",2312,2462),
+           ("entA",2718,2572),("veinA",2820,2650),("mouthA",2724,2592)]
     cache={}
     for lab,wx,wz in spots:
         cx,cz=wx//16,wz//16
