@@ -1,4 +1,4 @@
-summon minecraft:ravager 921 51 -144 {CustomName:'{"text":"Lv8 👑 Громила Залива","color":"red","bold":true}',CustomNameVisible:1b,Silent:1b,PersistenceRequired:1b,Tags:["e2_tmp","e2_mob","e2_boss","e2_boss_phys"],HandItems:[{},{}],ArmorItems:[{},{},{},{}]}
+summon minecraft:ravager 920 66 -190 {CustomName:'{"text":"Lv8 👑 Громила Залива","color":"red","bold":true}',CustomNameVisible:1b,Silent:1b,PersistenceRequired:1b,Tags:["e2_tmp","e2_mob","e2_boss","e2_boss_phys"],HandItems:[{},{}],ArmorItems:[{},{},{},{}]}
 attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:max_health base set 2145
 attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:attack_damage base set 13
 attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:armor base set 3
@@ -15,4 +15,4 @@ bossbar set e2_bossbar name {"text":"Громила Залива","color":"red",
 bossbar set e2_bossbar players @a[distance=..60]
 execute store result bossbar e2_bossbar value run scoreboard players set #v e2_state 100
 tellraw @a[distance=..80] {"text":"⚔ Появился босс: Громила Залива (Lv8)","color":"red","bold":true}
-playsound minecraft:entity.ravager.ambient master @a[distance=..60] 921 51 -144
+playsound minecraft:entity.ravager.ambient master @a[distance=..60] 920 66 -190

@@ -325,7 +325,7 @@ print('part2: items',len(ITEMS),'loot tables + spawns + enhance written')
 J('pack.mcmeta', {'pack':{'pack_format':61,'description':'Эйвара II — локация 1: Портовый город'}})
 J('data/minecraft/tags/function/load.json', {'values':['eiv2:load']})
 J('data/minecraft/tags/function/tick.json', {'values':['eiv2:tick']})
-J('data/eiv2/damage_type/magic.json', {'message_id':'eiv2.magic','scaling':'when_caused_by_living_non_player'})
+J('data/eiv2/damage_type/magic.json', {'message_id':'magic_eiv2','scaling':'when_caused_by_living_non_player'})
 J('data/eiv2/tags/damage_type/magic_dmg.json', {'values':['eiv2:magic','minecraft:magic','minecraft:indirect_magic','minecraft:evoker_fangs','minecraft:sonic_boom','minecraft:fireball','minecraft:wither_skull']})
 
 # ---------- load / tick ----------
@@ -567,8 +567,17 @@ for _rid,_bi in RECBITS.items():
      f'scoreboard players operation @s e2_recipes |= #bit{_bi} e2_tmp',
      'tellraw @s [{"text":"📜 Изучен рецепт: %s","color":"yellow"}]'%ITEMS[_rid]['name'].replace('Рецепт: ',''),
      'playsound minecraft:entity.experience_orb.pickup master @s ~ ~ ~ 0.7 1.2']))
-    J(f'data/eiv2/advancement/unlock/{_rid}.json', {'criteria':{'got':{'trigger':'minecraft:inventory_changed','conditions':{'item':{'items':['minecraft:paper'],'components':{'minecraft:custom_data':{'e2_recipe':_rid}}}}}},'rewards':{'function':'eiv2:unlock/%s'%_rid}})
+    pass # рецепты проверяются hasitem-ом в player/tick20
 
+# рецепты: проверка наличия предмета-рецепта в tick20 (без адвансментов)
+_t20p=os.path.join(ROOT,'data/eiv2/functions/player/tick20.mcfunction')
+_t20l=open(_t20p,encoding='utf-8').read().split('\n')
+for _rid,_bi in sorted(RECBITS.items()):
+    _t20l+=['execute store result score #bits e2_tmp run scoreboard players get @s e2_recipes',
+     f'scoreboard players set #bit{_bi} e2_tmp {1<<_bi}',
+     f'scoreboard players operation #bits e2_tmp &= #bit{_bi} e2_tmp',
+     f'execute if score #bits e2_tmp matches 0 if entity @s[hasitem={{item=minecraft:paper,components={{"minecraft:custom_data":{{e2_recipe:"{_rid}"}}}}}}] run function eiv2:unlock/{_rid}']
+open(_t20p,'w',encoding='utf-8').write('\n'.join(_t20l))
 # ---------- NPC ----------
 NPCS=[('elder','Старейшина Бран','gold',988,70,178,'iron_chestplate','iron_helmet'),
  ('merchant','Торговка Мира','aqua',996,70,174,'leather_chestplate','leather_helmet'),

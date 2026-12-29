@@ -1,4 +1,4 @@
-summon minecraft:evoker 972 60 -211 {CustomName:'{"text":"Lv6 👑 Хранитель Маяка","color":"red","bold":true}',CustomNameVisible:1b,Silent:1b,PersistenceRequired:1b,Tags:["e2_tmp","e2_mob","e2_boss","e2_boss_mage"],HandItems:[{},{}],ArmorItems:[{},{},{},{}]}
+summon minecraft:evoker 955 66 -215 {CustomName:'{"text":"Lv6 👑 Хранитель Маяка","color":"red","bold":true}',CustomNameVisible:1b,Silent:1b,PersistenceRequired:1b,Tags:["e2_tmp","e2_mob","e2_boss","e2_boss_mage"],HandItems:[{},{}],ArmorItems:[{},{},{},{}]}
 attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:max_health base set 1500
 attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:attack_damage base set 3
 attribute @e[tag=e2_tmp,limit=1] minecraft:minecraft:armor base set 18
@@ -15,4 +15,4 @@ bossbar set e2_bossbar name {"text":"Хранитель Маяка","color":"red
 bossbar set e2_bossbar players @a[distance=..60]
 execute store result bossbar e2_bossbar value run scoreboard players set #v e2_state 100
 tellraw @a[distance=..80] {"text":"⚔ Появился босс: Хранитель Маяка (Lv6)","color":"red","bold":true}
-playsound minecraft:entity.evoker.ambient master @a[distance=..60] 972 60 -211
+playsound minecraft:entity.evoker.ambient master @a[distance=..60] 955 66 -215
