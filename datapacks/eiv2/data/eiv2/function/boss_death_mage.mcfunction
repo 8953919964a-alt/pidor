@@ -1,8 +1,8 @@
 scoreboard players set #alive_mage e2_state 0
 scoreboard players set #t_mage e2_state 300
 scoreboard players set #ph_mage e2_state 0
-scoreboard players set #ph1_{_k} e2_state 0
-scoreboard players set #ph2_{_k} e2_state 0
+scoreboard players set #ph1_mage e2_state 0
+scoreboard players set #ph2_mage e2_state 0
 scoreboard players set #enr_mage e2_state 0
 scoreboard players set #shstage e2_state 0
 scoreboard players set #shield_up e2_state 0

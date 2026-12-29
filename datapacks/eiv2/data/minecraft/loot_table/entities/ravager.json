@@ -250,7 +250,7 @@
          "e2_item": "sword_t2l",
          "e2_tier": 2,
          "e2_enh": 0,
-         "e2_dp": 60,
+         "e2_dp": 65,
          "e2_dm": 0,
          "e2_crit": 22,
          "e2_vamp": 4,
@@ -267,7 +267,7 @@
         "minecraft:custom_name": "{\"text\":\"Катана стража залива\",\"color\":\"blue\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Меч • Мечник\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Физ. урон: 6\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"Физ. урон: 6.5\",\"color\":\"red\",\"italic\":false}",
          "{\"text\":\"Крит: 22%\",\"color\":\"yellow\",\"italic\":false}",
          "{\"text\":\"Вампиризм: 4%\",\"color\":\"dark_red\",\"italic\":false}"
         ]
@@ -377,7 +377,7 @@
          "e2_item": "sword_t3",
          "e2_tier": 3,
          "e2_enh": 0,
-         "e2_dp": 72,
+         "e2_dp": 80,
          "e2_dm": 0,
          "e2_crit": 14,
          "e2_vamp": 14,
@@ -394,7 +394,7 @@
         "minecraft:custom_name": "{\"text\":\"Клеймор шторма\",\"color\":\"gold\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Меч • Мечник\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Физ. урон: 7.2\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"Физ. урон: 8\",\"color\":\"red\",\"italic\":false}",
          "{\"text\":\"Крит: 14%\",\"color\":\"yellow\",\"italic\":false}",
          "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
         ]

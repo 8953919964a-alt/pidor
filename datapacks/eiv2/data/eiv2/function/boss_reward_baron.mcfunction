@@ -10,3 +10,5 @@ scoreboard players add @s e2_pit_baron e2_state 1
 execute if score @s e2_pit_baron e2_state matches 8.. run function eiv2:boss_pity_baron
 execute if score @s e2_qstage matches 6 run function eiv2:quest_progress
 function eiv2:player_levelup_check
+tag @s add e2_vac
+schedule function eiv2:combat_vacuum 2t

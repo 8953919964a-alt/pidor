@@ -1,8 +1,8 @@
 scoreboard players set #alive_raid e2_state 0
 scoreboard players set #t_raid e2_state 1200
 scoreboard players set #ph_raid e2_state 0
-scoreboard players set #ph1_{_k} e2_state 0
-scoreboard players set #ph2_{_k} e2_state 0
+scoreboard players set #ph1_raid e2_state 0
+scoreboard players set #ph2_raid e2_state 0
 scoreboard players set #enr_raid e2_state 0
 scoreboard players set #shstage e2_state 0
 scoreboard players set #shield_up e2_state 0

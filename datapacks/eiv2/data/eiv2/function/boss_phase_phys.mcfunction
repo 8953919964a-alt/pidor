@@ -9,6 +9,7 @@ attribute @e[tag=e2_tmp,limit=1] minecraft:scale base set 1.6
 execute store result entity @e[tag=e2_tmp,limit=1] Health double 1 run scoreboard players set #v e2_tmp 64
 execute store result score @e[tag=e2_tmp,limit=1] e2_typeid run scoreboard players set #v e2_tmp 4
 execute store result score @e[tag=e2_tmp,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 3
+execute as @e[tag=e2_tmp,limit=1] run function eiv2:combat_nameplate_prep
 tag @e[tag=e2_tmp,limit=1] remove e2_tmp
 summon minecraft:slime ~ ~ ~ {Tags:["e2_tmp","e2_mob"],PersistenceRequired:1b,Silent:1b}
 attribute @e[tag=e2_tmp,limit=1] minecraft:max_health base set 64
@@ -19,4 +20,5 @@ attribute @e[tag=e2_tmp,limit=1] minecraft:scale base set 1.6
 execute store result entity @e[tag=e2_tmp,limit=1] Health double 1 run scoreboard players set #v e2_tmp 64
 execute store result score @e[tag=e2_tmp,limit=1] e2_typeid run scoreboard players set #v e2_tmp 4
 execute store result score @e[tag=e2_tmp,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 3
+execute as @e[tag=e2_tmp,limit=1] run function eiv2:combat_nameplate_prep
 tag @e[tag=e2_tmp,limit=1] remove e2_tmp

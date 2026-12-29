@@ -14,7 +14,7 @@ execute if score @s e2_lvl matches 11 run scoreboard players set @s e2_need 1600
 execute if score @s e2_lvl matches 12 run scoreboard players set @s e2_need 2000000000
 scoreboard players operation #hp e2_tmp = @s e2_lvl
 scoreboard players operation #hp e2_tmp -= #c1 e2_tmp
-scoreboard players operation #hp e2_tmp *= #c4 e2_tmp
+scoreboard players operation #hp e2_tmp *= #c3 e2_tmp
 scoreboard players operation #hp e2_tmp += #c20 e2_tmp
 execute store result attribute @s minecraft:max_health base run scoreboard players get #hp e2_tmp
 execute store result entity @s Health double 1 run scoreboard players get #hp e2_tmp

@@ -13,3 +13,5 @@ scoreboard players set #bit22 e2_tmp 4194304
 scoreboard players operation @s e2_recipes |= #bit22 e2_tmp
 tellraw @s [{"text":"🔓 Открыты рецепты артефактов у Алхимика!","color":"light_purple"}]
 function eiv2:player_levelup_check
+tag @s add e2_vac
+schedule function eiv2:combat_vacuum 2t

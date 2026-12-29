@@ -21,6 +21,9 @@ scoreboard objectives add e2_qneed dummy
 scoreboard objectives add e2_recipes dummy
 scoreboard objectives add e2_raidkills dummy
 scoreboard objectives add e2_bk dummy
+scoreboard objectives add e2_hpd dummy
+scoreboard objectives add e2_mhpd dummy
+scoreboard objectives add e2_heal100 dummy
 scoreboard objectives add e2_trig trigger
 scoreboard objectives add e2_rc minecraft.used:minecraft.carrot_on_a_stick
 scoreboard objectives add e2_pit_mage dummy
@@ -37,6 +40,10 @@ scoreboard players set #c1 e2_tmp 1
 scoreboard players set #c2 e2_tmp 2
 scoreboard players set #c4 e2_tmp 4
 scoreboard players set #c20 e2_tmp 20
+gamerule doDaylightCycle false
+time set day
+weather clear 1000000
+data modify storage e2:hud set value {heal:0.0}
 scoreboard players set #c5 e2_tmp 5
 scoreboard players set #c10 e2_tmp 10
 scoreboard players set #c75 e2_tmp 75

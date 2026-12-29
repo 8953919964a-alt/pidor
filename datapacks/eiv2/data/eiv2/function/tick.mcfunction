@@ -7,6 +7,7 @@ execute as @a at @s if items entity @s container.* *[custom_data~{e2_gui:1b}] ru
 execute as @a at @s if items entity @s armor.* *[custom_data~{e2_gui:1b}] run function eiv2:gui_click
 execute as @a at @s if items entity @s weapon.offhand *[custom_data~{e2_gui:1b}] run function eiv2:gui_click
 function eiv2:npc_ensure
+function eiv2:boss_labels
 function eiv2:boss_tick_all
 execute if score #gt e2_state matches 0 run function eiv2:spawner_tick
 execute if score #gt e2_state matches 0 run function eiv2:gather_tick

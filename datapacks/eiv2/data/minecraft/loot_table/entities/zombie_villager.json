@@ -20,7 +20,7 @@
          "e2_item": "sword_t1",
          "e2_tier": 1,
          "e2_enh": 0,
-         "e2_dp": 50,
+         "e2_dp": 45,
          "e2_dm": 0,
          "e2_crit": 12,
          "e2_vamp": 4,
@@ -37,7 +37,7 @@
         "minecraft:custom_name": "{\"text\":\"Прибрежный клинок\",\"color\":\"green\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Меч • Мечник\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Физ. урон: 5\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"Физ. урон: 4.5\",\"color\":\"red\",\"italic\":false}",
          "{\"text\":\"Крит: 12%\",\"color\":\"yellow\",\"italic\":false}",
          "{\"text\":\"Вампиризм: 4%\",\"color\":\"dark_red\",\"italic\":false}"
         ]
@@ -651,7 +651,7 @@
          "e2_tier": 2,
          "e2_enh": 0,
          "e2_dp": 40,
-         "e2_dm": 30,
+         "e2_dm": 35,
          "e2_crit": 10,
          "e2_vamp": 12,
          "e2_tag": 0,
@@ -668,7 +668,7 @@
         "minecraft:lore": [
          "{\"text\":\"Меч • Мечник\",\"color\":\"gray\",\"italic\":false}",
          "{\"text\":\"Физ. урон: 4\",\"color\":\"red\",\"italic\":false}",
-         "{\"text\":\"Маг. урон: 3\",\"color\":\"light_purple\",\"italic\":false}",
+         "{\"text\":\"Маг. урон: 3.5\",\"color\":\"light_purple\",\"italic\":false}",
          "{\"text\":\"Крит: 10%\",\"color\":\"yellow\",\"italic\":false}",
          "{\"text\":\"Вампиризм: 12%\",\"color\":\"dark_red\",\"italic\":false}"
         ]

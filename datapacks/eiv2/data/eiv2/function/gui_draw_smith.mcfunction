@@ -25,5 +25,5 @@ item replace entity @s container.23 with minecraft:black_stained_glass_pane[cust
 item replace entity @s container.24 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
 item replace entity @s container.25 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
 item replace entity @s container.26 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.4 with minecraft:paper[custom_data={e2_gui:1b,e2_act:900},custom_name='{"text":"Заточка Грома","color":"red","italic":false,"bold":true}'],lore=['{"text":"Цена: 10+15 за уровень","color":"gray","italic":false}'],max_stack_size=1]
-item replace entity @s container.13 with minecraft:anvil[custom_data={e2_gui:1b,e2_act:401},custom_name='{"text":"Заточить предмет в руке","color":"red","italic":false,"bold":true}'],lore=['{"text":"Нужна звезда. Провал ломает предмет!","color":"gray","italic":false}'],max_stack_size=1]
+item replace entity @s container.4 with minecraft:paper[custom_name='{"text":"Заточка Грома — Цена: 10+15 за уровень","color":"red","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:900},max_stack_size=1]
+item replace entity @s container.13 with minecraft:anvil[custom_name='{"text":"Заточить предмет в руке — Нужна звезда. Провал ломает предмет!","color":"red","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:401},max_stack_size=1]

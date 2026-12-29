@@ -20,7 +20,7 @@
          "e2_item": "sword_t1",
          "e2_tier": 1,
          "e2_enh": 0,
-         "e2_dp": 50,
+         "e2_dp": 45,
          "e2_dm": 0,
          "e2_crit": 12,
          "e2_vamp": 4,
@@ -37,7 +37,7 @@
         "minecraft:custom_name": "{\"text\":\"Прибрежный клинок\",\"color\":\"green\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Меч • Мечник\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Физ. урон: 5\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"Физ. урон: 4.5\",\"color\":\"red\",\"italic\":false}",
          "{\"text\":\"Крит: 12%\",\"color\":\"yellow\",\"italic\":false}",
          "{\"text\":\"Вампиризм: 4%\",\"color\":\"dark_red\",\"italic\":false}"
         ]
@@ -650,7 +650,7 @@
          "e2_item": "sword_t2l",
          "e2_tier": 2,
          "e2_enh": 0,
-         "e2_dp": 60,
+         "e2_dp": 65,
          "e2_dm": 0,
          "e2_crit": 22,
          "e2_vamp": 4,
@@ -667,7 +667,7 @@
         "minecraft:custom_name": "{\"text\":\"Катана стража залива\",\"color\":\"blue\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Меч • Мечник\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Физ. урон: 6\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"Физ. урон: 6.5\",\"color\":\"red\",\"italic\":false}",
          "{\"text\":\"Крит: 22%\",\"color\":\"yellow\",\"italic\":false}",
          "{\"text\":\"Вампиризм: 4%\",\"color\":\"dark_red\",\"italic\":false}"
         ]
