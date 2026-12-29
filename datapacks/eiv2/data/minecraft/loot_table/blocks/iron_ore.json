@@ -9,8 +9,25 @@
      "name": "minecraft:raw_iron",
      "functions": [
       {
-       "function": "minecraft:set_nbt",
-       "tag": "{e2_item:\"lake_ore\",e2_tier:0,e2_enh:0,e2_dp:0,e2_dm:0,e2_crit:0,e2_vamp:0,e2_tag:0,e2_par:0,e2_marm:0,e2_res:0,CustomModelData:2038,display:'{\"Name\":\"{\\\"text\\\":\\\"Озёрная руда\\\",\\\"color\\\":\\\"white\\\",\\\"bold\\\":false}\",\"Lore\":[]}'}"
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "lake_ore",
+         "e2_tier": 0,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0
+        },
+        "minecraft:custom_model_data": 2038,
+        "minecraft:custom_name": "{\"text\":\"Озёрная руда\",\"color\":\"white\",\"bold\":false}",
+        "minecraft:lore": []
+       }
       },
       {
        "function": "minecraft:set_count",

@@ -184,6 +184,45 @@ def snbt_item(iid, lvl=0):
     if mods: s+=',AttributeModifiers:[%s]'%','.join(mods)
     s+='}'
     return s
+def comp_item(iid, lvl=0):
+    it=ITEMS[iid]; k=it['kind']
+    f=1+0.12*lvl
+    dp=round(it['dp']*f); dm=round(it['dm']*f)
+    par=round(it['par']*f); marm=round(it['marm']*f); hp=round(it['hp']*(1+0.10*lvl)) if it['hp'] else 0
+    res=it['res']+(1 if lvl>=4 else 0)
+    crit=it['crit']+lvl//3; vamp=it['vamp']+lvl//3
+    nm=it['name']+(f" +{lvl}" if lvl else '')
+    lore=[]
+    KINDNAME={'sword':'Меч • Мечник','axe':'Топор • Танк','staff':'Посох • Маг','helm':'Броня'}
+    if k in KINDNAME: lore.append({'text':KINDNAME[k],'color':'gray'})
+    if dp: lore.append({'text':f'Физ. урон: {dp/10:g}','color':'red'})
+    if dm: lore.append({'text':f'Маг. урон: {dm/10:g}','color':'light_purple'})
+    if crit: lore.append({'text':f'Крит: {crit}%','color':'yellow'})
+    if vamp: lore.append({'text':f'Вампиризм: {vamp}%','color':'dark_red'})
+    if it['tag']: lore.append({'text':f'Метка: {it["tag"]}%','color':'aqua'})
+    if par: lore.append({'text':f'Физ. броня: +{par}','color':'white'})
+    if marm: lore.append({'text':f'Маг. броня: +{marm}','color':'blue'})
+    if res: lore.append({'text':f'Сопротивление: +{res}','color':'gray'})
+    if hp: lore.append({'text':f'Здоровье: +{hp}','color':'green'})
+    if lvl: lore.append({'text':f'Заточка: +{lvl}','color':'gold'})
+    for extra in it['lore']: lore.append(extra)
+    mods=[]
+    def mod(attr,amt,sfx):
+        mods.append({'type':attr,'amount':float(amt),'operation':'add_value','id':f'e2:{iid}_{sfx}'})
+    if dp and k in('sword','axe','staff'): mod('minecraft:attack_damage','%.1f'%(dp/10),'atk')
+    if dm and k in('sword','axe','staff'): mod('minecraft:attack_damage','%.1f'%(dm/10),'mag')
+    if it['spd'] and k in('sword','axe','staff'): mod('minecraft:attack_speed','%.2f'%(it['spd']-4),'spd')
+    if par: mod('minecraft:armor',par,'arm')
+    if hp: mod('minecraft:max_health',hp,'hp')
+    cd={'e2_item':iid,'e2_tier':it['tier'],'e2_enh':lvl,'e2_dp':dp,'e2_dm':dm,'e2_crit':crit,'e2_vamp':vamp,'e2_tag':it['tag'],'e2_par':par,'e2_marm':marm,'e2_res':res}
+    if iid in RECIPE_ITEMS: cd['e2_recipe']=iid
+    cmd=1000+ITORDER.index(iid) if iid in ITORDER else 2000+list(ITEMS).index(iid)
+    comp={'minecraft:custom_data':cd,'minecraft:custom_model_data':cmd,
+          'minecraft:custom_name':J_({'text':nm,'color':it['color'],'bold':it['tier']>=4}),
+          'minecraft:lore':[J_(l) for l in lore]}
+    if mods: comp['minecraft:attribute_modifiers']=mods
+    if iid=='potion_hp': comp['minecraft:potion_contents']={'potion':'minecraft:strong_healing'}
+    return comp
 def give_str(iid,lvl=0,count=1):
     return 'minecraft:%s%s %d'%(ITEMS[iid]['mat'], snbt_item(iid,lvl) if ITEMS[iid]['kind']!='mat' or iid in RECIPE_ITEMS or iid=='potion_hp' else '', count)
 
@@ -194,7 +233,7 @@ def give_str(iid,lvl=0,count=1):
 # ---------- лутовые таблицы ----------
 def L(iid, chance, cnt=1):
     e={'type':'minecraft:item','name':'minecraft:'+ITEMS[iid]['mat'],
-       'functions':[{'function':'minecraft:set_nbt','tag':snbt_item(iid)}]}
+       'functions':[{'function':'minecraft:set_components','components':comp_item(iid)}]}
     if cnt!=1: e['functions'].append({'function':'minecraft:set_count','count':{'type':'minecraft:uniform','min':cnt[0],'max':cnt[1]}})
     if chance is not None: e['conditions']=[{'condition':'minecraft:random_chance','chance':chance}]
     return e
