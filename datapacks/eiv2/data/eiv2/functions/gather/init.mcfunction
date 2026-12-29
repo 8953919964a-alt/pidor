@@ -1,3 +1,37 @@
+scoreboard players set #node0 e2_state 0
+scoreboard players set #node1 e2_state 0
+scoreboard players set #node2 e2_state 0
+scoreboard players set #node3 e2_state 0
+scoreboard players set #node4 e2_state 0
+scoreboard players set #node5 e2_state 0
+scoreboard players set #node6 e2_state 0
+scoreboard players set #node7 e2_state 0
+scoreboard players set #node8 e2_state 0
+scoreboard players set #node9 e2_state 0
+scoreboard players set #node10 e2_state 0
+scoreboard players set #node11 e2_state 0
+scoreboard players set #node12 e2_state 0
+scoreboard players set #node13 e2_state 0
+scoreboard players set #node14 e2_state 0
+scoreboard players set #node15 e2_state 0
+scoreboard players set #node16 e2_state 0
+scoreboard players set #node17 e2_state 0
+scoreboard players set #node18 e2_state 0
+scoreboard players set #node19 e2_state 0
+scoreboard players set #node100 e2_state 0
+scoreboard players set #node101 e2_state 0
+scoreboard players set #node102 e2_state 0
+scoreboard players set #node103 e2_state 0
+scoreboard players set #node104 e2_state 0
+scoreboard players set #node105 e2_state 0
+scoreboard players set #node106 e2_state 0
+scoreboard players set #node107 e2_state 0
+scoreboard players set #node108 e2_state 0
+scoreboard players set #node109 e2_state 0
+scoreboard players set #node110 e2_state 0
+scoreboard players set #node111 e2_state 0
+scoreboard players set #node112 e2_state 0
+scoreboard players set #node113 e2_state 0
 setblock 967 73 233 minecraft:poppy
 setblock 1100 61 198 minecraft:dandelion
 setblock 1006 70 281 minecraft:poppy

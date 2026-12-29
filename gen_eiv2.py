@@ -345,11 +345,11 @@ load+=['bossbar add e2_bossbar {"text":"Эйвара II","color":"red"}',
  'scoreboard players set #gt e2_state 0',
  'execute unless entity @e[tag=e2_npc] run function eiv2:setup']
 F('load','\n'.join(load))
-F('setup','function eiv2:npc/spawn_all\nfunction eiv2:gather/init\nscoreboard players set #t_mage e2_state 8\nscoreboard players set #t_hybrid e2_state 14\nscoreboard players set #t_phys e2_state 20\nscoreboard players set #t_baron e2_state 30\nscoreboard players set #t_raid e2_state 40')
+F('setup','\n'.join(['function eiv2:npc/spawn_all','function eiv2:gather/init']+[f'scoreboard players set #alive_{k} e2_state 0' for k in ('mage','hybrid','phys','baron','raid')]+[f'scoreboard players set #{p}_{k} e2_state 0' for k in ('mage','hybrid','phys','baron','raid') for p in ('ph','ph1','ph2','enr','ab')]+['scoreboard players set #shstage e2_state 0','scoreboard players set #shield_up e2_state 0','scoreboard players set #ab2_baron e2_state 0','scoreboard players set #t_mage e2_state 8','scoreboard players set #t_hybrid e2_state 14','scoreboard players set #t_phys e2_state 20','scoreboard players set #t_baron e2_state 30','scoreboard players set #t_raid e2_state 40']))
 F('tick','\n'.join([
  'scoreboard players add #gt e2_state 1',
  'execute if score #gt e2_state matches 20.. run scoreboard players set #gt e2_state 0',
- 'function eiv2:player/tick',
+ 'execute as @a at @s run function eiv2:player/tick',
  'function eiv2:boss/tick_all',
  'execute if score #gt e2_state matches 0 run function eiv2:spawner/tick',
  'execute if score #gt e2_state matches 0 run function eiv2:gather/tick',
@@ -976,7 +976,7 @@ for i,pt in enumerate(PTS['ore']):
     _gt.append(f'execute unless block {pt[0]} {pt[1]} {pt[2]} minecraft:{blk} if score #node{j} e2_state matches 0 run scoreboard players set #node{j} e2_state 120')
     _gt.append(f'execute if score #node{j} e2_state matches 1.. run scoreboard players remove #node{j} e2_state 1')
     _gt.append(f'execute if score #node{j} e2_state matches 0 unless block {pt[0]} {pt[1]} {pt[2]} minecraft:{blk} run setblock {pt[0]} {pt[1]} {pt[2]} minecraft:{blk}')
-F('gather/init','\n'.join(_gi))
+F('gather/init','\n'.join([f'scoreboard players set #node{i} e2_state 0' for i in range(len(PTS['flower']))]+[f'scoreboard players set #node{i+100} e2_state 0' for i in range(len(PTS['ore']))]+_gi))
 F('gather/tick','\n'.join(_gt))
 print('part3c done')
 
