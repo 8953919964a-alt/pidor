@@ -1,6 +1,7 @@
 package eiv2.spawn;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.SpawnReason;
@@ -138,7 +139,10 @@ public class SpawnTicker {
         Identifier id = Identifier.tryParse(p.mob);
         if (id == null) return false;
         var type = Registries.ENTITY_TYPE.get(id);
-        Entity e = type.create(world, nbt -> nbt.putBoolean("PersistenceRequired", true), BlockPos.ofFloored(p.x, p.y + p.drop, p.z), SpawnReason.COMMAND, false, false);
+        @SuppressWarnings({"unchecked", "rawtypes"})
+        Entity e = ((EntityType) type).create(world,
+                (java.util.function.Consumer<NbtCompound>) nbt -> nbt.putBoolean("PersistenceRequired", true),
+                BlockPos.ofFloored(p.x, p.y + p.drop, p.z), SpawnReason.COMMAND, false, false);
         if (e == null) return false;
 
         e.setPosition(p.x, p.y + p.drop, p.z);
