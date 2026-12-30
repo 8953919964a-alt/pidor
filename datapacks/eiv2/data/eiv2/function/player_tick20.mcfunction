@@ -25,4 +25,3 @@ scoreboard players operation #over e2_tmp = @s e2_ph
 scoreboard players operation #over e2_tmp -= #mt e2_tmp
 execute store result storage e2:ovx v double 0.1 run scoreboard players get #over e2_tmp
 execute if score #over e2_tmp matches 1.. run function eiv2:player_clamp_over with storage e2:ovx
-execute at @s as @e[type=minecraft:chest_minecart,tag=e2_gui,distance=..7] run function eiv2:gui_draw

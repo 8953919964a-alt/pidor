@@ -6,7 +6,7 @@ import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.text.Text;
 
-/** Команды мода: /eiv2spawn reload | list | spawnnow <точка> | tp <точка> (права 2+). */
+/** Команды мода: /eiv2spawn reload | list | spawnnow <точка> | tp <точка> (права 2+), /eiv2dash (все игроки, клавиша F). */
 public class Eiv2SpawnCommands {
 
     public static void register(CommandDispatcher<ServerCommandSource> dispatcher) {
@@ -58,5 +58,16 @@ public class Eiv2SpawnCommands {
                             }
                         })))
         );
+        // дэш по клавише F: клиент шлёт эту команду себе (кулдаун 2 сек на сервере)
+        dispatcher.register(CommandManager.literal("eiv2dash").executes(ctx -> {
+            try {
+                var player = ctx.getSource().getPlayerOrThrow();
+                boolean ok = DashSharpen.tryDash(player);
+                if (!ok) ctx.getSource().sendError(Text.literal("Дэш ещё на перезарядке (2 сек)"));
+                return ok ? 1 : 0;
+            } catch (Exception ex) {
+                return 0;
+            }
+        }));
     }
 }

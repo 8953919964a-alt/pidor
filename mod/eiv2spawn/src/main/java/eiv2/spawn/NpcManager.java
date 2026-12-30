@@ -4,11 +4,11 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.SpawnReason;
-import net.minecraft.entity.vehicle.ChestMinecartEntity;
-import net.minecraft.inventory.Inventory;
+import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtList;
 import net.minecraft.screen.GenericContainerScreenHandler;
 import net.minecraft.screen.SimpleNamedScreenHandlerFactory;
@@ -17,32 +17,38 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 /**
- * NPC Эйвара II живут в моде: кастомные жители (eiv2:npc), ровно по одному на роль,
- * стоят на точках площади. ПКМ по жителю открывает GUI одним кликом.
- *
- * Данные GUI по-прежнему рисует датапак в инвентарь невидимой вагонетки
- * (тег e2_gui_<role>): мод только открывает этот инвентарь стандартным экраном,
- * поэтому вся логика меню/кликов/экономики датапака работает без изменений.
- * Вагонетку игрок больше не открывает и не видит (она Invisible) — клик уходит в жителя.
+ * NPC Эйвара II живут в моде: кастомные жители (eiv2:npc), ровно по одному на роль.
+ * ПКМ по жителю открывает GUI. Вагонеток больше нет вообще:
+ * датапак рисует меню в storage e2:gui (dirty + items[27] в NBT),
+ * мод читает оттуда предметы в свой SimpleInventory и открывает экран.
+ * После действий игрока датапак перерисовывает storage и ставит dirty=1 —
+ * мод подхватывает и обновляет открытый экран.
  */
 public class NpcManager {
+    private static final Identifier GUI_STORAGE = Identifier.of("e2", "gui");
+
     private static class Def {
         final String key, name, prof, hint;
         final Formatting color;
+        final int roleId;
         final double x, y, z;
 
-        Def(String key, String name, Formatting color, int x, int y, int z, String prof, String hint) {
+        Def(String key, String name, Formatting color, int roleId, int x, int y, int z, String prof, String hint) {
             this.key = key;
             this.name = name;
             this.color = color;
+            this.roleId = roleId;
             this.x = x;
             this.y = y;
             this.z = z;
@@ -53,23 +59,33 @@ public class NpcManager {
 
     // те же точки/профессии/имена, что были в датапаке (NPCS в gen_eiv2.py)
     private static final Def[] DEFS = {
-            new Def("elder", "Старейшина Ульрик", Formatting.GOLD, 988, 70, 178, "librarian", "квесты"),
-            new Def("merchant", "Торговка Ярина", Formatting.AQUA, 996, 70, 174, "farmer", "лавка"),
-            new Def("trainer", "Наставник Олаф", Formatting.GREEN, 991, 70, 186, "weaponsmith", "класс"),
-            new Def("smith", "Кузнец Дурин", Formatting.RED, 984, 70, 171, "armorer", "заточка"),
-            new Def("crafter", "Алхимик Ремиус", Formatting.LIGHT_PURPLE, 1000, 70, 182, "cleric", "крафты"),
-            new Def("archivist", "Архивариус Таль", Formatting.YELLOW, 984, 70, 189, "librarian", "база мобов и боссов"),
+            new Def("elder", "Старейшина Ульрик", Formatting.GOLD, 1, 988, 70, 178, "librarian", "квесты"),
+            new Def("merchant", "Торговка Ярина", Formatting.AQUA, 2, 996, 70, 174, "farmer", "лавка"),
+            new Def("trainer", "Наставник Олаф", Formatting.GREEN, 3, 991, 70, 186, "weaponsmith", "класс"),
+            new Def("smith", "Кузнец Дурин", Formatting.RED, 4, 984, 70, 171, "armorer", "заточка"),
+            new Def("crafter", "Алхимик Ремиус", Formatting.LIGHT_PURPLE, 5, 1000, 70, 182, "cleric", "крафты"),
+            new Def("archivist", "Архивариус Таль", Formatting.YELLOW, 6, 984, 70, 189, "librarian", "база мобов и боссов"),
     };
 
     private static int tickCounter = 0;
+    /** Открытые GUI-сессии: игрок -> инвентарь экрана (живёт только в моде). */
+    private static final Map<UUID, SimpleInventory> SESSIONS = new HashMap<>();
+    private static final Map<UUID, Integer> SESSION_ROLES = new HashMap<>();
 
     public static void reset() {
         tickCounter = 0;
+        SESSIONS.clear();
+        SESSION_ROLES.clear();
     }
 
     public static void onServerTick(MinecraftServer server) {
         ServerWorld world = server.getOverworld();
         if (world == null) return;
+        try {
+            pollGui(world);
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: NPC gui poll error", ex);
+        }
         tickCounter++;
         if (tickCounter % 20 != 0) return;
         try {
@@ -90,9 +106,13 @@ public class NpcManager {
         return null;
     }
 
-    /** Легаси-сущности старых версий в сохранённых мирах: тела-зомби-жители, хитбоксы, тексты. */
+    /** Легаси-сущности старых версий в сохранённых мирах: тела-зомби-жители, хитбоксы, тексты, вагонетки. */
     private static boolean isLegacy(Entity e) {
         var tags = e.getCommandTags();
+        if (e.getType() == EntityType.CHEST_MINECART) {
+            for (String t : tags) if (t.startsWith("e2_gui")) return true;
+            return false;
+        }
         if (e.getType() == EntityType.INTERACTION) {
             for (String t : tags) if (t.startsWith("e2_hit_")) return true;
             return false;
@@ -195,41 +215,87 @@ public class NpcManager {
         }
     }
 
-    /** Открытие GUI по ПКМ: датапак гарантирует вагонетку и рисует меню, мод открывает экран. */
+    private static NbtCompound guiStorage(ServerWorld world) {
+        try {
+            return world.getServer().getDataCommandStorage().get(GUI_STORAGE);
+        } catch (Throwable ex) {
+            return null;
+        }
+    }
+
+    private static ItemStack parseItem(ServerWorld world, NbtCompound c) {
+        if (c == null || !c.contains("id")) return ItemStack.EMPTY;
+        try {
+            ItemStack s = ItemStack.fromNbtOrEmpty(world.getRegistryManager(), c);
+            return s == null ? ItemStack.EMPTY : s;
+        } catch (Throwable ex) {
+            return ItemStack.EMPTY;
+        }
+    }
+
+    private static void fillFromStorage(ServerWorld world, SimpleInventory inv, NbtCompound gui) {
+        NbtList items = gui.getList("items", NbtElement.COMPOUND_TYPE);
+        for (int i = 0; i < 27; i++) {
+            inv.setStack(i, i < items.size() ? parseItem(world, items.getCompound(i)) : ItemStack.EMPTY);
+        }
+    }
+
+    /** Открытие GUI по ПКМ: датапак рисует меню в storage, мод открывает экран со своим инвентарём. */
     public static void openGui(ServerWorld world, ServerPlayerEntity player, Eiv2NpcEntity npc) {
         try {
             String role = roleOf(npc);
             if (role == null) return;
             Def d = defByKey(role);
+            String uuid = player.getUuid().toString();
             Eiv2Spawn.runSilent(world.getServer(),
-                    "execute as @e[uuid=" + player.getUuid() + "] run function eiv2:npc_" + role);
+                    "execute as @e[uuid=" + uuid + "] run scoreboard players set @s e2_guirole " + (d != null ? d.roleId : 0));
+            Eiv2Spawn.runSilent(world.getServer(),
+                    "execute as @e[uuid=" + uuid + "] run function eiv2:npc_" + role);
 
-            ChestMinecartEntity cart = null;
-            List<ChestMinecartEntity> carts = new ArrayList<>();
-            for (Entity e : world.iterateEntities()) {
-                if (e instanceof ChestMinecartEntity c && c.getCommandTags().contains("e2_gui_" + role)) carts.add(c);
-            }
-            double best = Double.MAX_VALUE;
-            for (ChestMinecartEntity c : carts) {
-                double dx = c.getX() - npc.getX(), dy = c.getY() - npc.getY(), dz = c.getZ() - npc.getZ();
-                double dd = dx * dx + dy * dy + dz * dz;
-                if (dd < best) {
-                    best = dd;
-                    cart = c;
-                }
-            }
-            for (ChestMinecartEntity c : carts) if (c != cart) c.discard();
-            if (cart == null) {
-                Eiv2Spawn.LOGGER.warn("EIV2Spawn: no GUI cart for NPC " + role);
-                return;
-            }
-            Inventory inv = cart;
+            SimpleInventory inv = new SimpleInventory(27);
+            NbtCompound gui = guiStorage(world);
+            if (gui != null) fillFromStorage(world, inv, gui);
+            Eiv2Spawn.runSilent(world.getServer(), "data modify storage e2:gui dirty set value 0b");
+            SESSIONS.put(player.getUuid(), inv);
+            SESSION_ROLES.put(player.getUuid(), d != null ? d.roleId : 0);
+
             Text title = Text.literal(d != null ? d.name : role)
                     .formatted(d != null ? d.color : Formatting.WHITE, Formatting.BOLD);
             player.openHandledScreen(new SimpleNamedScreenHandlerFactory(
                     (syncId, pi, p) -> GenericContainerScreenHandler.createGeneric9x3(syncId, pi, inv), title));
         } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: NPC openGui error", ex);
+        }
+    }
+
+    /** Каждый тик: закрытые сессии долой; dirty=1 в storage — обновить открытые экраны. */
+    private static void pollGui(ServerWorld world) {
+        if (SESSIONS.isEmpty()) return;
+        var pm = world.getServer().getPlayerManager();
+        Iterator<Map.Entry<UUID, SimpleInventory>> it = SESSIONS.entrySet().iterator();
+        while (it.hasNext()) {
+            var en = it.next();
+            ServerPlayerEntity p = pm.getPlayer(en.getKey());
+            if (p == null || p.currentScreenHandler == p.playerScreenHandler) {
+                it.remove();
+                SESSION_ROLES.remove(en.getKey());
+                if (p != null) {
+                    Eiv2Spawn.runSilent(world.getServer(),
+                            "execute as @e[uuid=" + en.getKey() + "] run scoreboard players set @s e2_guirole 0");
+                    Eiv2Spawn.runSilent(world.getServer(),
+                            "execute as @e[uuid=" + en.getKey() + "] run clear @s *[custom_data~{e2_gui:1b}]");
+                }
+            }
+        }
+        if (SESSIONS.isEmpty()) return;
+        NbtCompound gui = guiStorage(world);
+        if (gui != null && gui.getBoolean("dirty")) {
+            int srole = gui.getInt("role");
+            for (Map.Entry<UUID, SimpleInventory> en : SESSIONS.entrySet()) {
+                int want = SESSION_ROLES.getOrDefault(en.getKey(), 0);
+                if (srole == 0 || want == 0 || want == srole) fillFromStorage(world, en.getValue(), gui);
+            }
+            Eiv2Spawn.runSilent(world.getServer(), "data modify storage e2:gui dirty set value 0b");
         }
     }
 }

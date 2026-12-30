@@ -1,0 +1,224 @@
+package eiv2.spawn;
+
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.render.RenderTickCounter;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.NbtComponent;
+import net.minecraft.item.ItemStack;
+
+import java.util.Map;
+
+/**
+ * Кастомный HUD в стиле Azerus RPG: слева внизу полоса HP/XP и уровень,
+ * справа трекер текущего задания с прогрессом, справа внизу индикатор дэша.
+ * Данные — скорборды датапака (e2_hpd/e2_hpm в десятых HP, e2_lvl, e2_xp/e2_need,
+ * e2_money, e2_qstage/e2_qprog/e2_qneed) + счёт предметов в инвентаре для стадий 21/7.
+ */
+public class AzerusHud {
+    private static final int COL_BG = 0xB0101418;
+    private static final int COL_BORDER = 0xFF46566B;
+    private static final int COL_GOLD = 0xFFFFD75E;
+    private static final int COL_WHITE = 0xFFFFFFFF;
+    private static final int COL_GRAY = 0xFFB9C2CE;
+    private static final int COL_GREEN = 0xFF63E06B;
+    private static final int COL_RED = 0xFFE5483C;
+    private static final int COL_XP = 0xFF59D867;
+    private static final int COL_TRACK = 0xFF3D9BFF;
+
+    private static int score(MinecraftClient client, String objective) {
+        try {
+            Map<String, Integer> m = client.world.getScoreboard().getScoreHolderObjectives(client.player);
+            return m == null ? 0 : m.getOrDefault(objective, 0);
+        } catch (Throwable ex) {
+            return 0;
+        }
+    }
+
+    private static int countItem(MinecraftClient client, String iid) {
+        int n = 0;
+        var inv = client.player.getInventory();
+        for (int i = 0; i < 36; i++) {
+            ItemStack s = inv.getStack(i);
+            if (s.isEmpty()) continue;
+            NbtComponent c = s.getOrDefault(DataComponentTypes.CUSTOM_DATA, NbtComponent.DEFAULT);
+            if (c != null && iid.equals(c.getNbtCompound().getString("e2_item"))) n += s.getCount();
+        }
+        return n;
+    }
+
+    private static void panel(DrawContext ctx, int x, int y, int w, int h) {
+        ctx.fill(x - 1, y - 1, x + w + 1, y + h + 1, COL_BORDER);
+        ctx.fill(x, y, x + w, y + h, COL_BG);
+    }
+
+    private static void bar(DrawContext ctx, int x, int y, int w, int h, float frac, int color) {
+        frac = Math.max(0f, Math.min(1f, frac));
+        ctx.fill(x, y, x + w, y + h, 0x73000000);
+        int fw = Math.round(w * frac);
+        if (fw > 0) {
+            ctx.fill(x, y, x + fw, y + h, color);
+            ctx.fill(x, y, x + fw, y + Math.max(1, h / 2), 0x2EFFFFFF);
+        }
+    }
+
+    private static void text(DrawContext ctx, MinecraftClient c, String s, int x, int y, int color) {
+        ctx.drawText(c.textRenderer, s, x, y, color, true);
+    }
+
+    public static void render(DrawContext ctx, RenderTickCounter tick) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.player == null || client.world == null || client.currentScreen != null) return;
+        if (client.player.isSpectator()) return;
+
+        int sw = ctx.getScaledWindowWidth();
+        int sh = ctx.getScaledWindowHeight();
+
+        int lvl = score(client, "e2_lvl");
+        int hpd = score(client, "e2_hpd");
+        int hpm = score(client, "e2_mhpd");
+        float hpFrac;
+        String hpText;
+        if (hpm > 0) {
+            hpFrac = hpd / (float) hpm;
+            hpText = fmtTenths(hpd) + " / " + fmtTenths(hpm);
+        } else {
+            hpFrac = client.player.getHealth() / client.player.getMaxHealth();
+            hpText = String.valueOf(Math.round(client.player.getHealth() * 2) / 2.0f) + " / " + Math.round(client.player.getMaxHealth());
+        }
+        int xp = score(client, "e2_xp");
+        int need = score(client, "e2_need");
+        float xpFrac = need > 0 ? xp / (float) need : 0f;
+        int money = score(client, "e2_money");
+
+        // --- левый нижний блок: уровень + HP/XP + монеты ---
+        int bx = 8, by = sh - 52;
+        panel(ctx, bx, by, 196, 44);
+        // значок уровня
+        ctx.fill(bx + 4, by + 4, bx + 32, by + 32, 0xFF2A3547);
+        ctx.fill(bx + 4, by + 4, bx + 32, by + 5, COL_GOLD);
+        ctx.fill(bx + 4, by + 31, bx + 32, by + 32, COL_GOLD);
+        ctx.fill(bx + 4, by + 4, bx + 5, by + 32, COL_GOLD);
+        ctx.fill(bx + 31, by + 4, bx + 32, by + 32, COL_GOLD);
+        String lvlStr = String.valueOf(Math.max(1, lvl));
+        int lw = client.textRenderer.getWidth(lvlStr);
+        text(ctx, client, lvlStr, bx + 18 - lw / 2, by + 13, COL_GOLD);
+        text(ctx, client, "УР.", bx + 18 - client.textRenderer.getWidth("УР.") / 2, by + 24, COL_GRAY);
+
+        int barX = bx + 38, barW = 152;
+        text(ctx, client, "❤", barX, by + 5, COL_RED);
+        bar(ctx, barX + 10, by + 4, barW - 10, 9, hpFrac, COL_RED);
+        text(ctx, client, hpText, barX + barW - client.textRenderer.getWidth(hpText) + 10 - 44, by + 5, COL_WHITE);
+        text(ctx, client, "XP", barX, by + 19, COL_XP);
+        bar(ctx, barX + 10, by + 18, barW - 10, 5, xpFrac, COL_XP);
+        text(ctx, client, xp + " / " + Math.max(need, 0), barX + barW - 44, by + 16, COL_GRAY);
+        text(ctx, client, "⛃ " + money, barX, by + 29, COL_GOLD);
+
+        // --- правый верхний трекер задания ---
+        drawQuestTracker(ctx, client, sw);
+
+        // --- индикатор дэша (правый низ) ---
+        long age = client.player.age;
+        long left = 40 - (age - Eiv2SpawnClient.lastDashClientTick);
+        boolean ready = left <= 0;
+        int dx = sw - 104, dy = sh - 24;
+        panel(ctx, dx, dy, 96, 16);
+        text(ctx, client, "ДЭШ [F]", dx + 6, dy + 4, ready ? COL_WHITE : COL_GRAY);
+        bar(ctx, dx + 52, dy + 5, 38, 6, ready ? 1f : 1f - left / 40f, ready ? COL_TRACK : 0xFF5A6B80);
+    }
+
+    private static String fmtTenths(int tenths) {
+        int whole = tenths / 10;
+        int frac = Math.abs(tenths % 10);
+        return frac == 0 ? String.valueOf(whole) : whole + "." + frac;
+    }
+
+    private static void drawQuestTracker(DrawContext ctx, MinecraftClient client, int sw) {
+        int stage = score(client, "e2_qstage");
+        int qprog = score(client, "e2_qprog");
+        int qneed = score(client, "e2_qneed");
+
+        String title;
+        String[] desc;
+        int cur = -1, need = -1;
+        boolean done = false;
+
+        switch (stage) {
+            case 0 -> {
+                title = "Старейшина Ульрик";
+                desc = new String[]{"Возьми первое задание", "на площади: 988 70 178"};
+            }
+            case 1 -> {
+                title = "Первые мобы";
+                desc = new String[]{"Убей обычных тварей за городом", "(белые имена у воды и полей)"};
+                cur = qprog; need = qneed;
+            }
+            case 2 -> {
+                title = "Первые мобы";
+                desc = new String[]{"Задание готово — вернись", "к Старейшине за следующим"};
+                done = true;
+            }
+            case 21 -> {
+                title = "Руки из озера";
+                desc = new String[]{"Собери 8 Цветков залива", "(красные маки у города и берега)"};
+                cur = countItem(client, "bay_flower"); need = 8;
+            }
+            case 3 -> {
+                title = "Слабые элитки";
+                desc = new String[]{"Убей Портового надзирателя", "или Стража маяка (ур. 3)"};
+                cur = qprog; need = qneed;
+            }
+            case 4 -> {
+                title = "Хранитель Маяка";
+                desc = new String[]{"Босс ур. 3 на северной арене", "у воды. Иди с вещами Слабых элиток"};
+                cur = qprog; need = qneed;
+            }
+            case 5 -> {
+                title = "Боссы четвёртого ранга";
+                desc = new String[]{"Страж Карьера · Громила Залива", "· Хозяйка Глубин"};
+                cur = qprog; need = qneed;
+            }
+            case 6 -> {
+                title = "Левиафан-молодняк";
+                desc = new String[]{"Крутая элитка ур. 4 стережет", "южные перевалы"};
+                cur = qprog; need = qneed;
+            }
+            case 7 -> {
+                title = "Врата в Бездну";
+                desc = new String[]{"Собери 3 Осколка врат", "с боссов и сильных элиток"};
+                cur = countItem(client, "shard"); need = 3;
+            }
+            default -> {
+                title = "Эйвара II";
+                desc = new String[]{"Свободная игра"};
+            }
+        }
+
+        if (cur >= 0 && need > 0 && cur >= need) done = true;
+
+        int w = 196;
+        int x = sw - w - 8, y = 8;
+        int lines = 2 + desc.length + (cur >= 0 ? 1 : 0) + (done ? 1 : 0);
+        int h = 8 + lines * 11 + 6;
+        panel(ctx, x, y, w, h);
+        int tx = x + 8, ty = y + 7;
+        text(ctx, client, "✦ ЗАДАНИЕ", tx, ty, COL_GOLD);
+        ty += 11;
+        text(ctx, client, title, tx, ty, COL_WHITE);
+        ty += 11;
+        for (String d : desc) {
+            text(ctx, client, d, tx, ty, COL_GRAY);
+            ty += 11;
+        }
+        if (cur >= 0 && need > 0) {
+            bar(ctx, tx, ty, w - 16, 7, need > 0 ? cur / (float) need : 0f, done ? COL_GREEN : COL_TRACK);
+            ty += 10;
+            String p = cur + " / " + need;
+            text(ctx, client, p, tx, ty, done ? COL_GREEN : COL_WHITE);
+            ty += 11;
+        }
+        if (done) {
+            text(ctx, client, "✔ Готово — к Старейшине", tx, ty, COL_GREEN);
+        }
+    }
+}

@@ -412,7 +412,7 @@ for iid,it in ITEMS.items():
 print('part2: items',len(ITEMS),'loot tables + spawns + enhance written')
 
 # ---------- мета: пак, теги, тип урона ----------
-J('pack.mcmeta', {'pack':{'pack_format':61,'description':'Эйвара II v53 — локация 1: Портовый город'}})
+J('pack.mcmeta', {'pack':{'pack_format':61,'description':'Эйвара II v54 — локация 1: Портовый город'}})
 J('data/minecraft/tags/function/load.json', {'values':['eiv2:main_load']})
 J('data/minecraft/tags/function/tick.json', {'values':['eiv2:main_tick']})
 J('data/eiv2/advancement/boot_tick.json',{'criteria':{'tick':{'trigger':'minecraft:tick'},'inv':{'trigger':'minecraft:inventory_changed'}},'requirements':[['tick'],['inv']],'rewards':{'function':'eiv2:boot'}})
@@ -426,12 +426,13 @@ load=[
  'setworldspawn 991 70 178']
 for o in OBJ: load.append('scoreboard objectives add %s dummy'%o)
 load.append('scoreboard objectives modify e2_side displayname {"text":"⚔ Задания","color":"gold","bold":true,"italic":false}')
-load.append('scoreboard objectives setdisplay sidebar e2_side')
+load.append('# v54: sidebar replaced by mod HUD (AzerusHud)')
 for _i in range(1,6):
     load.append(f'team add e2q{_i}')
     load.append(f'team join e2q{_i} #q{_i}')
     load.append(f'scoreboard players set #q{_i} e2_side {6-_i}')
 load.append('scoreboard objectives add e2_trig trigger')
+load.append('scoreboard objectives add e2_guirole dummy')
 load.append('scoreboard objectives add e2_rc minecraft.used:minecraft.carrot_on_a_stick')
 for bk in ['mage','hybrid','phys','baron','raid']:
     load.append('scoreboard objectives add e2_pit_'+bk+' dummy')
@@ -467,7 +468,7 @@ F('main_tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:npc/tick20']))
 F('main_driver','\n'.join(['scoreboard players set #drvdead e2_tmp 1','scoreboard players add #hb_drv e2_state 1','function eiv2:main_tick']))
 F('sess_pulse','\n'.join(['scoreboard players add #hb_sess e2_state 1','schedule function eiv2:sess_pulse 10t replace']))
-F('welcome','title @a title {"text":"EIVARA II v53","color":"gold","bold":true}\ntellraw @a [{"text":"[EIV2] v53 LOAD OK","color":"green"}]')
+F('welcome','title @a title {"text":"EIVARA II v54","color":"gold","bold":true}\ntellraw @a [{"text":"[EIV2] v54 LOAD OK","color":"green"}]')
 F('load','function eiv2:main_load')
 F('tick','function eiv2:main_tick')
 F('boot','\n'.join([
@@ -520,7 +521,7 @@ F('player/init','\n'.join([
  'give @s minecraft:carrot_on_a_stick'+CARROT_NBT+' 1',
  'give @s '+give_str('bread2',0,6),
  'tellraw @s [{"text":"⚓ Эйвара II: Портовый город","color":"gold","bold":true}]',
- 'tellraw @s [{"text":"ПКМ по груди NPC. v53 · diag: /trigger e2_trig set 200","color":"gray"}]',
+ 'tellraw @s [{"text":"ПКМ по груди NPC. v54 · diag: /trigger e2_trig set 200","color":"gray"}]',
  'playsound minecraft:ui.button.click master @s']))
 lines=['execute if score @s e2_xp < @s e2_need run return 0',
  'scoreboard players operation @s e2_xp -= @s e2_need',
@@ -611,7 +612,7 @@ F('player/tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:player/tick20',
  'execute if score #gt e2_state matches 4 run function eiv2:player/recipe_scan',
    'execute if score @s e2_hintcd matches 1.. run scoreboard players remove @s e2_hintcd 1']))
-F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v53","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v53: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
+F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v54","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v54: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
 F('player/tick20','\n'.join([
  'function eiv2:player/gear_stats',
  'function eiv2:player/gap_aura',
@@ -639,8 +640,7 @@ F('player/tick20','\n'.join([
  'scoreboard players operation #over e2_tmp = @s e2_ph',
  'scoreboard players operation #over e2_tmp -= #mt e2_tmp',
  'execute store result storage e2:ovx v double 0.1 run scoreboard players get #over e2_tmp',
- 'execute if score #over e2_tmp matches 1.. run function eiv2:player/clamp_over with storage e2:ovx',
- 'execute at @s as @e[type=minecraft:chest_minecart,tag=e2_gui,distance=..7] run function eiv2:gui_draw']))
+ 'execute if score #over e2_tmp matches 1.. run function eiv2:player/clamp_over with storage e2:ovx']))
 F('admin/menu','\n'.join([
  'execute if score @s e2_trig matches 1 run effect give @s minecraft:instant_health 1 4 true',
  'execute if score @s e2_trig matches 1 run effect give @s minecraft:saturation 1 10 true',
@@ -911,16 +911,10 @@ NPCS=[('elder','Старейшина Ульрик','gold',988,70,178,'librarian'
  ('smith','Кузнец Дурин','red',984,70,171,'armorer','заточка'),
  ('crafter','Алхимик Ремиус','light_purple',1000,70,182,'cleric','крафты'),('archivist','Архивариус Таль','yellow',984,70,189,'librarian','база мобов и боссов')]
 _npc=['kill @e[tag=e2_npc]','kill @e[type=minecraft:chest_minecart,tag=e2_gui]','kill @e[tag=e2_hit_elder]','kill @e[tag=e2_hit_merchant]','kill @e[tag=e2_hit_trainer]','kill @e[tag=e2_hit_smith]','kill @e[tag=e2_hit_crafter]','kill @e[tag=e2_npc_text]']
-_ensure=['kill @e[type=minecraft:villager,tag=e2_npc]','kill @e[type=minecraft:zombie_villager,tag=!e2_npc,x=900,dx=200,y=40,dy=70,z=120,dz=140]','kill @e[type=minecraft:villager,tag=!e2_npc,x=900,dx=200,y=40,dy=70,z=120,dz=140]','kill @e[type=minecraft:chest_minecart,tag=e2_gui,tag=!e2_v14]','kill @e[type=minecraft:text_display,tag=e2_npc_text]','kill @e[type=minecraft:zombie_villager,tag=e2_npc]','kill @e[type=minecraft:interaction,tag=e2_hit_elder]','kill @e[type=minecraft:interaction,tag=e2_hit_merchant]','kill @e[type=minecraft:interaction,tag=e2_hit_trainer]','kill @e[type=minecraft:interaction,tag=e2_hit_smith]','kill @e[type=minecraft:interaction,tag=e2_hit_crafter]','kill @e[type=minecraft:interaction,tag=e2_hit_archivist]']
+_ensure=['kill @e[type=minecraft:villager,tag=e2_npc]','kill @e[type=minecraft:zombie_villager,tag=!e2_npc,x=900,dx=200,y=40,dy=70,z=120,dz=140]','kill @e[type=minecraft:villager,tag=!e2_npc,x=900,dx=200,y=40,dy=70,z=120,dz=140]','kill @e[type=minecraft:chest_minecart,tag=e2_gui]','kill @e[type=minecraft:text_display,tag=e2_npc_text]','kill @e[type=minecraft:zombie_villager,tag=e2_npc]','kill @e[type=minecraft:interaction,tag=e2_hit_elder]','kill @e[type=minecraft:interaction,tag=e2_hit_merchant]','kill @e[type=minecraft:interaction,tag=e2_hit_trainer]','kill @e[type=minecraft:interaction,tag=e2_hit_smith]','kill @e[type=minecraft:interaction,tag=e2_hit_crafter]','kill @e[type=minecraft:interaction,tag=e2_hit_archivist]']
 for key,name,col,x,y,z,prof,hint in NPCS:
     nj=J_({'text':name,'color':col,'bold':True})
-    _mc=f'summon minecraft:chest_minecart {x} {y+0.85:.2f} {z} {{Tags:[\"e2_gui\",\"e2_gui_{key}\",\"e2_v14\"],NoGravity:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,CustomName:\'{nj}\',CustomNameVisible:0b,Invisible:1b,CustomDisplayTile:1b,DisplayState:{{Name:\"minecraft:air\"}}}}'
-    _npc.append(_mc)
-    _ensure.append(f'execute positioned {x} {y} {z} as @e[type=minecraft:chest_minecart,tag=e2_gui_{key},sort=nearest,limit=1,distance=..6] run tag @s add e2_keepcart')
-    _ensure.append(f'kill @e[type=minecraft:chest_minecart,tag=e2_gui_{key},tag=!e2_keepcart,x=900,dx=200,y=40,dy=70,z=120,dz=140]')
     _ensure.append(f'kill @e[type=minecraft:item,x={x-2},dx=4,y={y-1},dy=5,z={z-2},dz=4]')
-    _ensure.append('tag @e[type=minecraft:chest_minecart,tag=e2_keepcart] remove e2_keepcart')
-    _ensure.append(f'execute unless entity @e[type=minecraft:chest_minecart,tag=e2_gui_{key}] run '+_mc)
 F('npc/spawn_all','\n'.join(_npc))
 import re as _re
 _ensure2=[]
@@ -935,7 +929,6 @@ _lf=['schedule function eiv2:loop_fast 10t replace',
  'scoreboard players add #loopn e2_state 1','scoreboard players add #hb_loop e2_state 1',
  'execute as @a[scores={e2_lvl=1..}] run function eiv2:hud_bar',
  'execute as @a[scores={e2_lvl=1..}] run function eiv2:hud_quest']
-_lf+=[f'execute positioned 992 70 180 run tp @e[type=minecraft:chest_minecart,tag=e2_gui_{key},distance=..64] {x} {y+0.85:.2f} {z}' for key,name,col,x,y,z,prof,hint in NPCS]
 F('loop_fast','\n'.join(_lf))
 _lr=['tellraw @a [{\"text\":\"[EIV2] мир сброшен: NPC, мобы и персонаж — с чистого листа\",\"color\":\"gold\"}]', 'execute as @e[tag=e2_npc] run item replace entity @s weapon.mainhand with minecraft:air',
  'execute as @e[tag=e2_npc] run item replace entity @s weapon.offhand with minecraft:air',
@@ -949,33 +942,6 @@ _lr=['tellraw @a [{\"text\":\"[EIV2] мир сброшен: NPC, мобы и п�
  'execute as @e[type=minecraft:zombie_villager,x=900,dx=200,y=40,dy=70,z=120,dz=140] run item replace entity @s armor.chest with minecraft:air',
  'execute as @e[type=minecraft:zombie_villager,x=900,dx=200,y=40,dy=70,z=120,dz=140] run item replace entity @s armor.legs with minecraft:air',
  'execute as @e[type=minecraft:zombie_villager,x=900,dx=200,y=40,dy=70,z=120,dz=140] run item replace entity @s armor.feet with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.0 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.1 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.2 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.3 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.4 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.5 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.6 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.7 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.8 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.9 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.10 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.11 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.12 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.13 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.14 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.15 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.16 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.17 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.18 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.19 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.20 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.21 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.22 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.23 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.24 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.25 with minecraft:air',
- 'execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.26 with minecraft:air',
 'kill @e[tag=e2_mob]', 'kill @e[type=minecraft:chest_minecart,tag=e2_gui]','kill @e[tag=e2_npc]','kill @e[type=minecraft:text_display,tag=e2_npc_text]','kill @e[type=minecraft:text_display,x=975,y=65,z=165,dx=35,dy=15,dz=35]','kill @e[type=minecraft:item,x=850,dx=320,y=0,dy=140,z=-300,dz=720]','kill @e[type=minecraft:villager,x=900,dx=200,y=40,dy=70,z=120,dz=140]','kill @e[type=minecraft:zombie_villager,tag=!e2_npc,x=900,dx=200,y=40,dy=70,z=120,dz=140]']
 for key,*_r in NPCS: _lr.append(f'kill @e[tag=e2_hit_{key}]')
 for _k in [m['key'] for m in ALLMOBS.values()]:
@@ -989,19 +955,17 @@ _lr.append('kill @e[type=minecraft:text_display,tag=e2_npc_text]')
 _lr.append('function eiv2:npc/ensure')
 F('load_reset','\n'.join(_lr))
 F('admin/give','\n'.join('give @s '+give_str(_iid,0,1) for _iid in ['sword_t1','sword_t2l','sword_t2m','sword_t3','sword_leg','sword_art']))
-_diag=['tellraw @s [{"text":"=== DIAG v53 ===","color":"gold","bold":true}]',
+_diag=['tellraw @s [{"text":"=== DIAG v54 ===","color":"gold","bold":true}]',
  'tellraw @s ["loop: ",{"score":{"name":"#loopn","objective":"e2_state"}}," tick20: ",{"score":{"name":"#t20n","objective":"e2_state"}}," loadn: ",{"score":{"name":"#loadn","objective":"e2_state"}}]',
  'tellraw @s ["ты: lvl ",{"score":{"name":"@s","objective":"e2_lvl"}}," cls ",{"score":{"name":"@s","objective":"e2_cls"}}," stage ",{"score":{"name":"@s","objective":"e2_qstage"}}," loadid ",{"score":{"name":"@s","objective":"e2_loadid"}}," hp ",{"score":{"name":"@s","objective":"e2_hpd"}}," heal10 ",{"score":{"name":"@s","objective":"e2_heal10"}}]']
 for _nm3,_tg3 in (('Бран','elder'),('Мира','merchant'),('Олаф','trainer'),('Гром','smith'),('Рем','crafter')):
     _diag.append(f'execute if entity @e[tag=e2_{_tg3},type=eiv2:npc] run tellraw @s [{{"text":"{_nm3}: тело OK","color":"green"}}]')
     _diag.append(f'execute unless entity @e[tag=e2_{_tg3},type=eiv2:npc] run tellraw @s [{{"text":"{_nm3}: НЕТ тела","color":"red"}}]')
-    _diag.append(f'execute if entity @e[type=minecraft:chest_minecart,tag=e2_gui_{_tg3}] run tellraw @s [{{"text":"{_nm3}: вагонетка OK","color":"green"}}]')
-    _diag.append(f'execute unless entity @e[type=minecraft:chest_minecart,tag=e2_gui_{_tg3}] run tellraw @s [{{"text":"{_nm3}: НЕТ вагонетки","color":"red"}}]')
+    _diag.append(f'execute if entity @e[tag=e2_{_tg3},type=eiv2:npc] run tellraw @s [{{"text":"{_nm3}: NPC OK","color":"green"}}]')
+    _diag.append(f'execute unless entity @e[tag=e2_{_tg3},type=eiv2:npc] run tellraw @s [{{"text":"{_nm3}: нет NPC","color":"red"}}]')
     _diag.append(f'execute store result score #by e2_tmp run data get entity @e[tag=e2_{_tg3},type=eiv2:npc,limit=1] Pos[1] 1')
     _diag.append(f'tellraw @s ["{_nm3} тело Y: ",{{"score":{{"name":"#by","objective":"e2_tmp"}}}}]')
-_diag.append('execute if items entity @e[type=minecraft:chest_minecart,tag=e2_gui_trainer,limit=1] container.11 * run tellraw @s [{\"text\":\"Олаф: кнопка на месте (слот 11 занят)\",\"color\":\"green\"}]')
-_diag.append('execute unless items entity @e[type=minecraft:chest_minecart,tag=e2_gui_trainer,limit=1] container.11 * run tellraw @s [{\"text\":\"Олаф: слот 11 ПУСТ (окно не нарисовано)\",\"color\":\"red\"}]')
-_diag+=['scoreboard players set #dcnt e2_tmp 0','execute as @e[tag=e2_mob] run scoreboard players add #dcnt e2_tmp 1','tellraw @s ["E2_mob count: ",{"score":{"name":"#dcnt","objective":"e2_tmp"}}]','scoreboard players set #dcnt e2_tmp 0','execute as @e[tag=e2_npc] run scoreboard players add #dcnt e2_tmp 1','tellraw @s ["E2_npc count: ",{"score":{"name":"#dcnt","objective":"e2_tmp"}}]','scoreboard players set #dcnt e2_tmp 0','execute as @e[type=minecraft:text_display,tag=e2_pop] run scoreboard players add #dcnt e2_tmp 1','tellraw @s ["Pops: ",{"score":{"name":"#dcnt","objective":"e2_tmp"}}]','scoreboard players set #dcnt e2_tmp 0','execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run scoreboard players add #dcnt e2_tmp 1','tellraw @s ["GUI carts: ",{"score":{"name":"#dcnt","objective":"e2_tmp"}}]']
+_diag+=['scoreboard players set #dcnt e2_tmp 0','execute as @e[tag=e2_mob] run scoreboard players add #dcnt e2_tmp 1','tellraw @s ["E2_mob count: ",{"score":{"name":"#dcnt","objective":"e2_tmp"}}]','scoreboard players set #dcnt e2_tmp 0','execute as @e[tag=e2_npc] run scoreboard players add #dcnt e2_tmp 1','tellraw @s ["E2_npc count: ",{"score":{"name":"#dcnt","objective":"e2_tmp"}}]','scoreboard players set #dcnt e2_tmp 0','execute as @e[type=minecraft:text_display,tag=e2_pop] run scoreboard players add #dcnt e2_tmp 1','tellraw @s ["Pops: ",{"score":{"name":"#dcnt","objective":"e2_tmp"}}]','scoreboard players set #dcnt e2_tmp 0','execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run scoreboard players add #dcnt e2_tmp 1','tellraw @s ["GUI carts (must be 0): ",{"score":{"name":"#dcnt","objective":"e2_tmp"}}]']
 F('admin/diag','\n'.join(_diag))
 F('npc/tick20','\n'.join(['scoreboard players add #t20n e2_state 1','execute as @e[tag=e2_npc] at @s facing entity @a[sort=nearest,limit=1,distance=..14] feet run tp @s ~ ~ ~',
  'execute as @e[tag=e2_mob] unless score @s e2_mlvl matches 1.. run kill @s','execute as @e[tag=e2_mob] run function eiv2:combat/nameplate_prep','execute as @e[tag=e2_mob] unless data entity @s active_effects[{id:"minecraft:fire_resistance"}] run effect give @s minecraft:fire_resistance 600 0 true','function eiv2:combat/leash']))
@@ -1428,7 +1392,7 @@ for _dp,_dn,_fs in os.walk(os.path.join(ROOT,'data')):
 _lf=os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction')
 _lt=open(_lf,encoding='utf-8').read()
 if 'EIV2 LOAD OK' not in _lt:
-    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v53 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v53\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
+    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v54 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v54\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
 
 # ---------- инлайн ensure в tick + диагностика в чат ----------
 try:
@@ -1504,18 +1468,22 @@ try:
     _GT={'elder':('Старейшина Ульрик','gold'),'merchant':('Торговка Ярина','aqua'),'trainer':('Наставник Олаф','green'),'smith':('Кузнец Дурин','red'),'crafter':('Алхимик Ремиус','light_purple')}
     _ALLACTS=[]
     def _fill():
-        return [f'item replace entity @s container.{i} with minecraft:black_stained_glass_pane[custom_data={{e2_gui:1b}},hide_tooltip={{}}]' for i in range(27)]
+        _pane='{"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}'
+        return ['data modify storage e2:gui set value {items:[],dirty:0b}']+[f'data modify storage e2:gui items append value {_pane}' for i in range(27)]
     def _item(icon,name,color,act,lore=None):
         _nm=name+(' — '+lore if lore else '')
         return f"minecraft:{icon}[custom_name='{J_({'text':_nm,'color':color,'italic':False,'bold':True})}',custom_data={{e2_gui:1b,e2_act:{act}}},max_stack_size=1]"
+    def _itemnbt(icon,name,color,act,lore=None):
+        _nm=name+(' — '+lore if lore else '')
+        return '{"id":"minecraft:%s","count":1,"components":{"minecraft:custom_name":%s,"minecraft:custom_data":{e2_gui:1b,e2_act:%d},"minecraft:max_stack_size":1}}'%(icon,J_({'text':_nm,'color':color,'italic':False,'bold':True}),act)
     def _btn(slot,icon,name,color,act,lore=None):
-        return f'item replace entity @s container.{slot} with '+_item(icon,name,color,act,lore)
+        return f'data modify storage e2:gui items[{slot}] set value '+_itemnbt(icon,name,color,act,lore)
     def _iname(iid,fb): return ITEMS.get(iid,{}).get('name',fb)
     def _imat(iid,fb): return ITEMS.get(iid,{}).get('mat',fb)
     def _ga(act,body,close=False):
         _ALLACTS.append(act)
         L=['clear @s *[custom_data~{e2_gui:1b}]']+body
-        L.append('execute as @e[type=minecraft:chest_minecart,tag=e2_gui,distance=..8,sort=nearest,limit=1] run function eiv2:gui_draw')
+        L.append('function eiv2:gui_redraw')
         F(f'gui/a_{act}','\n'.join(L))
     _ga(900,[])
     # тренер: выбор класса (закрывает окно)
@@ -1526,10 +1494,10 @@ try:
     # старейшина: динамическая кнопка по стадии
     _d=_fill()+[_btn(4,'writable_book','Задания','yellow',900,'Текущий квест')]
     for _st,_act,_fx,_lb in [(0,201,'quest_q1a','Взять квест: Первые мобы'),(2,202,'quest_q2a','Взять квест: Руки из озера'),(3,203,'quest_q3turn','Завершить квест'),(4,204,'quest_q4turn','Завершить квест'),(5,205,'quest_q5turn','Завершить квест'),(6,206,'quest_q6turn','Завершить квест'),(7,207,'quest_raid_gate','Открыть врата (3 осколка)')]:
-        _d.append(f"execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches {_st} run item replace entity @e[type=minecraft:chest_minecart,tag=e2_gui_elder] container.13 with "+_item('writable_book',_lb,'yellow',_act))
+        _d.append(f"execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches {_st} run data modify storage e2:gui items[13] set value "+_itemnbt('writable_book',_lb,'yellow',_act))
         _ga(_act,[f'function eiv2:{_fx}'])
-    _d.append("execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 1 if score @s e2_qprog < @s e2_qneed run item replace entity @e[type=minecraft:chest_minecart,tag=e2_gui_elder] container.13 with "+_item('paper','Первые мобы: убей 10 обычных тварей','gray',900))
-    _d.append("execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 1 if score @s e2_qprog >= @s e2_qneed run item replace entity @e[type=minecraft:chest_minecart,tag=e2_gui_elder] container.13 with "+_item('writable_book','Завершить квест: Первые мобы','yellow',208))
+    _d.append("execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 1 if score @s e2_qprog < @s e2_qneed run data modify storage e2:gui items[13] set value "+_itemnbt('paper','Первые мобы: убей 10 обычных тварей','gray',900))
+    _d.append("execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 1 if score @s e2_qprog >= @s e2_qneed run data modify storage e2:gui items[13] set value "+_itemnbt('writable_book','Завершить квест: Первые мобы','yellow',208))
     _ga(208,['function eiv2:quest_q1turn'])
     F('gui/draw_elder','\n'.join(_d))
     # лавка: покупка (верх) и продажа (низ)
@@ -1623,18 +1591,21 @@ try:
         'execute if score #arch_sel e2_state matches 0 run function eiv2:gui_draw_archivist_main',
         'execute if score #arch_sel e2_state matches 1.. run function eiv2:gui_draw_archivist_page']))
     # диспетчер отрисовки + открытие окон
-    F('gui/draw','\n'.join(f'execute if entity @s[tag=e2_gui_{k}] run function eiv2:gui_draw_{k}' for k in _GT))
+    _ROLEORD={'elder':1,'merchant':2,'trainer':3,'smith':4,'crafter':5,'archivist':6}
+    F('gui/draw','\n'.join(f'execute if score @s e2_guirole matches {_ROLEORD[k]} run function eiv2:gui_draw_{k}' for k in _GT))
+    F('gui/redraw','execute store result storage e2:gui.role int 1 run scoreboard players get @s e2_guirole\nfunction eiv2:gui_draw\ndata modify storage e2:gui dirty set value 1b')
     for _k,(_nm,_col) in _GT.items():
         F(f'gui/open_{_k}','\n'.join([
-            f"execute unless entity @e[type=minecraft:chest_minecart,tag=e2_gui_{_k}] at @e[tag=e2_{_k},type=eiv2:npc] run summon minecraft:chest_minecart ~ ~0.85 ~ {{Tags:[\"e2_gui\",\"e2_gui_{_k}\",\"e2_v14\"],NoGravity:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,CustomName:'{{\"text\":\"{_nm}\",\"color\":\"{_col}\"}}',CustomNameVisible:0b,Invisible:1b,CustomDisplayTile:1b,DisplayState:{{Name:\"minecraft:air\"}}}}",
-            f'execute as @e[type=minecraft:chest_minecart,tag=e2_gui_{_k}] run function eiv2:gui_draw',
+            f'scoreboard players set @s e2_guirole {_ROLEORD[_k]}',
+            'execute store result storage e2:gui.role int 1 run scoreboard players get @s e2_guirole',
+            f'function eiv2:gui_draw_{_k}',
+            'data modify storage e2:gui dirty set value 1b',
             'playsound minecraft:entity.villager.yes master @s ~ ~ ~ 0.6 1.1']))
     # клик-обработчик (паттерн eivar gui/click)
     _cl=[]
     for _act in _ALLACTS:
-        for _slot in ('player.cursor','container.*','armor.*','weapon.offhand'):
-            _cl.append(f'execute if items entity @s {_slot} *[custom_data~{{e2_act:{_act}}}] run return run function eiv2:gui_a_{_act}')
-    _cl+=['clear @s *[custom_data~{e2_gui:1b}]','execute as @e[type=minecraft:chest_minecart,tag=e2_gui,distance=..8,sort=nearest,limit=1] run function eiv2:gui_draw']
+        _cl.append(f'execute if score #act e2_state matches {_act} run return run function eiv2:gui_a_{_act}')
+    _cl+=['scoreboard players set @s e2_guirole 0','clear @s *[custom_data~{e2_gui:1b}]']
     F('gui/click','\n'.join(_cl))
     # вход по NPC: окно + подсказка вместо чат-меню
     _HINT={'elder':'кликни по окну у меня на груди — там задания.','trainer':'кликни по окну у меня на груди и выбери класс.','merchant':'кликни по окну у меня на груди.','smith':'кликни по окну у меня на груди.','crafter':'кликни по окну у меня на груди.'}
@@ -1656,10 +1627,6 @@ try:
     _tp=os.path.join(ROOT,'data/eiv2/function/main_tick.mcfunction')
     _t=open(_tp,encoding='utf-8').read()
     _anchor='execute as @a at @s run function eiv2:player_tick'
-    if 'gui_click' not in _t and _anchor in _t:
-        _ins=_anchor+'\n'+'\n'.join([f"execute as @a at @s if items entity @s {_s} *[custom_data~{{e2_gui:1b}}] run function eiv2:gui_click" for _s in ('player.cursor','container.*','armor.*','weapon.offhand')])
-        _t=_t.replace(_anchor,_ins,1)
-        open(_tp,'w',encoding='utf-8').write(_t)
     print('v7 GUI done, acts:',len(_ALLACTS))
 except Exception as _e:
     import traceback; traceback.print_exc(); print('v7 GUI skipped:',_e)
@@ -1901,7 +1868,7 @@ README='''ЭЙВАРА II — локация 1: Портовый город (д�
 (наши узлы сбора). Игроки в выживании (survival). Рейд: 3 Осколка врат → кнопка у Старейшины (этап 7 квеста).
 '''
 open('EIVARA2_README.txt','w',encoding='utf-8').write(README)
-# ---------- v53: revoke боевых адвансментов (после flatten, id с прямым слешем) ----------
+# ---------- v54: revoke боевых адвансментов (после flatten, id с прямым слешем) ----------
 try:
     _FD2=os.path.join(ROOT,'data/eiv2/function')
     for _fn,_adv in (('combat_hurt_entity','eiv2:combat/hurt_entity'),('combat_death','eiv2:combat/death'),('combat_player_hurt_magic','eiv2:combat/hurt_magic')):
@@ -1914,7 +1881,7 @@ try:
     if 'eiv2:combat/hurt_entity' not in _t:
         open(_p,'w',encoding='utf-8').write(_t.rstrip('\n')+'\nadvancement revoke @a only eiv2:combat/hurt_entity\nadvancement revoke @a only eiv2:combat/death\nadvancement revoke @a only eiv2:combat/hurt_magic\n')
 except Exception as _e:
-    print('v53 combat revokes skipped:',_e)
+    print('v54 combat revokes skipped:',_e)
 
 with zipfile.ZipFile('Eivara2_loc1.zip','w',zipfile.ZIP_DEFLATED) as z:
     z.write('EIVARA2_README.txt')

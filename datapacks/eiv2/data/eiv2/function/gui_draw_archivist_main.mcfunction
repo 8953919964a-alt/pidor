@@ -1,44 +1,45 @@
-item replace entity @s container.0 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.1 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.2 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.3 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.4 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.5 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.6 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.7 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.8 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.9 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.10 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.11 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.12 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.13 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.14 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.15 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.16 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.17 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.18 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.19 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.20 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.21 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.22 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.23 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.24 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.25 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.26 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.4 with minecraft:book[custom_name='{"text":"Архивариус Таль — База мобов и боссов","color":"yellow","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:900},max_stack_size=1]
-item replace entity @s container.9 with minecraft:zombie_spawn_egg[custom_name='{"text":"Lv1 Прибрежный вор — Обычный моб","color":"white","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:601},max_stack_size=1]
-item replace entity @s container.10 with minecraft:husk_spawn_egg[custom_name='{"text":"Lv2 Топляк-грузчик — Обычный моб","color":"white","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:602},max_stack_size=1]
-item replace entity @s container.11 with minecraft:cave_spider_spawn_egg[custom_name='{"text":"Lv2 Тростниковая тварь — Обычный моб","color":"white","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:603},max_stack_size=1]
-item replace entity @s container.12 with minecraft:slime_spawn_egg[custom_name='{"text":"Lv2 Озёрный слизень — Обычный моб","color":"white","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:604},max_stack_size=1]
-item replace entity @s container.13 with minecraft:piglin_brute_spawn_egg[custom_name='{"text":"Lv2 Дикий вепрь — Обычный моб","color":"white","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:605},max_stack_size=1]
-item replace entity @s container.14 with minecraft:drowned_spawn_egg[custom_name='{"text":"Lv2 Утопленник-рыбак — Обычный моб","color":"white","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:606},max_stack_size=1]
-item replace entity @s container.15 with minecraft:pillager_spawn_egg[custom_name='{"text":"Lv3 Портовый надзиратель — Элита","color":"gold","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:607},max_stack_size=1]
-item replace entity @s container.16 with minecraft:witch_spawn_egg[custom_name='{"text":"Lv3 Страж маяка — Элита","color":"gold","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:608},max_stack_size=1]
-item replace entity @s container.17 with minecraft:wither_skeleton_spawn_egg[custom_name='{"text":"Lv4 Тень под пирсом — Элита","color":"gold","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:609},max_stack_size=1]
-item replace entity @s container.18 with minecraft:zombie_villager_spawn_egg[custom_name='{"text":"Lv4 Капитан утопленников — Элита","color":"gold","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:610},max_stack_size=1]
-item replace entity @s container.19 with minecraft:zombified_piglin_spawn_egg[custom_name='{"text":"Lv4 Левиафан-молодняк — Элита","color":"gold","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:611},max_stack_size=1]
-item replace entity @s container.20 with minecraft:evoker_spawn_egg[custom_name='{"text":"Lv3 Хранитель Маяка — Босс","color":"red","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:612},max_stack_size=1]
-item replace entity @s container.21 with minecraft:vindicator_spawn_egg[custom_name='{"text":"Lv4 Страж Карьера — Босс","color":"red","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:613},max_stack_size=1]
-item replace entity @s container.22 with minecraft:ravager_spawn_egg[custom_name='{"text":"Lv4 Громила Залива — Босс","color":"red","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:614},max_stack_size=1]
-item replace entity @s container.23 with minecraft:nether_star[custom_name='{"text":"Lv4 Хозяйка Глубин — Босс","color":"red","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:615},max_stack_size=1]
-item replace entity @s container.24 with minecraft:warden_spawn_egg[custom_name='{"text":"Lv5 Архаэль, Утопший Бог — Босс","color":"red","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:616},max_stack_size=1]
+data modify storage e2:gui set value {items:[],dirty:0b}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items[4] set value {"id":"minecraft:book","count":1,"components":{"minecraft:custom_name":{"text":"Архивариус Таль — База мобов и боссов","color":"yellow","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:900},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[9] set value {"id":"minecraft:zombie_spawn_egg","count":1,"components":{"minecraft:custom_name":{"text":"Lv1 Прибрежный вор — Обычный моб","color":"white","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:601},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[10] set value {"id":"minecraft:husk_spawn_egg","count":1,"components":{"minecraft:custom_name":{"text":"Lv2 Топляк-грузчик — Обычный моб","color":"white","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:602},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[11] set value {"id":"minecraft:cave_spider_spawn_egg","count":1,"components":{"minecraft:custom_name":{"text":"Lv2 Тростниковая тварь — Обычный моб","color":"white","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:603},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[12] set value {"id":"minecraft:slime_spawn_egg","count":1,"components":{"minecraft:custom_name":{"text":"Lv2 Озёрный слизень — Обычный моб","color":"white","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:604},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[13] set value {"id":"minecraft:piglin_brute_spawn_egg","count":1,"components":{"minecraft:custom_name":{"text":"Lv2 Дикий вепрь — Обычный моб","color":"white","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:605},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[14] set value {"id":"minecraft:drowned_spawn_egg","count":1,"components":{"minecraft:custom_name":{"text":"Lv2 Утопленник-рыбак — Обычный моб","color":"white","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:606},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[15] set value {"id":"minecraft:pillager_spawn_egg","count":1,"components":{"minecraft:custom_name":{"text":"Lv3 Портовый надзиратель — Элита","color":"gold","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:607},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[16] set value {"id":"minecraft:witch_spawn_egg","count":1,"components":{"minecraft:custom_name":{"text":"Lv3 Страж маяка — Элита","color":"gold","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:608},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[17] set value {"id":"minecraft:wither_skeleton_spawn_egg","count":1,"components":{"minecraft:custom_name":{"text":"Lv4 Тень под пирсом — Элита","color":"gold","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:609},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[18] set value {"id":"minecraft:zombie_villager_spawn_egg","count":1,"components":{"minecraft:custom_name":{"text":"Lv4 Капитан утопленников — Элита","color":"gold","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:610},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[19] set value {"id":"minecraft:zombified_piglin_spawn_egg","count":1,"components":{"minecraft:custom_name":{"text":"Lv4 Левиафан-молодняк — Элита","color":"gold","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:611},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[20] set value {"id":"minecraft:evoker_spawn_egg","count":1,"components":{"minecraft:custom_name":{"text":"Lv3 Хранитель Маяка — Босс","color":"red","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:612},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[21] set value {"id":"minecraft:vindicator_spawn_egg","count":1,"components":{"minecraft:custom_name":{"text":"Lv4 Страж Карьера — Босс","color":"red","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:613},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[22] set value {"id":"minecraft:ravager_spawn_egg","count":1,"components":{"minecraft:custom_name":{"text":"Lv4 Громила Залива — Босс","color":"red","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:614},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[23] set value {"id":"minecraft:nether_star","count":1,"components":{"minecraft:custom_name":{"text":"Lv4 Хозяйка Глубин — Босс","color":"red","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:615},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[24] set value {"id":"minecraft:warden_spawn_egg","count":1,"components":{"minecraft:custom_name":{"text":"Lv5 Архаэль, Утопший Бог — Босс","color":"red","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:616},"minecraft:max_stack_size":1}}

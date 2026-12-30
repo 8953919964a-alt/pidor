@@ -1,31 +1,32 @@
-item replace entity @s container.0 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.1 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.2 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.3 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.4 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.5 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.6 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.7 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.8 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.9 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.10 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.11 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.12 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.13 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.14 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.15 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.16 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.17 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.18 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.19 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.20 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.21 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.22 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.23 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.24 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.25 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.26 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.4 with minecraft:paper[custom_name='{"text":"Выбери класс — Нажми на оружие ниже","color":"yellow","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:900},max_stack_size=1]
-item replace entity @s container.11 with minecraft:iron_sword[custom_name='{"text":"Мечник (крит) — Стартовый комплект мечника","color":"green","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:101},max_stack_size=1]
-item replace entity @s container.13 with minecraft:blaze_rod[custom_name='{"text":"Маг — Стартовый комплект мага","color":"light_purple","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:102},max_stack_size=1]
-item replace entity @s container.15 with minecraft:iron_axe[custom_name='{"text":"Танк с топором — Стартовый комплект танка","color":"red","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:103},max_stack_size=1]
+data modify storage e2:gui set value {items:[],dirty:0b}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items[4] set value {"id":"minecraft:paper","count":1,"components":{"minecraft:custom_name":{"text":"Выбери класс — Нажми на оружие ниже","color":"yellow","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:900},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[11] set value {"id":"minecraft:iron_sword","count":1,"components":{"minecraft:custom_name":{"text":"Мечник (крит) — Стартовый комплект мечника","color":"green","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:101},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[13] set value {"id":"minecraft:blaze_rod","count":1,"components":{"minecraft:custom_name":{"text":"Маг — Стартовый комплект мага","color":"light_purple","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:102},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[15] set value {"id":"minecraft:iron_axe","count":1,"components":{"minecraft:custom_name":{"text":"Танк с топором — Стартовый комплект танка","color":"red","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:103},"minecraft:max_stack_size":1}}

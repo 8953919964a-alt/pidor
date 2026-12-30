@@ -1,37 +1,38 @@
-item replace entity @s container.0 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.1 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.2 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.3 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.4 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.5 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.6 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.7 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.8 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.9 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.10 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.11 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.12 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.13 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.14 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.15 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.16 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.17 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.18 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.19 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.20 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.21 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.22 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.23 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.24 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.25 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.26 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.4 with minecraft:writable_book[custom_name='{"text":"Задания — Текущий квест","color":"yellow","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:900},max_stack_size=1]
-execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 0 run item replace entity @e[type=minecraft:chest_minecart,tag=e2_gui_elder] container.13 with minecraft:writable_book[custom_name='{"text":"Взять квест: Первые мобы","color":"yellow","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:201},max_stack_size=1]
-execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 2 run item replace entity @e[type=minecraft:chest_minecart,tag=e2_gui_elder] container.13 with minecraft:writable_book[custom_name='{"text":"Взять квест: Руки из озера","color":"yellow","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:202},max_stack_size=1]
-execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 3 run item replace entity @e[type=minecraft:chest_minecart,tag=e2_gui_elder] container.13 with minecraft:writable_book[custom_name='{"text":"Завершить квест","color":"yellow","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:203},max_stack_size=1]
-execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 4 run item replace entity @e[type=minecraft:chest_minecart,tag=e2_gui_elder] container.13 with minecraft:writable_book[custom_name='{"text":"Завершить квест","color":"yellow","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:204},max_stack_size=1]
-execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 5 run item replace entity @e[type=minecraft:chest_minecart,tag=e2_gui_elder] container.13 with minecraft:writable_book[custom_name='{"text":"Завершить квест","color":"yellow","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:205},max_stack_size=1]
-execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 6 run item replace entity @e[type=minecraft:chest_minecart,tag=e2_gui_elder] container.13 with minecraft:writable_book[custom_name='{"text":"Завершить квест","color":"yellow","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:206},max_stack_size=1]
-execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 7 run item replace entity @e[type=minecraft:chest_minecart,tag=e2_gui_elder] container.13 with minecraft:writable_book[custom_name='{"text":"Открыть врата (3 осколка)","color":"yellow","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:207},max_stack_size=1]
-execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 1 if score @s e2_qprog < @s e2_qneed run item replace entity @e[type=minecraft:chest_minecart,tag=e2_gui_elder] container.13 with minecraft:paper[custom_name='{"text":"Первые мобы: убей 10 обычных тварей","color":"gray","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:900},max_stack_size=1]
-execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 1 if score @s e2_qprog >= @s e2_qneed run item replace entity @e[type=minecraft:chest_minecart,tag=e2_gui_elder] container.13 with minecraft:writable_book[custom_name='{"text":"Завершить квест: Первые мобы","color":"yellow","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:208},max_stack_size=1]
+data modify storage e2:gui set value {items:[],dirty:0b}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items[4] set value {"id":"minecraft:writable_book","count":1,"components":{"minecraft:custom_name":{"text":"Задания — Текущий квест","color":"yellow","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:900},"minecraft:max_stack_size":1}}
+execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 0 run data modify storage e2:gui items[13] set value {"id":"minecraft:writable_book","count":1,"components":{"minecraft:custom_name":{"text":"Взять квест: Первые мобы","color":"yellow","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:201},"minecraft:max_stack_size":1}}
+execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 2 run data modify storage e2:gui items[13] set value {"id":"minecraft:writable_book","count":1,"components":{"minecraft:custom_name":{"text":"Взять квест: Руки из озера","color":"yellow","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:202},"minecraft:max_stack_size":1}}
+execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 3 run data modify storage e2:gui items[13] set value {"id":"minecraft:writable_book","count":1,"components":{"minecraft:custom_name":{"text":"Завершить квест","color":"yellow","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:203},"minecraft:max_stack_size":1}}
+execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 4 run data modify storage e2:gui items[13] set value {"id":"minecraft:writable_book","count":1,"components":{"minecraft:custom_name":{"text":"Завершить квест","color":"yellow","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:204},"minecraft:max_stack_size":1}}
+execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 5 run data modify storage e2:gui items[13] set value {"id":"minecraft:writable_book","count":1,"components":{"minecraft:custom_name":{"text":"Завершить квест","color":"yellow","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:205},"minecraft:max_stack_size":1}}
+execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 6 run data modify storage e2:gui items[13] set value {"id":"minecraft:writable_book","count":1,"components":{"minecraft:custom_name":{"text":"Завершить квест","color":"yellow","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:206},"minecraft:max_stack_size":1}}
+execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 7 run data modify storage e2:gui items[13] set value {"id":"minecraft:writable_book","count":1,"components":{"minecraft:custom_name":{"text":"Открыть врата (3 осколка)","color":"yellow","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:207},"minecraft:max_stack_size":1}}
+execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 1 if score @s e2_qprog < @s e2_qneed run data modify storage e2:gui items[13] set value {"id":"minecraft:paper","count":1,"components":{"minecraft:custom_name":{"text":"Первые мобы: убей 10 обычных тварей","color":"gray","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:900},"minecraft:max_stack_size":1}}
+execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 1 if score @s e2_qprog >= @s e2_qneed run data modify storage e2:gui items[13] set value {"id":"minecraft:writable_book","count":1,"components":{"minecraft:custom_name":{"text":"Завершить квест: Первые мобы","color":"yellow","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:208},"minecraft:max_stack_size":1}}

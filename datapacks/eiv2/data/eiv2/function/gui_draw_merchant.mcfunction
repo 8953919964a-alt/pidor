@@ -1,38 +1,39 @@
-item replace entity @s container.0 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.1 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.2 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.3 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.4 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.5 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.6 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.7 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.8 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.9 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.10 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.11 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.12 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.13 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.14 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.15 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.16 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.17 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.18 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.19 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.20 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.21 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.22 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.23 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.24 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.25 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.26 with minecraft:black_stained_glass_pane[custom_data={e2_gui:1b},hide_tooltip={}]
-item replace entity @s container.4 with minecraft:paper[custom_name='{"text":"Лавка Миры — Покупка — верхний ряд, продажа — нижний","color":"aqua","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:900},max_stack_size=1]
-item replace entity @s container.10 with minecraft:potion[custom_name='{"text":"Зелье лечения — Купить — 12 монет","color":"yellow","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:301},max_stack_size=1]
-item replace entity @s container.11 with minecraft:nether_star[custom_name='{"text":"Звезда заточки — Купить — 60 монет","color":"yellow","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:302},max_stack_size=1]
-item replace entity @s container.12 with minecraft:dragon_head[custom_name='{"text":"Благословенная звезда заточки — Купить — 250 монет","color":"yellow","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:303},max_stack_size=1]
-item replace entity @s container.13 with minecraft:bread[custom_name='{"text":"Хлеб — Купить — 3 монеты","color":"yellow","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:304},max_stack_size=1]
-item replace entity @s container.19 with minecraft:raw_iron[custom_name='{"text":"Продать: Озёрная руда — Нажми — продать всё, что есть","color":"green","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:311},max_stack_size=1]
-item replace entity @s container.20 with minecraft:poppy[custom_name='{"text":"Продать: Цветок залива — Нажми — продать всё, что есть","color":"green","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:312},max_stack_size=1]
-item replace entity @s container.21 with minecraft:iron_ingot[custom_name='{"text":"Продать: Озёрное железо — Нажми — продать всё, что есть","color":"green","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:313},max_stack_size=1]
-item replace entity @s container.22 with minecraft:glow_berries[custom_name='{"text":"Продать: Эссенция цветка — Нажми — продать всё, что есть","color":"green","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:314},max_stack_size=1]
-item replace entity @s container.23 with minecraft:ender_pearl[custom_name='{"text":"Продать: Жемчужина левиафана — Нажми — продать всё, что есть","color":"green","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:315},max_stack_size=1]
-item replace entity @s container.24 with minecraft:candle[custom_name='{"text":"Продать: Свеча маяка — Нажми — продать всё, что есть","color":"green","italic":false,"bold":true}',custom_data={e2_gui:1b,e2_act:316},max_stack_size=1]
+data modify storage e2:gui set value {items:[],dirty:0b}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
+data modify storage e2:gui items[4] set value {"id":"minecraft:paper","count":1,"components":{"minecraft:custom_name":{"text":"Лавка Миры — Покупка — верхний ряд, продажа — нижний","color":"aqua","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:900},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[10] set value {"id":"minecraft:potion","count":1,"components":{"minecraft:custom_name":{"text":"Зелье лечения — Купить — 12 монет","color":"yellow","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:301},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[11] set value {"id":"minecraft:nether_star","count":1,"components":{"minecraft:custom_name":{"text":"Звезда заточки — Купить — 60 монет","color":"yellow","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:302},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[12] set value {"id":"minecraft:dragon_head","count":1,"components":{"minecraft:custom_name":{"text":"Благословенная звезда заточки — Купить — 250 монет","color":"yellow","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:303},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[13] set value {"id":"minecraft:bread","count":1,"components":{"minecraft:custom_name":{"text":"Хлеб — Купить — 3 монеты","color":"yellow","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:304},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[19] set value {"id":"minecraft:raw_iron","count":1,"components":{"minecraft:custom_name":{"text":"Продать: Озёрная руда — Нажми — продать всё, что есть","color":"green","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:311},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[20] set value {"id":"minecraft:poppy","count":1,"components":{"minecraft:custom_name":{"text":"Продать: Цветок залива — Нажми — продать всё, что есть","color":"green","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:312},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[21] set value {"id":"minecraft:iron_ingot","count":1,"components":{"minecraft:custom_name":{"text":"Продать: Озёрное железо — Нажми — продать всё, что есть","color":"green","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:313},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[22] set value {"id":"minecraft:glow_berries","count":1,"components":{"minecraft:custom_name":{"text":"Продать: Эссенция цветка — Нажми — продать всё, что есть","color":"green","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:314},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[23] set value {"id":"minecraft:ender_pearl","count":1,"components":{"minecraft:custom_name":{"text":"Продать: Жемчужина левиафана — Нажми — продать всё, что есть","color":"green","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:315},"minecraft:max_stack_size":1}}
+data modify storage e2:gui items[24] set value {"id":"minecraft:candle","count":1,"components":{"minecraft:custom_name":{"text":"Продать: Свеча маяка — Нажми — продать всё, что есть","color":"green","italic":false,"bold":true},"minecraft:custom_data":{e2_gui:1b,e2_act:316},"minecraft:max_stack_size":1}}

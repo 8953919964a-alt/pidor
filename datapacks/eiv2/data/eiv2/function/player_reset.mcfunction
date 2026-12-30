@@ -1,5 +1,5 @@
-title @s title {"text":"EIVARA II v53","color":"gold","bold":true}
-tellraw @s [{"text":"EIV2 v53: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]
+title @s title {"text":"EIVARA II v54","color":"gold","bold":true}
+tellraw @s [{"text":"EIV2 v54: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]
 clear @s
 function eiv2:player_init
 scoreboard players set @s e2_hintcd 0
