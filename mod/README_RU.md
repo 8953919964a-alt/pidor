@@ -55,11 +55,11 @@
 
 ## Сборка из исходников
 
-Нужны JDK 21 и интернет для зависимостей Fabric:
+Нужны JDK 21, Gradle 8.14+ и интернет для зависимостей Fabric:
 
 ```bash
 cd mod/eiv2spawn
-./gradlew build
+gradle build
 # jar: build/libs/eiv2spawn-0.1.0.jar
 ```
 
