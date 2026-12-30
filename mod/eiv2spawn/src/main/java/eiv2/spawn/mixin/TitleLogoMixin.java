@@ -17,7 +17,7 @@ public abstract class TitleLogoMixin {
     private static void eiv2$drawLogo(DrawContext ctx, int width) {
         int logoW = Math.min(width, 1024);
         int logoH = logoW / 2;
-        ctx.drawTexture(RenderLayer.GUI_TEXTURED, EIV2_LOGO, (width - logoW) / 2, 30, 0f, 0f, logoW, logoH, 1024, 512);
+        ctx.drawTexture(RenderLayer::getGuiTextured, EIV2_LOGO, (width - logoW) / 2, 30, 0f, 0f, logoW, logoH, 1024, 512);
     }
 
     @Inject(method = "draw(Lnet/minecraft/client/gui/DrawContext;IF)V", at = @At("HEAD"), cancellable = true)

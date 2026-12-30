@@ -18,7 +18,7 @@ public abstract class MenuBackgroundMixin {
                     target = "Lnet/minecraft/client/gui/screen/Screen;renderBackgroundTexture(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/util/Identifier;IIFFII)V"))
     private static void eiv2$bg(DrawContext ctx, Identifier texture, int width, int height,
                                 float alpha, float scale, int texW, int texH) {
-        ctx.drawTexture(RenderLayer.GUI_TEXTURED, EIV2_BG, 0, 0, 0f, 0f, width, height, 1920, 1080);
+        ctx.drawTexture(RenderLayer::getGuiTextured, EIV2_BG, 0, 0, 0f, 0f, width, height, 1920, 1080);
         ctx.fill(0, 0, width, height, 0x44000000);
     }
 }

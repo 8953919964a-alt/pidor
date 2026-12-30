@@ -16,7 +16,7 @@ public abstract class TitlePanoramaMixin {
 
     @Inject(method = "render", at = @At("HEAD"), cancellable = true)
     private void eiv2$bg(DrawContext ctx, int width, int height, float alpha, float delta, CallbackInfo ci) {
-        ctx.drawTexture(RenderLayer.GUI_TEXTURED, EIV2_BG, 0, 0, 0f, 0f, width, height, 1920, 1080);
+        ctx.drawTexture(RenderLayer::getGuiTextured, EIV2_BG, 0, 0, 0f, 0f, width, height, 1920, 1080);
         ci.cancel();
     }
 }
