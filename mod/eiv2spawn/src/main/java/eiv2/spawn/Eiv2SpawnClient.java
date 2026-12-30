@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.render.entity.VillagerEntityRenderer;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.util.math.Vec3d;
 import org.lwjgl.glfw.GLFW;
 
 /** Клиент: рендер жителей, дэш на F (ванилла-свап рук на F убран), кастомный HUD. */
@@ -34,8 +35,18 @@ public class Eiv2SpawnClient implements ClientModInitializer {
             while (dashKey.wasPressed()) {
                 if (client.currentScreen == null && client.player.age - lastDashClientTick >= 40) {
                     lastDashClientTick = client.player.age;
-                    if (client.player.networkHandler != null) {
-                        client.player.networkHandler.sendChatCommand("eiv2dash");
+                    // мгновенный рывок на клиенте; сервер подтверждает той же командой /eiv2dash
+                    var p = client.player;
+                    Vec3d look = p.getRotationVec(1.0f);
+                    Vec3d horiz = new Vec3d(look.x, 0, look.z);
+                    if (horiz.lengthSquared() < 1e-6) horiz = Vec3d.fromPolar(0, p.getYaw());
+                    horiz = horiz.normalize();
+                    double newY = p.isOnGround() ? 0.42 : Math.max(p.getVelocity().y, 0.22);
+                    p.setVelocity(horiz.x * 1.9, newY, horiz.z * 1.9);
+                    p.velocityModified = true;
+                    p.fallDistance = 0F;
+                    if (p.networkHandler != null) {
+                        p.networkHandler.sendChatCommand("eiv2dash");
                     }
                 }
             }

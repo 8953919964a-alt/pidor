@@ -1,4 +1,5 @@
-kill @e[tag=e2_npc]
+kill @e[type=minecraft:villager,tag=e2_npc]
+kill @e[type=minecraft:zombie_villager,tag=e2_npc]
 kill @e[type=minecraft:chest_minecart,tag=e2_gui]
 kill @e[tag=e2_hit_elder]
 kill @e[tag=e2_hit_merchant]

@@ -13,7 +13,8 @@ execute as @e[type=minecraft:zombie_villager,x=900,dx=200,y=40,dy=70,z=120,dz=14
 execute as @e[type=minecraft:zombie_villager,x=900,dx=200,y=40,dy=70,z=120,dz=140] run item replace entity @s armor.feet with minecraft:air
 kill @e[tag=e2_mob]
 kill @e[type=minecraft:chest_minecart,tag=e2_gui]
-kill @e[tag=e2_npc]
+kill @e[type=minecraft:villager,tag=e2_npc]
+kill @e[type=minecraft:zombie_villager,tag=e2_npc]
 kill @e[type=minecraft:text_display,tag=e2_npc_text]
 kill @e[type=minecraft:text_display,x=975,y=65,z=165,dx=35,dy=15,dz=35]
 kill @e[type=minecraft:item,x=850,dx=320,y=0,dy=140,z=-300,dz=720]

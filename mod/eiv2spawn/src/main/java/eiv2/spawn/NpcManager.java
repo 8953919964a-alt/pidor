@@ -179,42 +179,39 @@ public class NpcManager {
     }
 
     private static void spawnNpc(ServerWorld world, Def d) {
-        Entity ent = ModEntities.NPC.create(world, SpawnReason.COMMAND);
-        if (!(ent instanceof Eiv2NpcEntity npc)) return;
-        npc.role = d.key;
-        // профессия/пустые сделки — тем же NBT, что раньше писал датапак summon'ом
-        NbtCompound nbt = new NbtCompound();
-        nbt.putBoolean("PersistenceRequired", true);
-        NbtCompound vd = new NbtCompound();
-        vd.putString("type", "minecraft:plains");
-        vd.putString("profession", "minecraft:" + d.prof);
-        vd.putInt("level", 5);
-        nbt.put("VillagerData", vd);
-        NbtCompound offers = new NbtCompound();
-        offers.put("Recipes", new NbtList());
-        nbt.put("Offers", offers);
-        npc.readNbt(nbt);
-        npc.role = d.key;
-
-        npc.setPosition(d.x, d.y, d.z);
-        npc.setYaw(180F);
-        npc.setHeadYaw(180F);
-        npc.setPitch(0F);
-        npc.setSilent(true);
-        npc.setInvulnerable(true);
-        npc.addCommandTag("e2_npc");
-        npc.addCommandTag("e2_" + d.key);
-        npc.addCommandTag("e2_v14");
-        Text name = Text.literal(d.name).formatted(d.color, Formatting.BOLD)
-                .append(Text.literal(" — ПКМ: " + d.hint).formatted(Formatting.GRAY));
-        npc.setCustomName(name);
-        npc.setCustomNameVisible(true);
-        npc.equipStack(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
-        if (world.spawnEntity(npc)) {
-            Eiv2Spawn.LOGGER.info("EIV2Spawn: NPC spawned " + d.key + " at " + d.x + " " + d.y + " " + d.z);
+        try {
+            Entity ent = ModEntities.NPC.create(world, SpawnReason.COMMAND);
+            if (!(ent instanceof Eiv2NpcEntity npc)) {
+                Eiv2Spawn.LOGGER.warn("EIV2Spawn: NPC create returned null/non-npc for " + d.key);
+                return;
+            }
+            npc.role = d.key;
+            npc.setPosition(d.x, d.y, d.z);
+            npc.setYaw(180F);
+            npc.setHeadYaw(180F);
+            npc.setPitch(0F);
+            npc.setSilent(true);
+            npc.setInvulnerable(true);
+            npc.addCommandTag("e2_npc");
+            npc.addCommandTag("e2_" + d.key);
+            npc.addCommandTag("e2_v14");
+            Text name = Text.literal(d.name).formatted(d.color, Formatting.BOLD)
+                    .append(Text.literal(" — ПКМ: " + d.hint).formatted(Formatting.GRAY));
+            npc.setCustomName(name);
+            npc.setCustomNameVisible(true);
+            npc.equipStack(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
+            if (world.spawnEntity(npc)) {
+                // профессия и персистентность — тем же NBT, что раньше писал датапак summon'ом
+                Eiv2Spawn.runSilent(world.getServer(),
+                        "data merge entity @e[uuid=" + npc.getUuid() + "] {PersistenceRequired:1b,VillagerData:{type:\"minecraft:plains\",profession:\"minecraft:" + d.prof + "\",level:5}}");
+                Eiv2Spawn.LOGGER.info("EIV2Spawn: NPC spawned " + d.key + " at " + d.x + " " + d.y + " " + d.z);
+            } else {
+                Eiv2Spawn.LOGGER.warn("EIV2Spawn: NPC spawnEntity=false for " + d.key + " (chunk not loaded?)");
+            }
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: NPC spawn failed " + d.key, ex);
         }
     }
-
     private static NbtCompound guiStorage(ServerWorld world) {
         try {
             return world.getServer().getDataCommandStorage().get(GUI_STORAGE);

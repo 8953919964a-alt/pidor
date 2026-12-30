@@ -19,9 +19,15 @@ public class Eiv2SpawnCommands {
                     return 1;
                 }))
                 .then(CommandManager.literal("list").executes(ctx -> {
+                    int npcCount = 0;
+                    var w = ctx.getSource().getServer().getOverworld();
+                    if (w != null) {
+                        for (var e : w.iterateEntities()) if (e instanceof Eiv2NpcEntity) npcCount++;
+                    }
+                    final int npc = npcCount;
                     ctx.getSource().sendFeedback(() -> Text.literal(
                             "EIV2Spawn: " + SpawnConfig.config.points.size() + " points, "
-                                    + SpawnTicker.lastAliveCount + " point mobs alive (last scan)"), false);
+                                    + SpawnTicker.lastAliveCount + " point mobs alive (last scan), NPC alive: " + npc), false);
                     return 1;
                 }))
                 .then(CommandManager.literal("spawnnow")

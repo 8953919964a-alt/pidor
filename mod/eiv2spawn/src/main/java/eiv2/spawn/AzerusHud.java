@@ -7,15 +7,16 @@ import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.NbtComponent;
 import net.minecraft.item.ItemStack;
 
-
 /**
- * Кастомный HUD в стиле Azerus RPG: слева внизу полоса HP/XP и уровень,
- * справа трекер текущего задания с прогрессом, справа внизу индикатор дэша.
- * Данные — скорборды датапака (e2_hpd/e2_hpm в десятых HP, e2_lvl, e2_xp/e2_need,
+ * Кастомный HUD в стиле Azerus RPG: крупный блок HP/XP/уровня прямо над хотбаром слева,
+ * трекер текущего задания справа сверху, индикатор дэша справа над хотбаром.
+ * Рисуется всегда — в том числе при открытом инвентаре.
+ * Данные — скорборды датапака (e2_hpd/e2_mhpd в десятых HP, e2_lvl, e2_xp/e2_need,
  * e2_money, e2_qstage/e2_qprog/e2_qneed) + счёт предметов в инвентаре для стадий 21/7.
+ * Старый actionbar/sidebar HUD датапака больше не используется.
  */
 public class AzerusHud {
-    private static final int COL_BG = 0xB0101418;
+    private static final int COL_BG = 0xB8101418;
     private static final int COL_BORDER = 0xFF46566B;
     private static final int COL_GOLD = 0xFFFFD75E;
     private static final int COL_WHITE = 0xFFFFFFFF;
@@ -70,10 +71,15 @@ public class AzerusHud {
         ctx.drawText(c.textRenderer, s, x, y, color, true);
     }
 
+    private static void textRight(DrawContext ctx, MinecraftClient c, String s, int rightX, int y, int color) {
+        ctx.drawText(c.textRenderer, s, rightX - c.textRenderer.getWidth(s), y, color, true);
+    }
+
     public static void render(DrawContext ctx, RenderTickCounter tick) {
         MinecraftClient client = MinecraftClient.getInstance();
-        if (client.player == null || client.world == null || client.currentScreen != null) return;
+        if (client.player == null || client.world == null) return;
         if (client.player.isSpectator()) return;
+        // НЕ прячем при открытом инвентаре: худ виден всегда
 
         int sw = ctx.getScaledWindowWidth();
         int sh = ctx.getScaledWindowHeight();
@@ -88,47 +94,49 @@ public class AzerusHud {
             hpText = fmtTenths(hpd) + " / " + fmtTenths(hpm);
         } else {
             hpFrac = client.player.getHealth() / client.player.getMaxHealth();
-            hpText = String.valueOf(Math.round(client.player.getHealth() * 2) / 2.0f) + " / " + Math.round(client.player.getMaxHealth());
+            hpText = Math.round(client.player.getHealth() * 2) / 2.0f + " / " + Math.round(client.player.getMaxHealth());
         }
         int xp = score(client, "e2_xp");
         int need = score(client, "e2_need");
         float xpFrac = need > 0 ? xp / (float) need : 0f;
         int money = score(client, "e2_money");
 
-        // --- левый нижний блок: уровень + HP/XP + монеты ---
-        int bx = 8, by = sh - 52;
-        panel(ctx, bx, by, 196, 44);
+        // --- крупный блок слева, прямо над хотбаром: уровень + HP/XP + монеты ---
+        int bw = 236, bh = 58;
+        int bx = 10, by = sh - 34 - bh;
+        panel(ctx, bx, by, bw, bh);
         // значок уровня
-        ctx.fill(bx + 4, by + 4, bx + 32, by + 32, 0xFF2A3547);
-        ctx.fill(bx + 4, by + 4, bx + 32, by + 5, COL_GOLD);
-        ctx.fill(bx + 4, by + 31, bx + 32, by + 32, COL_GOLD);
-        ctx.fill(bx + 4, by + 4, bx + 5, by + 32, COL_GOLD);
-        ctx.fill(bx + 31, by + 4, bx + 32, by + 32, COL_GOLD);
+        ctx.fill(bx + 6, by + 6, bx + 46, by + 46, 0xFF2A3547);
+        ctx.fill(bx + 6, by + 6, bx + 46, by + 7, COL_GOLD);
+        ctx.fill(bx + 6, by + 45, bx + 46, by + 46, COL_GOLD);
+        ctx.fill(bx + 6, by + 6, bx + 7, by + 46, COL_GOLD);
+        ctx.fill(bx + 45, by + 6, bx + 46, by + 46, COL_GOLD);
         String lvlStr = String.valueOf(Math.max(1, lvl));
-        int lw = client.textRenderer.getWidth(lvlStr);
-        text(ctx, client, lvlStr, bx + 18 - lw / 2, by + 13, COL_GOLD);
-        text(ctx, client, "УР.", bx + 18 - client.textRenderer.getWidth("УР.") / 2, by + 24, COL_GRAY);
+        text(ctx, client, lvlStr, bx + 26 - client.textRenderer.getWidth(lvlStr) / 2, by + 17, COL_GOLD);
+        text(ctx, client, "УР.", bx + 26 - client.textRenderer.getWidth("УР.") / 2, by + 32, COL_GRAY);
 
-        int barX = bx + 38, barW = 152;
-        text(ctx, client, "❤", barX, by + 5, COL_RED);
-        bar(ctx, barX + 10, by + 4, barW - 10, 9, hpFrac, COL_RED);
-        text(ctx, client, hpText, barX + barW - client.textRenderer.getWidth(hpText) + 10 - 44, by + 5, COL_WHITE);
-        text(ctx, client, "XP", barX, by + 19, COL_XP);
-        bar(ctx, barX + 10, by + 18, barW - 10, 5, xpFrac, COL_XP);
-        text(ctx, client, xp + " / " + Math.max(need, 0), barX + barW - 44, by + 16, COL_GRAY);
-        text(ctx, client, "⛃ " + money, barX, by + 29, COL_GOLD);
+        int barX = bx + 56, barW = bw - 68;
+        text(ctx, client, "❤", barX, by + 9, COL_RED);
+        bar(ctx, barX + 13, by + 7, barW - 13, 11, hpFrac, COL_RED);
+        textRight(ctx, client, hpText, bx + bw - 8, by + 9, COL_WHITE);
+        text(ctx, client, "XP", barX, by + 27, COL_XP);
+        bar(ctx, barX + 13, by + 25, barW - 13, 7, xpFrac, COL_XP);
+        String xpText = need > 0 ? xp + " / " + need : "XP " + xp;
+        textRight(ctx, client, xpText, bx + bw - 8, by + 24, COL_GRAY);
+        text(ctx, client, "⛃ " + money, barX, by + 42, COL_GOLD);
 
         // --- правый верхний трекер задания ---
         drawQuestTracker(ctx, client, sw);
 
-        // --- индикатор дэша (правый низ) ---
+        // --- индикатор дэша (справа, над хотбаром) ---
         long age = client.player.age;
         long left = 40 - (age - Eiv2SpawnClient.lastDashClientTick);
         boolean ready = left <= 0;
-        int dx = sw - 104, dy = sh - 24;
-        panel(ctx, dx, dy, 96, 16);
-        text(ctx, client, "ДЭШ [F]", dx + 6, dy + 4, ready ? COL_WHITE : COL_GRAY);
-        bar(ctx, dx + 52, dy + 5, 38, 6, ready ? 1f : 1f - left / 40f, ready ? COL_TRACK : 0xFF5A6B80);
+        int dw = 112, dh = 20;
+        int dx = sw - dw - 10, dy = sh - 34 - dh;
+        panel(ctx, dx, dy, dw, dh);
+        text(ctx, client, "ДЭШ [F]", dx + 8, dy + 6, ready ? COL_WHITE : COL_GRAY);
+        bar(ctx, dx + 58, dy + 7, dw - 66, 6, ready ? 1f : 1f - left / 40f, ready ? COL_TRACK : 0xFF5A6B80);
     }
 
     private static String fmtTenths(int tenths) {
@@ -200,26 +208,26 @@ public class AzerusHud {
 
         if (cur >= 0 && need > 0 && cur >= need) done = true;
 
-        int w = 196;
-        int x = sw - w - 8, y = 8;
-        int lines = 2 + desc.length + (cur >= 0 ? 1 : 0) + (done ? 1 : 0);
-        int h = 8 + lines * 11 + 6;
+        int w = 236;
+        int x = sw - w - 10, y = 10;
+        int lines = 2 + desc.length + (cur >= 0 ? 2 : 0) + (done ? 1 : 0);
+        int h = 8 + lines * 13 + 8;
         panel(ctx, x, y, w, h);
-        int tx = x + 8, ty = y + 7;
+        int tx = x + 10, ty = y + 8;
         text(ctx, client, "✦ ЗАДАНИЕ", tx, ty, COL_GOLD);
-        ty += 11;
+        ty += 13;
         text(ctx, client, title, tx, ty, COL_WHITE);
-        ty += 11;
+        ty += 13;
         for (String d : desc) {
             text(ctx, client, d, tx, ty, COL_GRAY);
-            ty += 11;
+            ty += 13;
         }
         if (cur >= 0 && need > 0) {
-            bar(ctx, tx, ty, w - 16, 7, need > 0 ? cur / (float) need : 0f, done ? COL_GREEN : COL_TRACK);
-            ty += 10;
+            bar(ctx, tx, ty + 1, w - 20, 8, cur / (float) need, done ? COL_GREEN : COL_TRACK);
+            ty += 12;
             String p = cur + " / " + need;
             text(ctx, client, p, tx, ty, done ? COL_GREEN : COL_WHITE);
-            ty += 11;
+            ty += 13;
         }
         if (done) {
             text(ctx, client, "✔ Готово — к Старейшине", tx, ty, COL_GREEN);

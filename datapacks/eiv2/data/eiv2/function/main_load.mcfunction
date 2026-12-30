@@ -1,5 +1,5 @@
-tellraw @a [{"text":"[EIV2] v54 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
-title @a title {"text":"EIVARA II v54","color":"gold","bold":true}
+tellraw @a [{"text":"[EIV2] v55 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
+title @a title {"text":"EIVARA II v55","color":"gold","bold":true}
 gamerule doDaylightCycle false
 time set day
 weather clear 1000000
@@ -57,7 +57,7 @@ scoreboard objectives add e2_fcd dummy
 scoreboard objectives add e2_vflag dummy
 scoreboard objectives add e2_mhpdisp dummy
 scoreboard objectives modify e2_side displayname {"text":"⚔ Задания","color":"gold","bold":true,"italic":false}
-# v54: sidebar replaced by mod HUD (AzerusHud)
+# v55: sidebar replaced by mod HUD (AzerusHud)
 team add e2q1
 team join e2q1 #q1
 scoreboard players set #q1 e2_side 5
