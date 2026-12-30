@@ -28,10 +28,12 @@ public class AzerusHud {
     private static int score(MinecraftClient client, String objective) {
         try {
             var board = client.world.getScoreboard();
-            var obj = board.getObjective(objective);
-            if (obj == null) return 0;
             var m = board.getScoreHolderObjectives(client.player);
-            return m == null ? 0 : m.getInt(obj);
+            if (m == null) return 0;
+            for (var e : m.entrySet()) {
+                if (e.getKey() != null && objective.equals(e.getKey().getName())) return e.getIntValue();
+            }
+            return 0;
         } catch (Throwable ex) {
             return 0;
         }

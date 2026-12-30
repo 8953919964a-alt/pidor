@@ -70,8 +70,8 @@ public class DashSharpen {
 
     private static void swapHands(ServerPlayerEntity p) {
         var inv = p.getInventory();
-        ItemStack tmp = inv.getMainHandStack();
-        inv.setMainHandStack(inv.getStack(40));
+        ItemStack tmp = inv.getStack(inv.selectedSlot);
+        inv.setStack(inv.selectedSlot, inv.getStack(40));
         inv.setStack(40, tmp);
     }
 
