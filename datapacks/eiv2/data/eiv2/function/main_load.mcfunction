@@ -1,5 +1,5 @@
-tellraw @a [{"text":"[EIV2] v37 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
-title @a title {"text":"EIVARA II v37","color":"gold","bold":true}
+tellraw @a [{"text":"[EIV2] v38 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
+title @a title {"text":"EIVARA II v38","color":"gold","bold":true}
 gamerule doDaylightCycle false
 time set day
 weather clear 1000000
@@ -50,6 +50,10 @@ scoreboard objectives add e2_wvamp dummy
 scoreboard objectives add e2_wtag dummy
 scoreboard objectives add e2_pend dummy
 scoreboard objectives add e2_hst dummy
+scoreboard objectives add e2_mhp10 dummy
+scoreboard objectives add e2_sat10 dummy
+scoreboard objectives add e2_food dummy
+scoreboard objectives add e2_fcd dummy
 scoreboard objectives modify e2_side displayname {"text":"⚔ Задания","color":"gold","bold":true,"italic":false}
 scoreboard objectives setdisplay sidebar e2_side
 team add e2q1
@@ -88,6 +92,7 @@ time set day
 weather clear 1000000
 difficulty normal
 gamerule doMobSpawning false
+gamerule naturalRegeneration false
 data modify storage e2:hud heal set value 0.0
 scoreboard players set #c5 e2_tmp 5
 scoreboard players set #c10 e2_tmp 10
