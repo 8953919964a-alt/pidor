@@ -223,7 +223,7 @@ public class SpawnTicker {
             var board = server.getScoreboard();
             var obj = board.getNullableObjective(objective);
             if (obj == null) return;
-            var sc = board.getOrCreateScore(obj, ScoreHolder.fromName(e.getUuidAsString()), true);
+            var sc = board.getOrCreateScore(ScoreHolder.fromName(e.getUuidAsString()), obj, true);
             sc.setScore(value);
         } catch (Throwable ignored) {
         }
