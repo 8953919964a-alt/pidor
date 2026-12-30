@@ -3,7 +3,10 @@
   "package": "eiv2.spawn.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "InGameHudMixin"
+    "InGameHudMixin",
+    "TitlePanoramaMixin",
+    "TitleLogoMixin",
+    "MenuBackgroundMixin"
   ],
   "injectors": {
     "defaultRequire": 1
