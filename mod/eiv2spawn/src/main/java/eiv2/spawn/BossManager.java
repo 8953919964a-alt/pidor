@@ -13,6 +13,7 @@ import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.Registries;
+import net.minecraft.scoreboard.ScoreHolder;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -88,9 +89,11 @@ public class BossManager {
     }
 
     private static int tickCounter = 0;
+    private static boolean legacyCleaned = false;
 
     public static void reset() {
         tickCounter = 0;
+        legacyCleaned = false;
         for (State st : STATES) {
             resetAlive(st);
             st.respawnTimer = 0;
@@ -114,10 +117,34 @@ public class BossManager {
         hideBar(st);
     }
 
+    /** Старые тела боссов из сейва мира (напр. бывший визер баронессы): тип не совпадает с Def — выкидываем один раз при старте. */
+    private static void cleanupLegacy(ServerWorld world) {
+        try {
+            List<Entity> dead = new ArrayList<>();
+            for (Entity e : world.iterateEntities()) {
+                for (Def d : DEFS) {
+                    if (e.getCommandTags().contains("e2_boss_" + d.key)
+                            && !Registries.ENTITY_TYPE.getId(e.getType()).equals(Identifier.of("minecraft", d.et))) {
+                        dead.add(e);
+                        Eiv2Spawn.LOGGER.warn("EIV2Spawn: removed legacy boss body " + d.key + " type=" + Registries.ENTITY_TYPE.getId(e.getType()));
+                        break;
+                    }
+                }
+            }
+            for (Entity e : dead) e.discard();
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: legacy boss cleanup error", ex);
+        }
+    }
+
     public static void onServerTick(MinecraftServer server) {
         ServerWorld world = server.getOverworld();
         if (world == null) return;
         try {
+            if (!legacyCleaned) {
+                legacyCleaned = true;
+                cleanupLegacy(world);
+            }
             for (State st : STATES) tickState(server, world, st);
             if (tickCounter++ % 20 == 0) ensureLabels(world);
         } catch (Throwable ex) {
@@ -251,16 +278,29 @@ public class BossManager {
         }
     }
 
-    /** Инит скора по UUID (порядок как в boss_land/summon_inline: prep до e2_lasthp). */
+    /** Инит скора напрямую через API + prep по временному тегу e2init (порядок как summon_inline: prep до e2_lasthp). */
     private static void initScores(MinecraftServer server, LivingEntity e, int typeId, int lvl, int hp) {
-        String sel = "@e[uuid=" + e.getUuid() + "]";
-        dispatch(server, "execute as " + sel + " run scoreboard players set @s e2_typeid " + typeId);
-        dispatch(server, "execute as " + sel + " run scoreboard players set @s e2_mlvl " + lvl);
-        dispatch(server, "execute as " + sel + " store result score @s e2_hx run data get entity @s Pos[0] 10");
-        dispatch(server, "execute as " + sel + " store result score @s e2_hy run data get entity @s Pos[1] 10");
-        dispatch(server, "execute as " + sel + " store result score @s e2_hz run data get entity @s Pos[2] 10");
-        dispatch(server, "execute as " + sel + " run function eiv2:combat_nameplate_prep");
-        dispatch(server, "execute as " + sel + " run scoreboard players set @s e2_lasthp " + (hp * 10));
+        setScore(server, e, "e2_typeid", typeId);
+        setScore(server, e, "e2_mlvl", lvl);
+        setScore(server, e, "e2_hx", (int) Math.round(e.getX() * 10));
+        setScore(server, e, "e2_hy", (int) Math.round(e.getY() * 10));
+        setScore(server, e, "e2_hz", (int) Math.round(e.getZ() * 10));
+        e.addCommandTag("e2init");
+        dispatch(server, "execute as @e[tag=e2init,limit=1] run function eiv2:combat_nameplate_prep");
+        dispatch(server, "execute as @e[tag=e2init,limit=1] run tag @s remove e2init");
+        setScore(server, e, "e2_lasthp", hp * 10);
+    }
+
+    /** Скор напрямую через API: холдер сущности — её UUID-строка (как у командных @s). */
+    private static void setScore(MinecraftServer server, Entity e, String objective, int value) {
+        try {
+            var board = server.getScoreboard();
+            var obj = board.getNullableObjective(objective);
+            if (obj == null) return;
+            var sc = board.getScore(ScoreHolder.fromName(e.getUuidAsString()), obj);
+            if (sc != null) sc.setScore(value);
+        } catch (Throwable ignored) {
+        }
     }
 
     /** Призыв фазы босса (те же статы, что summon_inline в датапаке). */
@@ -313,39 +353,48 @@ public class BossManager {
     }
 
     private static void rewardPlayer(MinecraftServer server, ServerPlayerEntity p, Def d) {
-        String sel = "@e[uuid=" + p.getUuid() + "]";
         int bk = score(p, "e2_bk");
         boolean full = (bk & d.bit) == 0; // первый раз по боссу — полная награда, дальше 1/5 XP и 1/3 монет
         int xp = full ? d.xp : d.xp / 5;
         int money = full ? d.money : d.money / 3;
-        dispatch(server, "execute as " + sel + " run scoreboard players add @s e2_xp " + xp);
-        dispatch(server, "execute as " + sel + " run scoreboard players add @s e2_money " + money);
-        if (full) dispatch(server, "execute as " + sel + " run scoreboard players set @s e2_bk " + (bk | d.bit));
+        runAs(server, p, "scoreboard players add @s e2_xp " + xp);
+        runAs(server, p, "scoreboard players add @s e2_money " + money);
+        if (full) runAs(server, p, "scoreboard players set @s e2_bk " + (bk | d.bit));
         int pit = score(p, "e2_pit_" + d.key);
         if (pit + 1 >= 8) {
-            dispatch(server, "execute as " + sel + " run scoreboard players set @s e2_pit_" + d.key + " 0");
-            dispatch(server, "execute as " + sel + " run give @s " + d.pityGive);
+            runAs(server, p, "scoreboard players set @s e2_pit_" + d.key + " 0");
+            runAs(server, p, "give @s " + d.pityGive);
             if (d.key.equals("raid")) {
-                dispatch(server, "execute as " + sel + " run tellraw @s [{\"text\":\"Гарантированная награда: Эссенция падшего!\",\"color\":\"gold\"}]");
+                runAs(server, p, "tellraw @s [{\"text\":\"Гарантированная награда: Эссенция падшего!\",\"color\":\"gold\"}]");
             } else {
-                dispatch(server, "execute as " + sel + " run tellraw @s [{\"text\":\"🎁 Гарантированная легендарная часть за 8 убийств босса!\",\"color\":\"gold\",\"bold\":true}]");
-                dispatch(server, "execute as " + sel + " run playsound minecraft:entity.player.levelup master @s ~ ~ ~ 0.6 1.3");
+                runAs(server, p, "tellraw @s [{\"text\":\"🎁 Гарантированная легендарная часть за 8 убийств босса!\",\"color\":\"gold\",\"bold\":true}]");
+                runAs(server, p, "playsound minecraft:entity.player.levelup master @s ~ ~ ~ 0.6 1.3");
             }
         } else {
-            dispatch(server, "execute as " + sel + " run scoreboard players set @s e2_pit_" + d.key + " " + (pit + 1));
+            runAs(server, p, "scoreboard players set @s e2_pit_" + d.key + " " + (pit + 1));
         }
         if (d.key.equals("raid")) {
-            dispatch(server, "execute as " + sel + " run scoreboard players add @s e2_raidkills 1");
+            runAs(server, p, "scoreboard players add @s e2_raidkills 1");
             int rec = score(p, "e2_recipes");
-            if ((rec & (1 << 22)) == 0) dispatch(server, "execute as " + sel + " run scoreboard players set @s e2_recipes " + (rec | (1 << 22)));
-            dispatch(server, "execute as " + sel + " run tellraw @s [{\"text\":\"🔓 Открыты рецепты артефактов у Алхимика!\",\"color\":\"light_purple\"}]");
+            if ((rec & (1 << 22)) == 0) runAs(server, p, "scoreboard players set @s e2_recipes " + (rec | (1 << 22)));
+            runAs(server, p, "tellraw @s [{\"text\":\"🔓 Открыты рецепты артефактов у Алхимика!\",\"color\":\"light_purple\"}]");
         }
         if (d.questStage > 0 && score(p, "e2_qstage") == d.questStage) {
-            dispatch(server, "execute as " + sel + " run function eiv2:quest_progress");
+            runAs(server, p, "function eiv2:quest_progress");
         }
-        dispatch(server, "execute as " + sel + " run function eiv2:player_levelup_check");
-        dispatch(server, "execute as " + sel + " run tag @s add e2_vac");
+        runAs(server, p, "function eiv2:player_levelup_check");
+        runAs(server, p, "tag @s add e2_vac");
         dispatch(server, "schedule function eiv2:combat_vacuum 2t");
+    }
+
+    /** Команда от лица игрока (без селекторов @e[uuid=...] — они молча не матчились). */
+    private static int runAs(MinecraftServer server, ServerPlayerEntity p, String cmd) {
+        try {
+            return server.getCommandManager().executeWithPrefix(p.getCommandSource().withSilent(), cmd);
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: boss runAs failed: " + cmd, ex);
+            return 0;
+        }
     }
 
     // ---------- боссбар ----------
@@ -554,7 +603,7 @@ public class BossManager {
             it.remove();
             if (world.getEntity(m.bossId) == null) continue;
             String x = fmt(m.x), y = fmt(m.y), z = fmt(m.z);
-            dispatch(server, "execute positioned " + x + " " + y + " " + z + " as @a[distance=..3.5] run damage @s 14 eiv2:magic by @e[uuid=" + m.bossId + "]");
+            dispatch(server, "execute positioned " + x + " " + y + " " + z + " as @a[distance=..3.5] run damage @s 14 eiv2:magic by @e[tag=e2_boss_raid,limit=1]");
             dispatch(server, "particle minecraft:explosion " + x + " " + fmt(m.y + 1) + " " + z + " 1 0.6 1 0.1 20");
             dispatch(server, "execute positioned " + x + " " + y + " " + z + " run playsound minecraft:entity.generic.explode master @a[distance=..40] ~ ~ ~");
         }
@@ -624,8 +673,12 @@ public class BossManager {
         Eiv2Spawn.runSilent(server, command);
     }
 
-    private static String selOf(LivingEntity e) {
-        return "@e[uuid=" + e.getUuid() + "]";
+    /** Селектор босса по уникальному тегу e2_boss_<key> (@e[uuid=] молча не матчился). */
+    private static String selOf(LivingEntity boss) {
+        for (String t : boss.getCommandTags()) {
+            if (t.startsWith("e2_boss_")) return "@e[tag=" + t + ",limit=1]";
+        }
+        return "@e[uuid=" + boss.getUuid() + "]";
     }
 
     private static void tellNear(MinecraftServer server, LivingEntity boss, int radius, String jsonArray) {

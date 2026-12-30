@@ -209,8 +209,10 @@ public class NpcManager {
             npc.equipStack(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
             if (world.spawnEntity(npc)) {
                 // профессия и персистентность — тем же NBT, что раньше писал датапак summon'ом
+                npc.addCommandTag("e2init");
                 Eiv2Spawn.runSilent(world.getServer(),
-                        "data merge entity @e[uuid=" + npc.getUuid() + "] {PersistenceRequired:1b,VillagerData:{type:\"minecraft:plains\",profession:\"minecraft:" + d.prof + "\",level:5}}");
+                        "data merge entity @e[tag=e2init,limit=1] {PersistenceRequired:1b,VillagerData:{type:\"minecraft:plains\",profession:\"minecraft:" + d.prof + "\",level:5}}");
+                Eiv2Spawn.runSilent(world.getServer(), "execute as @e[tag=e2init,limit=1] run tag @s remove e2init");
                 lastSpawnError = "";
                 Eiv2Spawn.LOGGER.info("EIV2Spawn: NPC spawned " + d.key + " at " + d.x + " " + d.y + " " + d.z);
             } else {
@@ -321,23 +323,30 @@ public class NpcManager {
         return nonEmpty;
     }
 
+    /** Команда от лица игрока — селекторы @e[uuid=...] в integrated молча не матчились, из-за них не работала отрисовка GUI. */
+    private static int runAs(MinecraftServer server, ServerPlayerEntity p, String cmd) {
+        try {
+            return server.getCommandManager().executeWithPrefix(p.getCommandSource().withSilent(), cmd);
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: runAs failed: " + cmd, ex);
+            return 0;
+        }
+    }
+
     /** Открытие GUI по ПКМ: датапак рисует меню в storage, мод открывает экран со своим инвентарём. */
     public static void openGui(ServerWorld world, ServerPlayerEntity player, Eiv2NpcEntity npc) {
         try {
             String role = roleOf(npc);
             if (role == null) return;
             Def d = defByKey(role);
-            String uuid = player.getUuid().toString();
-            Eiv2Spawn.runSilent(world.getServer(),
-                    "execute as @e[uuid=" + uuid + "] run scoreboard players set @s e2_guirole " + (d != null ? d.roleId : 0));
-            Eiv2Spawn.runSilent(world.getServer(),
-                    "execute as @e[uuid=" + uuid + "] run function eiv2:npc_" + role);
+            runAs(world.getServer(), player, "scoreboard players set @s e2_guirole " + (d != null ? d.roleId : 0));
+            int execRes = runAs(world.getServer(), player, "function eiv2:npc_" + role);
 
             SimpleInventory inv = new SimpleInventory(27);
             NbtCompound gui = guiStorage(world);
             int storageItems = gui != null ? gui.getList("items", NbtElement.COMPOUND_TYPE).size() : -1;
             int parsed = gui != null ? fillFromStorage(world, inv, gui) : 0;
-            Eiv2Spawn.LOGGER.info("EIV2Spawn: openGui role={} storageItems={} parsed={} dirty={}", role, storageItems, parsed, gui != null && gui.getBoolean("dirty"));
+            Eiv2Spawn.LOGGER.info("EIV2Spawn: openGui role={} execRes={} storageItems={} parsed={} dirty={}", role, execRes, storageItems, parsed, gui != null && gui.getBoolean("dirty"));
             Eiv2Spawn.runSilent(world.getServer(), "data modify storage e2:gui dirty set value 0b");
             SESSIONS.put(player.getUuid(), inv);
             SESSION_ROLES.put(player.getUuid(), d != null ? d.roleId : 0);
@@ -377,7 +386,7 @@ public class NpcManager {
 
     private static void handleGuiAct(ServerWorld world, ServerPlayerEntity p, int act) {
         Eiv2Spawn.runSilent(world.getServer(), "scoreboard players set #act e2_state " + act);
-        Eiv2Spawn.runSilent(world.getServer(), "execute as @e[uuid=" + p.getUuid() + "] run function eiv2:gui_click");
+        runAs(world.getServer(), p, "function eiv2:gui_click");
         if (act == 900) p.closeHandledScreen();
     }
 
@@ -425,10 +434,8 @@ public class NpcManager {
                 it.remove();
                 SESSION_ROLES.remove(en.getKey());
                 if (p != null) {
-                    Eiv2Spawn.runSilent(world.getServer(),
-                            "execute as @e[uuid=" + en.getKey() + "] run scoreboard players set @s e2_guirole 0");
-                    Eiv2Spawn.runSilent(world.getServer(),
-                            "execute as @e[uuid=" + en.getKey() + "] run clear @s *[custom_data~{e2_gui:1b}]");
+                    runAs(world.getServer(), p, "scoreboard players set @s e2_guirole 0");
+                    runAs(world.getServer(), p, "clear @s *[custom_data~{e2_gui:1b}]");
                 }
             } else {
                 pollClicks(world, p);

@@ -14,6 +14,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.scoreboard.ScoreHolder;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
@@ -118,7 +119,7 @@ public class SpawnTicker {
                 }
             }
             if (leashed) {
-                dispatch(server, world, "execute as @e[tag=e2sp_" + p.key + "] run scoreboard players set @s e2_lasthp -1");
+                for (Entity m : mobs) setScore(server, m, "e2_lasthp", -1);
             }
 
             if (best > (double) p.trigger * p.trigger) continue;
@@ -201,17 +202,31 @@ public class SpawnTicker {
         if (!world.spawnEntity(e)) return false;
         fallGuard.put(e.getUuid(), 80);
 
-        // инит датапака по точному UUID этой сущности (без гонок limit=1 при нескольких спавнах в тик)
-        String sel = "@e[uuid=" + e.getUuid() + "]";
-        dispatch(server, world, "execute as " + sel + " run scoreboard players set @s e2_typeid " + p.typeId);
-        dispatch(server, world, "execute as " + sel + " run scoreboard players set @s e2_mlvl " + p.lvl);
-        dispatch(server, world, "execute as " + sel + " run scoreboard players set @s e2_lasthp " + (int) Math.round(p.hp * 10));
-        dispatch(server, world, "execute as " + sel + " run function eiv2:combat_nameplate_prep");
+        // инит датапака: скоры напрямую через API (селекторы @e[uuid=] молча не матчились -> npc_tick20 убивал мобов без e2_mlvl);
+        // prep — по временному тегу e2init (спавн последовательный, гонок limit=1 нет)
+        setScore(server, e, "e2_typeid", p.typeId);
+        setScore(server, e, "e2_mlvl", p.lvl);
+        e.addCommandTag("e2init");
+        dispatch(server, world, "execute as @e[tag=e2init,limit=1] run function eiv2:combat_nameplate_prep");
+        dispatch(server, world, "execute as @e[tag=e2init,limit=1] run tag @s remove e2init");
+        setScore(server, e, "e2_lasthp", (int) Math.round(p.hp * 10));
         return true;
       } catch (Throwable ex) {
         Eiv2Spawn.LOGGER.error("EIV2Spawn: spawn failed for point " + (p == null ? "?" : p.key), ex);
         return false;
       }
+    }
+
+    /** Скор напрямую через API: холдер сущности — её UUID-строка (как у командных @s). */
+    private static void setScore(MinecraftServer server, Entity e, String objective, int value) {
+        try {
+            var board = server.getScoreboard();
+            var obj = board.getNullableObjective(objective);
+            if (obj == null) return;
+            var sc = board.getScore(ScoreHolder.fromName(e.getUuidAsString()), obj);
+            if (sc != null) sc.setScore(value);
+        } catch (Throwable ignored) {
+        }
     }
 
     private static void setAttr(LivingEntity living, RegistryEntry<EntityAttribute> attr, double value) {

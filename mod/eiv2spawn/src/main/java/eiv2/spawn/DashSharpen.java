@@ -59,14 +59,14 @@ public class DashSharpen {
         ItemStack otherStack = player.getStackInHand(other);
         if (!isSharpener(used) || !isEnhanceable(otherStack)) return ActionResult.PASS;
 
-        String cmd = "execute as @e[uuid=" + sp.getUuid() + "] run function eiv2:enhance_start";
+        String cmd = "function eiv2:enhance_start";
         if (other == Hand.MAIN_HAND) {
             // оружие уже в главной руке — enhance/start работает по mainhand, звезда подхватится из offhand/инвентаря
-            Eiv2Spawn.runSilent(sp.getServer(), cmd);
+            try { sp.getServer().getCommandManager().executeWithPrefix(sp.getCommandSource().withSilent(), cmd); } catch (Throwable ignored) { }
         } else {
             // оружие в левой руке: переносим в главную, точим, возвращаем обратно
             swapHands(sp);
-            Eiv2Spawn.runSilent(sp.getServer(), cmd);
+            try { sp.getServer().getCommandManager().executeWithPrefix(sp.getCommandSource().withSilent(), cmd); } catch (Throwable ignored) { }
             swapHands(sp);
         }
         return ActionResult.SUCCESS;
