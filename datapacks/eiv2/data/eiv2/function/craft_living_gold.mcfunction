@@ -16,6 +16,6 @@ execute unless items entity @s container.* minecraft:candle[custom_data~{e2_item
 clear @s minecraft:iron_ingot 2
 clear @s minecraft:glow_berries 1
 clear @s minecraft:candle 1
-give @s minecraft:emerald[minecraft:custom_data={"e2_item":"living_gold","e2_tier":0,"e2_enh":0,"e2_dp":0,"e2_dm":0,"e2_crit":0,"e2_vamp":0,"e2_tag":0,"e2_par":0,"e2_marm":0,"e2_res":0},minecraft:custom_model_data={"floats":[2045.0f]},minecraft:custom_name='{"text":"Живое злато","color":"gold","italic":false}',minecraft:lore=['{"text":"Материал • Ресурс","color":"gray","italic":false}','{"text":"","color":"gray","italic":false}'],minecraft:unbreakable={}] 1
+give @s minecraft:emerald[minecraft:custom_data={"e2_item":"living_gold","e2_tier":0,"e2_enh":0,"e2_dp":0,"e2_dm":0,"e2_crit":0,"e2_vamp":0,"e2_tag":0,"e2_par":0,"e2_marm":0,"e2_res":0,"e2_hp":0},minecraft:custom_model_data={"floats":[2045.0f]},minecraft:custom_name='{"text":"Живое злато","color":"gold","italic":false}',minecraft:lore=['{"text":"Материал • Ресурс","color":"gray","italic":false}','{"text":"","color":"gray","italic":false}'],minecraft:unbreakable={}] 1
 tellraw @s [{"text":"✔ Создано: Живое злато","color":"green"}]
 playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.7 1.2

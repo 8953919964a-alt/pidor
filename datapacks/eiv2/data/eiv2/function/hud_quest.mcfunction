@@ -8,8 +8,8 @@ execute if score @s e2_qneed matches 1.. run scoreboard players operation #qpc e
 execute store result bossbar eiv2:quest value run scoreboard players get #qpc e2_tmp
 execute if score @s e2_qstage matches 1..8 run bossbar set eiv2:quest players @s
 execute if score @s e2_qstage matches 21 run bossbar set eiv2:quest players @s
-execute if score @s e2_qstage matches 1..8 run bossbar set eiv2:quest visible true
-execute if score @s e2_qstage matches 21 run bossbar set eiv2:quest visible true
+execute if score @s e2_qstage matches 1..8 run bossbar set eiv2:quest visible false
+execute if score @s e2_qstage matches 21 run bossbar set eiv2:quest visible false
 execute unless score @s e2_qstage matches 1..8 unless score @s e2_qstage matches 21 run bossbar set eiv2:quest visible false
 execute if score @s e2_qstage matches 0 run bossbar set eiv2:quest name ["",{"text":"Первые мобы","color":"yellow","italic":false},{"text":": возьми квест у Ульрика","color":"white","italic":false}]
 execute if score @s e2_qstage matches 1 run bossbar set eiv2:quest name ["",{"text":"Первые мобы","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"e2_qprog"},"color":"green"},{"text":"/","color":"green","italic":false},{"score":{"name":"@s","objective":"e2_qneed"},"color":"green"},{"text":"  обычных тварей","color":"gray","italic":false}]
@@ -21,3 +21,4 @@ execute if score @s e2_qstage matches 5 run bossbar set eiv2:quest name ["",{"te
 execute if score @s e2_qstage matches 6 run bossbar set eiv2:quest name ["",{"text":"Крутая элитка","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"e2_qprog"},"color":"green"},{"text":"/","color":"green","italic":false},{"score":{"name":"@s","objective":"e2_qneed"},"color":"green"},{"text":"  Левиафан (ур.4)","color":"gray","italic":false}]
 execute if score @s e2_qstage matches 7 run bossbar set eiv2:quest name ["",{"text":"Врата в Бездну","color":"yellow","italic":false},{"text":": нужны 3 осколка","color":"white","italic":false}]
 execute if score @s e2_qstage matches 8 run bossbar set eiv2:quest name ["",{"text":"Архаэль ур.5","color":"light_purple","italic":false},{"text":": финальный босс на юго-западной арене","color":"white","italic":false}]
+function eiv2:hud_side

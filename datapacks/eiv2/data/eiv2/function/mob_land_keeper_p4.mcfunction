@@ -12,6 +12,7 @@ attribute @e[tag=e2_tmp,limit=1] minecraft:scale base set 1.0
 execute store result entity @e[tag=e2_tmp,limit=1] Health double 1 run scoreboard players set #v e2_tmp 55
 execute store result score @e[tag=e2_tmp,limit=1] e2_typeid run scoreboard players set #v e2_tmp 8
 execute store result score @e[tag=e2_tmp,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 3
+execute store result score @e[tag=e2_tmp,limit=1] e2_lasthp run scoreboard players set #v e2_tmp 550
 execute as @e[tag=e2_tmp,limit=1] run function eiv2:combat_nameplate_prep
 tag @e[tag=e2_tmp,limit=1] remove e2_tmp
 kill @e[tag=e2_drop_keeper_p4]

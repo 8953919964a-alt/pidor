@@ -1,4 +1,7 @@
 scoreboard players set #critf e2_tmp 0
+scoreboard players set #swept e2_tmp 0
+execute if score @a[tag=e2_atk,limit=1] e2_swing = #tickn e2_state run scoreboard players set #swept e2_tmp 1
+execute unless score @a[tag=e2_atk,limit=1] e2_swing = #tickn e2_state run scoreboard players operation @a[tag=e2_atk,limit=1] e2_swing = #tickn e2_state
 execute store result score @a[tag=e2_atk,limit=1] e2_mlvl run scoreboard players get @s e2_mlvl
 execute store result score @a[tag=e2_atk,limit=1] e2_mtype run scoreboard players get @s e2_typeid
 execute store result score #wdp e2_tmp run data get entity @a[tag=e2_atk,limit=1] SelectedItem.components."minecraft:custom_data".e2_dp 1
@@ -16,7 +19,9 @@ execute if score #dealt e2_tmp matches 1.. run scoreboard players operation #dea
 execute if score #dealt e2_tmp > #expd e2_tmp run scoreboard players set #fixf e2_tmp 1
 execute if score #fixf e2_tmp matches 1 run scoreboard players operation #curhp e2_tmp = @s e2_lasthp
 execute if score #fixf e2_tmp matches 1 run scoreboard players operation #curhp e2_tmp -= #expd e2_tmp
-execute if score #fixf e2_tmp matches 1 store result entity @s Health double 0.1 run scoreboard players get #curhp e2_tmp
+execute if score #fixf e2_tmp matches 1 run execute store result entity @s Health double 0.1 run scoreboard players get #curhp e2_tmp
+execute if score #swept e2_tmp matches 1 if score @s e2_lasthp matches 1.. run execute store result entity @s Health double 0.1 run scoreboard players get @s e2_lasthp
+execute if score #swept e2_tmp matches 1 run return 0
 execute if entity @s[tag=e2_boss] run scoreboard players operation @a[tag=e2_atk,limit=1] e2_bossdmg += #wdp e2_tmp
 execute if entity @s[tag=e2_boss] run scoreboard players operation @a[tag=e2_atk,limit=1] e2_bossdmg += #wdm e2_tmp
 execute store result score #roll e2_tmp run random value 1..100

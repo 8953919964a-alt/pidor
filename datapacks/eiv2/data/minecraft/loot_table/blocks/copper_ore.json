@@ -22,7 +22,8 @@
          "e2_tag": 0,
          "e2_par": 0,
          "e2_marm": 0,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -71,7 +72,8 @@
          "e2_tag": 0,
          "e2_par": 0,
          "e2_marm": 0,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [

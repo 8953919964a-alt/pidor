@@ -1,6 +1,13 @@
 function eiv2:player_gear_stats
 function eiv2:player_gap_aura
 attribute @s minecraft:attack_speed base set 1024
+scoreboard players operation @s e2_tmp = @s e2_lvl
+scoreboard players operation @s e2_tmp -= #c1 e2_tmp
+scoreboard players operation @s e2_tmp *= #c3 e2_tmp
+scoreboard players operation @s e2_tmp += #c20 e2_tmp
+scoreboard players operation @s e2_tmp += @s e2_ghp
+execute store result storage e2:tmph hp int 1 run scoreboard players get @s e2_tmp
+function eiv2:player_sethp with storage e2:tmph
 execute store result score @s e2_mhpd run attribute @s minecraft:max_health get 1
 scoreboard players operation @s e2_healw = @s e2_mhpd
 scoreboard players operation @s e2_healw *= #c10 e2_tmp

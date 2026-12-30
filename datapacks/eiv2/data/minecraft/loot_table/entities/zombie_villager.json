@@ -27,7 +27,8 @@
          "e2_tag": 0,
          "e2_par": 0,
          "e2_marm": 0,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -87,7 +88,8 @@
          "e2_tag": 0,
          "e2_par": 0,
          "e2_marm": 0,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -147,7 +149,8 @@
          "e2_tag": 0,
          "e2_par": 0,
          "e2_marm": 0,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -207,7 +210,8 @@
          "e2_tag": 0,
          "e2_par": 0,
          "e2_marm": 2,
-         "e2_res": 1
+         "e2_res": 1,
+         "e2_hp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -248,7 +252,8 @@
          "e2_tag": 0,
          "e2_par": 1,
          "e2_marm": 2,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 2
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -292,7 +297,8 @@
          "e2_tag": 0,
          "e2_par": 3,
          "e2_marm": 3,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 4
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -336,7 +342,8 @@
          "e2_tag": 0,
          "e2_par": 2,
          "e2_marm": 3,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 3
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -380,7 +387,8 @@
          "e2_tag": 0,
          "e2_par": 1,
          "e2_marm": 2,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 2
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -424,7 +432,8 @@
          "e2_tag": 0,
          "e2_par": 0,
          "e2_marm": 0,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -465,7 +474,8 @@
          "e2_tag": 0,
          "e2_par": 0,
          "e2_marm": 0,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -506,7 +516,8 @@
          "e2_tag": 0,
          "e2_par": 0,
          "e2_marm": 0,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -547,7 +558,8 @@
          "e2_tag": 0,
          "e2_par": 0,
          "e2_marm": 0,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -588,7 +600,8 @@
          "e2_tag": 0,
          "e2_par": 0,
          "e2_marm": 0,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -629,7 +642,8 @@
          "e2_tag": 0,
          "e2_par": 0,
          "e2_marm": 0,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -670,7 +684,8 @@
          "e2_tag": 0,
          "e2_par": 0,
          "e2_marm": 0,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -711,7 +726,8 @@
          "e2_tag": 0,
          "e2_par": 0,
          "e2_marm": 0,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -752,7 +768,8 @@
          "e2_tag": 0,
          "e2_par": 0,
          "e2_marm": 0,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -813,7 +830,8 @@
          "e2_tag": 0,
          "e2_par": 6,
          "e2_marm": 1,
-         "e2_res": 1
+         "e2_res": 1,
+         "e2_hp": 6
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -859,6 +877,7 @@
          "e2_par": 0,
          "e2_marm": 0,
          "e2_res": 0,
+         "e2_hp": 0,
          "e2_recipe": "rec_sword_t2m"
         },
         "minecraft:custom_model_data": {
@@ -901,6 +920,7 @@
          "e2_par": 0,
          "e2_marm": 0,
          "e2_res": 0,
+         "e2_hp": 0,
          "e2_recipe": "rec_legs_t2p"
         },
         "minecraft:custom_model_data": {
@@ -943,6 +963,7 @@
          "e2_par": 0,
          "e2_marm": 0,
          "e2_res": 0,
+         "e2_hp": 0,
          "e2_recipe": "rec_sword_t3"
         },
         "minecraft:custom_model_data": {
@@ -985,6 +1006,7 @@
          "e2_par": 0,
          "e2_marm": 0,
          "e2_res": 0,
+         "e2_hp": 0,
          "e2_recipe": "rec_chest_t3"
         },
         "minecraft:custom_model_data": {
@@ -1026,7 +1048,8 @@
          "e2_tag": 0,
          "e2_par": 0,
          "e2_marm": 0,
-         "e2_res": 0
+         "e2_res": 0,
+         "e2_hp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [
