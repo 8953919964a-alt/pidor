@@ -33,6 +33,5 @@ function eiv2:boss_labels
 function eiv2:boss_tick_all
 execute if score #gt e2_state matches 0 run function eiv2:spawner_tick
 execute if score #gt e2_state matches 0 run function eiv2:gather_tick
-execute if score #gt e2_state matches 0 run function eiv2:combat_leash
 execute if score #gt e2_state matches 0 run kill @e[type=#minecraft:monsters,tag=!e2_mob,tag=!e2_npc]
 execute if score #gt e2_state matches 0 run function eiv2:npc_tick20
