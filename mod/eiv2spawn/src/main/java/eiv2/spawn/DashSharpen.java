@@ -71,14 +71,14 @@ public class DashSharpen {
     private static void swapHands(ServerPlayerEntity p) {
         var inv = p.getInventory();
         ItemStack tmp = inv.getMainHandStack();
-        inv.setMainHandStack(inv.getOffHandStack());
-        inv.setOffHandStack(tmp);
+        inv.setMainHandStack(inv.getStack(40));
+        inv.setStack(40, tmp);
     }
 
     private static NbtCompound customData(ItemStack s) {
         if (s == null || s.isEmpty()) return new NbtCompound();
         NbtComponent c = s.getOrDefault(DataComponentTypes.CUSTOM_DATA, NbtComponent.DEFAULT);
-        return c == null ? new NbtCompound() : c.getNbtCompound();
+        return c == null ? new NbtCompound() : c.copyNbt();
     }
 
     private static boolean isSharpener(ItemStack s) {

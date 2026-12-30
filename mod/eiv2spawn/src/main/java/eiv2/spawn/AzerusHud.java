@@ -7,7 +7,6 @@ import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.NbtComponent;
 import net.minecraft.item.ItemStack;
 
-import java.util.Map;
 
 /**
  * Кастомный HUD в стиле Azerus RPG: слева внизу полоса HP/XP и уровень,
@@ -28,8 +27,11 @@ public class AzerusHud {
 
     private static int score(MinecraftClient client, String objective) {
         try {
-            Map<String, Integer> m = client.world.getScoreboard().getScoreHolderObjectives(client.player);
-            return m == null ? 0 : m.getOrDefault(objective, 0);
+            var board = client.world.getScoreboard();
+            var obj = board.getObjective(objective);
+            if (obj == null) return 0;
+            var m = board.getScoreHolderObjectives(client.player);
+            return m == null ? 0 : m.getInt(obj);
         } catch (Throwable ex) {
             return 0;
         }
@@ -42,7 +44,7 @@ public class AzerusHud {
             ItemStack s = inv.getStack(i);
             if (s.isEmpty()) continue;
             NbtComponent c = s.getOrDefault(DataComponentTypes.CUSTOM_DATA, NbtComponent.DEFAULT);
-            if (c != null && iid.equals(c.getNbtCompound().getString("e2_item"))) n += s.getCount();
+            if (c != null && iid.equals(c.copyNbt().getString("e2_item"))) n += s.getCount();
         }
         return n;
     }
