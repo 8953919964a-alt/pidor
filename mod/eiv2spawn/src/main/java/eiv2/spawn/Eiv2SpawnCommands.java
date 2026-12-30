@@ -1,0 +1,62 @@
+package eiv2.spawn;
+
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.server.command.CommandManager;
+import net.minecraft.server.command.CommandSourceStack;
+import net.minecraft.text.Text;
+
+/** Команды мода: /eiv2spawn reload | list | spawnnow <точка> | tp <точка> (права 2+). */
+public class Eiv2SpawnCommands {
+
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(CommandManager.literal("eiv2spawn")
+                .requires(s -> s.hasPermissionLevel(2))
+                .then(CommandManager.literal("reload").executes(ctx -> {
+                    SpawnConfig.load(ctx.getSource().getServer());
+                    ctx.getSource().sendFeedback(() -> Text.literal(
+                            "EIV2Spawn: config reloaded, " + SpawnConfig.config.points.size() + " points"), true);
+                    return 1;
+                }))
+                .then(CommandManager.literal("list").executes(ctx -> {
+                    ctx.getSource().sendFeedback(() -> Text.literal(
+                            "EIV2Spawn: " + SpawnConfig.config.points.size() + " points, "
+                                    + SpawnTicker.lastAliveCount + " point mobs alive (last scan)"), false);
+                    return 1;
+                }))
+                .then(CommandManager.literal("spawnnow")
+                        .then(CommandManager.argument("point", StringArgumentType.word()).executes(ctx -> {
+                            String key = StringArgumentType.getString(ctx, "point");
+                            SpawnConfig.Point p = SpawnConfig.byKey(key);
+                            var src = ctx.getSource();
+                            if (p == null) {
+                                src.sendFeedback(() -> Text.literal("EIV2Spawn: no point " + key), false);
+                                return 0;
+                            }
+                            var server = src.getServer();
+                            boolean ok = SpawnTicker.spawn(server, server.getOverworld(), p);
+                            src.sendFeedback(() -> Text.literal("EIV2Spawn: spawn " + key + " -> " + ok), true);
+                            return ok ? 1 : 0;
+                        })))
+                .then(CommandManager.literal("tp")
+                        .then(CommandManager.argument("point", StringArgumentType.word()).executes(ctx -> {
+                            String key = StringArgumentType.getString(ctx, "point");
+                            SpawnConfig.Point p = SpawnConfig.byKey(key);
+                            var src = ctx.getSource();
+                            if (p == null) {
+                                src.sendFeedback(() -> Text.literal("EIV2Spawn: no point " + key), false);
+                                return 0;
+                            }
+                            try {
+                                var player = src.getPlayer();
+                                player.teleport(p.x + 0.5, p.y + 2, p.z + 0.5);
+                                src.sendFeedback(() -> Text.literal("EIV2Spawn: tp to " + key), false);
+                                return 1;
+                            } catch (Exception ex) {
+                                src.sendFeedback(() -> Text.literal("EIV2Spawn: tp needs a player"), false);
+                                return 0;
+                            }
+                        })))
+        );
+    }
+}

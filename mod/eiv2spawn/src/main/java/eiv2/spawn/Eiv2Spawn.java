@@ -1,0 +1,47 @@
+package eiv2.spawn;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * EIV2 Spawn: точечный спавнер мобов для локации 1 (Эйвара II).
+ * Заменяет датапачный spawner_tick/mли mob_spawn+land: точки, кап и таймер
+ * респавна живут в config/eiv2spawn.json и обрабатываются в коде раз в секунду.
+ * Стат/неймплейт/лут мобов по-прежнему ставит датапак eiv2 (инит командами ниже).
+ */
+public class Eiv2Spawn implements ModInitializer {
+    public static final String MOD_ID = "eiv2spawn";
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+    @Override
+    public void onInitialize() {
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
+                Eiv2SpawnCommands.register(dispatcher));
+        ServerTickEvents.END_SERVER_TICK.register(SpawnTicker::onServerTick);
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            SpawnConfig.load(server);
+            SpawnTicker.reset();
+            var world = server.getOverworld();
+            if (world != null) {
+                // Датапак eiv2 видит флаг и отключает свой spawner_tick.
+                server.getCommandManager().executeWithPrefix(world.getCommandSource(),
+                        "scoreboard players set #spmode e2_state 1");
+            }
+        });
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+            try {
+                var world = server.getOverworld();
+                if (world != null) {
+                    server.getCommandManager().executeWithPrefix(world.getCommandSource(),
+                            "scoreboard players set #spmode e2_state 0");
+                }
+            } catch (Exception ex) {
+                LOGGER.warn("EIV2Spawn: failed to reset #spmode on stopping", ex);
+            }
+        });
+    }
+}

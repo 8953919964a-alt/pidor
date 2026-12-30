@@ -1,0 +1,207 @@
+package eiv2.spawn;
+
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.SpawnReason;
+import net.minecraft.entity.attribute.EntityAttribute;
+import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.mob.SlimeEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Спавн раз в секунду одним проходом по сущностям мира (вместо сотен селекторов в датапаке).
+ * Семантика 1-в-1 с датапаком: игрок >32 — таймер сброшен; <=32 — лиш-баки домой;
+ * <=trigger — кап/таймер/спавн; не спавнить на голову игроку (<=7).
+ */
+public class SpawnTicker {
+    private static int tickCounter = 0;
+    public static int lastAliveCount = 0;
+    // защита от урона падения у свежезаспавненных (падают с drop высоты, как в датапаке)
+    private static final Map<UUID, Integer> fallGuard = new HashMap<>();
+
+    public static void reset() {
+        tickCounter = 0;
+        lastAliveCount = 0;
+        fallGuard.clear();
+    }
+
+    public static void onServerTick(MinecraftServer server) {
+        ServerWorld world = server.getOverworld();
+        if (world == null) return;
+
+        // каждый тик: обнуляем fallDistance у падающих новичков
+        if (!fallGuard.isEmpty()) {
+            Iterator<Map.Entry<UUID, Integer>> it = fallGuard.entrySet().iterator();
+            while (it.hasNext()) {
+                Map.Entry<UUID, Integer> e = it.next();
+                Entity ent = world.getEntity(e.getKey());
+                if (ent == null || e.getValue() <= 0) {
+                    it.remove();
+                } else {
+                    ent.fallDistance = 0.0;
+                    e.setValue(e.getValue() - 1);
+                }
+            }
+        }
+
+        tickCounter++;
+        if (tickCounter % 20 != 0) return;
+        if (SpawnConfig.config.points.isEmpty()) return;
+
+        Map<String, List<Entity>> byPoint = new HashMap<>();
+        for (Entity ent : world.iterateEntities()) {
+            for (String tag : ent.getTags()) {
+                if (tag.startsWith("e2pt_")) {
+                    byPoint.computeIfAbsent(tag.substring(5), k -> new ArrayList<>()).add(ent);
+                }
+            }
+        }
+        int alive = 0;
+        for (List<Entity> l : byPoint.values()) alive += l.size();
+        lastAliveCount = alive;
+
+        for (SpawnConfig.Point p : SpawnConfig.config.points) {
+            double best = Double.MAX_VALUE;
+            for (var player : world.getPlayers()) {
+                double dx = player.getX() - p.x;
+                double dy = player.getY() - p.y;
+                double dz = player.getZ() - p.z;
+                double d2 = dx * dx + dy * dy + dz * dz;
+                if (d2 < best) best = d2;
+            }
+            if (best == Double.MAX_VALUE) continue;
+
+            List<Entity> mobs = byPoint.getOrDefault(p.key, List.of());
+            if (best > 32.0 * 32.0) {
+                p.timer = 0;
+                continue;
+            }
+
+            boolean leashed = false;
+            for (Entity m : mobs) {
+                double dx = m.getX() - p.x;
+                double dy = m.getY() - p.y;
+                double dz = m.getZ() - p.z;
+                if (dx * dx + dy * dy + dz * dz > 20.0 * 20.0) {
+                    leashBack(p, m);
+                    leashed = true;
+                }
+            }
+            if (leashed) {
+                dispatch(server, world, "execute as @e[tag=e2sp_" + p.key + "] run scoreboard players set @s e2_lasthp -1");
+            }
+
+            if (best > (double) p.trigger * p.trigger) continue;
+            if (mobs.size() >= p.cap) {
+                p.timer = p.respawn;
+                continue;
+            }
+            if (p.timer > 0) {
+                p.timer--;
+                continue;
+            }
+            if (best <= 49.0) continue; // не на голову игроку
+            spawn(server, world, p);
+        }
+    }
+
+    private static void leashBack(SpawnConfig.Point p, Entity m) {
+        m.teleport(p.x, p.y, p.z);
+        m.setVelocity(Vec3d.ZERO);
+        if (m instanceof LivingEntity living) {
+            var inst = living.getAttributeInstance(EntityAttributes.MAX_HEALTH);
+            if (inst != null) living.setHealth((float) inst.getBaseValue());
+        }
+    }
+
+    /** Спавн моба точки + инит датапака (тип/уровень/HP-счётчики/неймплейт/огонь). */
+    public static boolean spawn(MinecraftServer server, ServerWorld world, SpawnConfig.Point p) {
+        Identifier id = Identifier.tryParse(p.mob);
+        if (id == null) return false;
+        var type = Registries.ENTITY_TYPE.get(id);
+        Entity e = type.create(world, new NbtCompound(), BlockPos.ofFloored(p.x, p.y + p.drop, p.z), SpawnReason.COMMAND, false, false);
+        if (e == null) return false;
+
+        e.setPosition(p.x, p.y + p.drop, p.z);
+        e.setPersistent();
+        e.setSilent(true);
+        e.addTag("e2_mob");
+        e.addTag(p.elite ? "e2_elite" : "e2_white");
+        e.addTag("e2pt_" + p.key);
+        e.addTag("e2sp_" + p.key);
+        e.addTag("e2_tmp");
+        e.addTag("e2_new");
+
+        if (e instanceof LivingEntity living) {
+            setAttr(living, EntityAttributes.MAX_HEALTH, p.hp);
+            setAttr(living, EntityAttributes.ATTACK_DAMAGE, p.pd);
+            setAttr(living, EntityAttributes.ARMOR, p.arm);
+            setAttr(living, EntityAttributes.KNOCKBACK_RESISTANCE, 1.0);
+            setAttr(living, EntityAttributes.FOLLOW_RANGE, 32.0);
+            setAttr(living, EntityAttributes.MOVEMENT_SPEED, p.spd);
+            setAttr(living, EntityAttributes.SCALE, p.scale);
+            living.setHealth((float) p.hp);
+
+            Text name = Text.literal("Lv" + p.lvl + " " + (p.elite ? "⭐ " : "") + p.name)
+                    .formatted(p.elite ? Formatting.GOLD : Formatting.WHITE);
+            e.setCustomName(name);
+            e.setCustomNameVisible(true);
+
+            equip(living, EquipmentSlot.MAINHAND, p.hand);
+            equip(living, EquipmentSlot.CHEST, p.chest);
+            if (p.helmet != null && !p.helmet.isEmpty()) {
+                equip(living, EquipmentSlot.HEAD, "minecraft:" + p.helmet + "_helmet");
+            }
+            if (e instanceof SlimeEntity slime) {
+                slime.setSize(1, false);
+            }
+        }
+
+        if (!world.spawnEntity(e)) return false;
+        fallGuard.put(e.getUuid(), 80);
+
+        // инит датапака: уровень/тип для неймплейта и гарда, бесконечный fire_resistance
+        dispatch(server, world, "execute as @e[tag=e2_new,limit=1] run scoreboard players set @s e2_typeid " + p.typeId);
+        dispatch(server, world, "execute as @e[tag=e2_new,limit=1] run scoreboard players set @s e2_mlvl " + p.lvl);
+        dispatch(server, world, "execute as @e[tag=e2_new,limit=1] run scoreboard players set @s e2_lasthp " + (int) Math.round(p.hp * 10));
+        dispatch(server, world, "execute as @e[tag=e2_new,limit=1] run effect give @s minecraft:fire_resistance infinite 0 true");
+        dispatch(server, world, "execute as @e[tag=e2_new,limit=1] run function eiv2:combat_nameplate_prep");
+        dispatch(server, world, "tag @e[tag=e2_new] remove e2_new");
+        return true;
+    }
+
+    private static void setAttr(LivingEntity living, RegistryEntry<EntityAttribute> attr, double value) {
+        var inst = living.getAttributeInstance(attr);
+        if (inst != null) inst.setBaseValue(value);
+    }
+
+    private static void equip(LivingEntity living, EquipmentSlot slot, String itemId) {
+        if (itemId == null || itemId.isEmpty()) return;
+        Identifier id = Identifier.tryParse(itemId);
+        if (id == null) return;
+        var item = Registries.ITEM.get(id);
+        if (item != null) living.equipStack(slot, new ItemStack(item));
+    }
+
+    private static void dispatch(MinecraftServer server, ServerWorld world, String command) {
+        server.getCommandManager().executeWithPrefix(world.getCommandSource(), command);
+    }
+}

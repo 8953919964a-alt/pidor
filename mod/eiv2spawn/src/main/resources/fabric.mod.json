@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "eiv2spawn",
+  "version": "${version}",
+  "name": "EIV2 Spawn",
+  "description": "Точечный спавнер мобов для Эйвара II: точки, капы, таймеры респавна и триггеры по дистанции в config/eiv2spawn.json. Боссы остаются в датапаке.",
+  "authors": ["EIVARA II"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["eiv2.spawn.Eiv2Spawn"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
