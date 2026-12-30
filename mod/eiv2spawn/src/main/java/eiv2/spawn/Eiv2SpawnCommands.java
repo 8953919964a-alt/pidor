@@ -3,13 +3,13 @@ package eiv2.spawn;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.server.command.CommandManager;
-import net.minecraft.server.command.CommandSourceStack;
+import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.text.Text;
 
 /** Команды мода: /eiv2spawn reload | list | spawnnow <точка> | tp <точка> (права 2+). */
 public class Eiv2SpawnCommands {
 
-    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+    public static void register(CommandDispatcher<ServerCommandSource> dispatcher) {
         dispatcher.register(CommandManager.literal("eiv2spawn")
                 .requires(s -> s.hasPermissionLevel(2))
                 .then(CommandManager.literal("reload").executes(ctx -> {
