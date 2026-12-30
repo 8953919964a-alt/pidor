@@ -8,7 +8,7 @@ execute if score @s e2_qstage matches 0 run team modify e2q3 prefix {"text":"С�
 execute if score @s e2_qstage matches 0 run team modify e2q4 prefix {"text":"","color":"yellow","italic":false}
 execute if score @s e2_qstage matches 1 run team modify e2q1 prefix {"text":"Первые мобы","color":"gold","bold":true,"italic":false}
 execute if score @s e2_qstage matches 1 run team modify e2q2 prefix ["",{"score":{"name":"#qp","objective":"e2_tmp"},"color":"green","italic":false},{"text":"/","color":"dark_gray","italic":false},{"score":{"name":"#qn","objective":"e2_tmp"},"color":"green","italic":false}]
-execute if score @s e2_qstage matches 1 run team modify e2q3 prefix {"text":"Обыкновенные твари · белые имена","color":"gray","italic":true}
+execute if score @s e2_qstage matches 1 run team modify e2q3 prefix {"text":"вор · топляк · тростник · слизень · вепрь · утопленник","color":"gray","italic":true}
 execute if score @s e2_qstage matches 1 run team modify e2q4 prefix {"text":"Сдай: Ульрик","color":"yellow","italic":false}
 execute if score @s e2_qstage matches 2 run team modify e2q1 prefix {"text":"Руки из озера","color":"gold","bold":true,"italic":false}
 execute if score @s e2_qstage matches 2 run team modify e2q2 prefix {"text":"возьми квест","color":"gray","italic":true}
@@ -28,7 +28,7 @@ execute if score @s e2_qstage matches 4 run team modify e2q3 prefix {"text":"Х�
 execute if score @s e2_qstage matches 4 run team modify e2q4 prefix {"text":"Сдай: Ульрик","color":"yellow","italic":false}
 execute if score @s e2_qstage matches 5 run team modify e2q1 prefix {"text":"Боссы ур.4","color":"gold","bold":true,"italic":false}
 execute if score @s e2_qstage matches 5 run team modify e2q2 prefix ["",{"score":{"name":"#qp","objective":"e2_tmp"},"color":"green","italic":false},{"text":"/","color":"dark_gray","italic":false},{"score":{"name":"#qn","objective":"e2_tmp"},"color":"green","italic":false}]
-execute if score @s e2_qstage matches 5 run team modify e2q3 prefix {"text":"Карьер · Залив · Глубина","color":"gray","italic":true}
+execute if score @s e2_qstage matches 5 run team modify e2q3 prefix {"text":"Страж Карьера · Громила Залива · Хозяйка Глубин","color":"gray","italic":true}
 execute if score @s e2_qstage matches 5 run team modify e2q4 prefix {"text":"Сдай: Ульрик","color":"yellow","italic":false}
 execute if score @s e2_qstage matches 6 run team modify e2q1 prefix {"text":"Крутая элитка · ур.4","color":"gold","bold":true,"italic":false}
 execute if score @s e2_qstage matches 6 run team modify e2q2 prefix ["",{"score":{"name":"#qp","objective":"e2_tmp"},"color":"green","italic":false},{"text":"/","color":"dark_gray","italic":false},{"score":{"name":"#qn","objective":"e2_tmp"},"color":"green","italic":false}]

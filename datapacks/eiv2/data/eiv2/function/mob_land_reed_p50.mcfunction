@@ -1,4 +1,4 @@
-execute at @e[tag=e2_drop_reed_p50,limit=1] run summon minecraft:spider ~ ~1 ~ {CustomName:'{"text":"Lv2 Тростниковая тварь","color":"white","bold":false}',CustomNameVisible:1b,Silent:1b,ActiveEffects:[{id:"minecraft:fire_resistance",duration:2147483647,amplifier:0b,ambient:1b,show_particles:0b}],PersistenceRequired:1b,Tags:["e2_tmp","e2_mob","e2_white","e2pt_reed_p50"]}
+execute at @e[tag=e2_drop_reed_p50,limit=1] run summon minecraft:cave_spider ~ ~1 ~ {CustomName:'{"text":"Lv2 Тростниковая тварь","color":"white","bold":false}',CustomNameVisible:1b,Silent:1b,NoAI:0b,ActiveEffects:[{id:"minecraft:fire_resistance",duration:2147483647,amplifier:0b,ambient:1b,show_particles:0b}],PersistenceRequired:1b,Tags:["e2_tmp","e2_mob","e2_white","e2pt_reed_p50"]}
 execute as @e[tag=e2pt_reed_p50,limit=1] store result score @s e2_hx run data get entity @s Pos[0] 10
 execute as @e[tag=e2pt_reed_p50,limit=1] store result score @s e2_hy run data get entity @s Pos[1] 10
 execute as @e[tag=e2pt_reed_p50,limit=1] store result score @s e2_hz run data get entity @s Pos[2] 10

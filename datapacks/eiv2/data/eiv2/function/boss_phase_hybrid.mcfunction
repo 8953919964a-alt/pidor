@@ -1,6 +1,6 @@
 scoreboard players set #ph_hybrid e2_state 1
 tellraw @a[distance=..30] [{"text":"Страж Карьера зовёт вепря!","color":"gold"}]
-summon minecraft:piglin_brute ~ ~ ~ {Tags:["e2csum","e2_mob"],PersistenceRequired:1b,Silent:1b}
+summon minecraft:piglin_brute ~ ~ ~ {Tags:["e2csum","e2_mob"],PersistenceRequired:1b,Silent:1b,NoAI:0b}
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:max_health base set 56
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:attack_damage base set 6
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:armor base set 2

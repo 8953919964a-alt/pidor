@@ -2,7 +2,7 @@ scoreboard players set #shstage e2_state 2
 scoreboard players set #shield_up e2_state 1
 effect give @s minecraft:resistance 999999 5 true
 tellraw @a[distance=..40] [{"text":"🛡 Архаэль прячется за щитом! Убей его капитанов!","color":"light_purple","bold":true}]
-summon minecraft:zombie_villager ~ ~ ~ {Tags:["e2csum","e2_mob","e2_raid_add","e2_elite"],PersistenceRequired:1b,Silent:1b}
+summon minecraft:zombie_villager ~ ~ ~ {Tags:["e2csum","e2_mob","e2_raid_add","e2_elite"],PersistenceRequired:1b,Silent:1b,NoAI:0b}
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:max_health base set 240
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:attack_damage base set 8
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:armor base set 5
@@ -19,7 +19,7 @@ execute as @e[tag=e2csum,limit=1] store result score @s e2_hy run data get entit
 execute as @e[tag=e2csum,limit=1] store result score @s e2_hz run data get entity @s Pos[2] 10
 execute as @e[tag=e2csum,limit=1] run function eiv2:combat_nameplate_prep
 tag @e[tag=e2csum,limit=1] remove e2csum
-summon minecraft:zombie_villager ~ ~ ~ {Tags:["e2csum","e2_mob","e2_raid_add","e2_elite"],PersistenceRequired:1b,Silent:1b}
+summon minecraft:zombie_villager ~ ~ ~ {Tags:["e2csum","e2_mob","e2_raid_add","e2_elite"],PersistenceRequired:1b,Silent:1b,NoAI:0b}
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:max_health base set 240
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:attack_damage base set 8
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:armor base set 5
@@ -36,7 +36,7 @@ execute as @e[tag=e2csum,limit=1] store result score @s e2_hy run data get entit
 execute as @e[tag=e2csum,limit=1] store result score @s e2_hz run data get entity @s Pos[2] 10
 execute as @e[tag=e2csum,limit=1] run function eiv2:combat_nameplate_prep
 tag @e[tag=e2csum,limit=1] remove e2csum
-summon minecraft:zombie_villager ~ ~ ~ {Tags:["e2csum","e2_mob","e2_raid_add","e2_elite"],PersistenceRequired:1b,Silent:1b}
+summon minecraft:zombie_villager ~ ~ ~ {Tags:["e2csum","e2_mob","e2_raid_add","e2_elite"],PersistenceRequired:1b,Silent:1b,NoAI:0b}
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:max_health base set 240
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:attack_damage base set 8
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:armor base set 5

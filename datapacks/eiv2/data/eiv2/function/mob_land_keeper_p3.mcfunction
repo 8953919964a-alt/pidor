@@ -1,4 +1,4 @@
-execute at @e[tag=e2_drop_keeper_p3,limit=1] run summon minecraft:witch ~ ~1 ~ {CustomName:'{"text":"Lv3 ⭐ Страж маяка","color":"red","bold":false}',CustomNameVisible:1b,Silent:1b,ActiveEffects:[{id:"minecraft:fire_resistance",duration:2147483647,amplifier:0b,ambient:1b,show_particles:0b}],PersistenceRequired:1b,Tags:["e2_tmp","e2_mob","e2_elite","e2pt_keeper_p3"]}
+execute at @e[tag=e2_drop_keeper_p3,limit=1] run summon minecraft:witch ~ ~1 ~ {CustomName:'{"text":"Lv3 ⭐ Страж маяка","color":"red","bold":false}',CustomNameVisible:1b,Silent:1b,NoAI:0b,ActiveEffects:[{id:"minecraft:fire_resistance",duration:2147483647,amplifier:0b,ambient:1b,show_particles:0b}],PersistenceRequired:1b,Tags:["e2_tmp","e2_mob","e2_elite","e2pt_keeper_p3"]}
 execute as @e[tag=e2pt_keeper_p3,limit=1] store result score @s e2_hx run data get entity @s Pos[0] 10
 execute as @e[tag=e2pt_keeper_p3,limit=1] store result score @s e2_hy run data get entity @s Pos[1] 10
 execute as @e[tag=e2pt_keeper_p3,limit=1] store result score @s e2_hz run data get entity @s Pos[2] 10

@@ -9,13 +9,7 @@ scoreboard players operation @s e2_tmp += @s e2_ghp
 execute store result storage e2:tmph hp int 1 run scoreboard players get @s e2_tmp
 function eiv2:player_sethp with storage e2:tmph
 execute store result score @s e2_mhpd run attribute @s minecraft:max_health get 1
-scoreboard players operation @s e2_healw = @s e2_mhpd
-scoreboard players operation @s e2_healw *= #c10 e2_tmp
-scoreboard players operation @s e2_tmp = @s e2_healw
-scoreboard players operation @s e2_tmp /= #c20 e2_tmp
-execute if score @s e2_ph matches 1.. run scoreboard players operation @s e2_ph += @s e2_tmp
-execute if score @s e2_ph matches 1.. if score @s e2_ph > @s e2_healw run scoreboard players operation @s e2_ph = @s e2_healw
-execute if score @s e2_ph matches 1.. store result entity @s Health double 0.1 run scoreboard players get @s e2_ph
+# regen: аккумулятор e2_rega в player_tick (5%/сек)
 
 execute store result score #bits e2_tmp run scoreboard players get @s e2_recipes
 scoreboard players set #bit3 e2_tmp 8
