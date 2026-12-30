@@ -1,3 +1,5 @@
+execute unless score #loadn e2_state matches 1.. run function eiv2:main_load
+execute unless score #loopn e2_state matches 1.. run schedule function eiv2:loop_fast 1t
 scoreboard players add #gt e2_state 1
 execute if score #gt e2_state matches 20.. run scoreboard players set #gt e2_state 0
 execute as @e[type=minecraft:text_display,tag=e2_pop] at @s run function eiv2:combat_pop_float

@@ -387,8 +387,8 @@ print('part2: items',len(ITEMS),'loot tables + spawns + enhance written')
 
 # ---------- мета: пак, теги, тип урона ----------
 J('pack.mcmeta', {'pack':{'pack_format':61,'description':'Эйвара II — локация 1: Портовый город'}})
-J('data/minecraft/tags/function/load.json', {'values':['eiv2:load']})
-J('data/minecraft/tags/function/tick.json', {'values':['eiv2:tick']})
+J('data/minecraft/tags/function/load.json', {'values':['eiv2:main_load']})
+J('data/minecraft/tags/function/tick.json', {'values':['eiv2:main_tick']})
 J('data/eiv2/damage_type/magic.json', {'message_id':'magic_eiv2','exhaustion':0.1,'scaling':'when_caused_by_living_non_player','death_message_type':'default','effects':'hurt','damage_type_tags':['eiv2:magic_dmg']})
 J('data/eiv2/tags/damage_type/magic_dmg.json', {'values':['eiv2:magic','minecraft:magic','minecraft:indirect_magic','minecraft:sonic_boom','minecraft:fireball','minecraft:wither_skull']})
 
@@ -413,9 +413,11 @@ load+=['bossbar add e2_bossbar {"text":"Эйвара II","color":"red"}',
  'execute unless entity @e[tag=e2_npc] run function eiv2:setup',
  'schedule function eiv2:loop_fast 10t replace',
  'function eiv2:load_reset']
-F('load','\n'.join(load))
+F('main_load','\n'.join(load))
 F('setup','\n'.join(['function eiv2:gather/init']+[f'scoreboard players set #alive_{k} e2_state 0' for k in ('mage','hybrid','phys','baron','raid')]+[f'scoreboard players set #{p}_{k} e2_state 0' for k in ('mage','hybrid','phys','baron','raid') for p in ('ph','ph1','ph2','enr','ab')]+['scoreboard players set #shstage e2_state 0','scoreboard players set #shield_up e2_state 0','scoreboard players set #ab2_baron e2_state 0','scoreboard players set #t_mage e2_state 8','scoreboard players set #t_hybrid e2_state 14','scoreboard players set #t_phys e2_state 20','scoreboard players set #t_baron e2_state 30','scoreboard players set #t_raid e2_state 40']))
-F('tick','\n'.join([
+F('main_tick','\n'.join([
+ 'execute unless score #loadn e2_state matches 1.. run function eiv2:main_load',
+ 'execute unless score #loopn e2_state matches 1.. run schedule function eiv2:loop_fast 1t',
  'scoreboard players add #gt e2_state 1',
  'execute if score #gt e2_state matches 20.. run scoreboard players set #gt e2_state 0',
  'execute as @a at @s run function eiv2:player/tick',
@@ -439,7 +441,7 @@ F('player/init','\n'.join([
  'give @s minecraft:carrot_on_a_stick'+CARROT_NBT+' 1',
  'give @s '+give_str('bread2',0,6),
  'tellraw @s [{"text":"⚓ Эйвара II: Портовый город","color":"gold","bold":true}]',
- 'tellraw @s [{"text":"ПКМ по груди NPC. v21 · diag: /trigger e2_trig set 200","color":"gray"}]',
+ 'tellraw @s [{"text":"ПКМ по груди NPC. v22 · diag: /trigger e2_trig set 200","color":"gray"}]',
  'playsound minecraft:ui.button.click master @s']))
 lines=['execute if score @s e2_xp < @s e2_need run return 0',
  'scoreboard players operation @s e2_xp -= @s e2_need',
@@ -473,9 +475,9 @@ F('player/reward','\n'.join([
 F('player/reward_half','scoreboard players add @s e2_xp $(xp)\nscoreboard players add @s e2_money $(money)\nfunction eiv2:player/levelup_check')
 # constants c1,c2,c4,c20
 load_extra=['scoreboard players set #c1 e2_tmp 1','scoreboard players set #c2 e2_tmp 2','scoreboard players set #c4 e2_tmp 4','scoreboard players set #c20 e2_tmp 20','gamerule doDaylightCycle false','time set day','weather clear 1000000','data modify storage e2:hud set value {heal:0.0}']
-_t=open(os.path.join(ROOT,'data/eiv2/function/load.mcfunction')).read()
+_t=open(os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction')).read()
 _t=_t.replace('scoreboard players set #c3 e2_tmp 3', 'scoreboard players set #c3 e2_tmp 3\n'+'\n'.join(load_extra))
-open(os.path.join(ROOT,'data/eiv2/function/load.mcfunction'),'w').write(_t)
+open(os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction'),'w').write(_t)
 
 gear=['scoreboard players set @s e2_marm 0','scoreboard players set @s e2_gres 0']
 for slot in (103,102,101,100,-106):
@@ -515,7 +517,7 @@ F('player/tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:hud_bar',
  'execute if score #gt e2_state matches 0 run function eiv2:hud_quest',
  'execute if score @s e2_hintcd matches 1.. run scoreboard players remove @s e2_hintcd 1']))
-F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v21","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v21: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
+F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v22","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v22: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
 F('player/tick20','\n'.join([
  'function eiv2:player/gear_stats',
  'function eiv2:player/gap_aura']))
@@ -733,7 +735,7 @@ for _k in ('mage','hybrid','phys','baron','raid'): _lr.append(f'function eiv2:bo
 _lr.append('function eiv2:npc/ensure')
 F('load_reset','\n'.join(_lr))
 F('admin/give','\n'.join('give @s '+give_str(_iid,0,1) for _iid in ['sword_t1','sword_t2l','sword_t2m','sword_t3','sword_leg','sword_art']))
-_diag=['tellraw @s [{"text":"=== DIAG v21 ===","color":"gold","bold":true}]',
+_diag=['tellraw @s [{"text":"=== DIAG v22 ===","color":"gold","bold":true}]',
  'tellraw @s ["loop: ",{"score":{"name":"#loopn","objective":"e2_state"}}," tick20: ",{"score":{"name":"#t20n","objective":"e2_state"}}," loadn: ",{"score":{"name":"#loadn","objective":"e2_state"}}]',
  'tellraw @s ["ты: lvl ",{"score":{"name":"@s","objective":"e2_lvl"}}," cls ",{"score":{"name":"@s","objective":"e2_cls"}}," stage ",{"score":{"name":"@s","objective":"e2_qstage"}}," loadid ",{"score":{"name":"@s","objective":"e2_loadid"}}," hp ",{"score":{"name":"@s","objective":"e2_hpd"}}," heal10 ",{"score":{"name":"@s","objective":"e2_heal10"}}]']
 for _nm3,_tg3 in (('Бран','elder'),('Мира','merchant'),('Олаф','trainer'),('Гром','smith'),('Рем','crafter')):
@@ -1173,15 +1175,15 @@ for _dp,_dn,_fs in os.walk(os.path.join(ROOT,'data')):
             _p=os.path.join(_dp,_f); _t=open(_p,encoding='utf-8').read(); _o=_t
             for _fd in _FOLDERS: _t=_t.replace(f'eiv2:{_fd}/',f'eiv2:{_fd}_')
             if _t!=_o: open(_p,'w',encoding='utf-8').write(_t)
-_lf=os.path.join(ROOT,'data/eiv2/function/load.mcfunction')
+_lf=os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction')
 _lt=open(_lf,encoding='utf-8').read()
 if 'EIV2 LOAD OK' not in _lt:
-    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v21 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v21\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
+    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v22 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v22\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
 
 # ---------- инлайн ensure в tick + диагностика в чат ----------
 try:
     _ens=open(os.path.join(ROOT,'data/eiv2/function/npc_ensure.mcfunction'),encoding='utf-8').read()
-    _tp=os.path.join(ROOT,'data/eiv2/function/tick.mcfunction')
+    _tp=os.path.join(ROOT,'data/eiv2/function/main_tick.mcfunction')
     _tt=open(_tp,encoding='utf-8').read()
     if 'function eiv2:npc_ensure' in _tt and 'summon minecraft:zombie_villager 988' not in _tt:
         pass # v5: tick without inline ensure
@@ -1193,7 +1195,7 @@ try:
     if False and 'matches 102' not in _at:
         _at=_at.rstrip('\n')+'\nexecute if score @s e2_trig matches 102 run give @s '+give_str('sword_t1',0,1)+'\n'
         open(_ap,'w',encoding='utf-8').write(_at)
-    _lf2=os.path.join(ROOT,'data/eiv2/function/load.mcfunction')
+    _lf2=os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction')
     _lt2=open(_lf2,encoding='utf-8').read()
     if False and 'e2test' not in _lt2:
         _diag=('kill @e[tag=e2test]\n'
@@ -1226,7 +1228,7 @@ try:
         _rep='\n'.join('execute if score @s e2_trig matches 101 run give @s '+give_str(_i,0,1) for _i in _swords)
         _a=_a.replace('execute if score @s e2_trig matches 101 run function eiv2:admin_give', _rep)
     open(_am,'w',encoding='utf-8').write(_a)
-    _lf3=os.path.join(ROOT,'data/eiv2/function/load.mcfunction')
+    _lf3=os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction')
     _l3=open(_lf3,encoding='utf-8').read()
     if False and 'e2test2' not in _l3:
         _d2=('kill @e[tag=e2test2]\n'
@@ -1237,7 +1239,7 @@ try:
     if False and 'BUILD v5' not in _l3:
         _l3=_l3.replace('setworldspawn','tellraw @a [{"text":"[EIV2] BUILD v5 diag","color":"light_purple"}]\nsetworldspawn',1)
     open(_lf3,'w',encoding='utf-8').write(_l3)
-    _tkp=os.path.join(ROOT,'data/eiv2/function/tick.mcfunction')
+    _tkp=os.path.join(ROOT,'data/eiv2/function/main_tick.mcfunction')
     _tk=open(_tkp,encoding='utf-8').read()
     if 'TICK OK v5' not in _tk:
         _tk=_tk.replace('[EIV2] TICK OK','[EIV2] TICK OK v5')
@@ -1336,7 +1338,7 @@ try:
     _HINT={'elder':'кликни по окну у меня на груди — там задания.','trainer':'кликни по окну у меня на груди и выбери класс.','merchant':'кликни по окну у меня на груди.','smith':'кликни по окну у меня на груди.','crafter':'кликни по окну у меня на груди.'}
     for _k,(_nm,_col) in _GT.items():
         F(f'npc/{_k}','\n'.join([f'advancement revoke @s only eiv2:npc/{_k}',f'function eiv2:gui_open_{_k}','execute if score @s e2_hintcd matches 0 run tellraw @s '+J_([{'text':_nm+': ','color':_col,'bold':True},{'text':_HINT[_k],'color':'white'}]),'scoreboard players set @s e2_hintcd 600']))
-    _tp3=os.path.join(ROOT,'data/eiv2/function/tick.mcfunction')
+    _tp3=os.path.join(ROOT,'data/eiv2/function/main_tick.mcfunction')
     _tt3=open(_tp3,encoding='utf-8').read()
     if 'tag=e2_gui_elder] 988' not in _tt3:
         _pins='\n'.join([f'tp @e[type=minecraft:chest_minecart,tag=e2_gui_{k}] {x} {y+0.85:.2f} {z}' for k,_,_,x,y,z,_,_ in NPCS]+[f'tp @e[tag=e2_{k},type=minecraft:zombie_villager] {x} {y} {z}' for k,_,_,x,y,z,_,_ in NPCS])
@@ -1350,7 +1352,7 @@ try:
         _lrt+=f'\nadvancement revoke @a only eiv2:npc/{_k}'
     open(_lrp,'w',encoding='utf-8').write(_lrt)
     # строки детекта GUI в tick (как eivar tick)
-    _tp=os.path.join(ROOT,'data/eiv2/function/tick.mcfunction')
+    _tp=os.path.join(ROOT,'data/eiv2/function/main_tick.mcfunction')
     _t=open(_tp,encoding='utf-8').read()
     _anchor='execute as @a at @s run function eiv2:player_tick'
     if 'gui_click' not in _t and _anchor in _t:
@@ -1467,12 +1469,12 @@ try:
         for _i,_l in enumerate(_ls):
             if _l.startswith('title @s actionbar'): _ls[_i]='# hud вынесен в player_tick (v13)'
         open(_p,'w',encoding='utf-8').write('\n'.join(_ls))
-    _p=os.path.join(_FD,'tick.mcfunction'); _t=open(_p,encoding='utf-8').read()
+    _p=os.path.join(_FD,'main_tick.mcfunction'); _t=open(_p,encoding='utf-8').read()
     _anchor='execute as @a at @s run function eiv2:player_tick'
     if 'combat_pop_float' not in _t and _anchor in _t:
         _t=_t.replace(_anchor,'execute as @e[type=minecraft:text_display,tag=e2_pop] at @s run function eiv2:combat_pop_float\n'+_anchor,1)
         open(_p,'w',encoding='utf-8').write(_t)
-    _p=os.path.join(_FD,'load.mcfunction'); _t=open(_p,encoding='utf-8').read()
+    _p=os.path.join(_FD,'main_load.mcfunction'); _t=open(_p,encoding='utf-8').read()
     if 'e2_vshow' not in _t:
         _t=_t.rstrip('\n')+'\n'+'\n'.join([
          'scoreboard objectives add e2_vshow dummy',
@@ -1490,7 +1492,7 @@ except Exception as _e:
 
 # ---------- v11: фикс отзыва npc-адвансментов (id со слэшем) + сброс зависших в load ----------
 try:
-    _p=os.path.join(ROOT,'data/eiv2/function/load.mcfunction')
+    _p=os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction')
     _t=open(_p,encoding='utf-8').read()
     if 'advancement revoke @a only eiv2:npc/trainer' not in _t:
         _t=_t.rstrip('\n')+'\n'+'\n'.join('advancement revoke @a only eiv2:npc/%s'%_k for _k in ['elder','merchant','trainer','smith','crafter'])+'\n'
@@ -1546,7 +1548,7 @@ README='''ЭЙВАРА II — локация 1: Портовый город (д�
 (наши узлы сбора). Игроки в выживании (survival). Рейд: 3 Осколка врат → кнопка у Старейшины (этап 7 квеста).
 '''
 open('EIVARA2_README.txt','w',encoding='utf-8').write(README)
-# ---------- v21: revoke боевых адвансментов (после flatten, id с прямым слешем) ----------
+# ---------- v22: revoke боевых адвансментов (после flatten, id с прямым слешем) ----------
 try:
     _FD2=os.path.join(ROOT,'data/eiv2/function')
     for _fn,_adv in (('combat_hurt_entity','eiv2:combat/hurt_entity'),('combat_death','eiv2:combat/death'),('combat_player_hurt_magic','eiv2:combat/hurt_magic')):
@@ -1554,12 +1556,12 @@ try:
         _t=open(_p,encoding='utf-8').read()
         if 'advancement revoke' not in _t:
             open(_p,'w',encoding='utf-8').write(f'advancement revoke @s only {_adv}\n'+_t)
-    _p=os.path.join(_FD2,'load.mcfunction')
+    _p=os.path.join(_FD2,'main_load.mcfunction')
     _t=open(_p,encoding='utf-8').read()
     if 'eiv2:combat/hurt_entity' not in _t:
         open(_p,'w',encoding='utf-8').write(_t.rstrip('\n')+'\nadvancement revoke @a only eiv2:combat/hurt_entity\nadvancement revoke @a only eiv2:combat/death\nadvancement revoke @a only eiv2:combat/hurt_magic\n')
 except Exception as _e:
-    print('v21 combat revokes skipped:',_e)
+    print('v22 combat revokes skipped:',_e)
 
 with zipfile.ZipFile('Eivara2_loc1.zip','w',zipfile.ZIP_DEFLATED) as z:
     z.write('EIVARA2_README.txt')
