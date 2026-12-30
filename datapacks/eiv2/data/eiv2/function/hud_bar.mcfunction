@@ -1,4 +1,4 @@
-execute store result score @s e2_mhpd run attribute @s minecraft:max_health get 1
+scoreboard players operation @s e2_mhpd = @s e2_mhpdisp
 scoreboard players operation @s e2_hpd = @s e2_ph
 scoreboard players operation @s e2_hpd /= #c10 e2_tmp
 scoreboard players operation @s e2_heal10 = @s e2_heal100

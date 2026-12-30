@@ -416,7 +416,7 @@ J('data/eiv2/tags/damage_type/magic_dmg.json', {'values':['eiv2:magic','minecraf
 
 # ---------- load / tick ----------
 OBJ=['e2_lvl','e2_xp','e2_need','e2_money','e2_cls','e2_state','e2_tmp','e2_mlvl','e2_mtype','e2_typeid','e2_bossdmg',
-     'e2_ph','e2_marm','e2_gres','e2_qstage','e2_qprog','e2_qneed','e2_recipes','e2_raidkills','e2_bk','e2_hpd','e2_mhpd','e2_heal100','e2_heal10','e2_healw','e2_healf','e2_hx','e2_hy','e2_hz','e2_hintcd','e2_loadid','e2_lasthp','e2_hflash','e2_ghp','e2_vrem','e2_swing','e2_side','e2_rega','e2_wdp','e2_wdm','e2_wcrit','e2_wvamp','e2_wtag','e2_pend','e2_hst','e2_mhp10','e2_sat10','e2_food','e2_fcd']
+     'e2_ph','e2_marm','e2_gres','e2_qstage','e2_qprog','e2_qneed','e2_recipes','e2_raidkills','e2_bk','e2_hpd','e2_mhpd','e2_heal100','e2_heal10','e2_healw','e2_healf','e2_hx','e2_hy','e2_hz','e2_hintcd','e2_loadid','e2_lasthp','e2_hflash','e2_ghp','e2_vrem','e2_swing','e2_side','e2_rega','e2_wdp','e2_wdm','e2_wcrit','e2_wvamp','e2_wtag','e2_pend','e2_hst','e2_mhp10','e2_sat10','e2_food','e2_fcd','e2_vflag','e2_mhpdisp']
 load=[
  'setworldspawn 991 70 178']
 for o in OBJ: load.append('scoreboard objectives add %s dummy'%o)
@@ -463,7 +463,7 @@ F('main_tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:npc/tick20']))
 F('main_driver','\n'.join(['scoreboard players set #drvdead e2_tmp 1','scoreboard players add #hb_drv e2_state 1','function eiv2:main_tick']))
 F('sess_pulse','\n'.join(['scoreboard players add #hb_sess e2_state 1','schedule function eiv2:sess_pulse 10t replace']))
-F('welcome','title @a title {"text":"EIVARA II v39","color":"gold","bold":true}\ntellraw @a [{"text":"[EIV2] v39 LOAD OK","color":"green"}]')
+F('welcome','title @a title {"text":"EIVARA II v40","color":"gold","bold":true}\ntellraw @a [{"text":"[EIV2] v40 LOAD OK","color":"green"}]')
 F('load','function eiv2:main_load')
 F('tick','function eiv2:main_tick')
 F('boot','\n'.join([
@@ -506,13 +506,13 @@ F('player/init','\n'.join([
  'scoreboard players set @s e2_lvl 1','scoreboard players set @s e2_xp 0','scoreboard players set @s e2_need %d'%NEEDTAB[1],
  'scoreboard players set @s e2_money 50','scoreboard players set @s e2_cls 0','scoreboard players set @s e2_qstage 0',
  'scoreboard players set @s e2_qprog 0','scoreboard players set @s e2_qneed 0','scoreboard players set @s e2_recipes 0',
- 'scoreboard players set @s e2_raidkills 0','scoreboard players set @s e2_pend 0','scoreboard players set @s e2_hst 0','scoreboard players set @s e2_fcd 0','scoreboard players set @s e2_mtype 0','scoreboard players set @s e2_bk 0','scoreboard players set @s e2_pit_mage 0','scoreboard players set @s e2_pit_hybrid 0','scoreboard players set @s e2_pit_phys 0','scoreboard players set @s e2_pit_baron 0','scoreboard players set @s e2_pit_raid 0','scoreboard players set @s e2_vrem 0','scoreboard players set @s e2_vshow 0',
+ 'scoreboard players set @s e2_raidkills 0','scoreboard players set @s e2_pend 0','scoreboard players set @s e2_hst 0','scoreboard players set @s e2_fcd 0','scoreboard players set @s e2_vflag 0','scoreboard players set @s e2_mhpdisp 20','scoreboard players set @s e2_mtype 0','scoreboard players set @s e2_bk 0','scoreboard players set @s e2_pit_mage 0','scoreboard players set @s e2_pit_hybrid 0','scoreboard players set @s e2_pit_phys 0','scoreboard players set @s e2_pit_baron 0','scoreboard players set @s e2_pit_raid 0','scoreboard players set @s e2_vrem 0','scoreboard players set @s e2_vshow 0',
  'attribute @s minecraft:max_health base set 20',
  'gamemode survival @s','spawnpoint @s 991 71 178','tp @s 991 71 178',
  'give @s minecraft:carrot_on_a_stick'+CARROT_NBT+' 1',
  'give @s '+give_str('bread2',0,6),
  'tellraw @s [{"text":"⚓ Эйвара II: Портовый город","color":"gold","bold":true}]',
- 'tellraw @s [{"text":"ПКМ по груди NPC. v39 · diag: /trigger e2_trig set 200","color":"gray"}]',
+ 'tellraw @s [{"text":"ПКМ по груди NPC. v40 · diag: /trigger e2_trig set 200","color":"gray"}]',
  'playsound minecraft:ui.button.click master @s']))
 lines=['execute if score @s e2_xp < @s e2_need run return 0',
  'scoreboard players operation @s e2_xp -= @s e2_need',
@@ -609,7 +609,7 @@ F('player/tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:hud_bar',
  'execute if score #gt e2_state matches 0 run function eiv2:hud_quest',
  'execute if score @s e2_hintcd matches 1.. run scoreboard players remove @s e2_hintcd 1']))
-F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v39","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v39: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
+F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v40","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v40: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
 F('player/tick20','\n'.join([
  'function eiv2:player/gear_stats',
  'function eiv2:player/gap_aura',
@@ -620,11 +620,20 @@ F('player/tick20','\n'.join([
  'scoreboard players operation @s e2_tmp += #c20 e2_tmp',
  'scoreboard players operation @s e2_tmp += @s e2_ghp',
  'execute store result storage e2:tmph hp int 1 run scoreboard players get @s e2_tmp',
+ 'scoreboard players operation @s e2_mhpdisp = @s e2_tmp',
  'function eiv2:player_sethp with storage e2:tmph',
- 'execute store result score @s e2_mhpd run attribute @s minecraft:max_health get 1',
- 'execute store result score @s e2_mhp10 run attribute @s minecraft:max_health get 10',
+ 'scoreboard players operation @s e2_mhpd = @s e2_mhpdisp',
+ 'scoreboard players operation @s e2_mhp10 = @s e2_mhpdisp',
+ 'scoreboard players operation @s e2_mhp10 *= #c10 e2_tmp',
  'execute store result score @s e2_sat10 run data get entity @s saturationLevel 10',
- 'execute store result score @s e2_food run data get entity @s foodLevel 1']))
+ 'execute store result score @s e2_food run data get entity @s foodLevel 1',
+ 'execute store result score @s e2_ph run data get entity @s Health 10',
+ 'scoreboard players operation #mt e2_tmp = @s e2_mhpdisp',
+ 'scoreboard players operation #mt e2_tmp *= #c10 e2_tmp',
+ 'scoreboard players operation #over e2_tmp = @s e2_ph',
+ 'scoreboard players operation #over e2_tmp -= #mt e2_tmp',
+ 'execute store result storage e2:ovx v double 0.1 run scoreboard players get #over e2_tmp',
+ 'execute if score #over e2_tmp matches 1.. run function eiv2:player/clamp_over with storage e2:ovx',]))
 F('admin/menu','\n'.join([
  'execute if score @s e2_trig matches 1 run effect give @s minecraft:instant_health 1 4 true',
  'execute if score @s e2_trig matches 1 run effect give @s minecraft:saturation 1 10 true',
@@ -720,6 +729,7 @@ F('combat/hit','\n'.join([
  'scoreboard players operation #heal e2_tmp /= #c10 e2_tmp',
  '# vamp: #heal в сотых HP -> pend игрока; применение (instant_health) в player_tick',
  'execute if score #wvamp e2_tmp matches 1.. if score #heal e2_tmp matches 1.. run scoreboard players operation @a[tag=e2_atk,limit=1] e2_pend += #heal e2_tmp',
+ 'execute if score #wvamp e2_tmp matches 1.. if score #heal e2_tmp matches 1.. run scoreboard players set @a[tag=e2_atk,limit=1] e2_vflag 1',
  'execute if score @s e2_typeid matches 10 if score @s e2_tmp matches 0 run function eiv2:combat/captain_summon',
  'function eiv2:combat/nameplate_prep',
  'execute store result score @s e2_lasthp run data get entity @s Health 10']))
@@ -752,12 +762,15 @@ F('player/regen_food','\n'.join([
  'execute if score @s e2_food matches 18.. run scoreboard players remove @s e2_food 1',
  'execute if score @s e2_food matches 18.. run scoreboard players set @s e2_fcd 80',
  'execute if score @s e2_fcd matches 80 store result entity @s foodLevel int 1 run scoreboard players get @s e2_food']))
+F('player/clamp_over','$damage @s $(v) minecraft:fell_out_of_world')
 F('combat/healmod','$attribute @s minecraft:max_health modifier add e2:heal $(d) add_value')
 F('combat/heal_done','attribute @s minecraft:max_health modifier remove e2:heal')
 F('combat/heal_apply','\n'.join([
  'execute store result score @s e2_ph run data get entity @s Health 10',
+ 'execute if score @s e2_ph matches ..0 run scoreboard players set @s e2_vflag 0',
  'execute if score @s e2_ph matches ..0 run return run scoreboard players set @s e2_pend 0',
  'execute store result score #m e2_tmp run attribute @s minecraft:max_health get 10',
+ 'execute if score @s e2_ph >= #m e2_tmp run scoreboard players set @s e2_vflag 0',
  'execute if score @s e2_ph >= #m e2_tmp run return run scoreboard players set @s e2_pend 0',
  'scoreboard players operation #add e2_tmp = @s e2_pend',
  'scoreboard players operation #add e2_tmp /= #c10 e2_tmp',
@@ -775,10 +788,11 @@ F('combat/heal_apply','\n'.join([
  'scoreboard players operation #appl e2_tmp = #d e2_tmp',
  'scoreboard players operation #appl e2_tmp += #m e2_tmp',
  'scoreboard players operation #appl e2_tmp -= @s e2_ph',
- 'execute if score #appl e2_tmp matches 1.. run scoreboard players set @s e2_hflash 2',
- 'execute if score #appl e2_tmp matches 1.. run tag @s add e2_atk',
- 'execute if score #appl e2_tmp matches 1.. run function eiv2:combat/popup_heal',
- 'execute if score #appl e2_tmp matches 1.. run tag @s remove e2_atk']))
+ 'execute if score @s e2_vflag matches 1 if score #appl e2_tmp matches 1.. run scoreboard players operation @s e2_heal100 = #appl e2_tmp',
+ 'execute if score @s e2_vflag matches 1 if score #appl e2_tmp matches 1.. run scoreboard players operation @s e2_heal100 *= #c10 e2_tmp',
+ 'execute if score @s e2_vflag matches 1 if score #appl e2_tmp matches 1.. run scoreboard players set @s e2_hflash 3',
+ 'execute if score @s e2_vflag matches 1 if score #appl e2_tmp matches 1.. run particle minecraft:heart ~ ~1.9 ~ 0.3 0.2 0.3 0 1',
+ 'scoreboard players set @s e2_vflag 0']))
 F('combat/heal_attacker','\n'.join([
  'execute store result score @a[tag=e2_atk,limit=1] e2_ph run data get entity @a[tag=e2_atk,limit=1] Health 10',
  'scoreboard players operation @a[tag=e2_atk,limit=1] e2_vrem += #heal e2_tmp',
@@ -960,7 +974,7 @@ _lr.append('kill @e[type=minecraft:text_display,tag=e2_npc_text]')
 _lr.append('function eiv2:npc/ensure')
 F('load_reset','\n'.join(_lr))
 F('admin/give','\n'.join('give @s '+give_str(_iid,0,1) for _iid in ['sword_t1','sword_t2l','sword_t2m','sword_t3','sword_leg','sword_art']))
-_diag=['tellraw @s [{"text":"=== DIAG v39 ===","color":"gold","bold":true}]',
+_diag=['tellraw @s [{"text":"=== DIAG v40 ===","color":"gold","bold":true}]',
  'tellraw @s ["loop: ",{"score":{"name":"#loopn","objective":"e2_state"}}," tick20: ",{"score":{"name":"#t20n","objective":"e2_state"}}," loadn: ",{"score":{"name":"#loadn","objective":"e2_state"}}]',
  'tellraw @s ["ты: lvl ",{"score":{"name":"@s","objective":"e2_lvl"}}," cls ",{"score":{"name":"@s","objective":"e2_cls"}}," stage ",{"score":{"name":"@s","objective":"e2_qstage"}}," loadid ",{"score":{"name":"@s","objective":"e2_loadid"}}," hp ",{"score":{"name":"@s","objective":"e2_hpd"}}," heal10 ",{"score":{"name":"@s","objective":"e2_heal10"}}]']
 for _nm3,_tg3 in (('Бран','elder'),('Мира','merchant'),('Олаф','trainer'),('Гром','smith'),('Рем','crafter')):
@@ -1452,7 +1466,7 @@ for _dp,_dn,_fs in os.walk(os.path.join(ROOT,'data')):
 _lf=os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction')
 _lt=open(_lf,encoding='utf-8').read()
 if 'EIV2 LOAD OK' not in _lt:
-    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v39 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v39\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
+    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v40 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v40\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
 
 # ---------- инлайн ensure в tick + диагностика в чат ----------
 try:
@@ -1701,7 +1715,7 @@ try:
      '{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_need"},"color":"green"},'
                          '{"text":"","color":"dark_red","italic":false}')
     _HUDL=[
-     'execute store result score @s e2_mhpd run attribute @s minecraft:max_health get 1',
+     'scoreboard players operation @s e2_mhpd = @s e2_mhpdisp',
      'scoreboard players operation @s e2_hpd = @s e2_ph',
      'scoreboard players operation @s e2_hpd /= #c10 e2_tmp',
      'scoreboard players operation @s e2_heal10 = @s e2_heal100',
@@ -1927,7 +1941,7 @@ README='''ЭЙВАРА II — локация 1: Портовый город (д�
 (наши узлы сбора). Игроки в выживании (survival). Рейд: 3 Осколка врат → кнопка у Старейшины (этап 7 квеста).
 '''
 open('EIVARA2_README.txt','w',encoding='utf-8').write(README)
-# ---------- v39: revoke боевых адвансментов (после flatten, id с прямым слешем) ----------
+# ---------- v40: revoke боевых адвансментов (после flatten, id с прямым слешем) ----------
 try:
     _FD2=os.path.join(ROOT,'data/eiv2/function')
     for _fn,_adv in (('combat_hurt_entity','eiv2:combat/hurt_entity'),('combat_death','eiv2:combat/death'),('combat_player_hurt_magic','eiv2:combat/hurt_magic')):
@@ -1940,7 +1954,7 @@ try:
     if 'eiv2:combat/hurt_entity' not in _t:
         open(_p,'w',encoding='utf-8').write(_t.rstrip('\n')+'\nadvancement revoke @a only eiv2:combat/hurt_entity\nadvancement revoke @a only eiv2:combat/death\nadvancement revoke @a only eiv2:combat/hurt_magic\n')
 except Exception as _e:
-    print('v39 combat revokes skipped:',_e)
+    print('v40 combat revokes skipped:',_e)
 
 with zipfile.ZipFile('Eivara2_loc1.zip','w',zipfile.ZIP_DEFLATED) as z:
     z.write('EIVARA2_README.txt')

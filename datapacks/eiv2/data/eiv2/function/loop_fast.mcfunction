@@ -17,7 +17,7 @@ tp @e[tag=e2_smith,type=minecraft:zombie_villager] 984 70 171
 tp @e[tag=e2_crafter,type=minecraft:zombie_villager] 1000 70 182
 tp @e[tag=e2_archivist,type=minecraft:zombie_villager] 984 70 189
 
-execute as @a[scores={e2_lvl=1..}] store result score @s e2_mhpd run attribute @s minecraft:max_health get 1
+execute as @a[scores={e2_lvl=1..}] run scoreboard players operation @s e2_mhpd = @s e2_mhpdisp
 execute as @a[scores={e2_lvl=1..}] run scoreboard players operation @s e2_hpd = @s e2_ph
 execute as @a[scores={e2_lvl=1..}] run scoreboard players operation @s e2_hpd /= #c10 e2_tmp
 execute as @a[scores={e2_lvl=1..}] run scoreboard players operation @s e2_heal10 = @s e2_heal100
