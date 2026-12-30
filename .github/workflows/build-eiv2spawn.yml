@@ -8,7 +8,7 @@ on:
       - '.github/workflows/build-eiv2spawn.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -25,28 +25,23 @@ jobs:
       - name: Probe loom availability
         continue-on-error: true
         run: |
+          : > probe-out.txt
           for u in \
             "https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml" \
             "https://maven.fabricmc.net/fabric-loom/fabric-loom.gradle.plugin/maven-metadata.xml" \
             "https://plugins.gradle.org/m2/fabric-loom/fabric-loom.gradle.plugin/maven-metadata.xml" ; do
-            echo "::error::PROBE $u"
-            curl -fsS "$u" | grep -oE '<version>[^<]+</version>' | sed 's/<[^>]*>//g' | tail -35 | while IFS= read -r v; do echo "::error::  VER $v"; done
-            echo "::error::PROBE-END"
+            echo "== $u" >> probe-out.txt
+            curl -fsS "$u" | grep -oE '<version>[^<]+</version>' | sed 's/<[^>]*>//g' >> probe-out.txt || echo "FETCH FAILED" >> probe-out.txt
+            echo "" >> probe-out.txt
           done
-      - name: Build mod jar
-        working-directory: mod/eiv2spawn
+          wc -l probe-out.txt
+      - name: Commit probe results
         run: |
-          gradle --version
-          set +e
-          gradle build --no-daemon --console=plain --stacktrace > /tmp/build.log 2>&1
-          code=$?
-          tail -60 /tmp/build.log
-          if [ $code -ne 0 ]; then
-            grep -inE 'error|fail|exception|not found|what went wrong|could not|caused by' /tmp/build.log | head -40 | while IFS= read -r line; do
-              echo "::error::${line:0:250}"
-            done
-            exit $code
-          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe-out.txt
+          git commit -m "ci probe: available fabric-loom versions" || echo "nothing to commit"
+          git push
       - uses: actions/upload-artifact@v4
         with:
           name: eiv2spawn-jar
