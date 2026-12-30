@@ -19,17 +19,23 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Install Gradle
-        run: |
-          curl -fsSL https://services.gradle.org/distributions/gradle-8.10.2-bin.zip -o /tmp/g.zip
-          unzip -q /tmp/g.zip -d /tmp
-          echo "/tmp/gradle-8.10.2/bin" >> "$GITHUB_PATH"
-      - name: Generate wrapper
-        working-directory: mod/eiv2spawn
-        run: gradle wrapper --gradle-version 8.10.2
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
       - name: Build mod jar
         working-directory: mod/eiv2spawn
-        run: ./gradlew build --no-daemon
+        run: |
+          gradle --version
+          set +e
+          gradle build --no-daemon --console=plain --stacktrace > /tmp/build.log 2>&1
+          code=$?
+          tail -60 /tmp/build.log
+          if [ $code -ne 0 ]; then
+            grep -inE 'error|fail|exception|not found|what went wrong|could not|caused by' /tmp/build.log | head -40 | while IFS= read -r line; do
+              echo "::error::${line:0:250}"
+            done
+            exit $code
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: eiv2spawn-jar
