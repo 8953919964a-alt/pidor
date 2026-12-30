@@ -8,7 +8,7 @@ execute store result bossbar e2_bossbar value run scoreboard players get #pct e2
 bossbar set e2_bossbar players @a[distance=..60]
 execute if score #ab_raid e2_state matches 85 run tellraw @a[distance=..40] [{"text":"☄ Архаэль зовёт метеорит! Отойди!","color":"light_purple","bold":true}]
 execute if score #ab_raid e2_state matches 90 run function eiv2:boss_meteor_cast
-execute if score #ab_raid e2_state matches 140 run damage @a[distance=..8] 10 eiv2:magic by @s
+execute if score #ab_raid e2_state matches 140 as @a[distance=..8] at @s run damage @s 10 eiv2:magic by @e[tag=e2_boss_raid,limit=1]
 execute if score #ab_raid e2_state matches 140 run particle minecraft:end_rod ~ ~1 ~ 0.8 0.4 0.8 0.1 30
 execute if score #ab_raid e2_state matches 180.. run scoreboard players set #ab_raid e2_state 0
 execute if score #pct e2_tmp matches ..66 if score #shstage e2_state matches 0 run function eiv2:boss_raid_shield1

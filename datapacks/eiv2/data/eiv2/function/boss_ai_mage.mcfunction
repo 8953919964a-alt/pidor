@@ -7,7 +7,7 @@ execute if score #mh e2_tmp matches 1.. run scoreboard players operation #pct e2
 execute store result bossbar e2_bossbar value run scoreboard players get #pct e2_tmp
 bossbar set e2_bossbar players @a[distance=..60]
 execute if score #ab_mage e2_state matches 45 run tellraw @a[distance=..30] [{"text":"Хранитель Маяка заряжает заклинание!","color":"light_purple"}]
-execute if score #ab_mage e2_state matches 50 run damage @a[distance=..7] 6 eiv2:magic by @s
+execute if score #ab_mage e2_state matches 50 as @a[distance=..7] at @s run damage @s 6 eiv2:magic by @e[tag=e2_boss_mage,limit=1]
 execute if score #ab_mage e2_state matches 50 run particle minecraft:witch ~ ~1 ~ 0.5 0.5 0.5 0.1 26
 execute if score #ab_mage e2_state matches 50 run playsound minecraft:entity.evoker.cast_spell master @a[distance=..30] ~ ~ ~
 execute if score #ab_mage e2_state matches 190 run function eiv2:boss_blink_mage

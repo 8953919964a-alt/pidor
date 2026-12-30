@@ -1,1 +1,1 @@
-scoreboard players add @s e2_money $(amt)
+$scoreboard players add @s e2_money $(amt)

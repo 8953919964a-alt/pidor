@@ -243,7 +243,12 @@ def give_str(iid,lvl=0,count=1):
     comp=comp_item(iid,lvl)
     comp['minecraft:custom_name']=json.loads(comp['minecraft:custom_name'])
     comp['minecraft:lore']=[json.loads(x) for x in comp['minecraft:lore']]
-    body=','.join('%s=%s'%(k,_snbt(v)) for k,v in comp.items())
+    parts=[]
+    for k,v in comp.items():
+        if k=='minecraft:custom_name': parts.append("%s='%s'"%(k,json.dumps(v,ensure_ascii=False,separators=(',',':'))))
+        elif k=='minecraft:lore': parts.append('%s=[%s]'%(k,','.join("'%s'"%json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in v)))
+        else: parts.append('%s=%s'%(k,_snbt(v)))
+    body=','.join(parts)
     return 'minecraft:%s[%s] %d'%(ITEMS[iid]['mat'],body,count)
 
 # ---------- лутовые таблицы ----------
@@ -414,6 +419,7 @@ load+=['bossbar add e2_bossbar {"text":"Эйвара II","color":"red"}',
  'execute unless entity @e[tag=e2_npc] run function eiv2:setup',
  'schedule function eiv2:loop_fast 10t replace',
  'schedule function eiv2:sess_pulse 10t replace',
+ 'schedule function eiv2:welcome 40t',
  'scoreboard players set #hb_sess e2_state 0','scoreboard players set #hb_tick e2_state 0','scoreboard players set #hb_drv e2_state 0','scoreboard players set #hb_loop e2_state 0',
  'function eiv2:load_reset']
 F('main_load','\n'.join(load))
@@ -433,6 +439,7 @@ F('main_tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:npc/tick20']))
 F('main_driver','\n'.join(['schedule function eiv2:main_driver 1t replace','scoreboard players add #hb_drv e2_state 1','function eiv2:main_tick']))
 F('sess_pulse','\n'.join(['scoreboard players add #hb_sess e2_state 1','schedule function eiv2:sess_pulse 10t replace']))
+F('welcome','title @a title {"text":"EIVARA II v25","color":"gold","bold":true}\ntellraw @a [{"text":"[EIV2] v25 LOAD OK","color":"green"}]')
 F('load','function eiv2:main_load')
 F('tick','function eiv2:main_tick')
 F('boot','\n'.join([
@@ -470,7 +477,7 @@ F('boot','\n'.join([
 
 # ---------- игрок ----------
 NEEDTAB={1:200,2:500,3:1500,4:2800,5:4500,6:4300,7:1800,8:1800,9:1200,10:1800,11:1600}  # своя таблица e2 (кап 12)
-CARROT_NBT='[minecraft:custom_data={e2_menu:1b},minecraft:custom_name={"text":"Меню Эйвары","color":"yellow"},minecraft:lore=[{"text":"ПКМ рядом с NPC","color":"gray"}]]'
+CARROT_NBT='[minecraft:custom_data={e2_menu:1b},minecraft:custom_name=\'{"text":"Меню Эйвары","color":"yellow"}\',minecraft:lore=[\'{"text":"ПКМ рядом с NPC","color":"gray"}\']]'
 F('player/init','\n'.join([
  'scoreboard players set @s e2_lvl 1','scoreboard players set @s e2_xp 0','scoreboard players set @s e2_need %d'%NEEDTAB[1],
  'scoreboard players set @s e2_money 50','scoreboard players set @s e2_cls 0','scoreboard players set @s e2_qstage 0',
@@ -481,7 +488,7 @@ F('player/init','\n'.join([
  'give @s minecraft:carrot_on_a_stick'+CARROT_NBT+' 1',
  'give @s '+give_str('bread2',0,6),
  'tellraw @s [{"text":"⚓ Эйвара II: Портовый город","color":"gold","bold":true}]',
- 'tellraw @s [{"text":"ПКМ по груди NPC. v24 · diag: /trigger e2_trig set 200","color":"gray"}]',
+ 'tellraw @s [{"text":"ПКМ по груди NPC. v25 · diag: /trigger e2_trig set 200","color":"gray"}]',
  'playsound minecraft:ui.button.click master @s']))
 lines=['execute if score @s e2_xp < @s e2_need run return 0',
  'scoreboard players operation @s e2_xp -= @s e2_need',
@@ -492,29 +499,31 @@ lines+=['scoreboard players operation #hp e2_tmp = @s e2_lvl',
  'scoreboard players operation #hp e2_tmp -= #c1 e2_tmp',
  'scoreboard players operation #hp e2_tmp *= #c3 e2_tmp',
  'scoreboard players operation #hp e2_tmp += #c20 e2_tmp',
- 'execute store result attribute @s minecraft:max_health base run scoreboard players get #hp e2_tmp',
+ 'execute store result storage e2:tmp hp int 1 run scoreboard players get #hp e2_tmp',
+ 'function eiv2:player_sethp with storage e2:tmp',
  'execute store result entity @s Health double 1 run scoreboard players get #hp e2_tmp',
  'tellraw @s [{"text":"⬆ Новый уровень: ","color":"gold"},{"score":{"name":"@s","objective":"e2_lvl"},"color":"gold","bold":true}]',
  'playsound minecraft:entity.player.levelup master @s ~ ~ ~ 0.6 1',
  'particle minecraft:happy_villager ~ ~1 ~ 0.5 0.5 0.5 0.1 24',
  'function eiv2:player/levelup_check']
 F('player/levelup_check','\n'.join(lines))
-F('player/gain_xp','scoreboard players add @s e2_xp $(amt)\nfunction eiv2:player/levelup_check')
-F('player/gain_money','scoreboard players add @s e2_money $(amt)')
+F('player/gain_xp','$scoreboard players add @s e2_xp $(amt)\nfunction eiv2:player/levelup_check')
+F('player/gain_money','$scoreboard players add @s e2_money $(amt)')
 F('player/reward','\n'.join([
- 'scoreboard players add @s e2_xp $(xp)','scoreboard players add @s e2_money $(money)',
+ '$scoreboard players add @s e2_xp $(xp)','$scoreboard players add @s e2_money $(money)',
  'function eiv2:player/levelup_check','tag @s add e2_killer',
- 'execute store result storage e2:tmph xp int 1 run scoreboard players set #hx e2_tmp $(xp)',
- 'execute store result storage e2:tmph money int 1 run scoreboard players set #hm e2_tmp $(money)',
+ '$execute store result storage e2:tmph xp int 1 run scoreboard players set #hx e2_tmp $(xp)',
+ '$execute store result storage e2:tmph money int 1 run scoreboard players set #hm e2_tmp $(money)',
  'scoreboard players operation #hx e2_tmp /= #c2 e2_tmp',
  'scoreboard players operation #hm e2_tmp /= #c2 e2_tmp',
  'execute store result storage e2:tmph xp int 1 run scoreboard players get #hx e2_tmp',
  'execute store result storage e2:tmph money int 1 run scoreboard players get #hm e2_tmp',
  'execute as @a[distance=..32,limit=10,sort=nearest] unless entity @s[tag=e2_killer] run function eiv2:player/reward_half with storage e2:tmph',
  'tag @s remove e2_killer']))
-F('player/reward_half','scoreboard players add @s e2_xp $(xp)\nscoreboard players add @s e2_money $(money)\nfunction eiv2:player/levelup_check')
+F('player/reward_half','$scoreboard players add @s e2_xp $(xp)\n$scoreboard players add @s e2_money $(money)\nfunction eiv2:player/levelup_check')
+F('player_sethp','$attribute @s minecraft:max_health base set $(hp)')
 # constants c1,c2,c4,c20
-load_extra=['scoreboard players set #c1 e2_tmp 1','scoreboard players set #c2 e2_tmp 2','scoreboard players set #c4 e2_tmp 4','scoreboard players set #c20 e2_tmp 20','gamerule doDaylightCycle false','time set day','weather clear 1000000','data modify storage e2:hud set value {heal:0.0}']
+load_extra=['scoreboard players set #c1 e2_tmp 1','scoreboard players set #c2 e2_tmp 2','scoreboard players set #c4 e2_tmp 4','scoreboard players set #c20 e2_tmp 20','gamerule doDaylightCycle false','time set day','weather clear 1000000','data modify storage e2:hud heal set value 0.0']
 _t=open(os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction')).read()
 _t=_t.replace('scoreboard players set #c3 e2_tmp 3', 'scoreboard players set #c3 e2_tmp 3\n'+'\n'.join(load_extra))
 open(os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction'),'w').write(_t)
@@ -557,7 +566,7 @@ F('player/tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:hud_bar',
  'execute if score #gt e2_state matches 0 run function eiv2:hud_quest',
  'execute if score @s e2_hintcd matches 1.. run scoreboard players remove @s e2_hintcd 1']))
-F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v24","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v24: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
+F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v25","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v25: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
 F('player/tick20','\n'.join([
  'function eiv2:player/gear_stats',
  'function eiv2:player/gap_aura']))
@@ -650,7 +659,7 @@ F('combat/taghit','\n'.join([
  'scoreboard players operation #bd e2_tmp /= #c2 e2_tmp',
  'execute store result storage e2:tmpdmg amt double 0.1 run scoreboard players get #bd e2_tmp',
  'function eiv2:combat/bonus_dmg with storage e2:tmpdmg']))
-F('combat/bonus_dmg','damage @s $(amt) minecraft:player_attack by @a[tag=e2_atk,limit=1,distance=..10]')
+F('combat/bonus_dmg','$damage @s $(amt) minecraft:player_attack by @a[tag=e2_atk,limit=1,distance=..10]')
 F('combat/heal_attacker','\n'.join([
  'execute store result score @a[tag=e2_atk,limit=1] e2_ph run data get entity @a[tag=e2_atk,limit=1] Health 10',
  'scoreboard players operation @a[tag=e2_atk,limit=1] e2_ph += #heal e2_tmp',
@@ -718,7 +727,10 @@ ARTIFACT_BIT=len(RECBITS)
 for _rid,_bi in RECBITS.items():
     F(f'unlock/{_rid}','\n'.join([
      f'scoreboard players set #bit{_bi} e2_tmp {1<<_bi}',
-     f'scoreboard players operation @s e2_recipes |= #bit{_bi} e2_tmp',
+     f'scoreboard players operation #q e2_tmp = @s e2_recipes',
+     f'scoreboard players operation #q e2_tmp /= #bit{_bi} e2_tmp',
+     'scoreboard players operation #q e2_tmp %= #c2 e2_tmp',
+     f'execute if score #q e2_tmp matches 0 run scoreboard players operation @s e2_recipes += #bit{_bi} e2_tmp',
      'tellraw @s [{"text":"📜 Изучен рецепт: %s","color":"yellow"}]'%ITEMS[_rid]['name'].replace('Рецепт: ',''),
      'playsound minecraft:entity.experience_orb.pickup master @s ~ ~ ~ 0.7 1.2']))
     pass # рецепты проверяются hasitem-ом в player/tick20
@@ -729,8 +741,12 @@ _t20l=open(_t20p,encoding='utf-8').read().split('\n')
 for _rid,_bi in sorted(RECBITS.items()):
     _t20l+=['execute store result score #bits e2_tmp run scoreboard players get @s e2_recipes',
      f'scoreboard players set #bit{_bi} e2_tmp {1<<_bi}',
-     f'scoreboard players operation #bits e2_tmp &= #bit{_bi} e2_tmp',
-     f'execute if score #bits e2_tmp matches 0 if data entity @s Inventory[{{components:{{"minecraft:custom_data":{{e2_recipe:"{_rid}"}}}}}}] run function eiv2:unlock/{_rid}']
+     f'scoreboard players operation #q e2_tmp = #bits e2_tmp',
+     f'scoreboard players operation #q e2_tmp /= #bit{_bi} e2_tmp',
+     'scoreboard players operation #q e2_tmp %= #c2 e2_tmp',
+     f'scoreboard players operation #bits e2_tmp = #q e2_tmp',
+     f'scoreboard players operation #bits e2_tmp *= #bit{_bi} e2_tmp',
+     f'execute if score #bits e2_tmp matches 0 if items entity @s container.* *[custom_data~{{e2_recipe:"{_rid}"}}] run function eiv2:unlock/{_rid}']
 open(_t20p,'w',encoding='utf-8').write('\n'.join(_t20l))
 # ---------- NPC ----------
 NPCS=[('elder','Старейшина Бран','gold',988,70,178,'librarian','квесты'),
@@ -775,7 +791,7 @@ for _k in ('mage','hybrid','phys','baron','raid'): _lr.append(f'function eiv2:bo
 _lr.append('function eiv2:npc/ensure')
 F('load_reset','\n'.join(_lr))
 F('admin/give','\n'.join('give @s '+give_str(_iid,0,1) for _iid in ['sword_t1','sword_t2l','sword_t2m','sword_t3','sword_leg','sword_art']))
-_diag=['tellraw @s [{"text":"=== DIAG v24 ===","color":"gold","bold":true}]',
+_diag=['tellraw @s [{"text":"=== DIAG v25 ===","color":"gold","bold":true}]',
  'tellraw @s ["loop: ",{"score":{"name":"#loopn","objective":"e2_state"}}," tick20: ",{"score":{"name":"#t20n","objective":"e2_state"}}," loadn: ",{"score":{"name":"#loadn","objective":"e2_state"}}]',
  'tellraw @s ["ты: lvl ",{"score":{"name":"@s","objective":"e2_lvl"}}," cls ",{"score":{"name":"@s","objective":"e2_cls"}}," stage ",{"score":{"name":"@s","objective":"e2_qstage"}}," loadid ",{"score":{"name":"@s","objective":"e2_loadid"}}," hp ",{"score":{"name":"@s","objective":"e2_hpd"}}," heal10 ",{"score":{"name":"@s","objective":"e2_heal10"}}]']
 for _nm3,_tg3 in (('Бран','elder'),('Мира','merchant'),('Олаф','trainer'),('Гром','smith'),('Рем','crafter')):
@@ -845,8 +861,8 @@ def quest_fn(fn,stage,prog,need,rewards,give=None):
 quest_fn('q1a',1,0,1,[('xp',10)])
 quest_fn('q2a',21,0,8,[])
 F('quest/q2turn','\n'.join([
- 'execute unless entity @s[hasitem={item=minecraft:poppy,components={"minecraft:custom_data":{e2_item:"bay_flower"}},count=8..}] run tellraw @s [{"text":"Не хватает Цветков залива (нужно 8).","color":"red"}]',
- 'execute unless entity @s[hasitem={item=minecraft:poppy,components={"minecraft:custom_data":{e2_item:"bay_flower"}},count=8..}] run return 0',
+ 'execute unless items entity @s container.* minecraft:poppy[custom_data~{e2_item:"bay_flower"}] run tellraw @s [{"text":"Не хватает Цветков залива (нужно 8).","color":"red"}]',
+ 'execute unless items entity @s container.* minecraft:poppy[custom_data~{e2_item:"bay_flower"}] run return 0',
  'clear @s minecraft:poppy 8',
  'scoreboard players add @s e2_xp 150','scoreboard players add @s e2_money 60',
  'scoreboard players set @s e2_qstage 3','scoreboard players set @s e2_qprog 0','scoreboard players set @s e2_qneed 10',
@@ -870,8 +886,8 @@ turn_fn('q4turn',4,'Страж маяка',5,3,[('xp',400),('money',150)],[('sta
 turn_fn('q5turn',5,'боссы 0/3',6,1,[('xp',500),('money',300)],[('star_b',1)],'✔ Три стража пали. Осталась Хозяйка Глубин.')
 turn_fn('q6turn',6,'Хозяйка Глубин',7,0,[('xp',900),('money',600)],[('star_b',2)],'✔ Врата в Бездну ждут на Кольцевой арене.')
 F('quest/raid_gate','\n'.join([
- 'execute unless entity @s[hasitem={item=minecraft:amethyst_shard,components={"minecraft:custom_data":{e2_item:"shard"}},count=3..}] run tellraw @s [{"text":"Нужно 3 Осколка врат (падают с боссов).","color":"red"}]',
- 'execute unless entity @s[hasitem={item=minecraft:amethyst_shard,components={"minecraft:custom_data":{e2_item:"shard"}},count=3..}] run return 0',
+ 'execute unless items entity @s container.* minecraft:amethyst_shard[custom_data~{e2_item:"shard"}] run tellraw @s [{"text":"Нужно 3 Осколка врат (падают с боссов).","color":"red"}]',
+ 'execute unless items entity @s container.* minecraft:amethyst_shard[custom_data~{e2_item:"shard"}] run return 0',
  'execute if score #alive_raid e2_state matches 1 run tellraw @s [{"text":"Рейд-босс уже в Бездне!","color":"red"}]',
  'execute if score #alive_raid e2_state matches 1 run return 0',
  'clear @s minecraft:amethyst_shard 3',
@@ -921,8 +937,8 @@ emit_tell('npc/sell_menu', say('Торговка Мира','aqua',['Скупаю
 for iid,cost in [('lake_ore',4),('bay_flower',3),('lake_iron',10),('flower_essence',9),('pearl',40),('candle',35)]:
     mat=ITEMS[iid]['mat']
     F(f'shop/sell_{iid}','\n'.join([
-     f'execute unless entity @s[hasitem={{item=minecraft:{mat},components={{"minecraft:custom_data":{{e2_item:\"{iid}\"}}}}}}] run tellraw @s [{{\"text\":\"Нет предмета для продажи.\",\"color\":\"red\"}}]',
-     f'execute unless entity @s[hasitem={{item=minecraft:{mat},components={{"minecraft:custom_data":{{e2_item:\"{iid}\"}}}}}}] run return 0',
+     f'execute unless items entity @s container.* minecraft:{mat}[custom_data~{{e2_item:\"{iid}\"}}] run tellraw @s [{{\"text\":\"Нет предмета для продажи.\",\"color\":\"red\"}}]',
+     f'execute unless items entity @s container.* minecraft:{mat}[custom_data~{{e2_item:\"{iid}\"}}] run return 0',
      f'clear @s minecraft:{mat} 1',
      f'scoreboard players add @s e2_money {cost}',
      'playsound minecraft:entity.experience_orb.pickup master @s ~ ~ ~ 0.6 1.2']))
@@ -943,11 +959,11 @@ _sb=['scoreboard players set #c15 e2_tmp 15',
  'execute unless score @s e2_money >= #cost e2_tmp run tellraw @s [{"text":"Не хватает монет на заточку.","color":"red"}]',
  'execute unless score @s e2_money >= #cost e2_tmp run return 0',
  'scoreboard players set #starok e2_tmp 0','scoreboard players set #bonus e2_tmp 0',
- 'execute if entity @s[hasitem={item=minecraft:nether_star,components={"minecraft:custom_data":{e2_item:"star_s"}}}] run scoreboard players set #starok e2_tmp 1',
+ 'execute if items entity @s container.* minecraft:nether_star[custom_data~{e2_item:"star_s"}] run scoreboard players set #starok e2_tmp 1',
  'execute if score #starok e2_tmp matches 1 run clear @s minecraft:nether_star 1',
- 'execute if score #starok e2_tmp matches 0 if entity @s[hasitem={item=minecraft:dragon_head,components={"minecraft:custom_data":{e2_item:"star_b"}}}] run clear @s minecraft:dragon_head 1',
- 'execute if score #starok e2_tmp matches 0 if entity @s[hasitem={item=minecraft:dragon_head,components={"minecraft:custom_data":{e2_item:"star_b"}}}] run scoreboard players set #bonus e2_tmp 12',
- 'execute if score #starok e2_tmp matches 0 if entity @s[hasitem={item=minecraft:dragon_head,components={"minecraft:custom_data":{e2_item:"star_b"}}}] run scoreboard players set #starok e2_tmp 1',
+ 'execute if score #starok e2_tmp matches 0 if items entity @s container.* minecraft:dragon_head[custom_data~{e2_item:"star_b"}] run clear @s minecraft:dragon_head 1',
+ 'execute if score #starok e2_tmp matches 0 if items entity @s container.* minecraft:dragon_head[custom_data~{e2_item:"star_b"}] run scoreboard players set #bonus e2_tmp 12',
+ 'execute if score #starok e2_tmp matches 0 if items entity @s container.* minecraft:dragon_head[custom_data~{e2_item:"star_b"}] run scoreboard players set #starok e2_tmp 1',
  'execute if score #starok e2_tmp matches 0 run tellraw @s [{"text":"Нужна Звезда заточки (с мобов/боссов или у Миры).","color":"red"}]',
  'execute if score #starok e2_tmp matches 0 run return 0',
  'scoreboard players operation @s e2_money -= #cost e2_tmp',
@@ -997,14 +1013,18 @@ for c in CREC:
     if c.unlock is not None:
         L+=[f'execute store result score #bits e2_tmp run scoreboard players get @s e2_recipes',
             f'scoreboard players set #bit{c.unlock} e2_tmp {1<<c.unlock}',
-            f'scoreboard players operation #bits e2_tmp &= #bit{c.unlock} e2_tmp',
+            f'scoreboard players operation #q e2_tmp = #bits e2_tmp',
+            f'scoreboard players operation #q e2_tmp /= #bit{c.unlock} e2_tmp',
+            'scoreboard players operation #q e2_tmp %= #c2 e2_tmp',
+            f'scoreboard players operation #bits e2_tmp = #q e2_tmp',
+            f'scoreboard players operation #bits e2_tmp *= #bit{c.unlock} e2_tmp',
             f'execute unless score #bits e2_tmp matches {1<<c.unlock} run tellraw @s [{{"text":"Сначала изучи рецепт (предмет с элит/боссов).","color":"red"}}]',
             f'execute unless score #bits e2_tmp matches {1<<c.unlock} run return 0']
     ok=True
     for iid,n in c.mats:
         mat=ITEMS[iid]['mat']; nm=ITEMS[iid]['name']
-        L.append(f'execute unless entity @s[hasitem={{item=minecraft:{mat},components={{"minecraft:custom_data":{{e2_item:\"{iid}\"}}}},count={n}..}}] run tellraw @s [{{\"text\":\"Не хватает: {nm} ×{n}\",\"color\":\"red\"}}]')
-        L.append(f'execute unless entity @s[hasitem={{item=minecraft:{mat},components={{"minecraft:custom_data":{{e2_item:\"{iid}\"}}}},count={n}..}}] run return 0')
+        L.append(f'execute unless items entity @s container.* minecraft:{mat}[custom_data~{{e2_item:\"{iid}\"}}] run tellraw @s [{{\"text\":\"Не хватает: {nm} ×{n}\",\"color\":\"red\"}}]')
+        L.append(f'execute unless items entity @s container.* minecraft:{mat}[custom_data~{{e2_item:\"{iid}\"}}] run return 0')
     for iid,n in c.mats: L.append(f'clear @s minecraft:{ITEMS[iid]["mat"]} {n}')
     L.append('give @s '+give_str(c.result,0,c.cnt))
     L.append(f'tellraw @s [{{"text":"✔ Создано: {ITEMS[c.result]["name"]}","color":"green"}}]')
@@ -1037,7 +1057,7 @@ def heal_pct(pct):
 # mage
 L=ai_prelude('mage')+[
  'execute if score #ab_mage e2_state matches 45 run tellraw @a[distance=..30] [{"text":"Хранитель Маяка заряжает заклинание!","color":"light_purple"}]',
- 'execute if score #ab_mage e2_state matches 50 run damage @a[distance=..7] 6 eiv2:magic by @s',
+ 'execute if score #ab_mage e2_state matches 50 as @a[distance=..7] at @s run damage @s 6 eiv2:magic by @e[tag=e2_boss_mage,limit=1]',
  'execute if score #ab_mage e2_state matches 50 run particle minecraft:witch ~ ~1 ~ 0.5 0.5 0.5 0.1 26',
  'execute if score #ab_mage e2_state matches 50 run playsound minecraft:entity.evoker.cast_spell master @a[distance=..30] ~ ~ ~',
  'execute if score #ab_mage e2_state matches 190 run function eiv2:boss/blink_mage',
@@ -1053,10 +1073,10 @@ F('boss/enrage_mage','\n'.join(['scoreboard players set #enr_mage e2_state 1',
 # hybrid
 L=ai_prelude('hybrid')+[
  'execute if score #ab_hybrid e2_state matches 60 run tellraw @a[distance=..30] [{"text":"Страж Карьера замахивается секирой...","color":"gold"}]',
- 'execute if score #ab_hybrid e2_state matches 70 run damage @a[distance=..4] 9 minecraft:mob_attack by @s',
+ 'execute if score #ab_hybrid e2_state matches 70 as @a[distance=..4] at @s run damage @s 9 minecraft:mob_attack by @e[tag=e2_boss_hybrid,limit=1]',
  'execute if score #ab_hybrid e2_state matches 70 run particle minecraft:large_smoke ~ ~0.5 ~ 1 0.3 1 0.1 24',
  'execute if score #ab_hybrid e2_state matches 70 run playsound minecraft:entity.ravager.attack master @a[distance=..30] ~ ~ ~',
- 'execute if score #ab_hybrid e2_state matches 130 run damage @a[distance=..5] 5 eiv2:magic by @s',
+ 'execute if score #ab_hybrid e2_state matches 130 as @a[distance=..5] at @s run damage @s 5 eiv2:magic by @e[tag=e2_boss_hybrid,limit=1]',
  'execute if score #ab_hybrid e2_state matches 130 run particle minecraft:witch ~ ~1 ~ 0.6 0.4 0.6 0.1 20',
  'execute if score #ab_hybrid e2_state matches 200.. run scoreboard players set #ab_hybrid e2_state 0',
  'execute if score #pct e2_tmp matches ..50 if score #ph_hybrid e2_state matches 0 run function eiv2:boss/phase_hybrid',
@@ -1067,7 +1087,7 @@ F('boss/enrage_hybrid','\n'.join(['scoreboard players set #enr_hybrid e2_state 1
 # phys
 L=ai_prelude('phys')+[
  'execute if score #ab_phys e2_state matches 55 run tellraw @a[distance=..30] [{"text":"Громила топает землю...","color":"red"}]',
- 'execute if score #ab_phys e2_state matches 60 run damage @a[distance=..4] 14 minecraft:mob_attack by @s',
+ 'execute if score #ab_phys e2_state matches 60 as @a[distance=..4] at @s run damage @s 14 minecraft:mob_attack by @e[tag=e2_boss_phys,limit=1]',
  'execute if score #ab_phys e2_state matches 60 run particle minecraft:large_smoke ~ ~0.5 ~ 1.2 0.3 1.2 0.1 30',
  'execute if score #ab_phys e2_state matches 60 run playsound minecraft:entity.ravager.roar master @a[distance=..30] ~ ~ ~',
  'execute if score #ab_phys e2_state matches 150 run effect give @a[distance=..8] minecraft:slowness 2 1 true',
@@ -1081,10 +1101,10 @@ F('boss/enrage_phys','\n'.join(['scoreboard players set #enr_phys e2_state 1','a
 # baron
 L=ai_prelude('baron')+[
  'scoreboard players add #ab2_baron e2_state 1',
- 'execute if score #ab2_baron e2_state matches 20 run damage @a[distance=..5] 2 eiv2:magic by @s',
+ 'execute if score #ab2_baron e2_state matches 20 as @a[distance=..5] at @s run damage @s 2 eiv2:magic by @e[tag=e2_boss_baron,limit=1]',
  'execute if score #ab2_baron e2_state matches 20.. run scoreboard players set #ab2_baron e2_state 0',
  'execute if score #ab_baron e2_state matches 50 run tellraw @a[distance=..30] [{"text":"Хозяйка Глубин взывает к бездне!","color":"dark_purple"}]',
- 'execute if score #ab_baron e2_state matches 55 run damage @a[distance=..6] 8 eiv2:magic by @s',
+ 'execute if score #ab_baron e2_state matches 55 as @a[distance=..6] at @s run damage @s 8 eiv2:magic by @e[tag=e2_boss_baron,limit=1]',
  'execute if score #ab_baron e2_state matches 55 run particle minecraft:soul ~ ~1 ~ 0.6 0.4 0.6 0.05 24',
  'execute if score #ab_baron e2_state matches 120.. run scoreboard players set #ab_baron e2_state 0',
  'execute if score #pct e2_tmp matches ..66 if score #ph1_baron e2_state matches 0 run function eiv2:boss/phase_baron1',
@@ -1098,7 +1118,7 @@ F('boss/enrage_baron','\n'.join(['scoreboard players set #enr_baron e2_state 1',
 L=ai_prelude('raid')+[
  'execute if score #ab_raid e2_state matches 85 run tellraw @a[distance=..40] [{"text":"☄ Архаэль зовёт метеорит! Отойди!","color":"light_purple","bold":true}]',
  'execute if score #ab_raid e2_state matches 90 run function eiv2:boss/meteor_cast',
- 'execute if score #ab_raid e2_state matches 140 run damage @a[distance=..8] 10 eiv2:magic by @s',
+ 'execute if score #ab_raid e2_state matches 140 as @a[distance=..8] at @s run damage @s 10 eiv2:magic by @e[tag=e2_boss_raid,limit=1]',
  'execute if score #ab_raid e2_state matches 140 run particle minecraft:end_rod ~ ~1 ~ 0.8 0.4 0.8 0.1 30',
  'execute if score #ab_raid e2_state matches 180.. run scoreboard players set #ab_raid e2_state 0',
  'execute if score #pct e2_tmp matches ..66 if score #shstage e2_state matches 0 run function eiv2:boss/raid_shield1',
@@ -1108,7 +1128,7 @@ L=ai_prelude('raid')+[
 F('boss/ai_raid','\n'.join(L))
 F('boss/meteor_cast','execute at @a[sort=nearest,limit=1,distance=..40] run summon minecraft:armor_stand ~ ~ ~ {Tags:["e2_met"],Marker:1b,Invisible:1b}\nschedule function eiv2:boss/meteor_hit 40t')
 F('boss/meteor_hit','execute as @e[tag=e2_met,limit=1] at @s run function eiv2:boss/meteor_hit2\nkill @e[tag=e2_met,limit=1]')
-F('boss/meteor_hit2','damage @a[distance=..3.5] 14 eiv2:magic by @e[tag=e2_boss_raid,limit=1]\nparticle minecraft:explosion ~ ~1 ~ 1 0.6 1 0.1 20\nplaysound minecraft:entity.generic.explode master @a[distance=..40] ~ ~ ~ 0.8 1')
+F('boss/meteor_hit2','execute as @a[distance=..3.5] run damage @s 14 eiv2:magic by @e[tag=e2_boss_raid,limit=1]\nparticle minecraft:explosion ~ ~1 ~ 1 0.6 1 0.1 20\nplaysound minecraft:entity.generic.explode master @a[distance=..40] ~ ~ ~ 0.8 1')
 def raid_shield(n):
     L=[f'scoreboard players set #shstage e2_state {n}','scoreboard players set #shield_up e2_state 1',
      'effect give @s minecraft:resistance 999999 5 true',
@@ -1142,13 +1162,21 @@ for _bid,_b in sorted(BOSSES.items()):
     F(f'boss/missing_{_k}','\n'.join([f'kill @e[tag=e2_boss_{_k}]',f'scoreboard players set #alive_{_k} e2_state 0',f'scoreboard players set #t_{_k} e2_state {_b["resp"]}',f'scoreboard players set #ph_{_k} e2_state 0',f'scoreboard players set #ph1_{_k} e2_state 0',f'scoreboard players set #ph2_{_k} e2_state 0',f'scoreboard players set #enr_{_k} e2_state 0','scoreboard players set #shstage e2_state 0','scoreboard players set #shield_up e2_state 0',f'scoreboard players set #ab_{_k} e2_state 0','bossbar set e2_bossbar visible false']))
     _bit={'mage':1,'hybrid':2,'phys':4,'baron':8,'raid':16}[_k]
     _rw=[f'scoreboard players set #bk e2_tmp {_bit}',
-         'scoreboard players operation #bk e2_tmp &= @s e2_bk',
+         'scoreboard players operation #bk0 e2_tmp = #bk e2_tmp',
+         'scoreboard players operation #q e2_tmp = @s e2_bk',
+         'scoreboard players operation #q e2_tmp /= #bk0 e2_tmp',
+         'scoreboard players operation #q e2_tmp %= #c2 e2_tmp',
+         'scoreboard players operation #bk e2_tmp = #q e2_tmp',
+         'scoreboard players operation #bk e2_tmp *= #bk0 e2_tmp',
          f'execute if score #bk e2_tmp matches 0 run scoreboard players add @s e2_xp {_b["xp"]}',
          f'execute if score #bk e2_tmp matches 0 run scoreboard players add @s e2_money {_b["money"]}',
          f'execute if score #bk e2_tmp matches 1.. run scoreboard players add @s e2_xp {_b["xp"]//5}',
          f'execute if score #bk e2_tmp matches 1.. run scoreboard players add @s e2_money {_b["money"]//3}',
          f'scoreboard players set #bk e2_tmp {_bit}',
-         'scoreboard players operation @s e2_bk |= #bk e2_tmp',
+         'scoreboard players operation #q e2_tmp = @s e2_bk',
+         'scoreboard players operation #q e2_tmp /= #bk e2_tmp',
+         'scoreboard players operation #q e2_tmp %= #c2 e2_tmp',
+         'execute if score #q e2_tmp matches 0 run scoreboard players operation @s e2_bk += #bk e2_tmp',
          f'scoreboard players add @s e2_pit_{_k} e2_state 1',
          f'execute if score @s e2_pit_{_k} e2_state matches 8.. run function eiv2:boss/pity_{_k}']
     if _k in ('mage','hybrid','phys'): _rw.append('execute if score @s e2_qstage matches 5 run function eiv2:quest/progress')
@@ -1156,14 +1184,17 @@ for _bid,_b in sorted(BOSSES.items()):
     if _k=='raid':
         _rw+=['scoreboard players add @s e2_raidkills 1',
                f'scoreboard players set #bit{ARTIFACT_BIT} e2_tmp {1<<ARTIFACT_BIT}',
-               f'scoreboard players operation @s e2_recipes |= #bit{ARTIFACT_BIT} e2_tmp',
+               f'scoreboard players operation #q e2_tmp = @s e2_recipes',
+               f'scoreboard players operation #q e2_tmp /= #bit{ARTIFACT_BIT} e2_tmp',
+               'scoreboard players operation #q e2_tmp %= #c2 e2_tmp',
+               f'execute if score #q e2_tmp matches 0 run scoreboard players operation @s e2_recipes += #bit{ARTIFACT_BIT} e2_tmp',
                'tellraw @s [{"text":"🔓 Открыты рецепты артефактов у Алхимика!","color":"light_purple"}]']
     _rw+=['function eiv2:player/levelup_check','tag @s add e2_vac','schedule function eiv2:combat/vacuum 2t']
     F(f'boss/reward_{_k}','\n'.join(_rw))
     if _k=='raid':
-        F('boss/pity_raid','\n'.join(['scoreboard players set @s e2_pit_raid e2_state 0','give @s '+give_str('essence_fallen',0,1),'tellraw @s [{"text":"Гарантированная награда: Эссенция падшего!","color":"gold"}]']))
+        F('boss/pity_raid','\n'.join(['scoreboard players set @s e2_pit_raid 0','give @s '+give_str('essence_fallen',0,1),'tellraw @s [{"text":"Гарантированная награда: Эссенция падшего!","color":"gold"}]']))
     else:
-        F(f'boss/pity_{_k}','\n'.join([f'scoreboard players set @s e2_pit_{_k} e2_state 0','give @s '+give_str(_b['leg'],0,1),'tellraw @s [{"text":"🎁 Гарантированная легендарная часть за 8 убийств босса!","color":"gold","bold":true}]','playsound minecraft:entity.player.levelup master @s ~ ~ ~ 0.6 1.3']))
+        F(f'boss/pity_{_k}','\n'.join([f'scoreboard players set @s e2_pit_{_k} 0','give @s '+give_str(_b['leg'],0,1),'tellraw @s [{"text":"🎁 Гарантированная легендарная часть за 8 убийств босса!","color":"gold","bold":true}]','playsound minecraft:entity.player.levelup master @s ~ ~ ~ 0.6 1.3']))
 F('boss/tick_all','\n'.join(_ta))
 
 # ---------- спавнер по точкам ----------
@@ -1218,7 +1249,7 @@ for _dp,_dn,_fs in os.walk(os.path.join(ROOT,'data')):
 _lf=os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction')
 _lt=open(_lf,encoding='utf-8').read()
 if 'EIV2 LOAD OK' not in _lt:
-    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v24 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v24\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
+    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v25 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v25\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
 
 # ---------- инлайн ensure в tick + диагностика в чат ----------
 try:
@@ -1451,7 +1482,7 @@ try:
     F('hud/quest','\n'.join(_HUDL[12:]))
     _lfp=os.path.join(ROOT,'data/eiv2/function/loop_fast.mcfunction')
     _lft=open(_lfp,encoding='utf-8').read()
-    _lft+='\n'+'\n'.join('execute as @a[scores={e2_lvl=1..}] '+_l for _l in _HUDL[:12])
+    _lft+='\n'+'\n'.join('execute as @a[scores={e2_lvl=1..}] '+(_l[8:] if _l.startswith('execute ') else _l) for _l in _HUDL[:12])
     open(_lfp,'w',encoding='utf-8').write(_lft)
     F('combat/popup','$summon minecraft:text_display ~$(off) ~1.7 ~ {billboard:"center",Tags:["e2_pop"],background:0,alignment:"center",shadow:1b,see_through:1b,text:\'{"text":"$(sign)$(d)","color":"$(c)","bold":true}\'}')
     F('combat/pop_float','\n'.join(['tp @s ~ ~0.07 ~','scoreboard players add @s e2_tmp 1','execute if score @s e2_tmp matches 14.. run kill @s']))
@@ -1546,7 +1577,7 @@ _LBL={'mage':'Порт · северная гавань','hybrid':'Карьер 
 _ll=[]
 for _bid,_b in sorted(BOSSES.items()):
     _k=_b['key']; _pt=BOSS_PTS[_k]
-    _lj=J_({'text':f"👑 {_b['name']}",'color':'red','bold':True,'extra':[{'text':f"\nLv{_b['lvl']} · {_LBL[_k]}",'color':'gray','bold':False}]})
+    _lj=J_({'text':f"👑 {_b['name']}",'color':'red','bold':True,'extra':[{'text':f" Lv{_b['lvl']} · {_LBL[_k]}",'color':'gray','bold':False}]})
     _ll.append(f'execute unless entity @e[tag=e2_lbl_{_k}] run summon minecraft:text_display {_pt[0]} {_pt[1]+3:.1f} {_pt[2]} {{Tags:["e2_boss_lbl","e2_lbl_{_k}"],Invulnerable:1b,PersistenceRequired:1b,billboard:"center",see_through:1b,background:0,line_width:260,alignment:"center",text:\'{_lj}}}''')
 F('boss/labels','\n'.join(_ll))
 print('v14 boss labels done')
@@ -1588,7 +1619,7 @@ README='''ЭЙВАРА II — локация 1: Портовый город (д�
 (наши узлы сбора). Игроки в выживании (survival). Рейд: 3 Осколка врат → кнопка у Старейшины (этап 7 квеста).
 '''
 open('EIVARA2_README.txt','w',encoding='utf-8').write(README)
-# ---------- v24: revoke боевых адвансментов (после flatten, id с прямым слешем) ----------
+# ---------- v25: revoke боевых адвансментов (после flatten, id с прямым слешем) ----------
 try:
     _FD2=os.path.join(ROOT,'data/eiv2/function')
     for _fn,_adv in (('combat_hurt_entity','eiv2:combat/hurt_entity'),('combat_death','eiv2:combat/death'),('combat_player_hurt_magic','eiv2:combat/hurt_magic')):
@@ -1601,7 +1632,7 @@ try:
     if 'eiv2:combat/hurt_entity' not in _t:
         open(_p,'w',encoding='utf-8').write(_t.rstrip('\n')+'\nadvancement revoke @a only eiv2:combat/hurt_entity\nadvancement revoke @a only eiv2:combat/death\nadvancement revoke @a only eiv2:combat/hurt_magic\n')
 except Exception as _e:
-    print('v24 combat revokes skipped:',_e)
+    print('v25 combat revokes skipped:',_e)
 
 with zipfile.ZipFile('Eivara2_loc1.zip','w',zipfile.ZIP_DEFLATED) as z:
     z.write('EIVARA2_README.txt')

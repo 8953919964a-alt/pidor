@@ -7,7 +7,7 @@ execute if score #mh e2_tmp matches 1.. run scoreboard players operation #pct e2
 execute store result bossbar e2_bossbar value run scoreboard players get #pct e2_tmp
 bossbar set e2_bossbar players @a[distance=..60]
 execute if score #ab_phys e2_state matches 55 run tellraw @a[distance=..30] [{"text":"Громила топает землю...","color":"red"}]
-execute if score #ab_phys e2_state matches 60 run damage @a[distance=..4] 14 minecraft:mob_attack by @s
+execute if score #ab_phys e2_state matches 60 as @a[distance=..4] at @s run damage @s 14 minecraft:mob_attack by @e[tag=e2_boss_phys,limit=1]
 execute if score #ab_phys e2_state matches 60 run particle minecraft:large_smoke ~ ~0.5 ~ 1.2 0.3 1.2 0.1 30
 execute if score #ab_phys e2_state matches 60 run playsound minecraft:entity.ravager.roar master @a[distance=..30] ~ ~ ~
 execute if score #ab_phys e2_state matches 150 run effect give @a[distance=..8] minecraft:slowness 2 1 true
