@@ -22,25 +22,28 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
-      - name: Probe loom availability
-        continue-on-error: true
+      - name: Build mod jar
+        working-directory: mod/eiv2spawn
         run: |
-          : > probe-out.txt
-          for u in \
-            "https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml" \
-            "https://maven.fabricmc.net/fabric-loom/fabric-loom.gradle.plugin/maven-metadata.xml" \
-            "https://plugins.gradle.org/m2/fabric-loom/fabric-loom.gradle.plugin/maven-metadata.xml" ; do
-            echo "== $u" >> probe-out.txt
-            curl -fsS "$u" | grep -oE '<version>[^<]+</version>' | sed 's/<[^>]*>//g' >> probe-out.txt || echo "FETCH FAILED" >> probe-out.txt
-            echo "" >> probe-out.txt
-          done
-          wc -l probe-out.txt
-      - name: Commit probe results
+          gradle --version
+          set +e
+          gradle build --no-daemon --console=plain --stacktrace > /tmp/build.log 2>&1
+          code=$?
+          tail -60 /tmp/build.log
+          if [ $code -ne 0 ]; then
+            grep -inE 'error|fail|exception|not found|what went wrong|could not|caused by' /tmp/build.log | head -40 | while IFS= read -r line; do
+              echo "::error::${line:0:250}"
+            done
+            exit $code
+          fi
+      - name: Commit built jar to branch
         run: |
+          ls -la mod/eiv2spawn/build/libs/
+          cp mod/eiv2spawn/build/libs/eiv2spawn-0.1.0.jar ./eiv2spawn-0.1.0.jar
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add probe-out.txt
-          git commit -m "ci probe: available fabric-loom versions" || echo "nothing to commit"
+          git add eiv2spawn-0.1.0.jar
+          git commit -m "build: eiv2spawn mod jar from CI" || echo "no jar changes"
           git push
       - uses: actions/upload-artifact@v4
         with:
