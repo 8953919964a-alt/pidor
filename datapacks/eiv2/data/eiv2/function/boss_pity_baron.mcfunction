@@ -1,4 +1,0 @@
-scoreboard players set @s e2_pit_baron 0
-give @s minecraft:netherite_helmet[minecraft:custom_data={"e2_item":"leg_helm","e2_tier":4,"e2_enh":0,"e2_dp":0,"e2_dm":0,"e2_crit":0,"e2_vamp":0,"e2_tag":0,"e2_par":8,"e2_marm":16,"e2_res":4,"e2_hp":14},minecraft:custom_model_data={"floats":[1033.0f]},minecraft:custom_name='{"text":"Корона Бездны","color":"gold","italic":false}',minecraft:lore=['{"text":"Броня","color":"gray","italic":false}','{"text":"","color":"gray","italic":false}','{"text":"🛡 Физ. броня: +8","color":"white","italic":false}','{"text":"🔮 Маг. броня: +16","color":"blue","italic":false}','{"text":"✺ Сопротивление: +4","color":"gray","italic":false}','{"text":"❤ Здоровье: +14","color":"green","italic":false}'],minecraft:unbreakable={}] 1
-tellraw @s [{"text":"🎁 Гарантированная легендарная часть за 8 убийств босса!","color":"gold","bold":true}]
-playsound minecraft:entity.player.levelup master @s ~ ~ ~ 0.6 1.3

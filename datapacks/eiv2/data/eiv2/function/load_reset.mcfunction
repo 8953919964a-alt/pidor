@@ -42,21 +42,6 @@ kill @e[tag=e2_drop_hybrid]
 kill @e[tag=e2_drop_phys]
 kill @e[tag=e2_drop_baron]
 kill @e[tag=e2_drop_raid]
-function eiv2:boss_missing_mage
-function eiv2:boss_missing_hybrid
-function eiv2:boss_missing_phys
-function eiv2:boss_missing_baron
-function eiv2:boss_missing_raid
-scoreboard players set #t_mage e2_state 0
-scoreboard players set #alive_mage e2_state 0
-scoreboard players set #t_hybrid e2_state 0
-scoreboard players set #alive_hybrid e2_state 0
-scoreboard players set #t_phys e2_state 0
-scoreboard players set #alive_phys e2_state 0
-scoreboard players set #t_baron e2_state 0
-scoreboard players set #alive_baron e2_state 0
-scoreboard players set #t_raid e2_state 0
-scoreboard players set #alive_raid e2_state 0
 kill @e[tag=e2_dropmark]
 kill @e[type=minecraft:text_display,tag=e2_boss_lbl]
 kill @e[type=minecraft:text_display,tag=e2_npc_text]

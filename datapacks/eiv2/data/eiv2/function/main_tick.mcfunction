@@ -6,11 +6,9 @@ scoreboard players add #gt e2_state 1
 execute if score #gt e2_state matches 20.. run scoreboard players set #gt e2_state 0
 execute as @e[type=minecraft:text_display,tag=e2_pop] at @s run function eiv2:combat_pop_float
 execute as @a at @s run function eiv2:player_tick
-execute if score #gt e2_state matches 0 run function eiv2:boss_labels
 execute if score #gt e2_state matches 0 as @e[tag=e2_npc] run data merge entity @s {Fire:0}
 execute if score #gt e2_state matches 0 as @e[tag=e2_mob] run data merge entity @s {Fire:0}
 execute if score #gt e2_state matches 16 run function eiv2:npc_ensure
 execute if score #gt e2_state matches 16 run function eiv2:gather_tick
 execute if score #gt e2_state matches 16 run kill @e[type=#minecraft:monsters,tag=!e2_mob,tag=!e2_npc,x=900,y=40,z=120,dx=200,dy=70,dz=140]
-function eiv2:boss_tick_all
 execute if score #gt e2_state matches 0 run function eiv2:npc_tick20

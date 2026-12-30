@@ -27,7 +27,7 @@ public class Eiv2SpawnCommands {
                     final int npc = npcCount;
                     ctx.getSource().sendFeedback(() -> Text.literal(
                             "EIV2Spawn: " + SpawnConfig.config.points.size() + " points, "
-                                    + SpawnTicker.lastAliveCount + " point mobs alive (last scan), NPC alive: " + npc + ", lastNpcError: " + NpcManager.lastSpawnError), false);
+                                    + SpawnTicker.lastAliveCount + " point mobs alive (last scan), NPC alive: " + npc + ", lastNpcError: " + NpcManager.lastSpawnError + ", bosses: " + BossManager.statusLine()), false);
                     return 1;
                 }))
                 .then(CommandManager.literal("spawnnow")
@@ -79,6 +79,15 @@ public class Eiv2SpawnCommands {
                     }
                     return 1;
                 }))
+                .then(CommandManager.literal("bossspawn")
+                        .then(CommandManager.argument("boss", StringArgumentType.word()).executes(ctx -> {
+                            var src = ctx.getSource();
+                            var world = src.getServer().getOverworld();
+                            String res = world == null ? "no world" : BossManager.forceSpawn(src.getServer(), world, StringArgumentType.getString(ctx, "boss"));
+                            final String r = res;
+                            src.sendFeedback(() -> Text.literal("EIV2Spawn bossspawn: " + r), true);
+                            return 1;
+                        })))
         );
         // дэш по клавише F: клиент шлёт эту команду себе (кулдаун 2 сек на сервере)
         dispatcher.register(CommandManager.literal("eiv2dash").executes(ctx -> {

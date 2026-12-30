@@ -1,0 +1,654 @@
+package eiv2.spawn;
+
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.SpawnReason;
+import net.minecraft.entity.attribute.EntityAttribute;
+import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.boss.BossBar;
+import net.minecraft.entity.boss.ServerBossBar;
+import net.minecraft.entity.decoration.ArmorStandEntity;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import net.minecraft.util.Identifier;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.UUID;
+
+/**
+ * Боссы Эйвара II живут в моде (раньше были в датапаке: boss_spawn/land/ai/death/reward).
+ * Спавн ванильного типа босса у арены с падением с высоты, боссбар, скиллы по тикам,
+ * фазы/ярость, смерть и награды (XP/монеты по биту e2_bk, пити за 8 убийств) — всё здесь.
+ * Датапак по-прежнему даёт: лут-таблицы мобов, бой (комбат по e2_typeid/e2_mlvl),
+ * неймплейты и levelup/vacuum-функции, которые мод дёргает командами.
+ */
+public class BossManager {
+
+    private static class Def {
+        final String key, et, name, loc, pityGive;
+        final int typeId, lvl, hp, pd, arm, resp, xp, money, bit, questStage;
+        final double spd, scale, x, y, z;
+
+        Def(String key, String et, String name, String loc, int typeId, int lvl, int hp, int pd, int arm,
+            double spd, double scale, int resp, int xp, int money, int bit, int questStage,
+            int x, int y, int z, String pityGive) {
+            this.key = key; this.et = et; this.name = name; this.loc = loc;
+            this.typeId = typeId; this.lvl = lvl; this.hp = hp; this.pd = pd; this.arm = arm;
+            this.spd = spd; this.scale = scale; this.resp = resp; this.xp = xp; this.money = money;
+            this.bit = bit; this.questStage = questStage;
+            this.x = x; this.y = y; this.z = z; this.pityGive = pityGive;
+        }
+    }
+
+    private static class Meteor {
+        double x, y, z;
+        int ticks;
+        final UUID bossId;
+        Meteor(double x, double y, double z, int ticks, UUID bossId) {
+            this.x = x; this.y = y; this.z = z; this.ticks = ticks; this.bossId = bossId;
+        }
+    }
+
+    private static class State {
+        final Def def;
+        UUID id = null;
+        boolean alive = false, handled = false;
+        int age = 0, ab = 0, ab2 = 0, respawnTimer = 0, shstage = 0;
+        boolean phase1 = false, phase2 = false, enraged = false, shieldUp = false;
+        ServerBossBar bar = null;
+        final List<Meteor> meteors = new ArrayList<>();
+        State(Def def) { this.def = def; }
+    }
+
+    // точки/статы — те же, что были в датапаке (BOSS_PTS + BOSSES в gen_eiv2.py)
+    private static final Def[] DEFS = {
+            new Def("mage", "evoker", "Хранитель Маяка", "Порт · северная гавань", 21, 3, 120, 2, 3, 0.26, 1.15, 300, 400, 200, 1, 4, 991, 69, 48, "minecraft:netherite_boots[minecraft:custom_data={\"e2_item\":\"leg_boots\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":4,\"e2_marm\":12,\"e2_res\":3,\"e2_hp\":10},minecraft:custom_model_data={\"floats\":[1036.0f]},minecraft:custom_name='{\"text\":\"Боты Хранителя\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +4\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +12\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +3\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +10\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
+            new Def("hybrid", "vindicator", "Страж Карьера", "Карьер · запад", 22, 4, 150, 5, 5, 0.30, 1.2, 300, 550, 300, 2, 5, 914, 53, 71, "minecraft:netherite_chestplate[minecraft:custom_data={\"e2_item\":\"leg_chest\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":14,\"e2_marm\":14,\"e2_res\":4,\"e2_hp\":20},minecraft:custom_model_data={\"floats\":[1034.0f]},minecraft:custom_name='{\"text\":\"Нагрудник Стража\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +14\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +14\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +4\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +20\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
+            new Def("phys", "ravager", "Громила Залива", "Пирс · залив", 23, 4, 180, 7, 4, 0.28, 1.35, 300, 700, 400, 4, 5, 1070, 85, 94, "minecraft:netherite_leggings[minecraft:custom_data={\"e2_item\":\"leg_legs\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":16,\"e2_marm\":6,\"e2_res\":3,\"e2_hp\":16},minecraft:custom_model_data={\"floats\":[1035.0f]},minecraft:custom_name='{\"text\":\"Поножи Колосса\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +16\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +6\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +3\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +16\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
+            new Def("baron", "wither", "Хозяйка Глубин", "Южный берег", 24, 4, 240, 5, 6, 0.32, 1.0, 600, 1100, 800, 8, 5, 1040, 71, 283, "minecraft:netherite_helmet[minecraft:custom_data={\"e2_item\":\"leg_helm\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":8,\"e2_marm\":16,\"e2_res\":4,\"e2_hp\":14},minecraft:custom_model_data={\"floats\":[1033.0f]},minecraft:custom_name='{\"text\":\"Корона Бездны\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +8\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +16\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +4\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +14\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
+            new Def("raid", "warden", "Архаэль, Утопший Бог", "Кольцевая арена · Врата в Бездну", 25, 5, 350, 7, 7, 0.30, 1.2, 1200, 1500, 2000, 16, 0, 902, 69, 304, "minecraft:echo_shard[minecraft:custom_data={\"e2_item\":\"essence_fallen\",\"e2_tier\":5,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":0,\"e2_marm\":0,\"e2_res\":0,\"e2_hp\":0},minecraft:custom_model_data={\"floats\":[2047.0f]},minecraft:custom_name='{\"text\":\"Эссенция падшего\",\"color\":\"light_purple\",\"italic\":false}',minecraft:lore=['{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
+    };
+
+    private static final State[] STATES = new State[DEFS.length];
+    static {
+        for (int i = 0; i < DEFS.length; i++) STATES[i] = new State(DEFS[i]);
+    }
+
+    private static int tickCounter = 0;
+
+    public static void reset() {
+        tickCounter = 0;
+        for (State st : STATES) {
+            resetAlive(st);
+            st.respawnTimer = 0;
+        }
+    }
+
+    private static void resetAlive(State st) {
+        st.id = null;
+        st.alive = false;
+        st.handled = false;
+        st.age = 0;
+        st.ab = 0;
+        st.ab2 = 0;
+        st.shstage = 0;
+        st.phase1 = false;
+        st.phase2 = false;
+        st.enraged = false;
+        st.shieldUp = false;
+        st.meteors.clear();
+        hideBar(st);
+    }
+
+    public static void onServerTick(MinecraftServer server) {
+        ServerWorld world = server.getOverworld();
+        if (world == null) return;
+        try {
+            for (State st : STATES) tickState(server, world, st);
+            if (tickCounter++ % 20 == 0) ensureLabels(world);
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: BossManager tick error", ex);
+        }
+    }
+
+    private static void tickState(MinecraftServer server, ServerWorld world, State st) {
+        Def d = st.def;
+        tickMeteors(server, world, st);
+        LivingEntity boss = resolve(world, st);
+        if (boss != null && !st.handled && (boss.isDead() || boss.getHealth() <= 0f)) {
+            handleDeath(server, world, st);
+            return;
+        }
+        if (boss != null) {
+            st.alive = true;
+            st.age++;
+            if (st.age < 80) boss.fallDistance = 0F;
+            // как boss_missing в датапаке: босс "ушёл" — игроков рядом давно нет
+            if (st.age >= 100 && nearestDist(world, boss.getX(), boss.getY(), boss.getZ()) > 40) {
+                boss.discard();
+                resetAlive(st);
+                st.respawnTimer = d.resp;
+                return;
+            }
+            updateBar(world, st, boss);
+            runSkills(server, world, st, boss);
+            return;
+        }
+        if (st.alive) { // сущность пропала без смерти
+            resetAlive(st);
+            st.respawnTimer = d.resp;
+            return;
+        }
+        if (st.respawnTimer > 0) {
+            st.respawnTimer--;
+            return;
+        }
+        if (nearestDist(world, d.x, d.y, d.z) <= 30) {
+            if (!tryAdopt(world, st)) spawnBoss(server, world, st);
+        }
+    }
+
+    private static LivingEntity resolve(ServerWorld world, State st) {
+        if (st.id == null) return null;
+        Entity e = world.getEntity(st.id);
+        if (e instanceof LivingEntity le && !e.isRemoved()) return le;
+        return null;
+    }
+
+    private static boolean tryAdopt(ServerWorld world, State st) {
+        for (Entity e : world.iterateEntities()) {
+            if (e instanceof LivingEntity le && !le.isDead() && e.getCommandTags().contains("e2_boss_" + st.def.key)) {
+                st.id = e.getUuid();
+                st.alive = true;
+                st.handled = false;
+                st.age = 100;
+                ensureBar(st);
+                st.bar.setVisible(true);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // ---------- спавн ----------
+
+    private static void spawnBoss(MinecraftServer server, ServerWorld world, State st) {
+        Def d = st.def;
+        try {
+            var type = Registries.ENTITY_TYPE.get(Identifier.of("minecraft", d.et));
+            if (type == null) { st.respawnTimer = 40; return; }
+            Entity created = type.create(world, SpawnReason.COMMAND);
+            if (!(created instanceof LivingEntity boss)) { st.respawnTimer = 40; return; }
+            NbtCompound pnbt = new NbtCompound();
+            pnbt.putBoolean("PersistenceRequired", true);
+            boss.readNbt(pnbt);
+            boss.setPosition(d.x, d.y + 40, d.z); // падение с неба, как dropmark в датапаке
+            boss.setSilent(true);
+            boss.addCommandTag("e2_tmp");
+            boss.addCommandTag("e2_mob");
+            boss.addCommandTag("e2_boss");
+            boss.addCommandTag("e2_boss_" + d.key);
+            setAttr(boss, EntityAttributes.MAX_HEALTH, d.hp);
+            setAttr(boss, EntityAttributes.ATTACK_DAMAGE, d.pd);
+            setAttr(boss, EntityAttributes.ARMOR, d.arm);
+            setAttr(boss, EntityAttributes.KNOCKBACK_RESISTANCE, 1.0);
+            setAttr(boss, EntityAttributes.FOLLOW_RANGE, 32.0);
+            setAttr(boss, EntityAttributes.MOVEMENT_SPEED, d.spd);
+            setAttr(boss, EntityAttributes.SCALE, d.scale);
+            boss.setHealth(d.hp);
+            boss.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, StatusEffectInstance.INFINITE, 0, false, false));
+            boss.setCustomName(Text.literal("Lv" + d.lvl + " 👑 " + d.name).formatted(Formatting.RED, Formatting.BOLD));
+            boss.setCustomNameVisible(true);
+            if (!world.spawnEntity(boss)) { st.respawnTimer = 10; return; }
+            initScores(server, boss, d.typeId, d.lvl, d.hp);
+            String anchor = (int) d.x + " " + (int) d.y + " " + (int) d.z;
+            dispatch(server, "execute positioned " + anchor + " run tellraw @a[distance=..80] [{\"text\":\"⚔ Появился босс: " + d.name + " (Lv" + d.lvl + ")\",\"color\":\"red\",\"bold\":true}]");
+            dispatch(server, "execute positioned " + anchor + " run playsound minecraft:entity." + d.et + ".ambient master @a[distance=..60] ~ ~ ~");
+            st.id = boss.getUuid();
+            st.alive = true;
+            st.handled = false;
+            st.age = 0;
+            st.ab = 0;
+            st.ab2 = 0;
+            st.shstage = 0;
+            st.phase1 = false;
+            st.phase2 = false;
+            st.enraged = false;
+            st.shieldUp = false;
+            st.meteors.clear();
+            st.respawnTimer = 0;
+            ensureBar(st);
+            st.bar.setVisible(true);
+            st.bar.setPercent(1.0f);
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: boss spawn failed " + d.key, ex);
+            st.respawnTimer = 40;
+        }
+    }
+
+    /** Инит скора по UUID (порядок как в boss_land/summon_inline: prep до e2_lasthp). */
+    private static void initScores(MinecraftServer server, LivingEntity e, int typeId, int lvl, int hp) {
+        String sel = "@e[uuid=" + e.getUuid() + "]";
+        dispatch(server, "execute as " + sel + " run scoreboard players set @s e2_typeid " + typeId);
+        dispatch(server, "execute as " + sel + " run scoreboard players set @s e2_mlvl " + lvl);
+        dispatch(server, "execute as " + sel + " store result score @s e2_hx run data get entity @s Pos[0] 10");
+        dispatch(server, "execute as " + sel + " store result score @s e2_hy run data get entity @s Pos[1] 10");
+        dispatch(server, "execute as " + sel + " store result score @s e2_hz run data get entity @s Pos[2] 10");
+        dispatch(server, "execute as " + sel + " run function eiv2:combat_nameplate_prep");
+        dispatch(server, "execute as " + sel + " run scoreboard players set @s e2_lasthp " + (hp * 10));
+    }
+
+    /** Призыв фазы босса (те же статы, что summon_inline в датапаке). */
+    private static void summonAdd(MinecraftServer server, ServerWorld world, LivingEntity boss,
+                                  String et, int hp, int pd, int arm, double spd, double scale,
+                                  int typeId, int lvl, String... extraTags) {
+        try {
+            var type = Registries.ENTITY_TYPE.get(Identifier.of("minecraft", et));
+            if (type == null) return;
+            Entity created = type.create(world, SpawnReason.COMMAND);
+            if (!(created instanceof LivingEntity le)) return;
+            NbtCompound pnbt = new NbtCompound();
+            pnbt.putBoolean("PersistenceRequired", true);
+            le.readNbt(pnbt);
+            le.setPosition(boss.getX(), boss.getY(), boss.getZ());
+            le.setSilent(true);
+            le.addCommandTag("e2_mob");
+            for (String t : extraTags) le.addCommandTag(t);
+            setAttr(le, EntityAttributes.MAX_HEALTH, hp);
+            setAttr(le, EntityAttributes.ATTACK_DAMAGE, pd);
+            setAttr(le, EntityAttributes.ARMOR, arm);
+            setAttr(le, EntityAttributes.KNOCKBACK_RESISTANCE, 1.0);
+            setAttr(le, EntityAttributes.FOLLOW_RANGE, 32.0);
+            setAttr(le, EntityAttributes.MOVEMENT_SPEED, spd);
+            setAttr(le, EntityAttributes.SCALE, scale);
+            le.setHealth(hp);
+            le.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, StatusEffectInstance.INFINITE, 0, false, false));
+            if (!world.spawnEntity(le)) return;
+            initScores(server, le, typeId, lvl, hp);
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: boss add summon failed " + et, ex);
+        }
+    }
+
+    // ---------- смерть и награды ----------
+
+    private static void handleDeath(MinecraftServer server, ServerWorld world, State st) {
+        Def d = st.def;
+        st.handled = true;
+        for (ServerPlayerEntity p : world.getPlayers(pl -> true)) {
+            double dx = p.getX() - d.x, dy = p.getY() - d.y, dz = p.getZ() - d.z;
+            if (dx * dx + dy * dy + dz * dz > 45.0 * 45.0) continue;
+            rewardPlayer(server, p, d);
+        }
+        String anchor = (int) d.x + " " + (int) d.y + " " + (int) d.z;
+        dispatch(server, "execute positioned " + anchor + " run tellraw @a[distance=..90] [{\"text\":\"🏆 Босс повержен: " + d.name + " !\",\"color\":\"gold\",\"bold\":true}]");
+        dispatch(server, "execute positioned " + anchor + " run playsound minecraft:ui.toast.challenge_complete master @a[distance=..45] ~ ~ ~");
+        resetAlive(st);
+        st.respawnTimer = d.resp;
+    }
+
+    private static void rewardPlayer(MinecraftServer server, ServerPlayerEntity p, Def d) {
+        String sel = "@e[uuid=" + p.getUuid() + "]";
+        int bk = score(p, "e2_bk");
+        boolean full = (bk & d.bit) == 0; // первый раз по боссу — полная награда, дальше 1/5 XP и 1/3 монет
+        int xp = full ? d.xp : d.xp / 5;
+        int money = full ? d.money : d.money / 3;
+        dispatch(server, "execute as " + sel + " run scoreboard players add @s e2_xp " + xp);
+        dispatch(server, "execute as " + sel + " run scoreboard players add @s e2_money " + money);
+        if (full) dispatch(server, "execute as " + sel + " run scoreboard players set @s e2_bk " + (bk | d.bit));
+        int pit = score(p, "e2_pit_" + d.key);
+        if (pit + 1 >= 8) {
+            dispatch(server, "execute as " + sel + " run scoreboard players set @s e2_pit_" + d.key + " 0");
+            dispatch(server, "execute as " + sel + " run give @s " + d.pityGive);
+            if (d.key.equals("raid")) {
+                dispatch(server, "execute as " + sel + " run tellraw @s [{\"text\":\"Гарантированная награда: Эссенция падшего!\",\"color\":\"gold\"}]");
+            } else {
+                dispatch(server, "execute as " + sel + " run tellraw @s [{\"text\":\"🎁 Гарантированная легендарная часть за 8 убийств босса!\",\"color\":\"gold\",\"bold\":true}]");
+                dispatch(server, "execute as " + sel + " run playsound minecraft:entity.player.levelup master @s ~ ~ ~ 0.6 1.3");
+            }
+        } else {
+            dispatch(server, "execute as " + sel + " run scoreboard players set @s e2_pit_" + d.key + " " + (pit + 1));
+        }
+        if (d.key.equals("raid")) {
+            dispatch(server, "execute as " + sel + " run scoreboard players add @s e2_raidkills 1");
+            int rec = score(p, "e2_recipes");
+            if ((rec & (1 << 22)) == 0) dispatch(server, "execute as " + sel + " run scoreboard players set @s e2_recipes " + (rec | (1 << 22)));
+            dispatch(server, "execute as " + sel + " run tellraw @s [{\"text\":\"🔓 Открыты рецепты артефактов у Алхимика!\",\"color\":\"light_purple\"}]");
+        }
+        if (d.questStage > 0 && score(p, "e2_qstage") == d.questStage) {
+            dispatch(server, "execute as " + sel + " run function eiv2:quest_progress");
+        }
+        dispatch(server, "execute as " + sel + " run function eiv2:player_levelup_check");
+        dispatch(server, "execute as " + sel + " run tag @s add e2_vac");
+        dispatch(server, "schedule function eiv2:combat_vacuum 2t");
+    }
+
+    // ---------- боссбар ----------
+
+    private static void ensureBar(State st) {
+        if (st.bar == null) {
+            st.bar = new ServerBossBar(Text.literal(st.def.name).formatted(Formatting.RED, Formatting.BOLD),
+                    BossBar.Color.RED, BossBar.Style.PROGRESS);
+            st.bar.setMax(100);
+            st.bar.setVisible(false);
+        }
+    }
+
+    private static void hideBar(State st) {
+        if (st.bar != null) {
+            for (ServerPlayerEntity p : new ArrayList<>(st.bar.getPlayers())) st.bar.removePlayer(p);
+            st.bar.setVisible(false);
+        }
+    }
+
+    private static void updateBar(ServerWorld world, State st, LivingEntity boss) {
+        ensureBar(st);
+        float max = boss.getMaxHealth();
+        float pct = max > 0 ? boss.getHealth() / max : 0f;
+        st.bar.setPercent(Math.max(0f, Math.min(1f, pct)));
+        st.bar.setVisible(true);
+        List<ServerPlayerEntity> want = new ArrayList<>();
+        for (ServerPlayerEntity p : world.getPlayers(pl -> true)) {
+            double dx = p.getX() - boss.getX(), dy = p.getY() - boss.getY(), dz = p.getZ() - boss.getZ();
+            if (dx * dx + dy * dy + dz * dz <= 60.0 * 60.0) want.add(p);
+        }
+        for (ServerPlayerEntity p : new ArrayList<>(st.bar.getPlayers())) {
+            if (!want.contains(p)) st.bar.removePlayer(p);
+        }
+        for (ServerPlayerEntity p : want) {
+            if (!st.bar.getPlayers().contains(p)) st.bar.addPlayer(p);
+        }
+    }
+
+    // ---------- скиллы ----------
+
+    private static void runSkills(MinecraftServer server, ServerWorld world, State st, LivingEntity boss) {
+        float pct = boss.getMaxHealth() > 0 ? boss.getHealth() * 100f / boss.getMaxHealth() : 100f;
+        switch (st.def.key) {
+            case "mage" -> skillMage(server, world, st, boss, pct);
+            case "hybrid" -> skillHybrid(server, world, st, boss, pct);
+            case "phys" -> skillPhys(server, world, st, boss, pct);
+            case "baron" -> skillBaron(server, world, st, boss, pct);
+            case "raid" -> skillRaid(server, world, st, boss, pct);
+            default -> { }
+        }
+    }
+
+    private static void skillMage(MinecraftServer server, ServerWorld world, State st, LivingEntity boss, float pct) {
+        st.ab++;
+        if (st.ab == 45) tellNear(server, boss, 30, "[{\"text\":\"Хранитель Маяка заряжает заклинание!\",\"color\":\"light_purple\"}]");
+        if (st.ab == 50) {
+            damageNear(server, boss, 7, 6, "eiv2:magic");
+            particleAt(server, boss, "witch", "1", "0.5 0.5 0.5 0.1 26");
+            soundAt(server, boss, 30, "entity.evoker.cast_spell");
+        }
+        if (st.ab == 190) { // blink к ближайшему игроку
+            String sel = selOf(boss);
+            dispatch(server, "execute at " + sel + " run particle minecraft:portal ~ ~1 ~ 0.4 0.4 0.4 0.2 24");
+            dispatch(server, "execute at " + sel + " as " + sel + " at @a[sort=nearest,limit=1,distance=..24] run tp @s ~ ~1 ~");
+            dispatch(server, "execute at " + sel + " run particle minecraft:portal ~ ~1 ~ 0.4 0.4 0.4 0.2 24");
+        }
+        if (st.ab >= 240) st.ab = 0;
+        if (pct <= 50 && !st.phase1) {
+            st.phase1 = true;
+            tellNear(server, boss, 30, "[{\"text\":\"Хранитель подпитывается тьмой и зовёт утопленников!\",\"color\":\"dark_purple\"}]");
+            boss.heal(boss.getMaxHealth() * 0.1f);
+            summonAdd(server, world, boss, "drowned", 22, 3, 1, 0.26, 1.0, 6, 4);
+            summonAdd(server, world, boss, "drowned", 22, 3, 1, 0.26, 1.0, 6, 4);
+        }
+        if (pct <= 25 && !st.enraged) enrage(server, boss, st, 5, 0.34, 30, "[{\"text\":\"Хранитель в ярости!\",\"color\":\"red\"}]");
+    }
+
+    private static void skillHybrid(MinecraftServer server, ServerWorld world, State st, LivingEntity boss, float pct) {
+        st.ab++;
+        if (st.ab == 60) tellNear(server, boss, 30, "[{\"text\":\"Страж Карьера замахивается секирой...\",\"color\":\"gold\"}]");
+        if (st.ab == 70) {
+            damageNear(server, boss, 4, 9, "minecraft:mob_attack");
+            particleAt(server, boss, "large_smoke", "0.5", "1 0.3 1 0.1 24");
+            soundAt(server, boss, 30, "entity.ravager.attack");
+        }
+        if (st.ab == 130) {
+            damageNear(server, boss, 5, 5, "eiv2:magic");
+            particleAt(server, boss, "witch", "1", "0.6 0.4 0.6 0.1 20");
+        }
+        if (st.ab >= 200) st.ab = 0;
+        if (pct <= 50 && !st.phase1) {
+            st.phase1 = true;
+            tellNear(server, boss, 30, "[{\"text\":\"Страж Карьера зовёт вепря!\",\"color\":\"gold\"}]");
+            summonAdd(server, world, boss, "piglin_brute", 56, 6, 2, 0.30, 1.0, 5, 3);
+        }
+        if (pct <= 25 && !st.enraged) enrage(server, boss, st, 14, 0.36, 30, "[{\"text\":\"Страж в ярости!\",\"color\":\"red\"}]");
+    }
+
+    private static void skillPhys(MinecraftServer server, ServerWorld world, State st, LivingEntity boss, float pct) {
+        st.ab++;
+        if (st.ab == 55) tellNear(server, boss, 30, "[{\"text\":\"Громила топает землю...\",\"color\":\"red\"}]");
+        if (st.ab == 60) {
+            damageNear(server, boss, 4, 14, "minecraft:mob_attack");
+            particleAt(server, boss, "large_smoke", "0.5", "1.2 0.3 1.2 0.1 30");
+            soundAt(server, boss, 30, "entity.ravager.roar");
+        }
+        if (st.ab == 150) {
+            dispatch(server, "execute at " + selOf(boss) + " run effect give @a[distance=..8] minecraft:slowness 2 1 true");
+            tellNear(server, boss, 30, "[{\"text\":\"Громила ревёт! Земля дрожит!\",\"color\":\"red\"}]");
+        }
+        if (st.ab >= 200) st.ab = 0;
+        if (pct <= 66 && !st.phase1) {
+            st.phase1 = true;
+            tellNear(server, boss, 30, "[{\"text\":\"Громила втаптывает слизней в бой!\",\"color\":\"red\"}]");
+            summonAdd(server, world, boss, "slime", 64, 3, 0, 0.22, 1.6, 4, 3);
+            summonAdd(server, world, boss, "slime", 64, 3, 0, 0.22, 1.6, 4, 3);
+        }
+        if (pct <= 25 && !st.enraged) enrage(server, boss, st, 10, 0.34, 30, "[{\"text\":\"Громила в ярости!\",\"color\":\"red\"}]");
+    }
+
+    private static void skillBaron(MinecraftServer server, ServerWorld world, State st, LivingEntity boss, float pct) {
+        st.ab++;
+        st.ab2++;
+        if (st.ab2 == 20) damageNear(server, boss, 5, 2, "eiv2:magic");
+        if (st.ab2 >= 20) st.ab2 = 0;
+        if (st.ab == 50) tellNear(server, boss, 30, "[{\"text\":\"Хозяйка Глубин взывает к бездне!\",\"color\":\"dark_purple\"}]");
+        if (st.ab == 55) {
+            damageNear(server, boss, 6, 8, "eiv2:magic");
+            particleAt(server, boss, "soul", "1", "0.6 0.4 0.6 0.05 24");
+        }
+        if (st.ab >= 120) st.ab = 0;
+        if (pct <= 66 && !st.phase1) {
+            st.phase1 = true;
+            tellNear(server, boss, 30, "[{\"text\":\"Хозяйка зовёт Теней под пирсом!\",\"color\":\"dark_purple\"}]");
+            summonAdd(server, world, boss, "stray", 75, 5, 3, 0.36, 1.05, 9, 5);
+            summonAdd(server, world, boss, "stray", 75, 5, 3, 0.36, 1.05, 9, 5);
+        }
+        if (pct <= 33 && !st.phase2) {
+            st.phase2 = true;
+            tellNear(server, boss, 30, "[{\"text\":\"Хозяйка зовёт Теней под пирсом!\",\"color\":\"dark_purple\"}]");
+            summonAdd(server, world, boss, "stray", 75, 5, 3, 0.36, 1.05, 9, 5);
+            summonAdd(server, world, boss, "stray", 75, 5, 3, 0.36, 1.05, 9, 5);
+        }
+        if (pct <= 25 && !st.enraged) enrage(server, boss, st, 15, 0.40, 30, "[{\"text\":\"Хозяйка в ярости!\",\"color\":\"red\"}]");
+    }
+
+    private static void skillRaid(MinecraftServer server, ServerWorld world, State st, LivingEntity boss, float pct) {
+        st.ab++;
+        if (st.ab == 85) tellNear(server, boss, 40, "[{\"text\":\"☄ Архаэль зовёт метеорит! Отойди!\",\"color\":\"light_purple\",\"bold\":true}]");
+        if (st.ab == 90) { // метеорит по ближайшему игроку, удар через 40 тиков
+            ServerPlayerEntity target = null;
+            double best = 40.0 * 40.0;
+            for (ServerPlayerEntity p : world.getPlayers(pl -> true)) {
+                double dx = p.getX() - boss.getX(), dy = p.getY() - boss.getY(), dz = p.getZ() - boss.getZ();
+                double d2 = dx * dx + dy * dy + dz * dz;
+                if (d2 < best) { best = d2; target = p; }
+            }
+            if (target != null) st.meteors.add(new Meteor(target.getX(), target.getY(), target.getZ(), 40, boss.getUuid()));
+        }
+        if (st.ab == 140) {
+            damageNear(server, boss, 8, 10, "eiv2:magic");
+            particleAt(server, boss, "end_rod", "1", "0.8 0.4 0.8 0.1 30");
+        }
+        if (st.ab >= 180) st.ab = 0;
+        if (pct <= 66 && st.shstage == 0) raidShield(server, world, st, boss, 1);
+        if (pct <= 33 && st.shstage == 1) raidShield(server, world, st, boss, 2);
+        if (st.shieldUp && !raidAddNear(world, boss)) {
+            st.shieldUp = false;
+            boss.removeStatusEffect(StatusEffects.RESISTANCE);
+            tellNear(server, boss, 40, "[{\"text\":\"Щит Архаэля пал! Бей!\",\"color\":\"green\",\"bold\":true}]");
+        }
+        if (pct <= 20 && !st.enraged) enrage(server, boss, st, 10, 0.38, 40, "[{\"text\":\"Архаэль в ярости! Конец близок!\",\"color\":\"red\",\"bold\":true}]");
+    }
+
+    private static void raidShield(MinecraftServer server, ServerWorld world, State st, LivingEntity boss, int stage) {
+        st.shstage = stage;
+        st.shieldUp = true;
+        boss.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, StatusEffectInstance.INFINITE, 5, false, false));
+        tellNear(server, boss, 40, "[{\"text\":\"🛡 Архаэль прячется за щитом! Убей его капитанов!\",\"color\":\"light_purple\",\"bold\":true}]");
+        for (int i = 0; i < 3; i++) {
+            summonAdd(server, world, boss, "zombie_villager", 240, 8, 5, 0.25, 1.2, 10, 6, "e2_raid_add", "e2_elite");
+        }
+    }
+
+    private static boolean raidAddNear(ServerWorld world, LivingEntity boss) {
+        for (Entity e : world.iterateEntities()) {
+            if (!e.getCommandTags().contains("e2_raid_add")) continue;
+            double dx = e.getX() - boss.getX(), dy = e.getY() - boss.getY(), dz = e.getZ() - boss.getZ();
+            if (dx * dx + dy * dy + dz * dz <= 35.0 * 35.0) return true;
+        }
+        return false;
+    }
+
+    private static void tickMeteors(MinecraftServer server, ServerWorld world, State st) {
+        Iterator<Meteor> it = st.meteors.iterator();
+        while (it.hasNext()) {
+            Meteor m = it.next();
+            m.ticks--;
+            if (m.ticks > 0) continue;
+            it.remove();
+            if (world.getEntity(m.bossId) == null) continue;
+            String x = fmt(m.x), y = fmt(m.y), z = fmt(m.z);
+            dispatch(server, "execute positioned " + x + " " + y + " " + z + " as @a[distance=..3.5] run damage @s 14 eiv2:magic by @e[uuid=" + m.bossId + "]");
+            dispatch(server, "particle minecraft:explosion " + x + " " + fmt(m.y + 1) + " " + z + " 1 0.6 1 0.1 20");
+            dispatch(server, "execute positioned " + x + " " + y + " " + z + " run playsound minecraft:entity.generic.explode master @a[distance=..40] ~ ~ ~");
+        }
+    }
+
+    private static void enrage(MinecraftServer server, LivingEntity boss, State st, double pd, double spd, int radius, String json) {
+        st.enraged = true;
+        setAttr(boss, EntityAttributes.ATTACK_DAMAGE, pd);
+        setAttr(boss, EntityAttributes.MOVEMENT_SPEED, spd);
+        tellNear(server, boss, radius, json);
+    }
+
+    // ---------- подписи у арен ----------
+
+    private static void ensureLabels(ServerWorld world) {
+        for (Def d : DEFS) {
+            boolean found = false;
+            for (Entity e : world.iterateEntities()) {
+                if (e.getCommandTags().contains("e2_lbl_" + d.key)) { found = true; break; }
+            }
+            if (found) continue;
+            ArmorStandEntity stand = new ArmorStandEntity(EntityType.ARMOR_STAND, world);
+            stand.setPosition(d.x, d.y + 3, d.z);
+            stand.setSilent(true);
+            stand.setInvisible(true);
+            stand.setInvulnerable(true);
+            stand.addCommandTag("e2_boss_lbl");
+            stand.addCommandTag("e2_lbl_" + d.key);
+            stand.setCustomName(Text.literal("👑 " + d.name).formatted(Formatting.RED, Formatting.BOLD)
+                    .append(Text.literal(" Lv" + d.lvl + " · " + d.loc).formatted(Formatting.GRAY)));
+            stand.setCustomNameVisible(true);
+            world.spawnEntity(stand);
+        }
+    }
+
+    // ---------- диагностика/команды ----------
+
+    public static String forceSpawn(MinecraftServer server, ServerWorld world, String key) {
+        for (State st : STATES) {
+            if (!st.def.key.equals(key)) continue;
+            if (resolve(world, st) != null) return key + " already alive";
+            resetAlive(st);
+            st.respawnTimer = 0;
+            spawnBoss(server, world, st);
+            return key + " spawned=" + (st.id != null);
+        }
+        return "unknown boss " + key + " (mage/hybrid/phys/baron/raid)";
+    }
+
+    public static String statusLine() {
+        StringBuilder sb = new StringBuilder();
+        for (State st : STATES) {
+            if (sb.length() > 0) sb.append(" ");
+            sb.append(st.def.key).append("=").append(st.alive ? "alive" : "timer:" + st.respawnTimer);
+        }
+        return sb.toString();
+    }
+
+    // ---------- утилиты ----------
+
+    private static void setAttr(LivingEntity living, RegistryEntry<EntityAttribute> attr, double value) {
+        var inst = living.getAttributeInstance(attr);
+        if (inst != null) inst.setBaseValue(value);
+    }
+
+    private static void dispatch(MinecraftServer server, String command) {
+        Eiv2Spawn.runSilent(server, command);
+    }
+
+    private static String selOf(LivingEntity e) {
+        return "@e[uuid=" + e.getUuid() + "]";
+    }
+
+    private static void tellNear(MinecraftServer server, LivingEntity boss, int radius, String jsonArray) {
+        dispatch(server, "execute at " + selOf(boss) + " run tellraw @a[distance=.." + radius + "] " + jsonArray);
+    }
+
+    private static void damageNear(MinecraftServer server, LivingEntity boss, int radius, int amount, String damageType) {
+        dispatch(server, "execute at " + selOf(boss) + " as @a[distance=.." + radius + "] at @s run damage @s " + amount + " " + damageType + " by " + selOf(boss));
+    }
+
+    private static void particleAt(MinecraftServer server, LivingEntity boss, String particle, String yOff, String rest) {
+        dispatch(server, "execute at " + selOf(boss) + " run particle minecraft:" + particle + " ~ ~" + yOff + " ~ " + rest);
+    }
+
+    private static void soundAt(MinecraftServer server, LivingEntity boss, int radius, String sound) {
+        dispatch(server, "execute at " + selOf(boss) + " run playsound minecraft:" + sound + " master @a[distance=.." + radius + "] ~ ~ ~");
+    }
+
+    private static double nearestDist(ServerWorld world, double x, double y, double z) {
+        double best = Double.MAX_VALUE;
+        for (ServerPlayerEntity p : world.getPlayers(pl -> true)) {
+            double dx = p.getX() - x, dy = p.getY() - y, dz = p.getZ() - z;
+            double d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            if (d < best) best = d;
+        }
+        return best;
+    }
+
+    private static int score(ServerPlayerEntity p, String objective) {
+        try {
+            var board = p.getServer().getScoreboard();
+            var obj = board.getNullableObjective(objective);
+            if (obj == null) return 0;
+            var s = board.getScore(p, obj);
+            return s == null ? 0 : s.getScore();
+        } catch (Throwable ignored) {
+            return 0;
+        }
+    }
+
+    private static String fmt(double v) {
+        return String.format(Locale.US, "%.2f", v);
+    }
+}

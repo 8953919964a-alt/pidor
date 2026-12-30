@@ -15,6 +15,7 @@ import org.slf4j.LoggerFactory;
  * респавна живут в config/eiv2spawn.json и обрабатываются в коде раз в секунду.
  * Стат/неймплейт/лут мобов по-прежнему ставит датапак eiv2 (инит командами ниже).
  * NPC-жители тоже живут в моде (NpcManager): датапак только рисует их GUI в storage.
+ * Боссы — в моде (BossManager): спавн/AI/смерть/награды; в датапаке боссов больше нет.
  */
 public class Eiv2Spawn implements ModInitializer {
     public static final String MOD_ID = "eiv2spawn";
@@ -28,12 +29,14 @@ public class Eiv2Spawn implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(SpawnTicker::onServerTick);
         ServerTickEvents.END_SERVER_TICK.register(NpcManager::onServerTick);
         ServerTickEvents.END_SERVER_TICK.register(DashSharpen::onServerTick);
+        ServerTickEvents.END_SERVER_TICK.register(BossManager::onServerTick);
         UseItemCallback.EVENT.register(DashSharpen::onUseItem);
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
           try {
             SpawnConfig.load(server);
             SpawnTicker.reset();
             NpcManager.reset();
+            BossManager.reset();
             var world = server.getOverworld();
             if (world != null) {
                 // Датапак eiv2 видит флаг и отключает свой spawner_tick.

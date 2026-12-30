@@ -10,4 +10,4 @@ execute unless score #bd_prev e2_state matches 0.. run scoreboard players set #b
 execute unless score #bl_prev e2_state matches 0.. run scoreboard players set #bl_prev e2_state 0
 scoreboard players add #bcnt e2_state 1
 execute if score #bcnt e2_state matches 20.. run scoreboard players set #bcnt e2_state 0
-execute if score #bcnt e2_state matches 0 run function eiv2:boot/watchdog
+execute if score #bcnt e2_state matches 0 run function eiv2:boot_watchdog
