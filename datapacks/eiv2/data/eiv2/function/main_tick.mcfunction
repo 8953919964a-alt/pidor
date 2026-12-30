@@ -10,14 +10,13 @@ execute as @a at @s if items entity @s player.cursor *[custom_data~{e2_gui:1b}] 
 execute as @a at @s if items entity @s container.* *[custom_data~{e2_gui:1b}] run function eiv2:gui_click
 execute as @a at @s if items entity @s armor.* *[custom_data~{e2_gui:1b}] run function eiv2:gui_click
 execute as @a at @s if items entity @s weapon.offhand *[custom_data~{e2_gui:1b}] run function eiv2:gui_click
-execute as @e[tag=e2_npc] run data merge entity @s {Fire:0}
-execute if score #gt e2_state matches 0 as @e[tag=e2_mob] run data merge entity @s {Fire:0}
-execute if score #gt e2_state matches 0 as @e[tag=e2_npc] run data merge entity @s {CustomNameVisible:0b}
-execute if score #gt e2_state matches 0 as @e[type=minecraft:chest_minecart,tag=e2_gui] run data merge entity @s {CustomNameVisible:0b}
-execute if score #gt e2_state matches 0 run function eiv2:npc_ensure
 execute if score #gt e2_state matches 0 run function eiv2:boss_labels
+execute if score #gt e2_state matches 8 run function eiv2:spawner_tick_a
+execute if score #gt e2_state matches 12 run function eiv2:spawner_tick_b
+execute if score #gt e2_state matches 0 as @e[tag=e2_npc] run data merge entity @s {Fire:0}
+execute if score #gt e2_state matches 0 as @e[tag=e2_mob] run data merge entity @s {Fire:0}
+execute if score #gt e2_state matches 16 run function eiv2:npc_ensure
+execute if score #gt e2_state matches 16 run function eiv2:gather_tick
+execute if score #gt e2_state matches 16 run kill @e[type=#minecraft:monsters,tag=!e2_mob,tag=!e2_npc]
 function eiv2:boss_tick_all
-execute if score #gt e2_state matches 0 run function eiv2:spawner_tick
-execute if score #gt e2_state matches 0 run function eiv2:gather_tick
-execute if score #gt e2_state matches 0 run kill @e[type=#minecraft:monsters,tag=!e2_mob,tag=!e2_npc]
 execute if score #gt e2_state matches 0 run function eiv2:npc_tick20

@@ -2,7 +2,7 @@ kill @e[type=minecraft:villager,tag=e2_npc]
 kill @e[type=minecraft:zombie_villager,tag=!e2_npc,x=900,dx=200,y=40,dy=70,z=120,dz=140]
 kill @e[type=minecraft:villager,tag=!e2_npc,x=900,dx=200,y=40,dy=70,z=120,dz=140]
 kill @e[type=minecraft:chest_minecart,tag=e2_gui,tag=!e2_v14]
-kill @e[type=minecraft:text_display,tag=e2_npc_text,tag=!e2_text_elder,tag=!e2_text_merchant,tag=!e2_text_trainer,tag=!e2_text_smith,tag=!e2_text_crafter]
+kill @e[type=minecraft:text_display,tag=e2_npc_text,tag=!e2_text_elder,tag=!e2_text_merchant,tag=!e2_text_trainer,tag=!e2_text_smith,tag=!e2_text_crafter,tag=!e2_text_archivist]
 execute positioned 988 70 178 as @e[tag=e2_elder,type=minecraft:zombie_villager,sort=nearest,limit=1,distance=..6] run tag @s add e2_keep
 execute as @e[tag=e2_elder,type=minecraft:zombie_villager,tag=!e2_keep] run item replace entity @s weapon.mainhand with minecraft:air
 execute as @e[tag=e2_elder,type=minecraft:zombie_villager,tag=!e2_keep] run item replace entity @s weapon.offhand with minecraft:air
