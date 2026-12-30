@@ -15,6 +15,10 @@ scoreboard players operation @s e2_mhp10 *= #c10 e2_tmp
 execute store result score @s e2_sat10 run data get entity @s saturationLevel 10
 execute store result score @s e2_food run data get entity @s foodLevel 1
 execute store result score @s e2_ph run data get entity @s Health 10
+scoreboard players operation @s e2_tmp = @s e2_mhp10
+scoreboard players operation @s e2_tmp /= #c2 e2_tmp
+execute if score @s e2_ph matches 1.. run scoreboard players operation @s e2_pend += @s e2_tmp
+execute unless score @s e2_trig matches 1.. run scoreboard players enable @s e2_trig
 scoreboard players operation #mt e2_tmp = @s e2_mhpdisp
 scoreboard players operation #mt e2_tmp *= #c10 e2_tmp
 scoreboard players operation #over e2_tmp = @s e2_ph

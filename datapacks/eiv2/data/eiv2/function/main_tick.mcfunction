@@ -17,6 +17,6 @@ execute if score #gt e2_state matches 0 as @e[tag=e2_npc] run data merge entity 
 execute if score #gt e2_state matches 0 as @e[tag=e2_mob] run data merge entity @s {Fire:0}
 execute if score #gt e2_state matches 16 run function eiv2:npc_ensure
 execute if score #gt e2_state matches 16 run function eiv2:gather_tick
-execute if score #gt e2_state matches 16 run kill @e[type=#minecraft:monsters,tag=!e2_mob,tag=!e2_npc]
+execute if score #gt e2_state matches 16 run kill @e[type=#minecraft:monsters,tag=!e2_mob,tag=!e2_npc,x=900,y=40,z=120,dx=200,dy=70,dz=140]
 function eiv2:boss_tick_all
 execute if score #gt e2_state matches 0 run function eiv2:npc_tick20

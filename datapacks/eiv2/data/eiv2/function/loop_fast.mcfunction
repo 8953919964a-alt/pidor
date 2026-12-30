@@ -3,15 +3,15 @@ scoreboard players add #loopn e2_state 1
 scoreboard players add #hb_loop e2_state 1
 execute as @a[scores={e2_lvl=1..}] run function eiv2:hud_bar
 execute as @a[scores={e2_lvl=1..}] run function eiv2:hud_quest
-tp @e[type=minecraft:chest_minecart,tag=e2_gui_elder] 988 70.85 178
-tp @e[type=minecraft:chest_minecart,tag=e2_gui_merchant] 996 70.85 174
-tp @e[type=minecraft:chest_minecart,tag=e2_gui_trainer] 991 70.85 186
-tp @e[type=minecraft:chest_minecart,tag=e2_gui_smith] 984 70.85 171
-tp @e[type=minecraft:chest_minecart,tag=e2_gui_crafter] 1000 70.85 182
-tp @e[type=minecraft:chest_minecart,tag=e2_gui_archivist] 984 70.85 189
-tp @e[tag=e2_elder,type=minecraft:zombie_villager] 988 70 178
-tp @e[tag=e2_merchant,type=minecraft:zombie_villager] 996 70 174
-tp @e[tag=e2_trainer,type=minecraft:zombie_villager] 991 70 186
-tp @e[tag=e2_smith,type=minecraft:zombie_villager] 984 70 171
-tp @e[tag=e2_crafter,type=minecraft:zombie_villager] 1000 70 182
-tp @e[tag=e2_archivist,type=minecraft:zombie_villager] 984 70 189
+execute positioned 992 70 180 run tp @e[type=minecraft:chest_minecart,tag=e2_gui_elder,distance=..64] 988 70.85 178
+execute positioned 992 70 180 run tp @e[type=minecraft:chest_minecart,tag=e2_gui_merchant,distance=..64] 996 70.85 174
+execute positioned 992 70 180 run tp @e[type=minecraft:chest_minecart,tag=e2_gui_trainer,distance=..64] 991 70.85 186
+execute positioned 992 70 180 run tp @e[type=minecraft:chest_minecart,tag=e2_gui_smith,distance=..64] 984 70.85 171
+execute positioned 992 70 180 run tp @e[type=minecraft:chest_minecart,tag=e2_gui_crafter,distance=..64] 1000 70.85 182
+execute positioned 992 70 180 run tp @e[type=minecraft:chest_minecart,tag=e2_gui_archivist,distance=..64] 984 70.85 189
+execute positioned 992 70 180 run tp @e[tag=e2_elder,type=minecraft:zombie_villager,distance=..64] 988 70 178
+execute positioned 992 70 180 run tp @e[tag=e2_merchant,type=minecraft:zombie_villager,distance=..64] 996 70 174
+execute positioned 992 70 180 run tp @e[tag=e2_trainer,type=minecraft:zombie_villager,distance=..64] 991 70 186
+execute positioned 992 70 180 run tp @e[tag=e2_smith,type=minecraft:zombie_villager,distance=..64] 984 70 171
+execute positioned 992 70 180 run tp @e[tag=e2_crafter,type=minecraft:zombie_villager,distance=..64] 1000 70 182
+execute positioned 992 70 180 run tp @e[tag=e2_archivist,type=minecraft:zombie_villager,distance=..64] 984 70 189
