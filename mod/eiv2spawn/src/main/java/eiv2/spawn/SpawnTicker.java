@@ -130,7 +130,7 @@ public class SpawnTicker {
                 continue;
             }
             if (best <= 49.0) continue; // не на голову игроку
-            spawn(server, world, p);
+            if (!spawn(server, world, p)) p.timer = 10;
           } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: point " + p.key + " tick error", ex);
           }
@@ -154,10 +154,9 @@ public class SpawnTicker {
         if (id == null) return false;
         var type = Registries.ENTITY_TYPE.get(id);
         if (type == null) { Eiv2Spawn.LOGGER.warn("EIV2Spawn: unknown entity type " + p.mob); return false; }
-        @SuppressWarnings({"unchecked", "rawtypes"})
-        Entity e = ((EntityType) type).create(world,
-                (java.util.function.Consumer<NbtCompound>) nbt -> nbt.putBoolean("PersistenceRequired", true),
-                BlockPos.ofFloored(p.x, p.y + p.drop, p.z), SpawnReason.COMMAND, false, false);
+        NbtCompound nbt = new NbtCompound();
+        nbt.putBoolean("PersistenceRequired", true);
+        Entity e = type.create(world, nbt);
         if (e == null) return false;
 
         e.setPosition(p.x, p.y + p.drop, p.z);
