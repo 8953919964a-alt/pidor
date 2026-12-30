@@ -28,7 +28,7 @@ public class Eiv2Spawn implements ModInitializer {
             var world = server.getOverworld();
             if (world != null) {
                 // Датапак eiv2 видит флаг и отключает свой spawner_tick.
-                server.getCommandManager().executeWithPrefix(world.getCommandSource(),
+                server.getCommandManager().executeWithPrefix(server.getCommandSource(),
                         "scoreboard players set #spmode e2_state 1");
             }
         });
@@ -36,7 +36,7 @@ public class Eiv2Spawn implements ModInitializer {
             try {
                 var world = server.getOverworld();
                 if (world != null) {
-                    server.getCommandManager().executeWithPrefix(world.getCommandSource(),
+                    server.getCommandManager().executeWithPrefix(server.getCommandSource(),
                             "scoreboard players set #spmode e2_state 0");
                 }
             } catch (Exception ex) {

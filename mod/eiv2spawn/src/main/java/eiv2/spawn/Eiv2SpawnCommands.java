@@ -49,7 +49,7 @@ public class Eiv2SpawnCommands {
                             }
                             try {
                                 var player = src.getPlayer();
-                                player.teleport(p.x + 0.5, p.y + 2, p.z + 0.5);
+                                player.requestTeleport(p.x + 0.5, p.y + 2, p.z + 0.5);
                                 src.sendFeedback(() -> Text.literal("EIV2Spawn: tp to " + key), false);
                                 return 1;
                             } catch (Exception ex) {

@@ -31,7 +31,7 @@ jobs:
           code=$?
           tail -60 /tmp/build.log
           if [ $code -ne 0 ]; then
-            grep -inE 'error|fail|exception|not found|what went wrong|could not|caused by' /tmp/build.log | head -40 | while IFS= read -r line; do
+            grep -inE 'error|fail|exception|not found|what went wrong|could not|caused by|symbol:|location:' /tmp/build.log | head -60 | while IFS= read -r line; do
               echo "::error::${line:0:250}"
             done
             exit $code

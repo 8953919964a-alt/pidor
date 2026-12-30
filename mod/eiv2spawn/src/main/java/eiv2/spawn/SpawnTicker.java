@@ -56,7 +56,7 @@ public class SpawnTicker {
                 if (ent == null || e.getValue() <= 0) {
                     it.remove();
                 } else {
-                    ent.fallDistance = 0.0;
+                    ent.fallDistance = 0F;
                     e.setValue(e.getValue() - 1);
                 }
             }
@@ -68,7 +68,7 @@ public class SpawnTicker {
 
         Map<String, List<Entity>> byPoint = new HashMap<>();
         for (Entity ent : world.iterateEntities()) {
-            for (String tag : ent.getTags()) {
+            for (String tag : ent.getCommandTags()) {
                 if (tag.startsWith("e2pt_")) {
                     byPoint.computeIfAbsent(tag.substring(5), k -> new ArrayList<>()).add(ent);
                 }
@@ -80,7 +80,7 @@ public class SpawnTicker {
 
         for (SpawnConfig.Point p : SpawnConfig.config.points) {
             double best = Double.MAX_VALUE;
-            for (var player : world.getPlayers()) {
+            for (var player : world.getPlayers(player -> true)) {
                 double dx = player.getX() - p.x;
                 double dy = player.getY() - p.y;
                 double dz = player.getZ() - p.z;
@@ -124,7 +124,8 @@ public class SpawnTicker {
     }
 
     private static void leashBack(SpawnConfig.Point p, Entity m) {
-        m.teleport(p.x, p.y, p.z);
+        m.setPosition(p.x, p.y, p.z);
+        m.fallDistance = 0F;
         m.setVelocity(Vec3d.ZERO);
         if (m instanceof LivingEntity living) {
             var inst = living.getAttributeInstance(EntityAttributes.MAX_HEALTH);
@@ -137,18 +138,17 @@ public class SpawnTicker {
         Identifier id = Identifier.tryParse(p.mob);
         if (id == null) return false;
         var type = Registries.ENTITY_TYPE.get(id);
-        Entity e = type.create(world, new NbtCompound(), BlockPos.ofFloored(p.x, p.y + p.drop, p.z), SpawnReason.COMMAND, false, false);
+        Entity e = type.create(world, nbt -> nbt.putBoolean("PersistenceRequired", true), BlockPos.ofFloored(p.x, p.y + p.drop, p.z), SpawnReason.COMMAND, false, false);
         if (e == null) return false;
 
         e.setPosition(p.x, p.y + p.drop, p.z);
-        e.setPersistent();
         e.setSilent(true);
-        e.addTag("e2_mob");
-        e.addTag(p.elite ? "e2_elite" : "e2_white");
-        e.addTag("e2pt_" + p.key);
-        e.addTag("e2sp_" + p.key);
-        e.addTag("e2_tmp");
-        e.addTag("e2_new");
+        e.addCommandTag("e2_mob");
+        e.addCommandTag(p.elite ? "e2_elite" : "e2_white");
+        e.addCommandTag("e2pt_" + p.key);
+        e.addCommandTag("e2sp_" + p.key);
+        e.addCommandTag("e2_tmp");
+        e.addCommandTag("e2_new");
 
         if (e instanceof LivingEntity living) {
             setAttr(living, EntityAttributes.MAX_HEALTH, p.hp);
@@ -202,6 +202,6 @@ public class SpawnTicker {
     }
 
     private static void dispatch(MinecraftServer server, ServerWorld world, String command) {
-        server.getCommandManager().executeWithPrefix(world.getCommandSource(), command);
+        server.getCommandManager().executeWithPrefix(server.getCommandSource(), command);
     }
 }
