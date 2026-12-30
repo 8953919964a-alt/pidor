@@ -1,3 +1,5 @@
+data remove storage e2:tmpname name
+data remove storage e2:tmpname c
 execute store result storage e2:tmpname lvl int 1 run scoreboard players get @s e2_mlvl
 execute store result storage e2:tmpname hp int 1 run data get entity @s Health 1
 execute store result storage e2:tmpname max int 1 run attribute @s minecraft:max_health get
