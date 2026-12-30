@@ -3,7 +3,6 @@
   "package": "eiv2.spawn.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "HudTopMixin",
     "InGameHudMixin"
   ],
   "injectors": {
