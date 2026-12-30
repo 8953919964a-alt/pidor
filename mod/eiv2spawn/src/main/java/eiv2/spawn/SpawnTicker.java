@@ -48,6 +48,7 @@ public class SpawnTicker {
         ServerWorld world = server.getOverworld();
         if (world == null) return;
 
+        try {
         // каждый тик: обнуляем fallDistance у падающих новичков
         if (!fallGuard.isEmpty()) {
             Iterator<Map.Entry<UUID, Integer>> it = fallGuard.entrySet().iterator();
@@ -62,12 +63,16 @@ public class SpawnTicker {
                 }
             }
         }
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: fallGuard error", ex);
+        }
 
         tickCounter++;
         if (tickCounter % 20 != 0) return;
         if (SpawnConfig.config.points.isEmpty()) return;
 
         Map<String, List<Entity>> byPoint = new HashMap<>();
+      try {
         for (Entity ent : world.iterateEntities()) {
             for (String tag : ent.getCommandTags()) {
                 if (tag.startsWith("e2pt_")) {
@@ -78,8 +83,13 @@ public class SpawnTicker {
         int alive = 0;
         for (List<Entity> l : byPoint.values()) alive += l.size();
         lastAliveCount = alive;
+      } catch (Throwable ex) {
+        Eiv2Spawn.LOGGER.error("EIV2Spawn: entity scan error", ex);
+        return;
+      }
 
         for (SpawnConfig.Point p : SpawnConfig.config.points) {
+          try {
             double best = Double.MAX_VALUE;
             for (var player : world.getPlayers(player -> true)) {
                 double dx = player.getX() - p.x;
@@ -121,6 +131,9 @@ public class SpawnTicker {
             }
             if (best <= 49.0) continue; // не на голову игроку
             spawn(server, world, p);
+          } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: point " + p.key + " tick error", ex);
+          }
         }
     }
 
@@ -136,9 +149,11 @@ public class SpawnTicker {
 
     /** Спавн моба точки + инит датапака (тип/уровень/HP-счётчики/неймплейт/огонь). */
     public static boolean spawn(MinecraftServer server, ServerWorld world, SpawnConfig.Point p) {
-        Identifier id = Identifier.tryParse(p.mob);
+      try {
+        Identifier id = (p.mob == null) ? null : Identifier.tryParse(p.mob);
         if (id == null) return false;
         var type = Registries.ENTITY_TYPE.get(id);
+        if (type == null) { Eiv2Spawn.LOGGER.warn("EIV2Spawn: unknown entity type " + p.mob); return false; }
         @SuppressWarnings({"unchecked", "rawtypes"})
         Entity e = ((EntityType) type).create(world,
                 (java.util.function.Consumer<NbtCompound>) nbt -> nbt.putBoolean("PersistenceRequired", true),
@@ -190,6 +205,10 @@ public class SpawnTicker {
         dispatch(server, world, "execute as @e[tag=e2_new,limit=1] run function eiv2:combat_nameplate_prep");
         dispatch(server, world, "tag @e[tag=e2_new] remove e2_new");
         return true;
+      } catch (Throwable ex) {
+        Eiv2Spawn.LOGGER.error("EIV2Spawn: spawn failed for point " + (p == null ? "?" : p.key), ex);
+        return false;
+      }
     }
 
     private static void setAttr(LivingEntity living, RegistryEntry<EntityAttribute> attr, double value) {
@@ -206,6 +225,10 @@ public class SpawnTicker {
     }
 
     private static void dispatch(MinecraftServer server, ServerWorld world, String command) {
-        server.getCommandManager().executeWithPrefix(server.getCommandSource(), command);
+        try {
+            server.getCommandManager().executeWithPrefix(server.getCommandSource(), command);
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: dispatch failed: " + command, ex);
+        }
     }
 }

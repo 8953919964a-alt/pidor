@@ -23,6 +23,7 @@ public class Eiv2Spawn implements ModInitializer {
                 Eiv2SpawnCommands.register(dispatcher));
         ServerTickEvents.END_SERVER_TICK.register(SpawnTicker::onServerTick);
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+          try {
             SpawnConfig.load(server);
             SpawnTicker.reset();
             var world = server.getOverworld();
@@ -31,6 +32,9 @@ public class Eiv2Spawn implements ModInitializer {
                 server.getCommandManager().executeWithPrefix(server.getCommandSource(),
                         "scoreboard players set #spmode e2_state 1");
             }
+          } catch (Throwable ex) {
+            LOGGER.error("EIV2Spawn: SERVER_STARTED error", ex);
+          }
         });
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
             try {
