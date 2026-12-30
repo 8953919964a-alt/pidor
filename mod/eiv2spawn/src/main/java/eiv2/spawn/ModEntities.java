@@ -5,6 +5,7 @@ import net.minecraft.entity.SpawnGroup;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 
 /** Типы сущностей мода. */
@@ -16,7 +17,7 @@ public final class ModEntities {
             Registries.ENTITY_TYPE, NPC_ID,
             EntityType.Builder.create(Eiv2NpcEntity::new, SpawnGroup.MISC)
                     .dimensions(0.6f, 1.95f)
-                    .build(RegistryKey.of(Identifier.of("minecraft", "entity_type"), NPC_ID)));
+                    .build(RegistryKey.of(RegistryKeys.ENTITY_TYPE, NPC_ID)));
 
     private ModEntities() {
     }
