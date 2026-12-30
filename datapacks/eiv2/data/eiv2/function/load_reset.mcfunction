@@ -1,4 +1,17 @@
 tellraw @a [{"text":"[EIV2] мир сброшен: NPC, мобы и персонаж — с чистого листа","color":"gold"}]
+execute as @e[tag=e2_npc] run item replace entity @s weapon.mainhand with minecraft:air
+execute as @e[tag=e2_npc] run item replace entity @s weapon.offhand with minecraft:air
+execute as @e[tag=e2_npc] run item replace entity @s armor.head with minecraft:air
+execute as @e[tag=e2_npc] run item replace entity @s armor.chest with minecraft:air
+execute as @e[tag=e2_npc] run item replace entity @s armor.legs with minecraft:air
+execute as @e[tag=e2_npc] run item replace entity @s armor.feet with minecraft:air
+execute as @e[type=minecraft:zombie_villager,x=900,dx=200,y=40,dy=70,z=120,dz=140] run item replace entity @s weapon.mainhand with minecraft:air
+execute as @e[type=minecraft:zombie_villager,x=900,dx=200,y=40,dy=70,z=120,dz=140] run item replace entity @s weapon.offhand with minecraft:air
+execute as @e[type=minecraft:zombie_villager,x=900,dx=200,y=40,dy=70,z=120,dz=140] run item replace entity @s armor.head with minecraft:air
+execute as @e[type=minecraft:zombie_villager,x=900,dx=200,y=40,dy=70,z=120,dz=140] run item replace entity @s armor.chest with minecraft:air
+execute as @e[type=minecraft:zombie_villager,x=900,dx=200,y=40,dy=70,z=120,dz=140] run item replace entity @s armor.legs with minecraft:air
+execute as @e[type=minecraft:zombie_villager,x=900,dx=200,y=40,dy=70,z=120,dz=140] run item replace entity @s armor.feet with minecraft:air
+execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run item replace entity @s container.* with minecraft:air
 kill @e[tag=e2_mob]
 kill @e[type=minecraft:chest_minecart,tag=e2_gui]
 kill @e[tag=e2_npc]
