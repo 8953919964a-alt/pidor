@@ -294,7 +294,7 @@ public class NpcManager {
                 if (f != null) fmts.add(f);
             }
             if (nc.getBoolean("bold")) fmts.add(Formatting.BOLD);
-            if (nc.contains("italic")) { if (nc.getBoolean("italic")) fmts.add(Formatting.ITALIC); else fmts.add(Formatting.NOT_ITALIC); }
+            if (nc.getBoolean("italic")) fmts.add(Formatting.ITALIC); // italic:false — дефолт имени предмета, Formatting.NOT_ITALIC в 1.21.4 нет
             if (nc.getBoolean("underlined")) fmts.add(Formatting.UNDERLINE);
             if (nc.getBoolean("strikethrough")) fmts.add(Formatting.STRIKETHROUGH);
             if (nc.getBoolean("obfuscated")) fmts.add(Formatting.OBFUSCATED);
