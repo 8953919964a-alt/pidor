@@ -6,6 +6,7 @@ execute store result score @e[tag=e2_tmp,limit=1] e2_hz run data get entity @e[t
 attribute @e[tag=e2_tmp,limit=1] minecraft:max_health base set 260
 attribute @e[tag=e2_tmp,limit=1] minecraft:attack_damage base set 5
 attribute @e[tag=e2_tmp,limit=1] minecraft:armor base set 6
+attribute @e[tag=e2_tmp,limit=1] minecraft:knockback_resistance base set 1
 attribute @e[tag=e2_tmp,limit=1] minecraft:movement_speed base set 0.32
 attribute @e[tag=e2_tmp,limit=1] minecraft:scale base set 1.0
 execute store result entity @e[tag=e2_tmp,limit=1] Health double 1 run scoreboard players set #v e2_tmp 260
@@ -20,5 +21,5 @@ bossbar set e2_bossbar name {"text":"Хозяйка Глубин","color":"red",
 execute at @e[tag=e2_drop_baron,limit=1] run bossbar set e2_bossbar players @a[distance=..60]
 execute store result bossbar e2_bossbar value run scoreboard players set #v e2_state 100
 execute at @e[tag=e2_drop_baron,limit=1] run tellraw @a[distance=..80] {"text":"⚔ Появился босс: Хозяйка Глубин (Lv10)","color":"red","bold":true}
-playsound minecraft:entity.wither.ambient master @a[distance=..60] 1091 71 322
+playsound minecraft:entity.wither.ambient master @a[distance=..60] 1040 71 283
 kill @e[tag=e2_drop_baron]

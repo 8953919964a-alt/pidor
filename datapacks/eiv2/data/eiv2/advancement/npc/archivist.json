@@ -1,0 +1,16 @@
+{
+ "criteria": {
+  "a": {
+   "trigger": "minecraft:player_interacted_with_entity",
+   "conditions": {
+    "entity": {
+     "type": "minecraft:interaction",
+     "nbt": "{Tags:[\"e2_hit_archivist\"]}"
+    }
+   }
+  }
+ },
+ "rewards": {
+  "function": "eiv2:npc_archivist"
+ }
+}

@@ -270,6 +270,29 @@
          "{\"text\":\"Физ. урон: 6.5\",\"color\":\"red\",\"italic\":false}",
          "{\"text\":\"Крит: 22%\",\"color\":\"yellow\",\"italic\":false}",
          "{\"text\":\"Вампиризм: 4%\",\"color\":\"dark_red\",\"italic\":false}"
+        ],
+        "minecraft:attribute_modifiers": [
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 6.5,
+          "operation": "add_value",
+          "id": "e2:sword_t2l_atk",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 0.0,
+          "operation": "add_value",
+          "id": "e2:sword_t2l_mag",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_speed",
+          "amount": 0.0,
+          "operation": "add_value",
+          "id": "e2:sword_t2l_fast",
+          "slot": "mainhand"
+         }
         ]
        }
       }
@@ -312,6 +335,29 @@
          "{\"text\":\"Маг. урон: 6.2\",\"color\":\"light_purple\",\"italic\":false}",
          "{\"text\":\"Крит: 20%\",\"color\":\"yellow\",\"italic\":false}",
          "{\"text\":\"Вампиризм: 6%\",\"color\":\"dark_red\",\"italic\":false}"
+        ],
+        "minecraft:attribute_modifiers": [
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 0.0,
+          "operation": "add_value",
+          "id": "e2:staff_t2m_atk",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 6.2,
+          "operation": "add_value",
+          "id": "e2:staff_t2m_mag",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_speed",
+          "amount": 0.0,
+          "operation": "add_value",
+          "id": "e2:staff_t2m_fast",
+          "slot": "mainhand"
+         }
         ]
        }
       }
@@ -355,6 +401,29 @@
          "{\"text\":\"Маг. урон: 3.5\",\"color\":\"light_purple\",\"italic\":false}",
          "{\"text\":\"Крит: 8%\",\"color\":\"yellow\",\"italic\":false}",
          "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
+        ],
+        "minecraft:attribute_modifiers": [
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 5.0,
+          "operation": "add_value",
+          "id": "e2:axe_t2m_atk",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 3.5,
+          "operation": "add_value",
+          "id": "e2:axe_t2m_mag",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_speed",
+          "amount": 0.0,
+          "operation": "add_value",
+          "id": "e2:axe_t2m_fast",
+          "slot": "mainhand"
+         }
         ]
        }
       }
@@ -397,6 +466,29 @@
          "{\"text\":\"Физ. урон: 8\",\"color\":\"red\",\"italic\":false}",
          "{\"text\":\"Крит: 14%\",\"color\":\"yellow\",\"italic\":false}",
          "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
+        ],
+        "minecraft:attribute_modifiers": [
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 8.0,
+          "operation": "add_value",
+          "id": "e2:sword_t3_atk",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 0.0,
+          "operation": "add_value",
+          "id": "e2:sword_t3_mag",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_speed",
+          "amount": 0.0,
+          "operation": "add_value",
+          "id": "e2:sword_t3_fast",
+          "slot": "mainhand"
+         }
         ]
        }
       }
@@ -439,6 +531,29 @@
          "{\"text\":\"Маг. урон: 7.2\",\"color\":\"light_purple\",\"italic\":false}",
          "{\"text\":\"Крит: 12%\",\"color\":\"yellow\",\"italic\":false}",
          "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
+        ],
+        "minecraft:attribute_modifiers": [
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 0.0,
+          "operation": "add_value",
+          "id": "e2:staff_t3_atk",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 7.2,
+          "operation": "add_value",
+          "id": "e2:staff_t3_mag",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_speed",
+          "amount": 0.0,
+          "operation": "add_value",
+          "id": "e2:staff_t3_fast",
+          "slot": "mainhand"
+         }
         ]
        }
       }
@@ -519,6 +634,29 @@
          "{\"text\":\"Маг. урон: 7.2\",\"color\":\"light_purple\",\"italic\":false}",
          "{\"text\":\"Крит: 12%\",\"color\":\"yellow\",\"italic\":false}",
          "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
+        ],
+        "minecraft:attribute_modifiers": [
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 0.0,
+          "operation": "add_value",
+          "id": "e2:staff_t3_atk",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 7.2,
+          "operation": "add_value",
+          "id": "e2:staff_t3_mag",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_speed",
+          "amount": 0.0,
+          "operation": "add_value",
+          "id": "e2:staff_t3_fast",
+          "slot": "mainhand"
+         }
         ]
        }
       }

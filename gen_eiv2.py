@@ -30,11 +30,11 @@ def find_near(want, cx, cz, r=70):
         return [best[1], h+1, best[2]]
     return [cx,66,cz]
 BOSS_PTS={
- 'mage':   [959,56,-201],
- 'hybrid': [910,52,-28],
- 'phys':   [920,61,-190],
- 'baron':  [1091,71,322],
- 'raid':   [1010,75,265],
+ 'mage':   [991,69,48],
+ 'hybrid': [914,53,71],
+ 'phys':   [1070,85,94],
+ 'baron':  [1040,71,283],
+ 'raid':   [881,50,283],
 }
 
 # ---------- предметы ----------
@@ -224,6 +224,11 @@ def comp_item(iid, lvl=0):
     comp={'minecraft:custom_data':cd,'minecraft:custom_model_data':{'floats':[float(cmd)]},
           'minecraft:custom_name':J_({'text':nm,'color':it['color'],'italic':False}),
           'minecraft:lore':[J_(l) for l in lore]}
+    if k in ('sword','axe','staff'):
+        comp['minecraft:attribute_modifiers']=[
+            {'type':'minecraft:attack_damage','amount':float(dp/10),'operation':'add_value','id':f'e2:{iid}_atk','slot':'mainhand'},
+            {'type':'minecraft:attack_damage','amount':float(dm/10),'operation':'add_value','id':f'e2:{iid}_mag','slot':'mainhand'},
+            {'type':'minecraft:attack_speed','amount':0.0,'operation':'add_value','id':f'e2:{iid}_fast','slot':'mainhand'}]
     # attribute_modifiers в лут не кладём: надёжность загрузки важнее, урон — через custom_data
     if iid=='potion_hp': comp['minecraft:potion_contents']={'potion':'minecraft:strong_healing'}
     return comp
@@ -349,7 +354,7 @@ def spawn_fn(mid, point=None):
     lines.append(f"execute store result score @e[tag=e2_tmp,limit=1] e2_hx run data get entity @e[tag=e2_drop_{key},limit=1] Pos[0] 10")
     lines.append(f"execute store result score @e[tag=e2_tmp,limit=1] e2_hy run data get entity @e[tag=e2_drop_{key},limit=1] Pos[1] 10")
     lines.append(f"execute store result score @e[tag=e2_tmp,limit=1] e2_hz run data get entity @e[tag=e2_drop_{key},limit=1] Pos[2] 10")
-    for attr,val in [('minecraft:max_health',m['hp']),('minecraft:attack_damage',m['pd']),('minecraft:armor',m['arm']),
+    for attr,val in [('minecraft:max_health',m['hp']),('minecraft:attack_damage',m['pd']),('minecraft:armor',m['arm']),('minecraft:knockback_resistance',1),
                      ('minecraft:movement_speed',str(m['spd'])),('minecraft:scale',m['scale'])]:
         lines.append(f"attribute @e[tag=e2_tmp,limit=1] {attr} base set {val}")
     lines.append(f"execute store result entity @e[tag=e2_tmp,limit=1] Health double 1 run scoreboard players set #v e2_tmp {m['hp']}")
@@ -439,7 +444,7 @@ F('main_tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:npc/tick20']))
 F('main_driver','\n'.join(['schedule function eiv2:main_driver 1t replace','scoreboard players add #hb_drv e2_state 1','function eiv2:main_tick']))
 F('sess_pulse','\n'.join(['scoreboard players add #hb_sess e2_state 1','schedule function eiv2:sess_pulse 10t replace']))
-F('welcome','title @a title {"text":"EIVARA II v26","color":"gold","bold":true}\ntellraw @a [{"text":"[EIV2] v26 LOAD OK","color":"green"}]')
+F('welcome','title @a title {"text":"EIVARA II v27","color":"gold","bold":true}\ntellraw @a [{"text":"[EIV2] v27 LOAD OK","color":"green"}]')
 F('load','function eiv2:main_load')
 F('tick','function eiv2:main_tick')
 F('boot','\n'.join([
@@ -488,7 +493,7 @@ F('player/init','\n'.join([
  'give @s minecraft:carrot_on_a_stick'+CARROT_NBT+' 1',
  'give @s '+give_str('bread2',0,6),
  'tellraw @s [{"text":"⚓ Эйвара II: Портовый город","color":"gold","bold":true}]',
- 'tellraw @s [{"text":"ПКМ по груди NPC. v26 · diag: /trigger e2_trig set 200","color":"gray"}]',
+ 'tellraw @s [{"text":"ПКМ по груди NPC. v27 · diag: /trigger e2_trig set 200","color":"gray"}]',
  'playsound minecraft:ui.button.click master @s']))
 lines=['execute if score @s e2_xp < @s e2_need run return 0',
  'scoreboard players operation @s e2_xp -= @s e2_need',
@@ -566,7 +571,7 @@ F('player/tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:hud_bar',
  'execute if score #gt e2_state matches 0 run function eiv2:hud_quest',
  'execute if score @s e2_hintcd matches 1.. run scoreboard players remove @s e2_hintcd 1']))
-F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v26","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v26: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
+F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v27","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v27: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
 F('player/tick20','\n'.join([
  'function eiv2:player/gear_stats',
  'function eiv2:player/gap_aura']))
@@ -716,7 +721,7 @@ J('data/eiv2/advancement/combat/hurt_entity.json', {'criteria':{'hit':{'trigger'
 J('data/eiv2/advancement/combat/death.json', {'criteria':{'kill':{'trigger':'minecraft:player_killed_entity'}},'rewards':{'function':'eiv2:combat/death'}})
 J('data/eiv2/advancement/combat/hurt_magic.json', {'criteria':{'hurt':{'trigger':'minecraft:entity_hurt_player','conditions':{'damage':{'type':{'tag':'eiv2:magic_dmg'}}}}},'rewards':{'function':'eiv2:combat/player_hurt_magic'}})
 # клик по хитбоксу на груди NPC (как в eivar): interaction-сущность + player_interacted_with_entity
-for _k in ['elder','merchant','trainer','smith','crafter']:
+for _k in ['elder','merchant','trainer','smith','crafter','archivist']:
     J(f'data/eiv2/advancement/npc/{_k}.json', {'criteria':{'a':{'trigger':'minecraft:player_interacted_with_entity','conditions':{'entity':{'type':'minecraft:interaction','nbt':'{Tags:["e2_hit_'+_k+'"]}'}}}},'rewards':{'function':f'eiv2:npc/{_k}'}})
 
 # ---------- рецепты-предметы (разблокировки) ----------
@@ -753,7 +758,7 @@ NPCS=[('elder','Старейшина Бран','gold',988,70,178,'librarian','к
  ('merchant','Торговка Мира','aqua',996,70,174,'farmer','лавка'),
  ('trainer','Тренер Олаф','green',991,70,186,'weaponsmith','класс'),
  ('smith','Кузнец Гром','red',984,70,171,'armorer','заточка'),
- ('crafter','Алхимик Рем','light_purple',1000,70,182,'cleric','крафты')]
+ ('crafter','Алхимик Рем','light_purple',1000,70,182,'cleric','крафты'),('archivist','Архивариус','yellow',984,70,189,'librarian','база мобов и боссов')]
 _npc=['kill @e[tag=e2_npc]','kill @e[type=minecraft:chest_minecart,tag=e2_gui]','kill @e[tag=e2_hit_elder]','kill @e[tag=e2_hit_merchant]','kill @e[tag=e2_hit_trainer]','kill @e[tag=e2_hit_smith]','kill @e[tag=e2_hit_crafter]','kill @e[tag=e2_npc_text]']
 _ensure=['kill @e[type=minecraft:villager,tag=e2_npc]','kill @e[type=minecraft:chest_minecart,tag=e2_gui,tag=!e2_v14]','kill @e[type=minecraft:text_display,tag=e2_npc_text,tag=!e2_text_elder,tag=!e2_text_merchant,tag=!e2_text_trainer,tag=!e2_text_smith,tag=!e2_text_crafter]']
 for key,name,col,x,y,z,prof,hint in NPCS:
@@ -785,13 +790,13 @@ F('loop_fast','\n'.join(_lf))
 _lr=['tellraw @a [{\"text\":\"[EIV2] мир сброшен: NPC, мобы и персонаж — с чистого листа\",\"color\":\"gold\"}]','kill @e[tag=e2_mob]', 'kill @e[type=minecraft:chest_minecart,tag=e2_gui]','kill @e[tag=e2_npc]','kill @e[type=minecraft:text_display,tag=e2_npc_text]','kill @e[type=minecraft:text_display,x=975,y=65,z=165,dx=35,dy=15,dz=35]','kill @e[type=minecraft:item,x=850,dx=320,y=0,dy=140,z=-300,dz=720]']
 for key,*_r in NPCS: _lr.append(f'kill @e[tag=e2_hit_{key}]')
 for _k in [m['key'] for m in ALLMOBS.values()]:
-    for _i in range(8): _lr.append(f'kill @e[tag=e2_drop_{_k}_p{_i}]')
+    for _i in range(24): _lr.append(f'kill @e[tag=e2_drop_{_k}_p{_i}]')
     _lr.append(f'kill @e[tag=e2_drop_{_k}]')
 for _k in ('mage','hybrid','phys','baron','raid'): _lr.append(f'function eiv2:boss/missing_{_k}')
 _lr.append('function eiv2:npc/ensure')
 F('load_reset','\n'.join(_lr))
 F('admin/give','\n'.join('give @s '+give_str(_iid,0,1) for _iid in ['sword_t1','sword_t2l','sword_t2m','sword_t3','sword_leg','sword_art']))
-_diag=['tellraw @s [{"text":"=== DIAG v26 ===","color":"gold","bold":true}]',
+_diag=['tellraw @s [{"text":"=== DIAG v27 ===","color":"gold","bold":true}]',
  'tellraw @s ["loop: ",{"score":{"name":"#loopn","objective":"e2_state"}}," tick20: ",{"score":{"name":"#t20n","objective":"e2_state"}}," loadn: ",{"score":{"name":"#loadn","objective":"e2_state"}}]',
  'tellraw @s ["ты: lvl ",{"score":{"name":"@s","objective":"e2_lvl"}}," cls ",{"score":{"name":"@s","objective":"e2_cls"}}," stage ",{"score":{"name":"@s","objective":"e2_qstage"}}," loadid ",{"score":{"name":"@s","objective":"e2_loadid"}}," hp ",{"score":{"name":"@s","objective":"e2_hpd"}}," heal10 ",{"score":{"name":"@s","objective":"e2_heal10"}}]']
 for _nm3,_tg3 in (('Бран','elder'),('Мира','merchant'),('Олаф','trainer'),('Гром','smith'),('Рем','crafter')):
@@ -1209,11 +1214,21 @@ def spawn_at(mid, point, idx):
             open(_s,'w',encoding='utf-8').write(_t)
             os.rename(_s,os.path.join(ROOT,f'data/eiv2/function/{_tg}.mcfunction'))
 _sp=[]
-_wt=[1,2,3,4,5,6,1,3]
+_wt0=[1,2,3,4,5,6,1,3]
+_wpts=[]
+for _pt in PTS['white']:
+    for _dx,_dz in [(0,0),(15,0),(0,15)]: _wpts.append([_pt[0]+_dx,_pt[1],_pt[2]+_dz])
+PTS['white']=_wpts
+_wt=[_t for _t in _wt0 for _ in range(3)]
 for i,pt in enumerate(PTS['white']):
     mid=_wt[i]; spawn_at(mid,pt,i)
     _sp.append(f'execute positioned {pt[0]} {pt[1]} {pt[2]} if entity @a[distance=..30] unless entity @e[type=minecraft:{ALLMOBS[mid]["et"]},tag=e2_mob,distance=..32] unless entity @e[tag=e2pt_{ALLMOBS[mid]["key"]}_p{i},distance=..96] unless entity @e[tag=e2_drop_{ALLMOBS[mid]["key"]}_p{i},distance=..40] run function eiv2:mob/spawn_{ALLMOBS[mid]["key"]}_p{i}')
-_et2=[8,7,9,10,11,8]
+_et20=[8,7,9,10,11,8]
+_epts=[]
+for _pt in PTS['elite']:
+    for _dx,_dz in [(0,0),(15,0)]: _epts.append([_pt[0]+_dx,_pt[1],_pt[2]+_dz])
+PTS['elite']=_epts
+_et2=[_t for _t in _et20 for _ in range(2)]
 for i,pt in enumerate(PTS['elite']):
     mid=_et2[i]; spawn_at(mid,pt,i)
     _sp.append(f'execute positioned {pt[0]} {pt[1]} {pt[2]} if entity @a[distance=..30] unless entity @e[type=minecraft:{ALLMOBS[mid]["et"]},tag=e2_mob,distance=..32] unless entity @e[tag=e2pt_{ALLMOBS[mid]["key"]}_p{i},distance=..96] unless entity @e[tag=e2_drop_{ALLMOBS[mid]["key"]}_p{i},distance=..40] run function eiv2:mob/spawn_{ALLMOBS[mid]["key"]}_p{i}')
@@ -1249,7 +1264,7 @@ for _dp,_dn,_fs in os.walk(os.path.join(ROOT,'data')):
 _lf=os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction')
 _lt=open(_lf,encoding='utf-8').read()
 if 'EIV2 LOAD OK' not in _lt:
-    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v26 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v26\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
+    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v27 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v27\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
 
 # ---------- инлайн ensure в tick + диагностика в чат ----------
 try:
@@ -1391,6 +1406,56 @@ try:
     _ga(591,[f'scoreboard players set #gui_page e2_state {_maxp}'])
     F('gui/draw_crafter','\n'.join(_d))
     print('v7 craft recipes in GUI:',len(_res_list),'pages:',_maxp+1)
+    # архивариус: база мобов и боссов
+    _GT['archivist']=('Архивариус','yellow')
+    _ARCH=[ALLMOBS[i] for i in range(1,12)]+[BOSSES[i] for i in range(21,26)]
+    def _L2(iid, chance, cnt=1):
+        _e={'type':'minecraft:item','name':'minecraft:'+ITEMS[iid]['mat'],
+           'functions':[{'function':'minecraft:set_components','components':comp_item(iid)}]}
+        if cnt!=1: _e['functions'].append({'function':'minecraft:set_count','count':{'type':'minecraft:uniform','min':cnt[0],'max':cnt[1]}})
+        if chance is not None: _e['conditions']=[{'condition':'minecraft:random_chance','chance':chance}]
+        return _e
+    def _drops_of(_m):
+        globals()['L']=_L2
+        _ent=boss_entries(_m) if _m['key'] in BOSS_PTS else (elite_entries(_m) if _m.get('elite') else white_entries(_m))
+        _out=[]
+        for _e in _ent:
+            _iid=None
+            for _fn in _e.get('functions',[]):
+                if _fn.get('function')=='minecraft:set_components':
+                    _iid=_fn.get('components',{}).get('minecraft:custom_data',{}).get('e2_item')
+            _mat=_e.get('name','').split(':')[-1]
+            _ch=1.0
+            for _cd in _e.get('conditions',[]):
+                if _cd.get('condition')=='minecraft:random_chance': _ch=_cd.get('chance',1.0)
+            if _iid and _iid in ITEMS: _out.append((_ch,ITEMS[_iid]['name'],ITEMS[_iid]['mat']))
+            elif _mat: _out.append((_ch,_mat,_mat))
+        _out.sort(reverse=True)
+        return _out[:8]
+    _ga(600,['scoreboard players set #arch_sel e2_state 0'])
+    _amain=_fill()+[_btn(4,'book','Архивариус','yellow',900,'База мобов и боссов')]
+    for _i,_m in enumerate(_ARCH):
+        _icon='nether_star' if _m['et']=='wither' else _m['et']+'_spawn_egg'
+        _col='red' if _m['key'] in BOSS_PTS else ('gold' if _m.get('elite') else 'white')
+        _kind='Босс' if _m['key'] in BOSS_PTS else ('Элита' if _m.get('elite') else 'Обычный моб')
+        _amain.append(_btn(9+_i,_icon,f"Lv{_m['lvl']} {_m['name']}",_col,601+_i,_kind))
+        _ga(601+_i,[f'scoreboard players set #arch_sel e2_state {_i+1}'])
+    F('gui/draw_archivist_main','\n'.join(_amain))
+    _apage=_fill()+[_btn(0,'arrow','< К списку','gray',600,'Назад'),_btn(26,'barrier','Закрыть','red',900)]
+    for _i,_m in enumerate(_ARCH):
+        _sel=_i+1; _g=f'execute if score #arch_sel e2_state matches {_sel} run '
+        _kind='Босс' if _m['key'] in BOSS_PTS else ('Элита' if _m.get('elite') else 'Обычный моб')
+        _apage.append(_g+_btn(4,'paper',f"{_m['name']} · Lv{_m['lvl']}",'yellow',600,_kind))
+        _apage.append(_g+_btn(10,'paper',f"HP: {_m['hp']}",'red',600,f"Физ.атака {_m.get('pd',0)} · Маг.атака {_m.get('md',0)}"))
+        _apage.append(_g+_btn(11,'paper',f"Броня: физ {_m.get('arm',0)} / маг {_m.get('marm',0)}",'aqua',600,f"XP {_m.get('xp',0)}"))
+        _apage.append(_g+_btn(12,'paper',f"Награда: {_m.get('xp',0)} XP, {_m.get('money',0)} монет",'gold',600,'Скорость '+str(_m.get('spd',''))))
+        for _j,(_ch,_nm,_mt) in enumerate(_drops_of(_m)):
+            _apage.append(_g+_btn(19+_j,_mt,_nm,'white',600,f'Шанс {round(_ch*100)}%'))
+    F('gui/draw_archivist_page','\n'.join(_apage))
+    F('gui/draw_archivist','\n'.join([
+        'execute unless score #arch_sel e2_state matches 0.. run scoreboard players set #arch_sel e2_state 0',
+        'execute if score #arch_sel e2_state matches 0 run function eiv2:gui_draw_archivist_main',
+        'execute if score #arch_sel e2_state matches 1.. run function eiv2:gui_draw_archivist_page']))
     # диспетчер отрисовки + открытие окон
     F('gui/draw','\n'.join(f'execute if entity @s[tag=e2_gui_{k}] run function eiv2:gui_draw_{k}' for k in _GT))
     for _k,(_nm,_col) in _GT.items():
@@ -1407,6 +1472,7 @@ try:
     F('gui/click','\n'.join(_cl))
     # вход по NPC: окно + подсказка вместо чат-меню
     _HINT={'elder':'кликни по окну у меня на груди — там задания.','trainer':'кликни по окну у меня на груди и выбери класс.','merchant':'кликни по окну у меня на груди.','smith':'кликни по окну у меня на груди.','crafter':'кликни по окну у меня на груди.'}
+    _HINT['archivist']='кликни по окну у меня на груди — покажу базу мобов и боссов.'
     for _k,(_nm,_col) in _GT.items():
         F(f'npc/{_k}','\n'.join([f'advancement revoke @s only eiv2:npc/{_k}',f'function eiv2:gui_open_{_k}','execute if score @s e2_hintcd matches 0 run tellraw @s '+J_([{'text':_nm+': ','color':_col,'bold':True},{'text':_HINT[_k],'color':'white'}]),'scoreboard players set @s e2_hintcd 600']))
     _tp3=os.path.join(ROOT,'data/eiv2/function/main_tick.mcfunction')
@@ -1432,21 +1498,18 @@ try:
         open(_tp,'w',encoding='utf-8').write(_t)
     print('v7 GUI done, acts:',len(_ALLACTS))
 except Exception as _e:
-    print('v7 GUI skipped:',_e)
+    import traceback; traceback.print_exc(); print('v7 GUI skipped:',_e)
 
 
 # ---------- HUD как в eivar: actionbar, боссбар квеста, всплывающий урон ----------
 try:
     _SEG=('{"text":"❤ ","color":"red","italic":false},{"score":{"name":"@s","objective":"e2_ph"},"color":"red"},'
      '{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_hpm"},"color":"red"},'
+     '{"text":"  ◆ ","color":"gold","italic":false},{"score":{"name":"@s","objective":"e2_money"},"color":"gold"},'
      '{"text":"  Ур.","color":"aqua","italic":false},{"score":{"name":"@s","objective":"e2_lvl"},"color":"yellow"},'
      '{"text":"  XP ","color":"green","italic":false},{"score":{"name":"@s","objective":"e2_xp"},"color":"green"},'
      '{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_need"},"color":"green"},'
-     '{"text":"  ◆ ","color":"gold","italic":false},{"score":{"name":"@s","objective":"e2_money"},"color":"gold"},'
-     '{"text":"  ⚔","color":"red","italic":false},{"score":{"name":"#wd_h","objective":"e2_tmp"},"color":"red"},'
-     '{"text":"  крит ","color":"yellow","italic":false},{"score":{"name":"@s","objective":"e2_critv"},"color":"yellow"},'
-     '{"text":"% вамп ","color":"dark_red","italic":false},{"score":{"name":"@s","objective":"e2_vampv"},"color":"dark_red"},'
-     '{"text":"%","color":"dark_red","italic":false}')
+                         '{"text":"","color":"dark_red","italic":false}')
     _HUDL=[
      'execute store result score @s e2_mhpd run attribute @s minecraft:max_health get 1',
      'scoreboard players operation @s e2_hpd = @s e2_ph',
@@ -1458,8 +1521,8 @@ try:
      'scoreboard players operation @s e2_healw /= #c10 e2_tmp',
      'scoreboard players operation @s e2_healf = @s e2_heal10',
      'scoreboard players operation @s e2_healf %= #c10 e2_tmp',
-     'execute if score @s e2_heal10 matches ..9 run title @s actionbar ["",{"text":"+0.","color":"green","bold":true,"italic":false},{"score":{"name":"@s","objective":"e2_heal10"},"color":"green","bold":true},{"text":"  ❤ ","color":"red","italic":false},{"score":{"name":"@s","objective":"e2_hpd"},"color":"red"},{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_mhpd"},"color":"red"},{"text":"  Ур.","color":"aqua","italic":false},{"score":{"name":"@s","objective":"e2_lvl"},"color":"yellow"},{"text":"  XP ","color":"green","italic":false},{"score":{"name":"@s","objective":"e2_xp"},"color":"green"},{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_need"},"color":"green"}]',
-     'execute unless score @s e2_heal10 matches ..9 run title @s actionbar ["",{"text":"+","color":"green","bold":true,"italic":false},{"score":{"name":"@s","objective":"e2_healw"},"color":"green","bold":true},{"text":".","color":"green","bold":true,"italic":false},{"score":{"name":"@s","objective":"e2_healf"},"color":"green","bold":true},{"text":"  ❤ ","color":"red","italic":false},{"score":{"name":"@s","objective":"e2_hpd"},"color":"red"},{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_mhpd"},"color":"red"},{"text":"  Ур.","color":"aqua","italic":false},{"score":{"name":"@s","objective":"e2_lvl"},"color":"yellow"},{"text":"  XP ","color":"green","italic":false},{"score":{"name":"@s","objective":"e2_xp"},"color":"green"},{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_need"},"color":"green"}]',
+     'execute if score @s e2_heal10 matches ..9 run title @s actionbar ["",{"text":"+0.","color":"green","bold":true,"italic":false},{"score":{"name":"@s","objective":"e2_heal10"},"color":"green","bold":true},{"text":"  ❤ ","color":"red","italic":false},{"score":{"name":"@s","objective":"e2_hpd"},"color":"red"},{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_mhpd"},"color":"red"},{"text":" ◆ ","color":"gold","italic":false},{"score":{"name":"@s","objective":"e2_money"},"color":"gold"},{"text":"  Ур.","color":"aqua","italic":false},{"score":{"name":"@s","objective":"e2_lvl"},"color":"yellow"},{"text":"  XP ","color":"green","italic":false},{"score":{"name":"@s","objective":"e2_xp"},"color":"green"},{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_need"},"color":"green"}]',
+     'execute unless score @s e2_heal10 matches ..9 run title @s actionbar ["",{"text":"+","color":"green","bold":true,"italic":false},{"score":{"name":"@s","objective":"e2_healw"},"color":"green","bold":true},{"text":".","color":"green","bold":true,"italic":false},{"score":{"name":"@s","objective":"e2_healf"},"color":"green","bold":true},{"text":"  ❤ ","color":"red","italic":false},{"score":{"name":"@s","objective":"e2_hpd"},"color":"red"},{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_mhpd"},"color":"red"},{"text":" ◆ ","color":"gold","italic":false},{"score":{"name":"@s","objective":"e2_money"},"color":"gold"},{"text":"  Ур.","color":"aqua","italic":false},{"score":{"name":"@s","objective":"e2_lvl"},"color":"yellow"},{"text":"  XP ","color":"green","italic":false},{"score":{"name":"@s","objective":"e2_xp"},"color":"green"},{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_need"},"color":"green"}]',
      'scoreboard players set #qpc e2_tmp 0',
      'execute if score @s e2_qneed matches 1.. run scoreboard players operation #qpc e2_tmp = @s e2_qprog',
      'execute if score @s e2_qneed matches 1.. run scoreboard players operation #qpc e2_tmp *= #c100 e2_tmp',
@@ -1619,7 +1682,7 @@ README='''ЭЙВАРА II — локация 1: Портовый город (д�
 (наши узлы сбора). Игроки в выживании (survival). Рейд: 3 Осколка врат → кнопка у Старейшины (этап 7 квеста).
 '''
 open('EIVARA2_README.txt','w',encoding='utf-8').write(README)
-# ---------- v26: revoke боевых адвансментов (после flatten, id с прямым слешем) ----------
+# ---------- v27: revoke боевых адвансментов (после flatten, id с прямым слешем) ----------
 try:
     _FD2=os.path.join(ROOT,'data/eiv2/function')
     for _fn,_adv in (('combat_hurt_entity','eiv2:combat/hurt_entity'),('combat_death','eiv2:combat/death'),('combat_player_hurt_magic','eiv2:combat/hurt_magic')):
@@ -1632,7 +1695,7 @@ try:
     if 'eiv2:combat/hurt_entity' not in _t:
         open(_p,'w',encoding='utf-8').write(_t.rstrip('\n')+'\nadvancement revoke @a only eiv2:combat/hurt_entity\nadvancement revoke @a only eiv2:combat/death\nadvancement revoke @a only eiv2:combat/hurt_magic\n')
 except Exception as _e:
-    print('v26 combat revokes skipped:',_e)
+    print('v27 combat revokes skipped:',_e)
 
 with zipfile.ZipFile('Eivara2_loc1.zip','w',zipfile.ZIP_DEFLATED) as z:
     z.write('EIVARA2_README.txt')

@@ -8,6 +8,6 @@ scoreboard players set #shstage e2_state 0
 scoreboard players set #shield_up e2_state 0
 scoreboard players set #ab_raid e2_state 0
 bossbar set e2_bossbar visible false
-execute positioned 1010 75 265 as @a[distance=..45] run function eiv2:boss_reward_raid
+execute positioned 881 50 283 as @a[distance=..45] run function eiv2:boss_reward_raid
 tellraw @a[distance=..90] [{"text":"🏆 Босс повержен: Архаэль, Утопший Бог !","color":"gold","bold":true}]
-playsound minecraft:ui.toast.challenge_complete master @a[distance=..45] 1010 75 265
+playsound minecraft:ui.toast.challenge_complete master @a[distance=..45] 881 50 283
