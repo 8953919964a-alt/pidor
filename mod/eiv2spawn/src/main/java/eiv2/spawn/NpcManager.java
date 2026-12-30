@@ -186,6 +186,7 @@ public class NpcManager {
             if (!(ent instanceof Eiv2NpcEntity npc)) {
                 lastSpawnError = "create null/non-npc " + d.key;
                 Eiv2Spawn.LOGGER.warn("EIV2Spawn: NPC create returned null/non-npc for " + d.key);
+                fallbackSummon(world, d);
                 return;
             }
             npc.role = d.key;
@@ -212,12 +213,30 @@ public class NpcManager {
             } else {
                 lastSpawnError = "spawnEntity=false " + d.key;
                 Eiv2Spawn.LOGGER.warn("EIV2Spawn: NPC spawnEntity=false for " + d.key + " (chunk not loaded?)");
+                fallbackSummon(world, d);
             }
         } catch (Throwable ex) {
             lastSpawnError = d.key + ": " + ex;
             Eiv2Spawn.LOGGER.error("EIV2Spawn: NPC spawn failed " + d.key, ex);
+            try { fallbackSummon(world, d); } catch (Throwable ignored) { }
         }
     }
+    /** Запасной путь: create/spawnEntity не сработали — самар датапачным summon'ом (проверенный путь). */
+    private static void fallbackSummon(ServerWorld world, Def d) {
+        try {
+            String cmd = "summon eiv2:npc " + d.x + " " + d.y + " " + d.z
+                    + " {Tags:[\"e2_npc\",\"e2_" + d.key + "\",\"e2_v14\"],PersistenceRequired:1b,Silent:1b,Invulnerable:1b,NoAI:1b,CustomNameVisible:1b,"
+                    + "CustomName:'{\"text\":\"" + d.name + " — ПКМ: " + d.hint + "\",\"color\":\"" + d.color.getName() + "\",\"bold\":true}',"
+                    + "VillagerData:{type:\"minecraft:plains\",profession:\"minecraft:" + d.prof + "\",level:5},E2Role:\"" + d.key + "\",Offers:{Recipes:[]},"
+                    + "ArmorItems:[{},{},{},{id:\"minecraft:leather_helmet\",count:1}]}";
+            Eiv2Spawn.runSilent(world.getServer(), cmd);
+            lastSpawnError = "fallback summon " + d.key;
+            Eiv2Spawn.LOGGER.info("EIV2Spawn: NPC fallback summon " + d.key);
+        } catch (Throwable ex) {
+            lastSpawnError = "fallback " + d.key + ": " + ex;
+        }
+    }
+
     /** Диагностика: спавнит одного NPC перед игроком и возвращает пошаговый результат. */
     public static String debugSpawn(ServerWorld world, ServerPlayerEntity player) {
         try {

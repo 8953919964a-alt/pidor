@@ -27,6 +27,7 @@ public class Eiv2Spawn implements ModInitializer {
                 Eiv2SpawnCommands.register(dispatcher));
         ServerTickEvents.END_SERVER_TICK.register(SpawnTicker::onServerTick);
         ServerTickEvents.END_SERVER_TICK.register(NpcManager::onServerTick);
+        ServerTickEvents.END_SERVER_TICK.register(DashSharpen::onServerTick);
         UseItemCallback.EVENT.register(DashSharpen::onUseItem);
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
           try {

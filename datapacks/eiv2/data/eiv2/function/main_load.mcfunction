@@ -1,10 +1,11 @@
-tellraw @a [{"text":"[EIV2] v56 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
-title @a title {"text":"EIVARA II v56","color":"gold","bold":true}
+tellraw @a [{"text":"[EIV2] v57 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
+title @a title {"text":"EIVARA II v57","color":"gold","bold":true}
 gamerule doDaylightCycle false
 time set day
 weather clear 1000000
 scoreboard objectives add e2_state dummy
 setworldspawn 991 70 178
+gamerule naturalRegeneration false
 scoreboard objectives add e2_lvl dummy
 scoreboard objectives add e2_xp dummy
 scoreboard objectives add e2_need dummy

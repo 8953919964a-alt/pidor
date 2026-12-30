@@ -1,6 +1,7 @@
 package eiv2.spawn;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.minecraft.client.MinecraftClient;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
@@ -23,7 +24,10 @@ public class Eiv2SpawnClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.NPC, VillagerEntityRenderer::new);
         dashKey = KeyBindingHelper.registerKeyBinding(
                 new KeyBinding("key.eiv2spawn.dash", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F, "category.eiv2spawn"));
-        HudRenderCallback.EVENT.register(AzerusHud::render);
+        // без открытого экрана рисует обычный HUD-колбэк; поверх экранов — HudTopMixin
+        HudRenderCallback.EVENT.register((ctx, tick) -> {
+            if (MinecraftClient.getInstance().currentScreen == null) AzerusHud.render(ctx, tick);
+        });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (!swapUnbound && client.options != null) {
                 // F больше не меняет руки: эту клавишу занимает дэш
