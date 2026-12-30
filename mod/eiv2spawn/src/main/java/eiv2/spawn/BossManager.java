@@ -341,7 +341,6 @@ public class BossManager {
         if (st.bar == null) {
             st.bar = new ServerBossBar(Text.literal(st.def.name).formatted(Formatting.RED, Formatting.BOLD),
                     BossBar.Color.RED, BossBar.Style.PROGRESS);
-            st.bar.setMax(100);
             st.bar.setVisible(false);
         }
     }
