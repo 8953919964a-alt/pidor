@@ -1,3 +1,3 @@
 clear @s *[custom_data~{e2_gui:1b}]
-function eiv2:craft_scep_t2
+function eiv2:craft_axe_t2m
 execute as @e[type=minecraft:chest_minecart,tag=e2_gui,distance=..8,sort=nearest,limit=1] run function eiv2:gui_draw

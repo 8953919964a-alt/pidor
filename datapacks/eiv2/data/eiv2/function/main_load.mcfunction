@@ -1,5 +1,5 @@
-tellraw @a [{"text":"[EIV2] v28 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
-title @a title {"text":"EIVARA II v28","color":"gold","bold":true}
+tellraw @a [{"text":"[EIV2] v29 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
+title @a title {"text":"EIVARA II v29","color":"gold","bold":true}
 gamerule doDaylightCycle false
 time set day
 weather clear 1000000
@@ -36,6 +36,8 @@ scoreboard objectives add e2_hy dummy
 scoreboard objectives add e2_hz dummy
 scoreboard objectives add e2_hintcd dummy
 scoreboard objectives add e2_loadid dummy
+scoreboard objectives add e2_lasthp dummy
+scoreboard objectives add e2_hflash dummy
 scoreboard objectives add e2_trig trigger
 scoreboard objectives add e2_rc minecraft.used:minecraft.carrot_on_a_stick
 scoreboard objectives add e2_pit_mage dummy

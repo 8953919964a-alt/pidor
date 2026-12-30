@@ -37,14 +37,15 @@
         "minecraft:custom_name": "{\"text\":\"Прибрежный клинок\",\"color\":\"green\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Меч • Мечник\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Физ. урон: 4.5\",\"color\":\"red\",\"italic\":false}",
-         "{\"text\":\"Крит: 12%\",\"color\":\"yellow\",\"italic\":false}",
-         "{\"text\":\"Вампиризм: 4%\",\"color\":\"dark_red\",\"italic\":false}"
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"⚔ Физ. урон: 4.5\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"💥 Крит: 12%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"🩸 Вампиризм: 4%\",\"color\":\"dark_red\",\"italic\":false}"
         ],
         "minecraft:attribute_modifiers": [
          {
           "type": "minecraft:attack_damage",
-          "amount": 4.5,
+          "amount": 3.5,
           "operation": "add_value",
           "id": "e2:sword_t1_atk",
           "slot": "mainhand"
@@ -55,15 +56,9 @@
           "operation": "add_value",
           "id": "e2:sword_t1_mag",
           "slot": "mainhand"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": 0.0,
-          "operation": "add_value",
-          "id": "e2:sword_t1_fast",
-          "slot": "mainhand"
          }
-        ]
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
@@ -102,14 +97,15 @@
         "minecraft:custom_name": "{\"text\":\"Прибрежный тесак\",\"color\":\"green\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Топор • Танк\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Физ. урон: 6\",\"color\":\"red\",\"italic\":false}",
-         "{\"text\":\"Крит: 8%\",\"color\":\"yellow\",\"italic\":false}",
-         "{\"text\":\"Вампиризм: 6%\",\"color\":\"dark_red\",\"italic\":false}"
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"⚔ Физ. урон: 6\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"💥 Крит: 8%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"🩸 Вампиризм: 6%\",\"color\":\"dark_red\",\"italic\":false}"
         ],
         "minecraft:attribute_modifiers": [
          {
           "type": "minecraft:attack_damage",
-          "amount": 6.0,
+          "amount": 5.0,
           "operation": "add_value",
           "id": "e2:axe_t1_atk",
           "slot": "mainhand"
@@ -120,15 +116,9 @@
           "operation": "add_value",
           "id": "e2:axe_t1_mag",
           "slot": "mainhand"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": 0.0,
-          "operation": "add_value",
-          "id": "e2:axe_t1_fast",
-          "slot": "mainhand"
          }
-        ]
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
@@ -167,14 +157,15 @@
         "minecraft:custom_name": "{\"text\":\"Прибрежная палочка\",\"color\":\"green\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Посох • Маг\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Физ. урон: 4.2\",\"color\":\"red\",\"italic\":false}",
-         "{\"text\":\"Крит: 10%\",\"color\":\"yellow\",\"italic\":false}",
-         "{\"text\":\"Вампиризм: 4%\",\"color\":\"dark_red\",\"italic\":false}"
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"⚔ Физ. урон: 4.2\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"💥 Крит: 10%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"🩸 Вампиризм: 4%\",\"color\":\"dark_red\",\"italic\":false}"
         ],
         "minecraft:attribute_modifiers": [
          {
           "type": "minecraft:attack_damage",
-          "amount": 4.2,
+          "amount": 3.2,
           "operation": "add_value",
           "id": "e2:wand_t1_atk",
           "slot": "mainhand"
@@ -185,15 +176,9 @@
           "operation": "add_value",
           "id": "e2:wand_t1_mag",
           "slot": "mainhand"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": 0.0,
-          "operation": "add_value",
-          "id": "e2:wand_t1_fast",
-          "slot": "mainhand"
          }
-        ]
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
@@ -231,9 +216,10 @@
         },
         "minecraft:custom_name": "{\"text\":\"Прибрежный щит\",\"color\":\"green\",\"italic\":false}",
         "minecraft:lore": [
-         "{\"text\":\"Маг. броня: +2\",\"color\":\"blue\",\"italic\":false}",
-         "{\"text\":\"Сопротивление: +1\",\"color\":\"gray\",\"italic\":false}"
-        ]
+         "{\"text\":\"🔮 Маг. броня: +2\",\"color\":\"blue\",\"italic\":false}",
+         "{\"text\":\"✺ Сопротивление: +1\",\"color\":\"gray\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
@@ -272,10 +258,12 @@
         "minecraft:custom_name": "{\"text\":\"Прибрежный берет\",\"color\":\"green\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Физ. броня: +1\",\"color\":\"white\",\"italic\":false}",
-         "{\"text\":\"Маг. броня: +2\",\"color\":\"blue\",\"italic\":false}",
-         "{\"text\":\"Здоровье: +2\",\"color\":\"green\",\"italic\":false}"
-        ]
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"🛡 Физ. броня: +1\",\"color\":\"white\",\"italic\":false}",
+         "{\"text\":\"🔮 Маг. броня: +2\",\"color\":\"blue\",\"italic\":false}",
+         "{\"text\":\"❤ Здоровье: +2\",\"color\":\"green\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
@@ -314,10 +302,12 @@
         "minecraft:custom_name": "{\"text\":\"Прибрежный мундир\",\"color\":\"green\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Физ. броня: +3\",\"color\":\"white\",\"italic\":false}",
-         "{\"text\":\"Маг. броня: +3\",\"color\":\"blue\",\"italic\":false}",
-         "{\"text\":\"Здоровье: +4\",\"color\":\"green\",\"italic\":false}"
-        ]
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"🛡 Физ. броня: +3\",\"color\":\"white\",\"italic\":false}",
+         "{\"text\":\"🔮 Маг. броня: +3\",\"color\":\"blue\",\"italic\":false}",
+         "{\"text\":\"❤ Здоровье: +4\",\"color\":\"green\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
@@ -356,10 +346,12 @@
         "minecraft:custom_name": "{\"text\":\"Прибрежные поножи\",\"color\":\"green\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Физ. броня: +2\",\"color\":\"white\",\"italic\":false}",
-         "{\"text\":\"Маг. броня: +3\",\"color\":\"blue\",\"italic\":false}",
-         "{\"text\":\"Здоровье: +3\",\"color\":\"green\",\"italic\":false}"
-        ]
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"🛡 Физ. броня: +2\",\"color\":\"white\",\"italic\":false}",
+         "{\"text\":\"🔮 Маг. броня: +3\",\"color\":\"blue\",\"italic\":false}",
+         "{\"text\":\"❤ Здоровье: +3\",\"color\":\"green\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
@@ -398,10 +390,12 @@
         "minecraft:custom_name": "{\"text\":\"Прибрежные боты\",\"color\":\"green\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Физ. броня: +1\",\"color\":\"white\",\"italic\":false}",
-         "{\"text\":\"Маг. броня: +2\",\"color\":\"blue\",\"italic\":false}",
-         "{\"text\":\"Здоровье: +2\",\"color\":\"green\",\"italic\":false}"
-        ]
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"🛡 Физ. броня: +1\",\"color\":\"white\",\"italic\":false}",
+         "{\"text\":\"🔮 Маг. броня: +2\",\"color\":\"blue\",\"italic\":false}",
+         "{\"text\":\"❤ Здоровье: +2\",\"color\":\"green\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
@@ -438,14 +432,18 @@
          ]
         },
         "minecraft:custom_name": "{\"text\":\"Озёрная руда\",\"color\":\"white\",\"italic\":false}",
-        "minecraft:lore": []
+        "minecraft:lore": [
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
      "conditions": [
       {
        "condition": "minecraft:random_chance",
-       "chance": 0.14
+       "chance": 0.18
       }
      ]
     },
@@ -475,14 +473,18 @@
          ]
         },
         "minecraft:custom_name": "{\"text\":\"Цветок залива\",\"color\":\"white\",\"italic\":false}",
-        "minecraft:lore": []
+        "minecraft:lore": [
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
      "conditions": [
       {
        "condition": "minecraft:random_chance",
-       "chance": 0.12
+       "chance": 0.16
       }
      ]
     },
@@ -512,14 +514,18 @@
          ]
         },
         "minecraft:custom_name": "{\"text\":\"Озёрное железо\",\"color\":\"white\",\"italic\":false}",
-        "minecraft:lore": []
+        "minecraft:lore": [
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
      "conditions": [
       {
        "condition": "minecraft:random_chance",
-       "chance": 0.05
+       "chance": 0.08
       }
      ]
     },
@@ -549,14 +555,18 @@
          ]
         },
         "minecraft:custom_name": "{\"text\":\"Эссенция цветка\",\"color\":\"white\",\"italic\":false}",
-        "minecraft:lore": []
+        "minecraft:lore": [
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
      "conditions": [
       {
        "condition": "minecraft:random_chance",
-       "chance": 0.04
+       "chance": 0.07
       }
      ]
     },
@@ -586,20 +596,55 @@
          ]
         },
         "minecraft:custom_name": "{\"text\":\"Звезда заточки\",\"color\":\"white\",\"italic\":false}",
-        "minecraft:lore": []
+        "minecraft:lore": [
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
      "conditions": [
       {
        "condition": "minecraft:random_chance",
-       "chance": 0.06
+       "chance": 0.08
       }
      ]
     },
     {
      "type": "minecraft:item",
      "name": "minecraft:leather",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "hide",
+         "e2_tier": 0,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          2053.0
+         ]
+        },
+        "minecraft:custom_name": "{\"text\":\"Шкура зверя\",\"color\":\"white\",\"italic\":false}",
+        "minecraft:lore": [
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
      "conditions": [
       {
        "condition": "minecraft:random_chance",

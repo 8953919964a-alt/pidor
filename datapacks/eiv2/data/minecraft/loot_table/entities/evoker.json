@@ -35,7 +35,11 @@
          ]
         },
         "minecraft:custom_name": "{\"text\":\"Звезда заточки\",\"color\":\"white\",\"italic\":false}",
-        "minecraft:lore": []
+        "minecraft:lore": [
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       },
       {
@@ -50,7 +54,7 @@
      "conditions": [
       {
        "condition": "minecraft:random_chance",
-       "chance": 0.65
+       "chance": 0.8
       }
      ]
     },
@@ -80,14 +84,18 @@
          ]
         },
         "minecraft:custom_name": "{\"text\":\"Благословенная звезда заточки\",\"color\":\"aqua\",\"italic\":false}",
-        "minecraft:lore": []
+        "minecraft:lore": [
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
      "conditions": [
       {
        "condition": "minecraft:random_chance",
-       "chance": 0.25
+       "chance": 0.35
       }
      ]
     },
@@ -117,14 +125,18 @@
          ]
         },
         "minecraft:custom_name": "{\"text\":\"Штормовой сплав\",\"color\":\"gold\",\"italic\":false}",
-        "minecraft:lore": []
+        "minecraft:lore": [
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
      "conditions": [
       {
        "condition": "minecraft:random_chance",
-       "chance": 0.18
+       "chance": 0.25
       }
      ]
     },
@@ -154,14 +166,18 @@
          ]
         },
         "minecraft:custom_name": "{\"text\":\"Свеча маяка\",\"color\":\"white\",\"italic\":false}",
-        "minecraft:lore": []
+        "minecraft:lore": [
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
      "conditions": [
       {
        "condition": "minecraft:random_chance",
-       "chance": 0.1
+       "chance": 0.15
       }
      ]
     },
@@ -191,14 +207,18 @@
          ]
         },
         "minecraft:custom_name": "{\"text\":\"Жемчужина левиафана\",\"color\":\"aqua\",\"italic\":false}",
-        "minecraft:lore": []
+        "minecraft:lore": [
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
      "conditions": [
       {
        "condition": "minecraft:random_chance",
-       "chance": 0.1
+       "chance": 0.15
       }
      ]
     },
@@ -228,14 +248,18 @@
          ]
         },
         "minecraft:custom_name": "{\"text\":\"Осколок врат\",\"color\":\"light_purple\",\"italic\":false}",
-        "minecraft:lore": []
+        "minecraft:lore": [
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
      "conditions": [
       {
        "condition": "minecraft:random_chance",
-       "chance": 0.3
+       "chance": 0.4
       }
      ]
     },
@@ -267,14 +291,15 @@
         "minecraft:custom_name": "{\"text\":\"Катана стража залива\",\"color\":\"blue\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Меч • Мечник\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Физ. урон: 6.5\",\"color\":\"red\",\"italic\":false}",
-         "{\"text\":\"Крит: 22%\",\"color\":\"yellow\",\"italic\":false}",
-         "{\"text\":\"Вампиризм: 4%\",\"color\":\"dark_red\",\"italic\":false}"
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"⚔ Физ. урон: 6.5\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"💥 Крит: 22%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"🩸 Вампиризм: 4%\",\"color\":\"dark_red\",\"italic\":false}"
         ],
         "minecraft:attribute_modifiers": [
          {
           "type": "minecraft:attack_damage",
-          "amount": 6.5,
+          "amount": 5.5,
           "operation": "add_value",
           "id": "e2:sword_t2l_atk",
           "slot": "mainhand"
@@ -285,15 +310,9 @@
           "operation": "add_value",
           "id": "e2:sword_t2l_mag",
           "slot": "mainhand"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": 0.0,
-          "operation": "add_value",
-          "id": "e2:sword_t2l_fast",
-          "slot": "mainhand"
          }
-        ]
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
@@ -332,14 +351,15 @@
         "minecraft:custom_name": "{\"text\":\"Великий посох глубин\",\"color\":\"dark_purple\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Посох • Маг\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Маг. урон: 6.2\",\"color\":\"light_purple\",\"italic\":false}",
-         "{\"text\":\"Крит: 20%\",\"color\":\"yellow\",\"italic\":false}",
-         "{\"text\":\"Вампиризм: 6%\",\"color\":\"dark_red\",\"italic\":false}"
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"✦ Маг. урон: 6.2\",\"color\":\"light_purple\",\"italic\":false}",
+         "{\"text\":\"💥 Крит: 20%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"🩸 Вампиризм: 6%\",\"color\":\"dark_red\",\"italic\":false}"
         ],
         "minecraft:attribute_modifiers": [
          {
           "type": "minecraft:attack_damage",
-          "amount": 0.0,
+          "amount": -1.0,
           "operation": "add_value",
           "id": "e2:staff_t2m_atk",
           "slot": "mainhand"
@@ -350,15 +370,9 @@
           "operation": "add_value",
           "id": "e2:staff_t2m_mag",
           "slot": "mainhand"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": 0.0,
-          "operation": "add_value",
-          "id": "e2:staff_t2m_fast",
-          "slot": "mainhand"
          }
-        ]
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
@@ -397,15 +411,16 @@
         "minecraft:custom_name": "{\"text\":\"Булава глубин\",\"color\":\"dark_purple\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Топор • Танк\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Физ. урон: 5\",\"color\":\"red\",\"italic\":false}",
-         "{\"text\":\"Маг. урон: 3.5\",\"color\":\"light_purple\",\"italic\":false}",
-         "{\"text\":\"Крит: 8%\",\"color\":\"yellow\",\"italic\":false}",
-         "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"⚔ Физ. урон: 5\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"✦ Маг. урон: 3.5\",\"color\":\"light_purple\",\"italic\":false}",
+         "{\"text\":\"💥 Крит: 8%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"🩸 Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
         ],
         "minecraft:attribute_modifiers": [
          {
           "type": "minecraft:attack_damage",
-          "amount": 5.0,
+          "amount": 4.0,
           "operation": "add_value",
           "id": "e2:axe_t2m_atk",
           "slot": "mainhand"
@@ -416,15 +431,9 @@
           "operation": "add_value",
           "id": "e2:axe_t2m_mag",
           "slot": "mainhand"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": 0.0,
-          "operation": "add_value",
-          "id": "e2:axe_t2m_fast",
-          "slot": "mainhand"
          }
-        ]
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
@@ -463,14 +472,15 @@
         "minecraft:custom_name": "{\"text\":\"Клеймор шторма\",\"color\":\"gold\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Меч • Мечник\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Физ. урон: 8\",\"color\":\"red\",\"italic\":false}",
-         "{\"text\":\"Крит: 14%\",\"color\":\"yellow\",\"italic\":false}",
-         "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"⚔ Физ. урон: 8\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"💥 Крит: 14%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"🩸 Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
         ],
         "minecraft:attribute_modifiers": [
          {
           "type": "minecraft:attack_damage",
-          "amount": 8.0,
+          "amount": 7.0,
           "operation": "add_value",
           "id": "e2:sword_t3_atk",
           "slot": "mainhand"
@@ -481,15 +491,9 @@
           "operation": "add_value",
           "id": "e2:sword_t3_mag",
           "slot": "mainhand"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": 0.0,
-          "operation": "add_value",
-          "id": "e2:sword_t3_fast",
-          "slot": "mainhand"
          }
-        ]
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
@@ -528,14 +532,15 @@
         "minecraft:custom_name": "{\"text\":\"Посох архимага шторма\",\"color\":\"gold\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Посох • Маг\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Маг. урон: 7.2\",\"color\":\"light_purple\",\"italic\":false}",
-         "{\"text\":\"Крит: 12%\",\"color\":\"yellow\",\"italic\":false}",
-         "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"✦ Маг. урон: 7.2\",\"color\":\"light_purple\",\"italic\":false}",
+         "{\"text\":\"💥 Крит: 12%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"🩸 Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
         ],
         "minecraft:attribute_modifiers": [
          {
           "type": "minecraft:attack_damage",
-          "amount": 0.0,
+          "amount": -1.0,
           "operation": "add_value",
           "id": "e2:staff_t3_atk",
           "slot": "mainhand"
@@ -546,15 +551,9 @@
           "operation": "add_value",
           "id": "e2:staff_t3_mag",
           "slot": "mainhand"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": 0.0,
-          "operation": "add_value",
-          "id": "e2:staff_t3_fast",
-          "slot": "mainhand"
          }
-        ]
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
@@ -588,11 +587,15 @@
         },
         "minecraft:custom_model_data": {
          "floats": [
-          2052.0
+          2056.0
          ]
         },
         "minecraft:custom_name": "{\"text\":\"Рецепт: Живое злато\",\"color\":\"yellow\",\"italic\":false}",
-        "minecraft:lore": []
+        "minecraft:lore": [
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
@@ -631,14 +634,15 @@
         "minecraft:custom_name": "{\"text\":\"Посох архимага шторма\",\"color\":\"gold\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Посох • Маг\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Маг. урон: 7.2\",\"color\":\"light_purple\",\"italic\":false}",
-         "{\"text\":\"Крит: 12%\",\"color\":\"yellow\",\"italic\":false}",
-         "{\"text\":\"Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"✦ Маг. урон: 7.2\",\"color\":\"light_purple\",\"italic\":false}",
+         "{\"text\":\"💥 Крит: 12%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"🩸 Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
         ],
         "minecraft:attribute_modifiers": [
          {
           "type": "minecraft:attack_damage",
-          "amount": 0.0,
+          "amount": -1.0,
           "operation": "add_value",
           "id": "e2:staff_t3_atk",
           "slot": "mainhand"
@@ -649,15 +653,9 @@
           "operation": "add_value",
           "id": "e2:staff_t3_mag",
           "slot": "mainhand"
-         },
-         {
-          "type": "minecraft:attack_speed",
-          "amount": 0.0,
-          "operation": "add_value",
-          "id": "e2:staff_t3_fast",
-          "slot": "mainhand"
          }
-        ]
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
@@ -691,11 +689,15 @@
         },
         "minecraft:custom_model_data": {
          "floats": [
-          2069.0
+          2073.0
          ]
         },
         "minecraft:custom_name": "{\"text\":\"Рецепт: Посох архимага шторма\",\"color\":\"yellow\",\"italic\":false}",
-        "minecraft:lore": []
+        "minecraft:lore": [
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],
@@ -734,11 +736,13 @@
         "minecraft:custom_name": "{\"text\":\"Боты Хранителя\",\"color\":\"gold\",\"italic\":false}",
         "minecraft:lore": [
          "{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Физ. броня: +4\",\"color\":\"white\",\"italic\":false}",
-         "{\"text\":\"Маг. броня: +12\",\"color\":\"blue\",\"italic\":false}",
-         "{\"text\":\"Сопротивление: +3\",\"color\":\"gray\",\"italic\":false}",
-         "{\"text\":\"Здоровье: +10\",\"color\":\"green\",\"italic\":false}"
-        ]
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"🛡 Физ. броня: +4\",\"color\":\"white\",\"italic\":false}",
+         "{\"text\":\"🔮 Маг. броня: +12\",\"color\":\"blue\",\"italic\":false}",
+         "{\"text\":\"✺ Сопротивление: +3\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"❤ Здоровье: +10\",\"color\":\"green\",\"italic\":false}"
+        ],
+        "minecraft:unbreakable": {}
        }
       }
      ],

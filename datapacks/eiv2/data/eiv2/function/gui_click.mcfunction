@@ -230,6 +230,10 @@ execute if items entity @s player.cursor *[custom_data~{e2_act:534}] run return 
 execute if items entity @s container.* *[custom_data~{e2_act:534}] run return run function eiv2:gui_a_534
 execute if items entity @s armor.* *[custom_data~{e2_act:534}] run return run function eiv2:gui_a_534
 execute if items entity @s weapon.offhand *[custom_data~{e2_act:534}] run return run function eiv2:gui_a_534
+execute if items entity @s player.cursor *[custom_data~{e2_act:535}] run return run function eiv2:gui_a_535
+execute if items entity @s container.* *[custom_data~{e2_act:535}] run return run function eiv2:gui_a_535
+execute if items entity @s armor.* *[custom_data~{e2_act:535}] run return run function eiv2:gui_a_535
+execute if items entity @s weapon.offhand *[custom_data~{e2_act:535}] run return run function eiv2:gui_a_535
 execute if items entity @s player.cursor *[custom_data~{e2_act:590}] run return run function eiv2:gui_a_590
 execute if items entity @s container.* *[custom_data~{e2_act:590}] run return run function eiv2:gui_a_590
 execute if items entity @s armor.* *[custom_data~{e2_act:590}] run return run function eiv2:gui_a_590
