@@ -48,4 +48,13 @@ public class Eiv2Spawn implements ModInitializer {
             }
         });
     }
+
+    /** Тихий запуск команды от лица сервера: ничего не печатается в чат и лог. */
+    public static void runSilent(MinecraftServer server, String command) {
+        try {
+            server.getCommandManager().executeWithPrefix(server.getCommandSource().withSilent(), command);
+        } catch (Throwable ex) {
+            LOGGER.error("EIV2Spawn: command failed: " + command, ex);
+        }
+    }
 }

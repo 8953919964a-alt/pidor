@@ -179,6 +179,8 @@ public class SpawnTicker {
             setAttr(living, EntityAttributes.MOVEMENT_SPEED, p.spd);
             setAttr(living, EntityAttributes.SCALE, p.scale);
             living.setHealth((float) p.hp);
+            // огненный резист сразу в Java, до спавна в мир: моб не успевает подгореть (утопленники днём)
+            living.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, StatusEffectInstance.INFINITE, 0, false, false));
 
             Text name = Text.literal("Lv" + p.lvl + " " + (p.elite ? "⭐ " : "") + p.name)
                     .formatted(p.elite ? Formatting.GOLD : Formatting.WHITE);

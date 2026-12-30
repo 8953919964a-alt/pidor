@@ -87,9 +87,3 @@ kill @e[tag=e2_dropmark]
 kill @e[type=minecraft:text_display,tag=e2_boss_lbl]
 kill @e[type=minecraft:text_display,tag=e2_npc_text]
 function eiv2:npc_ensure
-
-advancement revoke @a only eiv2:npc/elder
-advancement revoke @a only eiv2:npc/merchant
-advancement revoke @a only eiv2:npc/trainer
-advancement revoke @a only eiv2:npc/smith
-advancement revoke @a only eiv2:npc/crafter

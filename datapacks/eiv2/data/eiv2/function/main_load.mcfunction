@@ -1,5 +1,5 @@
-tellraw @a [{"text":"[EIV2] v52 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
-title @a title {"text":"EIVARA II v52","color":"gold","bold":true}
+tellraw @a [{"text":"[EIV2] v53 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
+title @a title {"text":"EIVARA II v53","color":"gold","bold":true}
 gamerule doDaylightCycle false
 time set day
 weather clear 1000000
@@ -122,11 +122,6 @@ bossbar add eiv2:quest {"text":"Квест","color":"yellow","italic":false}
 bossbar set eiv2:quest color yellow
 bossbar set eiv2:quest max 100
 bossbar set eiv2:quest value 0
-advancement revoke @a only eiv2:npc/elder
-advancement revoke @a only eiv2:npc/merchant
-advancement revoke @a only eiv2:npc/trainer
-advancement revoke @a only eiv2:npc/smith
-advancement revoke @a only eiv2:npc/crafter
 advancement revoke @a only eiv2:combat/hurt_entity
 advancement revoke @a only eiv2:combat/death
 advancement revoke @a only eiv2:combat/hurt_magic

@@ -7,7 +7,8 @@
   "authors": ["EIVARA II"],
   "environment": "*",
   "entrypoints": {
-    "main": ["eiv2.spawn.Eiv2Spawn"]
+    "main": ["eiv2.spawn.Eiv2Spawn"],
+    "client": ["eiv2.spawn.Eiv2SpawnClient"]
   },
   "depends": {
     "fabricloader": ">=0.16.0",
