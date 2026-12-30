@@ -4,11 +4,11 @@ execute if score @a[tag=e2_atk,limit=1] e2_swing = #tickn e2_state run scoreboar
 execute unless score @a[tag=e2_atk,limit=1] e2_swing = #tickn e2_state run scoreboard players operation @a[tag=e2_atk,limit=1] e2_swing = #tickn e2_state
 execute store result score @a[tag=e2_atk,limit=1] e2_mlvl run scoreboard players get @s e2_mlvl
 execute store result score @a[tag=e2_atk,limit=1] e2_mtype run scoreboard players get @s e2_typeid
-execute store result score #wdp e2_tmp run data get item entity @a[tag=e2_atk,limit=1] weapon.mainhand components."minecraft:custom_data".e2_dp 1
-execute store result score #wdm e2_tmp run data get item entity @a[tag=e2_atk,limit=1] weapon.mainhand components."minecraft:custom_data".e2_dm 1
-execute store result score #wcrit e2_tmp run data get item entity @a[tag=e2_atk,limit=1] weapon.mainhand components."minecraft:custom_data".e2_crit 1
-execute store result score #wvamp e2_tmp run data get item entity @a[tag=e2_atk,limit=1] weapon.mainhand components."minecraft:custom_data".e2_vamp 1
-execute store result score #wtag e2_tmp run data get item entity @a[tag=e2_atk,limit=1] weapon.mainhand components."minecraft:custom_data".e2_tag 1
+scoreboard players operation #wdp e2_tmp = @a[tag=e2_atk,limit=1] e2_wdp
+scoreboard players operation #wdm e2_tmp = @a[tag=e2_atk,limit=1] e2_wdm
+scoreboard players operation #wcrit e2_tmp = @a[tag=e2_atk,limit=1] e2_wcrit
+scoreboard players operation #wvamp e2_tmp = @a[tag=e2_atk,limit=1] e2_wvamp
+scoreboard players operation #wtag e2_tmp = @a[tag=e2_atk,limit=1] e2_wtag
 execute store result score #curhp e2_tmp run data get entity @s Health 10
 scoreboard players operation #expd e2_tmp = #wdp e2_tmp
 scoreboard players operation #expd e2_tmp += #wdm e2_tmp

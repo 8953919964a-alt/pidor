@@ -31,9 +31,16 @@ execute store result score #g e2_tmp run data get entity @s Inventory[{Slot:-106
 scoreboard players operation @s e2_gres += #g e2_tmp
 execute store result score #g e2_tmp run data get entity @s Inventory[{Slot:-106b}].components."minecraft:custom_data".e2_hp 1
 scoreboard players operation @s e2_ghp += #g e2_tmp
-execute store result score #hdp e2_tmp run data get item entity @s weapon.mainhand components."minecraft:custom_data".e2_dp 1
-execute store result score #hdm e2_tmp run data get item entity @s weapon.mainhand components."minecraft:custom_data".e2_dm 1
-execute store result score #hv e2_tmp run data get item entity @s weapon.mainhand components."minecraft:custom_data".e2_vamp 1
+execute store result score #hdp e2_tmp run data get entity @s SelectedItem.components."minecraft:custom_data".e2_dp 1
+execute store result score #hdm e2_tmp run data get entity @s SelectedItem.components."minecraft:custom_data".e2_dm 1
+execute store result score #hv e2_tmp run data get entity @s SelectedItem.components."minecraft:custom_data".e2_vamp 1
+execute store result score #hc e2_tmp run data get entity @s SelectedItem.components."minecraft:custom_data".e2_crit 1
+execute store result score #ht e2_tmp run data get entity @s SelectedItem.components."minecraft:custom_data".e2_tag 1
+scoreboard players operation @s e2_wdp = #hdp e2_tmp
+scoreboard players operation @s e2_wdm = #hdm e2_tmp
+scoreboard players operation @s e2_wvamp = #hv e2_tmp
+scoreboard players operation @s e2_wcrit = #hc e2_tmp
+scoreboard players operation @s e2_wtag = #ht e2_tmp
 scoreboard players operation @s e2_heal100 = #hdp e2_tmp
 scoreboard players operation @s e2_heal100 += #hdm e2_tmp
 scoreboard players operation @s e2_heal100 *= #hv e2_tmp
