@@ -20,6 +20,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.Vec3d;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -65,7 +66,7 @@ public class BossManager {
         final Def def;
         UUID id = null;
         boolean alive = false, handled = false;
-        int age = 0, ab = 0, ab2 = 0, respawnTimer = 0, shstage = 0;
+        int age = 0, ab = 0, ab2 = 0, respawnTimer = 0, shstage = 0, shieldCd = 0;
         boolean phase1 = false, phase2 = false, enraged = false, shieldUp = false;
         ServerBossBar bar = null;
         final List<Meteor> meteors = new ArrayList<>();
@@ -77,7 +78,7 @@ public class BossManager {
             new Def("mage", "evoker", "Хранитель Маяка", "Порт · северная гавань", 21, 3, 120, 2, 3, 0.26, 1.15, 300, 400, 200, 1, 4, 991, 69, 48, "minecraft:netherite_boots[minecraft:custom_data={\"e2_item\":\"leg_boots\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":4,\"e2_marm\":12,\"e2_res\":3,\"e2_hp\":10},minecraft:custom_model_data={\"floats\":[1036.0f]},minecraft:custom_name='{\"text\":\"Боты Хранителя\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +4\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +12\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +3\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +10\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
             new Def("hybrid", "vindicator", "Страж Карьера", "Карьер · запад", 22, 4, 150, 5, 5, 0.30, 1.2, 300, 550, 300, 2, 5, 914, 53, 71, "minecraft:netherite_chestplate[minecraft:custom_data={\"e2_item\":\"leg_chest\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":14,\"e2_marm\":14,\"e2_res\":4,\"e2_hp\":20},minecraft:custom_model_data={\"floats\":[1034.0f]},minecraft:custom_name='{\"text\":\"Нагрудник Стража\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +14\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +14\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +4\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +20\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
             new Def("phys", "ravager", "Громила Залива", "Пирс · залив", 23, 4, 180, 7, 4, 0.28, 1.35, 300, 700, 400, 4, 5, 1070, 85, 94, "minecraft:netherite_leggings[minecraft:custom_data={\"e2_item\":\"leg_legs\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":16,\"e2_marm\":6,\"e2_res\":3,\"e2_hp\":16},minecraft:custom_model_data={\"floats\":[1035.0f]},minecraft:custom_name='{\"text\":\"Поножи Колосса\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +16\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +6\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +3\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +16\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
-            new Def("baron", "wither", "Хозяйка Глубин", "Южный берег", 24, 4, 240, 5, 6, 0.32, 1.0, 600, 1100, 800, 8, 5, 1040, 71, 283, "minecraft:netherite_helmet[minecraft:custom_data={\"e2_item\":\"leg_helm\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":8,\"e2_marm\":16,\"e2_res\":4,\"e2_hp\":14},minecraft:custom_model_data={\"floats\":[1033.0f]},minecraft:custom_name='{\"text\":\"Корона Бездны\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +8\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +16\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +4\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +14\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
+            new Def("baron", "blaze", "Хозяйка Глубин", "Южный берег", 24, 4, 240, 5, 6, 0.32, 1.0, 600, 1100, 800, 8, 5, 1040, 71, 283, "minecraft:netherite_helmet[minecraft:custom_data={\"e2_item\":\"leg_helm\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":8,\"e2_marm\":16,\"e2_res\":4,\"e2_hp\":14},minecraft:custom_model_data={\"floats\":[1033.0f]},minecraft:custom_name='{\"text\":\"Корона Бездны\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +8\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +16\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +4\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +14\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
             new Def("raid", "warden", "Архаэль, Утопший Бог", "Кольцевая арена · Врата в Бездну", 25, 5, 350, 7, 7, 0.30, 1.2, 1200, 1500, 2000, 16, 0, 902, 69, 304, "minecraft:echo_shard[minecraft:custom_data={\"e2_item\":\"essence_fallen\",\"e2_tier\":5,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":0,\"e2_marm\":0,\"e2_res\":0,\"e2_hp\":0},minecraft:custom_model_data={\"floats\":[2047.0f]},minecraft:custom_name='{\"text\":\"Эссенция падшего\",\"color\":\"light_purple\",\"italic\":false}',minecraft:lore=['{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
     };
 
@@ -104,6 +105,7 @@ public class BossManager {
         st.ab = 0;
         st.ab2 = 0;
         st.shstage = 0;
+        st.shieldCd = 0;
         st.phase1 = false;
         st.phase2 = false;
         st.enraged = false;
@@ -135,8 +137,17 @@ public class BossManager {
             st.alive = true;
             st.age++;
             if (st.age < 80) boss.fallDistance = 0F;
+            // пришпориваем босса к арене: ушёл дальше 48 блоков от якоря — телепорт обратно (босс не ходит по городу)
+            {
+                double lx = boss.getX() - d.x, ly = boss.getY() - d.y, lz = boss.getZ() - d.z;
+                if (lx * lx + ly * ly + lz * lz > 48.0 * 48.0) {
+                    boss.setPosition(d.x, d.y + 2, d.z);
+                    boss.setVelocity(Vec3d.ZERO);
+                    boss.fallDistance = 0F;
+                }
+            }
             // как boss_missing в датапаке: босс "ушёл" — игроков рядом давно нет
-            if (st.age >= 100 && nearestDist(world, boss.getX(), boss.getY(), boss.getZ()) > 40) {
+            if (st.age >= 100 && nearestDist(world, d.x, d.y, d.z) > 40) {
                 boss.discard();
                 resetAlive(st);
                 st.respawnTimer = d.resp;
@@ -155,7 +166,7 @@ public class BossManager {
             st.respawnTimer--;
             return;
         }
-        if (nearestDist(world, d.x, d.y, d.z) <= 30) {
+        if (nearestDist(world, d.x, d.y, d.z) <= 20) {
             if (!tryAdopt(world, st)) spawnBoss(server, world, st);
         }
     }
@@ -169,7 +180,8 @@ public class BossManager {
 
     private static boolean tryAdopt(ServerWorld world, State st) {
         for (Entity e : world.iterateEntities()) {
-            if (e instanceof LivingEntity le && !le.isDead() && e.getCommandTags().contains("e2_boss_" + st.def.key)) {
+            if (e instanceof LivingEntity le && !le.isDead() && e.getCommandTags().contains("e2_boss_" + st.def.key)
+                    && Registries.ENTITY_TYPE.getId(e.getType()).equals(Identifier.of("minecraft", st.def.et))) {
                 st.id = e.getUuid();
                 st.alive = true;
                 st.handled = false;
@@ -223,6 +235,7 @@ public class BossManager {
             st.ab = 0;
             st.ab2 = 0;
             st.shstage = 0;
+            st.shieldCd = 0;
             st.phase1 = false;
             st.phase2 = false;
             st.enraged = false;
@@ -499,10 +512,16 @@ public class BossManager {
         if (st.ab >= 180) st.ab = 0;
         if (pct <= 66 && st.shstage == 0) raidShield(server, world, st, boss, 1);
         if (pct <= 33 && st.shstage == 1) raidShield(server, world, st, boss, 2);
-        if (st.shieldUp && !raidAddNear(world, boss)) {
-            st.shieldUp = false;
-            boss.removeStatusEffect(StatusEffects.RESISTANCE);
-            tellNear(server, boss, 40, "[{\"text\":\"Щит Архаэля пал! Бей!\",\"color\":\"green\",\"bold\":true}]");
+        if (st.shieldUp) {
+            st.shieldCd--;
+            if (st.shieldCd <= 0) {
+                st.shieldCd = 20; // аддов всего 3 — проверяем раз в секунду, а не каждый тик по всем сущностям
+                if (!raidAddNear(world, boss)) {
+                    st.shieldUp = false;
+                    boss.removeStatusEffect(StatusEffects.RESISTANCE);
+                    tellNear(server, boss, 40, "[{\"text\":\"Щит Архаэля пал! Бей!\",\"color\":\"green\",\"bold\":true}]");
+                }
+            }
         }
         if (pct <= 20 && !st.enraged) enrage(server, boss, st, 10, 0.38, 40, "[{\"text\":\"Архаэль в ярости! Конец близок!\",\"color\":\"red\",\"bold\":true}]");
     }

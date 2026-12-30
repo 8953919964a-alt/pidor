@@ -1,5 +1,7 @@
 package eiv2.spawn;
 
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.NbtComponent;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EquipmentSlot;
@@ -10,6 +12,7 @@ import net.minecraft.item.Items;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtList;
+import net.minecraft.registry.Registries;
 import net.minecraft.screen.GenericContainerScreenHandler;
 import net.minecraft.screen.SimpleNamedScreenHandlerFactory;
 import net.minecraft.server.MinecraftServer;
@@ -279,17 +282,43 @@ public class NpcManager {
         if (c == null || !c.contains("id")) return ItemStack.EMPTY;
         try {
             ItemStack s = ItemStack.fromNbtOrEmpty(world.getRegistryManager(), c);
-            return s == null ? ItemStack.EMPTY : s;
+            if (s != null && !s.isEmpty()) return s;
+        } catch (Throwable ignored) {
+        }
+        // фолбэк: собираем вручную (id/count + custom_data/custom_name), если NBT-парсер споткнулся на компонентах
+        try {
+            Identifier id = Identifier.tryParse(c.getString("id"));
+            if (id == null) return ItemStack.EMPTY;
+            var item = Registries.ITEM.get(id);
+            if (item == null || item == Items.AIR) return ItemStack.EMPTY;
+            int count = c.contains("count") ? Math.max(1, c.getInt("count")) : 1;
+            ItemStack stack = new ItemStack(item, count);
+            NbtCompound comps = c.getCompound("components");
+            if (comps.contains("minecraft:custom_data")) {
+                stack.set(DataComponentTypes.CUSTOM_DATA, NbtComponent.of(comps.getCompound("minecraft:custom_data")));
+            }
+            if (comps.contains("minecraft:custom_name")) {
+                NbtElement nameEl = comps.get("minecraft:custom_name");
+                String txt = "";
+                if (nameEl instanceof NbtCompound nc && nc.contains("text")) txt = nc.getString("text");
+                else if (nameEl instanceof net.minecraft.nbt.NbtString ns) txt = ns.asString();
+                if (!txt.isEmpty()) stack.set(DataComponentTypes.CUSTOM_NAME, Text.literal(txt));
+            }
+            return stack;
         } catch (Throwable ex) {
             return ItemStack.EMPTY;
         }
     }
 
-    private static void fillFromStorage(ServerWorld world, SimpleInventory inv, NbtCompound gui) {
+    private static int fillFromStorage(ServerWorld world, SimpleInventory inv, NbtCompound gui) {
         NbtList items = gui.getList("items", NbtElement.COMPOUND_TYPE);
+        int nonEmpty = 0;
         for (int i = 0; i < 27; i++) {
-            inv.setStack(i, i < items.size() ? parseItem(world, items.getCompound(i)) : ItemStack.EMPTY);
+            ItemStack st = i < items.size() ? parseItem(world, items.getCompound(i)) : ItemStack.EMPTY;
+            inv.setStack(i, st);
+            if (!st.isEmpty()) nonEmpty++;
         }
+        return nonEmpty;
     }
 
     /** Открытие GUI по ПКМ: датапак рисует меню в storage, мод открывает экран со своим инвентарём. */
@@ -306,7 +335,9 @@ public class NpcManager {
 
             SimpleInventory inv = new SimpleInventory(27);
             NbtCompound gui = guiStorage(world);
-            if (gui != null) fillFromStorage(world, inv, gui);
+            int storageItems = gui != null ? gui.getList("items", NbtElement.COMPOUND_TYPE).size() : -1;
+            int parsed = gui != null ? fillFromStorage(world, inv, gui) : 0;
+            Eiv2Spawn.LOGGER.info("EIV2Spawn: openGui role={} storageItems={} parsed={} dirty={}", role, storageItems, parsed, gui != null && gui.getBoolean("dirty"));
             Eiv2Spawn.runSilent(world.getServer(), "data modify storage e2:gui dirty set value 0b");
             SESSIONS.put(player.getUuid(), inv);
             SESSION_ROLES.put(player.getUuid(), d != null ? d.roleId : 0);
@@ -320,6 +351,67 @@ public class NpcManager {
         }
     }
 
+    /** Клики по GUI: кнопки с e2_act на курсоре/в инвентаре -> #act + eiv2:gui_click датапака. */
+    private static void pollClicks(ServerWorld world, ServerPlayerEntity p) {
+        try {
+            ItemStack cursor = p.currentScreenHandler.getCursorStack();
+            int act = actOf(cursor);
+            if (act != 0) {
+                p.currentScreenHandler.setCursorStack(ItemStack.EMPTY);
+                handleGuiAct(world, p, act);
+                return;
+            }
+            var inv = p.getInventory();
+            for (int i = 0; i < inv.size(); i++) {
+                int a = actOf(inv.getStack(i));
+                if (a != 0) {
+                    inv.setStack(i, ItemStack.EMPTY);
+                    handleGuiAct(world, p, a);
+                    return;
+                }
+            }
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: NPC click poll error", ex);
+        }
+    }
+
+    private static void handleGuiAct(ServerWorld world, ServerPlayerEntity p, int act) {
+        Eiv2Spawn.runSilent(world.getServer(), "scoreboard players set #act e2_state " + act);
+        Eiv2Spawn.runSilent(world.getServer(), "execute as @e[uuid=" + p.getUuid() + "] run function eiv2:gui_click");
+        if (act == 900) p.closeHandledScreen();
+    }
+
+    private static int actOf(ItemStack s) {
+        if (s == null || s.isEmpty()) return 0;
+        try {
+            NbtComponent c = s.getOrDefault(DataComponentTypes.CUSTOM_DATA, NbtComponent.DEFAULT);
+            return c == null ? 0 : c.copyNbt().getInt("e2_act");
+        } catch (Throwable ignored) {
+            return 0;
+        }
+    }
+
+    private static boolean hasGuiMark(ItemStack s) {
+        try {
+            NbtComponent c = s.getOrDefault(DataComponentTypes.CUSTOM_DATA, NbtComponent.DEFAULT);
+            return c != null && c.copyNbt().contains("e2_gui");
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    /** Вернуть игроку вещи, случайно положенные в контейнер GUI (не e2_gui кнопки). */
+    private static void returnDeposited(ServerPlayerEntity p, SimpleInventory inv) {
+        try {
+            for (int i = 0; i < inv.size(); i++) {
+                ItemStack s = inv.getStack(i);
+                if (s.isEmpty() || hasGuiMark(s)) continue;
+                if (!p.getInventory().insertStack(s)) p.dropItem(s, false);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     /** Каждый тик: закрытые сессии долой; dirty=1 в storage — обновить открытые экраны. */
     private static void pollGui(ServerWorld world) {
         if (SESSIONS.isEmpty()) return;
@@ -329,6 +421,7 @@ public class NpcManager {
             var en = it.next();
             ServerPlayerEntity p = pm.getPlayer(en.getKey());
             if (p == null || p.currentScreenHandler == p.playerScreenHandler) {
+                if (p != null) returnDeposited(p, en.getValue());
                 it.remove();
                 SESSION_ROLES.remove(en.getKey());
                 if (p != null) {
@@ -337,6 +430,8 @@ public class NpcManager {
                     Eiv2Spawn.runSilent(world.getServer(),
                             "execute as @e[uuid=" + en.getKey() + "] run clear @s *[custom_data~{e2_gui:1b}]");
                 }
+            } else {
+                pollClicks(world, p);
             }
         }
         if (SESSIONS.isEmpty()) return;

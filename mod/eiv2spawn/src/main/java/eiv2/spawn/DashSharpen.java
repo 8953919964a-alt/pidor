@@ -8,91 +8,44 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Hand;
 import net.minecraft.util.ActionResult;
-import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 
 /**
  * Способности игрока поверх датапака:
- *  - дэш на F (команда /eiv2dash от клиента): рывок вперёд ~15 блоков, кулдаун 2 секунды;
+ *  - дэш на F (команда /eiv2dash от клиента): рывок вперёд ~15 блоков, кулдаун 2 секунды.
+ *    Импульс ставит ТОЛЬКО клиент (предикт в Eiv2SpawnClient); сервер скорость не трогает
+ *    вообще — раньше applyFull/adopt поверх клиентского предикта давали второй рывок.
+ *    Сервер только держит кулдаун (антиспам команды).
  *  - заточка кликом: ПКМ звездой заточки по оружию Эйвары в другой руке —
  *    вся математика заточки остаётся в датапаке (eiv2:enhance_start).
  */
 public class DashSharpen {
     private static final Map<UUID, Long> LAST_DASH = new HashMap<>();
-    private static final Map<UUID, Vec3d> LAST_POS = new HashMap<>();
-    private static final Map<UUID, Long> PENDING = new HashMap<>();
     private static final long DASH_CD_TICKS = 40;
 
-    /** Позиции игроков прошлого тика + отложенные дэши: подхватываем клиентский предикт без второго импульса. */
+    /** Чистим старые записи кулдауна (скорость сервер больше не ставит). */
     public static void onServerTick(net.minecraft.server.MinecraftServer server) {
         try {
             long now = server.getTicks();
-            for (var p : server.getPlayerManager().getPlayerList()) {
-                Vec3d cur = p.getPos();
-                Vec3d prev = LAST_POS.get(p.getUuid());
-                Long until = PENDING.get(p.getUuid());
-                if (until != null && prev != null) {
-                    if (adoptIfFast(p, prev, cur)) {
-                        PENDING.remove(p.getUuid());
-                    } else if (now > until) {
-                        applyFull(p);
-                        PENDING.remove(p.getUuid());
-                    }
-                }
-                LAST_POS.put(p.getUuid(), cur);
+            Iterator<Map.Entry<UUID, Long>> it = LAST_DASH.entrySet().iterator();
+            while (it.hasNext()) {
+                if (now - it.next().getValue() > 1200) it.remove();
             }
-            LAST_POS.keySet().removeIf(id -> server.getPlayerManager().getPlayer(id) == null);
-            PENDING.keySet().removeIf(id -> server.getPlayerManager().getPlayer(id) == null);
         } catch (Throwable ignored) {
         }
     }
 
-    /** Если игрок уже несётся быстро (клиентский предикт) — берём его текущую скорость как серверную. */
-    private static boolean adoptIfFast(ServerPlayerEntity player, Vec3d prev, Vec3d cur) {
-        double dx = cur.x - prev.x;
-        double dz = cur.z - prev.z;
-        if (Math.sqrt(dx * dx + dz * dz) <= 1.1) return false;
-        double vy = Math.max(cur.y - prev.y, player.isOnGround() ? 0.42 : 0.22);
-        player.setVelocity(dx, vy, dz);
-        player.velocityModified = true;
-        player.fallDistance = 0F;
-        return true;
-    }
-
-    /** Полный серверный рывок по взгляду (команда из чата / если предикта не было). */
-    private static void applyFull(ServerPlayerEntity player) {
-        Vec3d look = player.getRotationVec(1.0f);
-        Vec3d horiz = new Vec3d(look.x, 0, look.z);
-        if (horiz.lengthSquared() < 1e-6) horiz = Vec3d.fromPolar(0, player.getYaw());
-        horiz = horiz.normalize();
-        double speed = 1.9; // блоков/тик ~ 38 б/с: ~15 блоков плавным рывком
-        double vy = player.getVelocity().y;
-        double newY = player.isOnGround() ? 0.42 : Math.max(vy, 0.22);
-        player.setVelocity(horiz.x * speed, newY, horiz.z * speed);
-        player.velocityModified = true;
-        player.fallDistance = 0F;
-    }
-
-    /** Попытка дэша. true — рывок сделан. */
+    /** Попытка дэша. true — команда принята (кулдаун пройден). Скорость НЕ меняем: это делает клиент. */
     public static boolean tryDash(ServerPlayerEntity player) {
         long now = player.getServer().getTicks();
         Long last = LAST_DASH.get(player.getUuid());
         if (last != null && now - last < DASH_CD_TICKS) return false;
         LAST_DASH.put(player.getUuid(), now);
-
-        Vec3d cur = player.getPos();
-        Vec3d prev = LAST_POS.get(player.getUuid());
-        if (prev != null && adoptIfFast(player, prev, cur)) {
-            LAST_POS.put(player.getUuid(), cur);
-            return true;
-        }
-        // предикт ещё не дошёл в пакетах движения: onServerTick подхватит скорость клиента,
-        // а если её не будет (команда из чата) — даст полный рывок через 3 тика
-        PENDING.put(player.getUuid(), now + 3);
         return true;
     }
 

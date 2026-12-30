@@ -1,2 +1,2 @@
-title @a title {"text":"EIVARA II v59","color":"gold","bold":true}
-tellraw @a [{"text":"[EIV2] v59 LOAD OK","color":"green"}]
+title @a title {"text":"EIVARA II v60","color":"gold","bold":true}
+tellraw @a [{"text":"[EIV2] v60 LOAD OK","color":"green"}]
