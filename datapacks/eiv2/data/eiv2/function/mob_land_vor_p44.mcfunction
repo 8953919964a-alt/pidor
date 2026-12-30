@@ -9,7 +9,7 @@ execute as @e[tag=e2pt_vor_p44,limit=1] run attribute @s minecraft:knockback_res
 execute as @e[tag=e2pt_vor_p44,limit=1] run attribute @s minecraft:follow_range base set 32
 execute as @e[tag=e2pt_vor_p44,limit=1] run attribute @s minecraft:movement_speed base set 0.27
 execute as @e[tag=e2pt_vor_p44,limit=1] run attribute @s minecraft:scale base set 1.0
-execute as @e[tag=e2pt_vor_p44,limit=1] store result entity @s Health double 1 run scoreboard players set #v e2_tmp 12
+execute as @e[tag=e2pt_vor_p44,limit=1] store result entity @s Health float 1 run scoreboard players set #v e2_tmp 12
 execute store result score @e[tag=e2pt_vor_p44,limit=1] e2_typeid run scoreboard players set #v e2_tmp 1
 execute store result score @e[tag=e2pt_vor_p44,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 1
 execute as @e[tag=e2pt_vor_p44,limit=1] store result score @s e2_lasthp run scoreboard players set #v e2_tmp 120

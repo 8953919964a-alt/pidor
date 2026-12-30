@@ -10,7 +10,7 @@ execute as @e[tag=e2_boss_raid,limit=1] run attribute @s minecraft:knockback_res
 execute as @e[tag=e2_boss_raid,limit=1] run attribute @s minecraft:follow_range base set 32
 execute as @e[tag=e2_boss_raid,limit=1] run attribute @s minecraft:movement_speed base set 0.3
 execute as @e[tag=e2_boss_raid,limit=1] run attribute @s minecraft:scale base set 1.2
-execute as @e[tag=e2_boss_raid,limit=1] store result entity @s Health double 1 run scoreboard players set #v e2_tmp 350
+execute as @e[tag=e2_boss_raid,limit=1] store result entity @s Health float 1 run scoreboard players set #v e2_tmp 350
 execute store result score @e[tag=e2_boss_raid,limit=1] e2_typeid run scoreboard players set #v e2_tmp 25
 execute store result score @e[tag=e2_boss_raid,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 5
 execute as @e[tag=e2_boss_raid,limit=1] store result score @s e2_lasthp run scoreboard players set #v e2_tmp 3500
@@ -24,5 +24,5 @@ bossbar set e2_bossbar name {"text":"Архаэль, Утопший Бог","col
 execute at @e[tag=e2_drop_raid,limit=1] run bossbar set e2_bossbar players @a[distance=..60]
 execute store result bossbar e2_bossbar value run scoreboard players set #v e2_state 100
 execute at @e[tag=e2_drop_raid,limit=1] run tellraw @a[distance=..80] {"text":"⚔ Появился босс: Архаэль, Утопший Бог (Lv5)","color":"red","bold":true}
-playsound minecraft:entity.warden.ambient master @a[distance=..60] 881 50 283
+playsound minecraft:entity.warden.ambient master @a[distance=..60] 902 69 304
 kill @e[tag=e2_drop_raid]

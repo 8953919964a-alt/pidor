@@ -9,7 +9,7 @@ execute as @e[tag=e2pt_toplyak_p69,limit=1] run attribute @s minecraft:knockback
 execute as @e[tag=e2pt_toplyak_p69,limit=1] run attribute @s minecraft:follow_range base set 32
 execute as @e[tag=e2pt_toplyak_p69,limit=1] run attribute @s minecraft:movement_speed base set 0.2
 execute as @e[tag=e2pt_toplyak_p69,limit=1] run attribute @s minecraft:scale base set 1.15
-execute as @e[tag=e2pt_toplyak_p69,limit=1] store result entity @s Health double 1 run scoreboard players set #v e2_tmp 18
+execute as @e[tag=e2pt_toplyak_p69,limit=1] store result entity @s Health float 1 run scoreboard players set #v e2_tmp 18
 execute store result score @e[tag=e2pt_toplyak_p69,limit=1] e2_typeid run scoreboard players set #v e2_tmp 2
 execute store result score @e[tag=e2pt_toplyak_p69,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 2
 execute as @e[tag=e2pt_toplyak_p69,limit=1] store result score @s e2_lasthp run scoreboard players set #v e2_tmp 180

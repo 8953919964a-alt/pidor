@@ -23,5 +23,5 @@ scoreboard players operation #x e2_tmp /= #c100 e2_tmp
 scoreboard players operation #heal e2_tmp += #x e2_tmp
 scoreboard players operation #nh e2_tmp = #cur e2_tmp
 scoreboard players operation #nh e2_tmp += #heal e2_tmp
-execute store result entity @s Health double 0.1 run scoreboard players get #nh e2_tmp
+execute store result entity @s Health float 0.1 run scoreboard players get #nh e2_tmp
 scoreboard players operation @s e2_ph = #nh e2_tmp

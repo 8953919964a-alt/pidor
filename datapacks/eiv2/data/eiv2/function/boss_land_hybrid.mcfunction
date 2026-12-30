@@ -10,7 +10,7 @@ execute as @e[tag=e2_boss_hybrid,limit=1] run attribute @s minecraft:knockback_r
 execute as @e[tag=e2_boss_hybrid,limit=1] run attribute @s minecraft:follow_range base set 32
 execute as @e[tag=e2_boss_hybrid,limit=1] run attribute @s minecraft:movement_speed base set 0.3
 execute as @e[tag=e2_boss_hybrid,limit=1] run attribute @s minecraft:scale base set 1.2
-execute as @e[tag=e2_boss_hybrid,limit=1] store result entity @s Health double 1 run scoreboard players set #v e2_tmp 150
+execute as @e[tag=e2_boss_hybrid,limit=1] store result entity @s Health float 1 run scoreboard players set #v e2_tmp 150
 execute store result score @e[tag=e2_boss_hybrid,limit=1] e2_typeid run scoreboard players set #v e2_tmp 22
 execute store result score @e[tag=e2_boss_hybrid,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 4
 execute as @e[tag=e2_boss_hybrid,limit=1] store result score @s e2_lasthp run scoreboard players set #v e2_tmp 1500

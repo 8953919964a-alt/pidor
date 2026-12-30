@@ -19,8 +19,8 @@ execute if score #dealt e2_tmp matches 1.. run scoreboard players operation #dea
 execute if score #dealt e2_tmp > #expd e2_tmp run scoreboard players set #fixf e2_tmp 1
 execute if score #fixf e2_tmp matches 1 run scoreboard players operation #curhp e2_tmp = @s e2_lasthp
 execute if score #fixf e2_tmp matches 1 run scoreboard players operation #curhp e2_tmp -= #expd e2_tmp
-execute if score #fixf e2_tmp matches 1 run execute store result entity @s Health double 0.1 run scoreboard players get #curhp e2_tmp
-execute if score #swept e2_tmp matches 1 if score @s e2_lasthp matches 1.. run execute store result entity @s Health double 0.1 run scoreboard players get @s e2_lasthp
+execute if score #fixf e2_tmp matches 1 run execute store result entity @s Health float 0.1 run scoreboard players get #curhp e2_tmp
+execute if score #swept e2_tmp matches 1 if score @s e2_lasthp matches 1.. run execute store result entity @s Health float 0.1 run scoreboard players get @s e2_lasthp
 execute if score #swept e2_tmp matches 1 run return 0
 execute if entity @s[tag=e2_boss] run scoreboard players operation @a[tag=e2_atk,limit=1] e2_bossdmg += #wdp e2_tmp
 execute if entity @s[tag=e2_boss] run scoreboard players operation @a[tag=e2_atk,limit=1] e2_bossdmg += #wdm e2_tmp

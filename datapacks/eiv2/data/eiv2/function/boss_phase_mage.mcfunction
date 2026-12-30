@@ -4,7 +4,7 @@ execute store result score #mh e2_tmp run attribute @s minecraft:max_health get
 scoreboard players operation #mh e2_tmp /= #c10 e2_tmp
 execute store result score #ch e2_tmp run data get entity @s Health 1
 scoreboard players operation #ch e2_tmp += #mh e2_tmp
-execute store result entity @s Health double 1 run scoreboard players get #ch e2_tmp
+execute store result entity @s Health float 1 run scoreboard players get #ch e2_tmp
 summon minecraft:drowned ~ ~ ~ {Tags:["e2csum","e2_mob"],PersistenceRequired:1b,Silent:1b,NoAI:0b}
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:max_health base set 22
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:attack_damage base set 3
@@ -13,7 +13,7 @@ execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:knockback_resistanc
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:follow_range base set 32
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:movement_speed base set 0.26
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:scale base set 1.0
-execute as @e[tag=e2csum,limit=1] store result entity @s Health double 1 run scoreboard players set #v e2_tmp 22
+execute as @e[tag=e2csum,limit=1] store result entity @s Health float 1 run scoreboard players set #v e2_tmp 22
 execute store result score @e[tag=e2csum,limit=1] e2_typeid run scoreboard players set #v e2_tmp 6
 execute store result score @e[tag=e2csum,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 4
 execute as @e[tag=e2csum,limit=1] store result score @s e2_lasthp run scoreboard players set #v e2_tmp 220
@@ -30,7 +30,7 @@ execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:knockback_resistanc
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:follow_range base set 32
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:movement_speed base set 0.26
 execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:scale base set 1.0
-execute as @e[tag=e2csum,limit=1] store result entity @s Health double 1 run scoreboard players set #v e2_tmp 22
+execute as @e[tag=e2csum,limit=1] store result entity @s Health float 1 run scoreboard players set #v e2_tmp 22
 execute store result score @e[tag=e2csum,limit=1] e2_typeid run scoreboard players set #v e2_tmp 6
 execute store result score @e[tag=e2csum,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 4
 execute as @e[tag=e2csum,limit=1] store result score @s e2_lasthp run scoreboard players set #v e2_tmp 220

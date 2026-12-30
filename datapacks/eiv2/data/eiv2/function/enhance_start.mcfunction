@@ -1,6 +1,6 @@
 scoreboard players set #c15 e2_tmp 15
-execute unless entity @e[tag=e2_smith,distance=..4] run tellraw @s [{"text":"Нужен кузнец рядом (4 блока).","color":"red"}]
-execute unless entity @e[tag=e2_smith,distance=..4] run return 0
+execute unless entity @e[tag=e2_smith,distance=..7] run tellraw @s [{"text":"Нужен кузнец рядом (7 блоков).","color":"red"}]
+execute unless entity @e[tag=e2_smith,distance=..7] run return 0
 execute unless data item entity @s weapon.mainhand components."minecraft:custom_data".e2_enh run tellraw @s [{"text":"Держи в руке предмет Эйвары для заточки.","color":"red"}]
 execute unless data item entity @s weapon.mainhand components."minecraft:custom_data".e2_enh run return 0
 execute store result score #el e2_tmp run data get item entity @s weapon.mainhand components."minecraft:custom_data".e2_enh 1

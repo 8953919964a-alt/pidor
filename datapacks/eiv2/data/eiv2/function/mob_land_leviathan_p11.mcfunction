@@ -9,7 +9,7 @@ execute as @e[tag=e2pt_leviathan_p11,limit=1] run attribute @s minecraft:knockba
 execute as @e[tag=e2pt_leviathan_p11,limit=1] run attribute @s minecraft:follow_range base set 32
 execute as @e[tag=e2pt_leviathan_p11,limit=1] run attribute @s minecraft:movement_speed base set 0.24
 execute as @e[tag=e2pt_leviathan_p11,limit=1] run attribute @s minecraft:scale base set 1.3
-execute as @e[tag=e2pt_leviathan_p11,limit=1] store result entity @s Health double 1 run scoreboard players set #v e2_tmp 135
+execute as @e[tag=e2pt_leviathan_p11,limit=1] store result entity @s Health float 1 run scoreboard players set #v e2_tmp 135
 execute store result score @e[tag=e2pt_leviathan_p11,limit=1] e2_typeid run scoreboard players set #v e2_tmp 11
 execute store result score @e[tag=e2pt_leviathan_p11,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 4
 execute as @e[tag=e2pt_leviathan_p11,limit=1] store result score @s e2_lasthp run scoreboard players set #v e2_tmp 1350

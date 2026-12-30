@@ -1,5 +1,5 @@
-tellraw @a [{"text":"[EIV2] v32 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
-title @a title {"text":"EIVARA II v32","color":"gold","bold":true}
+tellraw @a [{"text":"[EIV2] v33 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
+title @a title {"text":"EIVARA II v33","color":"gold","bold":true}
 gamerule doDaylightCycle false
 time set day
 weather clear 1000000
@@ -80,6 +80,7 @@ gamerule doDaylightCycle false
 time set day
 weather clear 1000000
 difficulty normal
+gamerule doMobSpawning false
 data modify storage e2:hud heal set value 0.0
 scoreboard players set #c5 e2_tmp 5
 scoreboard players set #c10 e2_tmp 10
