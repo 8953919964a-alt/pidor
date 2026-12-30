@@ -19,6 +19,8 @@ tp @e[tag=e2_merchant,type=minecraft:zombie_villager] 996 70 174
 tp @e[tag=e2_trainer,type=minecraft:zombie_villager] 991 70 186
 tp @e[tag=e2_smith,type=minecraft:zombie_villager] 984 70 171
 tp @e[tag=e2_crafter,type=minecraft:zombie_villager] 1000 70 182
+execute as @e[tag=e2_npc] run data merge entity @s {Fire:0}
+execute as @e[tag=e2_mob] run data merge entity @s {Fire:0}
 execute if score #gt e2_state matches 0 run function eiv2:npc_ensure
 function eiv2:boss_labels
 function eiv2:boss_tick_all
