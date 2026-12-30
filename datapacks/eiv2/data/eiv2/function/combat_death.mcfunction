@@ -1,3 +1,4 @@
+advancement revoke @s only eiv2:combat/death
 execute if score @s e2_mtype matches 21 run return run function eiv2:boss_death_mage
 execute if score @s e2_mtype matches 22 run return run function eiv2:boss_death_hybrid
 execute if score @s e2_mtype matches 23 run return run function eiv2:boss_death_phys

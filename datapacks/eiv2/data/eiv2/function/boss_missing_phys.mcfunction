@@ -1,3 +1,4 @@
+kill @e[tag=e2_boss_phys]
 scoreboard players set #alive_phys e2_state 0
 scoreboard players set #t_phys e2_state 300
 scoreboard players set #ph_phys e2_state 0

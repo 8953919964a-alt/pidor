@@ -1,3 +1,4 @@
+kill @e[tag=e2_boss_raid]
 scoreboard players set #alive_raid e2_state 0
 scoreboard players set #t_raid e2_state 1200
 scoreboard players set #ph_raid e2_state 0

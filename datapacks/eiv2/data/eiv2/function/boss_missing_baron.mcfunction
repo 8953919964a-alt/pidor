@@ -1,3 +1,4 @@
+kill @e[tag=e2_boss_baron]
 scoreboard players set #alive_baron e2_state 0
 scoreboard players set #t_baron e2_state 600
 scoreboard players set #ph_baron e2_state 0

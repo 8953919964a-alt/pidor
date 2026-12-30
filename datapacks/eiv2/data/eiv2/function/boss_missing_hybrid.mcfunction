@@ -1,3 +1,4 @@
+kill @e[tag=e2_boss_hybrid]
 scoreboard players set #alive_hybrid e2_state 0
 scoreboard players set #t_hybrid e2_state 300
 scoreboard players set #ph_hybrid e2_state 0

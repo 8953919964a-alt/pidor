@@ -1,5 +1,4 @@
-tellraw @a [{"text":"[EIV2] v19 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
-function eiv2:npc_ensure
+tellraw @a [{"text":"[EIV2] v20 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
 scoreboard objectives add e2_state dummy
 setworldspawn 991 70 178
 scoreboard objectives add e2_lvl dummy
@@ -11,6 +10,7 @@ scoreboard objectives add e2_state dummy
 scoreboard objectives add e2_tmp dummy
 scoreboard objectives add e2_mlvl dummy
 scoreboard objectives add e2_mtype dummy
+scoreboard objectives add e2_typeid dummy
 scoreboard objectives add e2_bossdmg dummy
 scoreboard objectives add e2_ph dummy
 scoreboard objectives add e2_marm dummy
@@ -64,9 +64,6 @@ execute unless entity @e[tag=e2_npc] run function eiv2:setup
 schedule function eiv2:loop_fast 10t replace
 function eiv2:load_reset
 scoreboard objectives add e2_vshow dummy
-scoreboard objectives add e2_critv dummy
-scoreboard objectives add e2_vampv dummy
-scoreboard objectives add e2_hpm dummy
 scoreboard players set #10 e2_state 10
 scoreboard players set #15 e2_state 15
 bossbar add eiv2:quest {"text":"Квест","color":"yellow","italic":false}
@@ -78,3 +75,6 @@ advancement revoke @a only eiv2:npc/merchant
 advancement revoke @a only eiv2:npc/trainer
 advancement revoke @a only eiv2:npc/smith
 advancement revoke @a only eiv2:npc/crafter
+advancement revoke @a only eiv2:combat/hurt_entity
+advancement revoke @a only eiv2:combat/death
+advancement revoke @a only eiv2:combat/hurt_magic

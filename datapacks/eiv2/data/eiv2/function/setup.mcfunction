@@ -1,4 +1,3 @@
-function eiv2:npc_spawn_all
 function eiv2:gather_init
 scoreboard players set #alive_mage e2_state 0
 scoreboard players set #alive_hybrid e2_state 0

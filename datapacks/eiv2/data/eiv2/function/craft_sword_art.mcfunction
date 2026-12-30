@@ -3,12 +3,12 @@ scoreboard players set #bit22 e2_tmp 4194304
 scoreboard players operation #bits e2_tmp &= #bit22 e2_tmp
 execute unless score #bits e2_tmp matches 4194304 run tellraw @s [{"text":"Сначала изучи рецепт (предмет с элит/боссов).","color":"red"}]
 execute unless score #bits e2_tmp matches 4194304 run return 0
-execute unless entity @s[hasitem={item=minecraft:netherite_sword,components={"minecraft:custom_data":{e2_item:"sword_leg"}}},count=1..}] run tellraw @s [{"text":"Не хватает: Парацесис Залива ×1","color":"red"}]
-execute unless entity @s[hasitem={item=minecraft:netherite_sword,components={"minecraft:custom_data":{e2_item:"sword_leg"}}},count=1..}] run return 0
-execute unless entity @s[hasitem={item=minecraft:echo_shard,components={"minecraft:custom_data":{e2_item:"essence_fallen"}}},count=2..}] run tellraw @s [{"text":"Не хватает: Эссенция падшего ×2","color":"red"}]
-execute unless entity @s[hasitem={item=minecraft:echo_shard,components={"minecraft:custom_data":{e2_item:"essence_fallen"}}},count=2..}] run return 0
-execute unless entity @s[hasitem={item=minecraft:emerald,components={"minecraft:custom_data":{e2_item:"living_gold"}}},count=3..}] run tellraw @s [{"text":"Не хватает: Живое злато ×3","color":"red"}]
-execute unless entity @s[hasitem={item=minecraft:emerald,components={"minecraft:custom_data":{e2_item:"living_gold"}}},count=3..}] run return 0
+execute unless entity @s[hasitem={item=minecraft:netherite_sword,components={"minecraft:custom_data":{e2_item:"sword_leg"}},count=1..}] run tellraw @s [{"text":"Не хватает: Парацесис Залива ×1","color":"red"}]
+execute unless entity @s[hasitem={item=minecraft:netherite_sword,components={"minecraft:custom_data":{e2_item:"sword_leg"}},count=1..}] run return 0
+execute unless entity @s[hasitem={item=minecraft:echo_shard,components={"minecraft:custom_data":{e2_item:"essence_fallen"}},count=2..}] run tellraw @s [{"text":"Не хватает: Эссенция падшего ×2","color":"red"}]
+execute unless entity @s[hasitem={item=minecraft:echo_shard,components={"minecraft:custom_data":{e2_item:"essence_fallen"}},count=2..}] run return 0
+execute unless entity @s[hasitem={item=minecraft:emerald,components={"minecraft:custom_data":{e2_item:"living_gold"}},count=3..}] run tellraw @s [{"text":"Не хватает: Живое злато ×3","color":"red"}]
+execute unless entity @s[hasitem={item=minecraft:emerald,components={"minecraft:custom_data":{e2_item:"living_gold"}},count=3..}] run return 0
 clear @s minecraft:netherite_sword 1
 clear @s minecraft:echo_shard 2
 clear @s minecraft:emerald 3
