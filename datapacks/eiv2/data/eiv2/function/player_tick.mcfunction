@@ -1,4 +1,4 @@
-execute unless score @s e2_loadid = #loadn e2_state run function eiv2:player_reset
+execute unless score @s e2_loadid = #loadn e2_state run scoreboard players operation @s e2_loadid = #loadn e2_state
 execute unless score @s e2_lvl matches 1.. run function eiv2:player_init
 execute if score @s e2_lvl matches 1.. if score @s e2_need matches ..0 run scoreboard players set @s e2_need 120
 execute store result score @s e2_ph run data get entity @s Health 10

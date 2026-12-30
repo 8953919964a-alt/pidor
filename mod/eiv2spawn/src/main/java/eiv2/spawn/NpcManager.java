@@ -1,6 +1,7 @@
 package eiv2.spawn;
 
 import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.LoreComponent;
 import net.minecraft.component.type.NbtComponent;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
@@ -280,6 +281,30 @@ public class NpcManager {
         }
     }
 
+    /** Текст из NBT-компонента с сохранением цвета/жирности/курсива (фолбэк parseItem). */
+    private static Text textFromNbt(NbtElement el) {
+        try {
+            if (el instanceof net.minecraft.nbt.NbtString ns) return Text.literal(ns.asString());
+            if (!(el instanceof NbtCompound nc)) return null;
+            String txt = nc.contains("text") ? nc.getString("text") : "";
+            var mutable = Text.literal(txt);
+            java.util.List<Formatting> fmts = new ArrayList<>();
+            if (nc.contains("color")) {
+                Formatting f = Formatting.byName(nc.getString("color"));
+                if (f != null) fmts.add(f);
+            }
+            if (nc.getBoolean("bold")) fmts.add(Formatting.BOLD);
+            if (nc.contains("italic")) { if (nc.getBoolean("italic")) fmts.add(Formatting.ITALIC); else fmts.add(Formatting.NOT_ITALIC); }
+            if (nc.getBoolean("underlined")) fmts.add(Formatting.UNDERLINE);
+            if (nc.getBoolean("strikethrough")) fmts.add(Formatting.STRIKETHROUGH);
+            if (nc.getBoolean("obfuscated")) fmts.add(Formatting.OBFUSCATED);
+            if (!fmts.isEmpty()) mutable.formatted(fmts.toArray(new Formatting[0]));
+            return mutable;
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
     private static ItemStack parseItem(ServerWorld world, NbtCompound c) {
         if (c == null || !c.contains("id")) return ItemStack.EMPTY;
         try {
@@ -300,11 +325,21 @@ public class NpcManager {
                 stack.set(DataComponentTypes.CUSTOM_DATA, NbtComponent.of(comps.getCompound("minecraft:custom_data")));
             }
             if (comps.contains("minecraft:custom_name")) {
-                NbtElement nameEl = comps.get("minecraft:custom_name");
-                String txt = "";
-                if (nameEl instanceof NbtCompound nc && nc.contains("text")) txt = nc.getString("text");
-                else if (nameEl instanceof net.minecraft.nbt.NbtString ns) txt = ns.asString();
-                if (!txt.isEmpty()) stack.set(DataComponentTypes.CUSTOM_NAME, Text.literal(txt));
+                Text nm = textFromNbt(comps.get("minecraft:custom_name"));
+                if (nm != null && !nm.getString().isEmpty()) stack.set(DataComponentTypes.CUSTOM_NAME, nm);
+            }
+            // v65: лор больше не теряем в фолбэке (раньше оставались только имя+data — ванильный вид)
+            if (comps.contains("minecraft:lore")) {
+                try {
+                    NbtList loreList = comps.getList("minecraft:lore", NbtElement.COMPOUND_TYPE);
+                    java.util.List<Text> lines = new ArrayList<>();
+                    for (int li = 0; li < loreList.size(); li++) {
+                        Text lt = textFromNbt(loreList.get(li));
+                        if (lt != null) lines.add(lt);
+                    }
+                    if (!lines.isEmpty()) stack.set(DataComponentTypes.LORE, new LoreComponent(lines, java.util.List.of()));
+                } catch (Throwable ignored) {
+                }
             }
             return stack;
         } catch (Throwable ex) {

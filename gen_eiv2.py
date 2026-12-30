@@ -228,8 +228,8 @@ def comp_item(iid, lvl=0):
     if iid in RECIPE_ITEMS: cd['e2_recipe']=iid
     cmd=1000+ITORDER.index(iid) if iid in ITORDER else 2000+list(ITEMS).index(iid)
     comp={'minecraft:custom_data':cd,'minecraft:custom_model_data':{'floats':[float(cmd)]},
-          'minecraft:custom_name':J_({'text':nm,'color':it['color'],'italic':False}),
-          'minecraft:lore':[J_(l) for l in lore]}
+          'minecraft:custom_name':{'text':nm,'color':it['color'],'italic':False},
+          'minecraft:lore':list(lore)}
     if k in ('sword','axe','staff'):
         comp['minecraft:attribute_modifiers']=[
             {'type':'minecraft:attack_damage','amount':round(dp/10-1,2),'operation':'add_value','id':f'e2:{iid}_atk','slot':'mainhand'},
@@ -252,8 +252,8 @@ def _snbt(v):
 def give_str(iid,lvl=0,count=1):
     # 1.21.4: выдачи компонентным синтаксисом (старый NBT {CustomModelData:..} в /give не работает)
     comp=comp_item(iid,lvl)
-    comp['minecraft:custom_name']=json.loads(comp['minecraft:custom_name'])
-    comp['minecraft:lore']=[json.loads(x) for x in comp['minecraft:lore']]
+    if isinstance(comp['minecraft:custom_name'],str): comp['minecraft:custom_name']=json.loads(comp['minecraft:custom_name'])
+    comp['minecraft:lore']=[json.loads(x) if isinstance(x,str) else x for x in comp['minecraft:lore']]
     parts=[]
     for k,v in comp.items():
         if k=='minecraft:custom_name': parts.append("%s='%s'"%(k,json.dumps(v,ensure_ascii=False,separators=(',',':'))))
@@ -412,7 +412,7 @@ for iid,it in ITEMS.items():
 print('part2: items',len(ITEMS),'loot tables + spawns + enhance written')
 
 # ---------- мета: пак, теги, тип урона ----------
-J('pack.mcmeta', {'pack':{'pack_format':61,'description':'Эйвара II v64 — локация 1: Портовый город'}})
+J('pack.mcmeta', {'pack':{'pack_format':61,'description':'Эйвара II v65 — локация 1: Портовый город'}})
 J('data/minecraft/tags/function/load.json', {'values':['eiv2:main_load']})
 J('data/minecraft/tags/function/tick.json', {'values':['eiv2:main_tick']})
 J('data/eiv2/advancement/boot_tick.json',{'criteria':{'tick':{'trigger':'minecraft:tick'},'inv':{'trigger':'minecraft:inventory_changed'}},'requirements':[['tick'],['inv']],'rewards':{'function':'eiv2:boot'}})
@@ -431,6 +431,7 @@ load.append('scoreboard objectives setdisplay sidebar')
 load.append('kill @e[tag=e2_mob,tag=!e2_boss]')
 load.append('kill @e[type=minecraft:wither,tag=e2_boss_baron]')
 load.append('kill @e[type=minecraft:wither,tag=e2_boss]')
+load.append('kill @e[tag=e2_boss_lbl]')
 for _i in range(1,6):
     load.append(f'team add e2q{_i}')
     load.append(f'team join e2q{_i} #q{_i}')
@@ -468,7 +469,7 @@ F('main_tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:npc/tick20']))
 F('main_driver','\n'.join(['scoreboard players set #drvdead e2_tmp 1','scoreboard players add #hb_drv e2_state 1','function eiv2:main_tick']))
 F('sess_pulse','\n'.join(['scoreboard players add #hb_sess e2_state 1','schedule function eiv2:sess_pulse 10t replace']))
-F('welcome','title @a title {"text":"EIVARA II v64","color":"gold","bold":true}\ntellraw @a [{"text":"[EIV2] v64 LOAD OK","color":"green"}]')
+F('welcome','title @a title {"text":"EIVARA II v65","color":"gold","bold":true}\ntellraw @a [{"text":"[EIV2] v65 LOAD OK","color":"green"}]')
 F('load','function eiv2:main_load')
 F('tick','function eiv2:main_tick')
 F('boot','\n'.join([
@@ -516,12 +517,17 @@ F('player/init','\n'.join([
  'scoreboard players set @s e2_money 50','scoreboard players set @s e2_cls 0','scoreboard players set @s e2_qstage 0',
  'scoreboard players set @s e2_qprog 0','scoreboard players set @s e2_qneed 0','scoreboard players set @s e2_recipes 0',
  'scoreboard players set @s e2_raidkills 0','scoreboard players set @s e2_pend 0','scoreboard players set @s e2_hst 0','scoreboard players set @s e2_fcd 0','scoreboard players set @s e2_vflag 0','scoreboard players set @s e2_mhpdisp 20','scoreboard players set @s e2_mtype 0','scoreboard players set @s e2_bk 0','scoreboard players set @s e2_pit_mage 0','scoreboard players set @s e2_pit_hybrid 0','scoreboard players set @s e2_pit_phys 0','scoreboard players set @s e2_pit_baron 0','scoreboard players set @s e2_pit_raid 0','scoreboard players set @s e2_vrem 0','scoreboard players set @s e2_vshow 0',
+ 'effect clear @s','experience set @s 0 levels','experience set @s 0 points',
+ 'scoreboard players set @s e2_ghp 0','scoreboard players set @s e2_gres 0','scoreboard players set @s e2_marm 0',
+ 'scoreboard players set @s e2_wdp 0','scoreboard players set @s e2_wdm 0','scoreboard players set @s e2_wcrit 0','scoreboard players set @s e2_wvamp 0','scoreboard players set @s e2_wtag 0',
  'attribute @s minecraft:max_health base set 20',
+ 'scoreboard players set #h20 e2_tmp 20','execute store result entity @s Health float 1 run scoreboard players get #h20 e2_tmp',
+ 'data modify entity @s foodLevel set value 20','data modify entity @s foodSaturationLevel set value 20.0f',
  'gamemode survival @s','spawnpoint @s 991 71 178','tp @s 991 71 178',
  'give @s minecraft:carrot_on_a_stick'+CARROT_NBT+' 1',
  'give @s '+give_str('bread2',0,6),
  'tellraw @s [{"text":"⚓ Эйвара II: Портовый город","color":"gold","bold":true}]',
- 'tellraw @s [{"text":"ПКМ по груди NPC. v64 · diag: /trigger e2_trig set 200","color":"gray"}]',
+ 'tellraw @s [{"text":"ПКМ по груди NPC. v65 · diag: /trigger e2_trig set 200","color":"gray"}]',
  'playsound minecraft:ui.button.click master @s']))
 lines=['execute if score @s e2_xp < @s e2_need run return 0',
  'scoreboard players operation @s e2_xp -= @s e2_need',
@@ -597,7 +603,7 @@ F('player/gap_aura','\n'.join([
  'execute if score #gap e2_tmp matches 2 run effect give @s minecraft:weakness 2 1 true',
  'execute if score #gap e2_tmp matches 1 run effect give @s minecraft:weakness 2 0 true']))
 F('player/tick','\n'.join([
- 'execute unless score @s e2_loadid = #loadn e2_state run function eiv2:player/reset',
+ 'execute unless score @s e2_loadid = #loadn e2_state run scoreboard players operation @s e2_loadid = #loadn e2_state',
  'execute unless score @s e2_lvl matches 1.. run function eiv2:player/init',
  'execute if score @s e2_lvl matches 1.. if score @s e2_need matches ..0 run scoreboard players set @s e2_need 120',
  'execute store result score @s e2_ph run data get entity @s Health 10',
@@ -613,7 +619,7 @@ F('player/tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:player/tick20',
  'execute if score #gt e2_state matches 4 run function eiv2:player/recipe_scan',
    'execute if score @s e2_hintcd matches 1.. run scoreboard players remove @s e2_hintcd 1']))
-F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v64","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v64: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
+F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v65","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v65: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
 F('player/tick20','\n'.join([
  'function eiv2:player/gear_stats',
  'function eiv2:player/gap_aura',
@@ -670,7 +676,7 @@ _np=['execute store result score #chp e2_tmp run data get entity @s Health 10','
      'execute store result storage e2:tmpname max int 1 run attribute @s minecraft:max_health get']
 for _mid,_m in sorted(ALLMOBS.items()):
     _np.append(f'execute if score @s e2_typeid matches {_mid} run data modify storage e2:tmpname name set value "{_m["name"]}"')
-    _cc='red' if _mid>=21 else ('gold' if _m.get('elite') else 'white')
+    _cc='gold' if _mid==25 else ('dark_red' if _mid>=21 else ('red' if _m.get('elite') else 'white'))
     _np.append(f'execute if score @s e2_typeid matches {_mid} run data modify storage e2:tmpname c set value "{_cc}"')
 _np.append('function eiv2:combat/nameplate with storage e2:tmpname')
 F('combat/nameplate_prep','\n'.join(_np))
@@ -851,7 +857,7 @@ _dl+=['execute if score #rxp e2_tmp matches 1.. run scoreboard players operation
  'tag @s add e2_vac','schedule function eiv2:combat/vacuum 2t','scoreboard players set @s e2_mtype 0']
 F('combat/death','\n'.join(_dl))
 F('combat/vacuum','\n'.join(['execute as @a[tag=e2_vac] at @s as @e[type=minecraft:item,distance=..6] run tp @s ~ ~1 ~','tag @a[tag=e2_vac] remove e2_vac']))
-F('combat/leash','execute as @e[tag=e2_mob,tag=!e2_boss] at @s unless entity @a[distance=..32] run tp @s ~ -300 ~')
+F('combat/leash','execute as @e[tag=e2_mob,tag=!e2_boss,tag=!e2fall] at @s unless entity @a[distance=..32] run tp @s ~ -300 ~')
 F('combat/leash_home','\n'.join(['scoreboard players add @s e2_hx 0','execute if score @s e2_hx matches 0 run return run kill @s','execute store result entity @s Pos[0] double 0.1 run scoreboard players get @s e2_hx','execute store result entity @s Pos[1] double 0.1 run scoreboard players get @s e2_hy','execute store result entity @s Pos[2] double 0.1 run scoreboard players get @s e2_hz']))
 F('combat/leash_back','\n'.join(['execute as @s run function eiv2:combat/leash_home','execute store result entity @s Health float 1 run attribute @s minecraft:max_health get 1','scoreboard players set @s e2_lasthp -1']))
 F('quest/progress','\n'.join([
@@ -902,7 +908,7 @@ _npc=['kill @e[type=minecraft:villager,tag=e2_npc]','kill @e[type=minecraft:zomb
 _ensure=['kill @e[type=minecraft:zombie_villager,tag=!e2_npc,x=900,dx=200,y=40,dy=70,z=120,dz=140]','kill @e[type=minecraft:villager,tag=!e2_npc,x=900,dx=200,y=40,dy=70,z=120,dz=140]']
 for key,name,col,x,y,z,prof,hint in NPCS:
     nj=J_({'text':name,'color':col,'bold':True})
-    pass  # v64: предметы у NPC не удаляем
+    pass  # v65: предметы у NPC не удаляем
 F('npc/spawn_all','\n'.join(_npc))
 import re as _re
 _ensure2=[]
@@ -943,7 +949,7 @@ _lr.append('kill @e[type=minecraft:text_display,tag=e2_npc_text]')
 _lr.append('function eiv2:npc/ensure')
 F('load_reset','\n'.join(_lr))
 F('admin/give','\n'.join('give @s '+give_str(_iid,0,1) for _iid in ['sword_t1','sword_t2l','sword_t2m','sword_t3','sword_leg','sword_art']))
-_diag=['tellraw @s [{"text":"=== DIAG v64 ===","color":"gold","bold":true}]',
+_diag=['tellraw @s [{"text":"=== DIAG v65 ===","color":"gold","bold":true}]',
  'tellraw @s ["loop: ",{"score":{"name":"#loopn","objective":"e2_state"}}," tick20: ",{"score":{"name":"#t20n","objective":"e2_state"}}," loadn: ",{"score":{"name":"#loadn","objective":"e2_state"}}]',
  'tellraw @s ["ты: lvl ",{"score":{"name":"@s","objective":"e2_lvl"}}," cls ",{"score":{"name":"@s","objective":"e2_cls"}}," stage ",{"score":{"name":"@s","objective":"e2_qstage"}}," loadid ",{"score":{"name":"@s","objective":"e2_loadid"}}," hp ",{"score":{"name":"@s","objective":"e2_hpd"}}," heal10 ",{"score":{"name":"@s","objective":"e2_heal10"}}]']
 for _nm3,_tg3 in (('Бран','elder'),('Мира','merchant'),('Олаф','trainer'),('Гром','smith'),('Рем','crafter')):
@@ -1218,7 +1224,7 @@ for _dp,_dn,_fs in os.walk(os.path.join(ROOT,'data')):
 _lf=os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction')
 _lt=open(_lf,encoding='utf-8').read()
 if 'EIV2 LOAD OK' not in _lt:
-    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v64 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v64\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
+    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v65 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v65\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
 
 # ---------- инлайн ensure в tick + диагностика в чат ----------
 try:
@@ -1300,8 +1306,9 @@ try:
         _nm=name+(' — '+lore if lore else '')
         return f"minecraft:{icon}[custom_name='{J_({'text':_nm,'color':color,'italic':False,'bold':True})}',custom_data={{e2_gui:1b,e2_act:{act}}},max_stack_size=1]"
     def _itemnbt(icon,name,color,act,lore=None):
-        _nm=name+(' — '+lore if lore else '')
-        return '{"id":"minecraft:%s","count":1,"components":{"minecraft:custom_name":%s,"minecraft:custom_data":{e2_gui:1b,e2_act:%d},"minecraft:max_stack_size":1}}'%(icon,J_({'text':_nm,'color':color,'italic':False,'bold':True}),act)
+        _lr=''
+        if lore: _lr=',"minecraft:lore":['+J_({'text':lore,'color':'gray','italic':False})+']'
+        return '{"id":"minecraft:%s","count":1,"components":{"minecraft:custom_name":%s%s,"minecraft:custom_data":{e2_gui:1b,e2_act:%d},"minecraft:max_stack_size":1}}'%(icon,J_({'text':name,'color':color,'italic':False,'bold':True}),_lr,act)
     def _btn(slot,icon,name,color,act,lore=None):
         return f'data modify storage e2:gui items[{slot}] set value '+_itemnbt(icon,name,color,act,lore)
     def _iname(iid,fb): return ITEMS.get(iid,{}).get('name',fb)
@@ -1682,7 +1689,7 @@ README='''ЭЙВАРА II — локация 1: Портовый город (д�
 (наши узлы сбора). Игроки в выживании (survival). Рейд: 3 Осколка врат → кнопка у Старейшины (этап 7 квеста).
 '''
 open('EIVARA2_README.txt','w',encoding='utf-8').write(README)
-# ---------- v64: revoke боевых адвансментов (после flatten, id с прямым слешем) ----------
+# ---------- v65: revoke боевых адвансментов (после flatten, id с прямым слешем) ----------
 try:
     _FD2=os.path.join(ROOT,'data/eiv2/function')
     for _fn,_adv in (('combat_hurt_entity','eiv2:combat/hurt_entity'),('combat_death','eiv2:combat/death'),('combat_player_hurt_magic','eiv2:combat/hurt_magic')):
@@ -1695,7 +1702,7 @@ try:
     if 'eiv2:combat/hurt_entity' not in _t:
         open(_p,'w',encoding='utf-8').write(_t.rstrip('\n')+'\nadvancement revoke @a only eiv2:combat/hurt_entity\nadvancement revoke @a only eiv2:combat/death\nadvancement revoke @a only eiv2:combat/hurt_magic\n')
 except Exception as _e:
-    print('v64 combat revokes skipped:',_e)
+    print('v65 combat revokes skipped:',_e)
 
 with zipfile.ZipFile('Eivara2_loc1.zip','w',zipfile.ZIP_DEFLATED) as z:
     z.write('EIVARA2_README.txt')

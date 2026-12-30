@@ -22,7 +22,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "drowner_p1",
@@ -46,7 +46,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "drowner_p2",
@@ -70,7 +70,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "drowner_p3",
@@ -94,7 +94,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "drowner_p4",
@@ -118,7 +118,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "drowner_p5",
@@ -142,7 +142,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "drowner_p6",
@@ -166,7 +166,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "drowner_p7",
@@ -190,7 +190,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "drowner_p8",
@@ -214,7 +214,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "drowner_p9",
@@ -238,7 +238,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "boar_p10",
@@ -262,7 +262,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "boar_p11",
@@ -286,7 +286,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "boar_p12",
@@ -310,7 +310,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "boar_p13",
@@ -334,7 +334,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "boar_p14",
@@ -358,7 +358,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "boar_p15",
@@ -382,7 +382,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "boar_p16",
@@ -406,7 +406,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "boar_p17",
@@ -430,7 +430,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "boar_p18",
@@ -454,7 +454,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "boar_p19",
@@ -478,7 +478,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p20",
@@ -502,7 +502,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p21",
@@ -526,7 +526,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p22",
@@ -550,7 +550,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p23",
@@ -574,7 +574,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p24",
@@ -598,7 +598,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p25",
@@ -622,7 +622,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p26",
@@ -646,7 +646,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p27",
@@ -670,7 +670,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p28",
@@ -694,7 +694,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p29",
@@ -718,7 +718,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p30",
@@ -742,7 +742,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p31",
@@ -766,7 +766,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p32",
@@ -790,7 +790,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p33",
@@ -814,7 +814,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p34",
@@ -838,7 +838,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p35",
@@ -862,7 +862,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p36",
@@ -886,7 +886,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p37",
@@ -910,7 +910,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p38",
@@ -934,7 +934,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p39",
@@ -958,7 +958,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p40",
@@ -982,7 +982,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p41",
@@ -1006,7 +1006,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p42",
@@ -1030,7 +1030,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p43",
@@ -1054,7 +1054,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p44",
@@ -1078,7 +1078,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p45",
@@ -1102,7 +1102,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p46",
@@ -1126,7 +1126,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p47",
@@ -1150,7 +1150,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p48",
@@ -1174,7 +1174,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "vor_p49",
@@ -1198,7 +1198,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p50",
@@ -1222,7 +1222,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p51",
@@ -1246,7 +1246,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p52",
@@ -1270,7 +1270,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p53",
@@ -1294,7 +1294,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p54",
@@ -1318,7 +1318,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p55",
@@ -1342,7 +1342,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p56",
@@ -1366,7 +1366,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p57",
@@ -1390,7 +1390,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p58",
@@ -1414,7 +1414,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p59",
@@ -1438,7 +1438,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "toplyak_p60",
@@ -1462,7 +1462,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "toplyak_p61",
@@ -1486,7 +1486,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "toplyak_p62",
@@ -1510,7 +1510,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "toplyak_p63",
@@ -1534,7 +1534,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "toplyak_p64",
@@ -1558,7 +1558,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "toplyak_p65",
@@ -1582,7 +1582,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "toplyak_p66",
@@ -1606,7 +1606,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "toplyak_p67",
@@ -1630,7 +1630,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "toplyak_p68",
@@ -1654,7 +1654,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "toplyak_p69",
@@ -1678,7 +1678,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p70",
@@ -1702,7 +1702,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p71",
@@ -1726,7 +1726,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p72",
@@ -1750,7 +1750,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p73",
@@ -1774,7 +1774,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p74",
@@ -1798,7 +1798,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p75",
@@ -1822,7 +1822,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p76",
@@ -1846,7 +1846,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p77",
@@ -1870,7 +1870,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p78",
@@ -1894,7 +1894,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p79",
@@ -1918,7 +1918,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p80",
@@ -1942,7 +1942,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p81",
@@ -1966,7 +1966,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p82",
@@ -1990,7 +1990,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p83",
@@ -2014,7 +2014,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p84",
@@ -2038,7 +2038,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p85",
@@ -2062,7 +2062,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p86",
@@ -2086,7 +2086,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p87",
@@ -2110,7 +2110,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p88",
@@ -2134,7 +2134,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "slime_p89",
@@ -2158,7 +2158,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p90",
@@ -2182,7 +2182,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p91",
@@ -2206,7 +2206,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p92",
@@ -2230,7 +2230,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p93",
@@ -2254,7 +2254,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p94",
@@ -2278,7 +2278,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p95",
@@ -2302,7 +2302,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p96",
@@ -2326,7 +2326,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p97",
@@ -2350,7 +2350,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p98",
@@ -2374,7 +2374,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "reed_p99",
@@ -2398,7 +2398,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "overseer_p0",
@@ -2422,7 +2422,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "overseer_p1",
@@ -2446,7 +2446,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "keeper_p2",
@@ -2470,7 +2470,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "keeper_p3",
@@ -2494,7 +2494,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "keeper_p4",
@@ -2518,7 +2518,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "keeper_p5",
@@ -2542,7 +2542,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "shadow_p6",
@@ -2566,7 +2566,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "shadow_p7",
@@ -2590,7 +2590,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "captain_p8",
@@ -2614,7 +2614,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "captain_p9",
@@ -2638,7 +2638,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "leviathan_p10",
@@ -2662,7 +2662,7 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
   },
   {
    "key": "leviathan_p11",
@@ -2686,8 +2686,440 @@
    "cap": 2,
    "trigger": 20,
    "respawn": 30,
-   "drop": 40
+   "drop": 8
+  },
+  {
+   "key": "road_a1",
+   "mob": "minecraft:zombie",
+   "typeId": 1,
+   "name": "Прибрежный вор",
+   "lvl": 1,
+   "hp": 12,
+   "pd": 2,
+   "md": 0,
+   "arm": 0,
+   "spd": 0.27,
+   "scale": 1.0,
+   "elite": false,
+   "hand": "minecraft:stone_sword",
+   "chest": "minecraft:leather_chestplate",
+   "helmet": "leather",
+   "x": 965,
+   "y": 70,
+   "z": 150,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
+  },
+  {
+   "key": "road_a2",
+   "mob": "minecraft:zombie",
+   "typeId": 1,
+   "name": "Прибрежный вор",
+   "lvl": 1,
+   "hp": 12,
+   "pd": 2,
+   "md": 0,
+   "arm": 0,
+   "spd": 0.27,
+   "scale": 1.0,
+   "elite": false,
+   "hand": "minecraft:stone_sword",
+   "chest": "minecraft:leather_chestplate",
+   "helmet": "leather",
+   "x": 935,
+   "y": 68,
+   "z": 120,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
+  },
+  {
+   "key": "road_a3",
+   "mob": "minecraft:cave_spider",
+   "typeId": 3,
+   "name": "Тростниковая тварь",
+   "lvl": 2,
+   "hp": 14,
+   "pd": 2,
+   "md": 0,
+   "arm": 0,
+   "spd": 0.34,
+   "scale": 1.0,
+   "elite": false,
+   "hand": "",
+   "chest": "",
+   "helmet": "",
+   "x": 905,
+   "y": 66,
+   "z": 90,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
+  },
+  {
+   "key": "road_a4",
+   "mob": "minecraft:cave_spider",
+   "typeId": 3,
+   "name": "Тростниковая тварь",
+   "lvl": 2,
+   "hp": 14,
+   "pd": 2,
+   "md": 0,
+   "arm": 0,
+   "spd": 0.34,
+   "scale": 1.0,
+   "elite": false,
+   "hand": "",
+   "chest": "",
+   "helmet": "",
+   "x": 880,
+   "y": 64,
+   "z": 55,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
+  },
+  {
+   "key": "road_a5",
+   "mob": "minecraft:zombie",
+   "typeId": 1,
+   "name": "Прибрежный вор",
+   "lvl": 1,
+   "hp": 12,
+   "pd": 2,
+   "md": 0,
+   "arm": 0,
+   "spd": 0.27,
+   "scale": 1.0,
+   "elite": false,
+   "hand": "minecraft:stone_sword",
+   "chest": "minecraft:leather_chestplate",
+   "helmet": "leather",
+   "x": 860,
+   "y": 60,
+   "z": 25,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
+  },
+  {
+   "key": "road_b1",
+   "mob": "minecraft:zombie",
+   "typeId": 1,
+   "name": "Прибрежный вор",
+   "lvl": 1,
+   "hp": 12,
+   "pd": 2,
+   "md": 0,
+   "arm": 0,
+   "spd": 0.27,
+   "scale": 1.0,
+   "elite": false,
+   "hand": "minecraft:stone_sword",
+   "chest": "minecraft:leather_chestplate",
+   "helmet": "leather",
+   "x": 991,
+   "y": 70,
+   "z": 120,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
+  },
+  {
+   "key": "road_b2",
+   "mob": "minecraft:cave_spider",
+   "typeId": 3,
+   "name": "Тростниковая тварь",
+   "lvl": 2,
+   "hp": 14,
+   "pd": 2,
+   "md": 0,
+   "arm": 0,
+   "spd": 0.34,
+   "scale": 1.0,
+   "elite": false,
+   "hand": "",
+   "chest": "",
+   "helmet": "",
+   "x": 1000,
+   "y": 70,
+   "z": 85,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
+  },
+  {
+   "key": "road_b3",
+   "mob": "minecraft:drowned",
+   "typeId": 6,
+   "name": "Утопленник-рыбак",
+   "lvl": 2,
+   "hp": 22,
+   "pd": 3,
+   "md": 0,
+   "arm": 1,
+   "spd": 0.26,
+   "scale": 1.0,
+   "elite": false,
+   "hand": "minecraft:trident",
+   "chest": "",
+   "helmet": "",
+   "x": 1035,
+   "y": 70,
+   "z": 40,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
+  },
+  {
+   "key": "road_b4",
+   "mob": "minecraft:zombie",
+   "typeId": 1,
+   "name": "Прибрежный вор",
+   "lvl": 1,
+   "hp": 12,
+   "pd": 2,
+   "md": 0,
+   "arm": 0,
+   "spd": 0.27,
+   "scale": 1.0,
+   "elite": false,
+   "hand": "minecraft:stone_sword",
+   "chest": "minecraft:leather_chestplate",
+   "helmet": "leather",
+   "x": 1060,
+   "y": 70,
+   "z": 5,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
+  },
+  {
+   "key": "road_c1",
+   "mob": "minecraft:husk",
+   "typeId": 2,
+   "name": "Топляк-грузчик",
+   "lvl": 2,
+   "hp": 18,
+   "pd": 2,
+   "md": 0,
+   "arm": 1,
+   "spd": 0.2,
+   "scale": 1.15,
+   "elite": false,
+   "hand": "minecraft:stone_axe",
+   "chest": "minecraft:chainmail_chestplate",
+   "helmet": "",
+   "x": 1010,
+   "y": 70,
+   "z": 220,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
+  },
+  {
+   "key": "road_c2",
+   "mob": "minecraft:husk",
+   "typeId": 2,
+   "name": "Топляк-грузчик",
+   "lvl": 2,
+   "hp": 18,
+   "pd": 2,
+   "md": 0,
+   "arm": 1,
+   "spd": 0.2,
+   "scale": 1.15,
+   "elite": false,
+   "hand": "minecraft:stone_axe",
+   "chest": "minecraft:chainmail_chestplate",
+   "helmet": "",
+   "x": 1045,
+   "y": 71,
+   "z": 260,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
+  },
+  {
+   "key": "road_c3",
+   "mob": "minecraft:husk",
+   "typeId": 2,
+   "name": "Топляк-грузчик",
+   "lvl": 2,
+   "hp": 18,
+   "pd": 2,
+   "md": 0,
+   "arm": 1,
+   "spd": 0.2,
+   "scale": 1.15,
+   "elite": false,
+   "hand": "minecraft:stone_axe",
+   "chest": "minecraft:chainmail_chestplate",
+   "helmet": "",
+   "x": 1080,
+   "y": 71,
+   "z": 330,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
+  },
+  {
+   "key": "road_d1",
+   "mob": "minecraft:zombie",
+   "typeId": 1,
+   "name": "Прибрежный вор",
+   "lvl": 1,
+   "hp": 12,
+   "pd": 2,
+   "md": 0,
+   "arm": 0,
+   "spd": 0.27,
+   "scale": 1.0,
+   "elite": false,
+   "hand": "minecraft:stone_sword",
+   "chest": "minecraft:leather_chestplate",
+   "helmet": "leather",
+   "x": 955,
+   "y": 70,
+   "z": 230,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
+  },
+  {
+   "key": "road_d2",
+   "mob": "minecraft:husk",
+   "typeId": 2,
+   "name": "Топляк-грузчик",
+   "lvl": 2,
+   "hp": 18,
+   "pd": 2,
+   "md": 0,
+   "arm": 1,
+   "spd": 0.2,
+   "scale": 1.15,
+   "elite": false,
+   "hand": "minecraft:stone_axe",
+   "chest": "minecraft:chainmail_chestplate",
+   "helmet": "",
+   "x": 925,
+   "y": 69,
+   "z": 270,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
+  },
+  {
+   "key": "road_d3",
+   "mob": "minecraft:slime",
+   "typeId": 4,
+   "name": "Озёрный слизень",
+   "lvl": 2,
+   "hp": 22,
+   "pd": 2,
+   "md": 0,
+   "arm": 0,
+   "spd": 0.22,
+   "scale": 1.6,
+   "elite": false,
+   "hand": "",
+   "chest": "",
+   "helmet": "",
+   "x": 895,
+   "y": 69,
+   "z": 330,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
+  },
+  {
+   "key": "road_e1",
+   "mob": "minecraft:piglin_brute",
+   "typeId": 5,
+   "name": "Дикий вепрь",
+   "lvl": 2,
+   "hp": 20,
+   "pd": 3,
+   "md": 0,
+   "arm": 1,
+   "spd": 0.3,
+   "scale": 1.0,
+   "elite": false,
+   "hand": "minecraft:iron_axe",
+   "chest": "minecraft:leather_chestplate",
+   "helmet": "",
+   "x": 1030,
+   "y": 72,
+   "z": 140,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
+  },
+  {
+   "key": "road_e2",
+   "mob": "minecraft:drowned",
+   "typeId": 6,
+   "name": "Утопленник-рыбак",
+   "lvl": 2,
+   "hp": 22,
+   "pd": 3,
+   "md": 0,
+   "arm": 1,
+   "spd": 0.26,
+   "scale": 1.0,
+   "elite": false,
+   "hand": "minecraft:trident",
+   "chest": "",
+   "helmet": "",
+   "x": 1100,
+   "y": 68,
+   "z": 150,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
+  },
+  {
+   "key": "road_e3",
+   "mob": "minecraft:slime",
+   "typeId": 4,
+   "name": "Озёрный слизень",
+   "lvl": 2,
+   "hp": 22,
+   "pd": 2,
+   "md": 0,
+   "arm": 0,
+   "spd": 0.22,
+   "scale": 1.6,
+   "elite": false,
+   "hand": "",
+   "chest": "",
+   "helmet": "",
+   "x": 1150,
+   "y": 64,
+   "z": 190,
+   "cap": 2,
+   "trigger": 20,
+   "respawn": 30,
+   "drop": 8
   }
  ],
- "version": 2
+ "version": 3
 }

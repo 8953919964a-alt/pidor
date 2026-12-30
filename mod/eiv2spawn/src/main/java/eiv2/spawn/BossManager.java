@@ -1,16 +1,15 @@
 package eiv2.spawn;
 
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.attribute.EntityAttribute;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.boss.BossBar;
 import net.minecraft.entity.boss.ServerBossBar;
-import net.minecraft.entity.decoration.ArmorStandEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.entity.mob.SlimeEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.Registries;
 import net.minecraft.scoreboard.ScoreHolder;
@@ -120,6 +119,10 @@ public class BossManager {
         try {
             List<Entity> dead = new ArrayList<>();
             for (Entity e : world.iterateEntities()) {
+                // v65: плавающие подписи арен убраны полностью — старые стенды из сейва долой
+                boolean isLabel = e.getCommandTags().contains("e2_boss_lbl");
+                if (!isLabel) for (String t : e.getCommandTags()) if (t.startsWith("e2_lbl_")) { isLabel = true; break; }
+                if (isLabel) { dead.add(e); continue; }
                 for (Def d : DEFS) {
                     if (e.getCommandTags().contains("e2_boss_" + d.key)
                             && !Registries.ENTITY_TYPE.getId(e.getType()).equals(Identifier.of("minecraft", d.et))) {
@@ -148,10 +151,10 @@ public class BossManager {
         ServerWorld world = server.getOverworld();
         if (world == null) return;
         try {
-            // старый визер из сейва может лежать в незагруженном чанке: повторный скан каждые 10 сек
-            if (tickCounter % 200 == 0) cleanupLegacy(world);
+            // старый визер/подписи из сейва: скан каждые 10 сек в первую минуту, дальше раз в минуту
+            if (tickCounter % 200 == 0 && (tickCounter < 1200 || tickCounter % 1200 == 0)) cleanupLegacy(world);
             for (State st : STATES) tickState(server, world, st);
-            if (tickCounter++ % 200 == 0) ensureLabels(world);
+            tickCounter++;
         } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: BossManager tick error", ex);
         }
@@ -178,8 +181,8 @@ public class BossManager {
                     boss.fallDistance = 0F;
                 }
             }
-            // как boss_missing в датапаке: босс "ушёл" — игроков рядом давно нет
-            if (st.age >= 100 && nearestDist(world, d.x, d.y, d.z) > 40) {
+            // v65: раньше босс исчезал через 5 сек, если игрок отошёл >40 от ЯКОРЯ (середина боя!)
+            if (st.age >= 1200 && nearestDist(world, boss.getX(), boss.getY(), boss.getZ()) > 60) {
                 boss.discard();
                 resetAlive(st);
                 st.respawnTimer = d.resp;
@@ -217,7 +220,7 @@ public class BossManager {
                 st.id = e.getUuid();
                 st.alive = true;
                 st.handled = false;
-                st.age = 100;
+                st.age = 0;
                 ensureBar(st);
                 st.bar.setVisible(true);
                 return true;
@@ -238,7 +241,7 @@ public class BossManager {
             NbtCompound pnbt = new NbtCompound();
             pnbt.putBoolean("PersistenceRequired", true);
             boss.readNbt(pnbt);
-            boss.setPosition(d.x, d.y + 40, d.z); // падение с неба, как dropmark в датапаке
+            boss.setPosition(d.x, d.y + (d.key.equals("baron") ? 3 : 40), d.z); // падение с неба; blaze не падает — у земли
             boss.setSilent(true);
             boss.addCommandTag("e2_tmp");
             boss.addCommandTag("e2_mob");
@@ -253,7 +256,7 @@ public class BossManager {
             setAttr(boss, EntityAttributes.SCALE, d.scale);
             boss.setHealth(d.hp);
             boss.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, StatusEffectInstance.INFINITE, 0, false, false));
-            boss.setCustomName(Text.literal("Lv" + d.lvl + " 👑 " + d.name).formatted(Formatting.RED, Formatting.BOLD));
+            boss.setCustomName(Text.literal("Lv" + d.lvl + " 👑 " + d.name).formatted(d.key.equals("raid") ? Formatting.GOLD : Formatting.DARK_RED, Formatting.BOLD));
             boss.setCustomNameVisible(true);
             if (!world.spawnEntity(boss)) { st.respawnTimer = 10; return; }
             initScores(server, boss, d.typeId, d.lvl, d.hp);
@@ -324,6 +327,7 @@ public class BossManager {
             le.setSilent(true);
             le.addCommandTag("e2_mob");
             for (String t : extraTags) le.addCommandTag(t);
+            if (le instanceof SlimeEntity slime) slime.setSize(1, false); // v65: до атрибутов, иначе max_health пересчитается в размер^2
             setAttr(le, EntityAttributes.MAX_HEALTH, hp);
             setAttr(le, EntityAttributes.ATTACK_DAMAGE, pd);
             setAttr(le, EntityAttributes.ARMOR, arm);
@@ -331,6 +335,7 @@ public class BossManager {
             setAttr(le, EntityAttributes.FOLLOW_RANGE, 32.0);
             setAttr(le, EntityAttributes.MOVEMENT_SPEED, spd);
             setAttr(le, EntityAttributes.SCALE, scale);
+            setAttr(le, EntityAttributes.MAX_HEALTH, hp);
             le.setHealth(hp);
             le.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, StatusEffectInstance.INFINITE, 0, false, false));
             if (!world.spawnEntity(le)) return;
@@ -407,8 +412,9 @@ public class BossManager {
 
     private static void ensureBar(State st) {
         if (st.bar == null) {
-            st.bar = new ServerBossBar(Text.literal(st.def.name).formatted(Formatting.RED, Formatting.BOLD),
-                    BossBar.Color.RED, BossBar.Style.PROGRESS);
+            boolean raid = st.def.key.equals("raid");
+            st.bar = new ServerBossBar(Text.literal(st.def.name).formatted(raid ? Formatting.GOLD : Formatting.DARK_RED, Formatting.BOLD),
+                    raid ? BossBar.Color.YELLOW : BossBar.Color.RED, BossBar.Style.PROGRESS);
             st.bar.setVisible(false);
         }
     }
@@ -620,34 +626,6 @@ public class BossManager {
         setAttr(boss, EntityAttributes.ATTACK_DAMAGE, pd);
         setAttr(boss, EntityAttributes.MOVEMENT_SPEED, spd);
         tellNear(server, boss, radius, json);
-    }
-
-    // ---------- подписи у арен ----------
-
-    private static void ensureLabels(ServerWorld world) {
-        for (Def d : DEFS) {
-            // v64: без игрока рядом чанк арены выгружен — спавн туда плодил дубли стендов в сейве (38k сущностей в F3)
-            if (nearestDist(world, d.x, d.y, d.z) > 160) continue;
-            List<Entity> found = new ArrayList<>();
-            for (Entity e : world.iterateEntities()) {
-                if (e.getCommandTags().contains("e2_lbl_" + d.key)) found.add(e);
-            }
-            if (!found.isEmpty()) {
-                for (int i = 1; i < found.size(); i++) found.get(i).discard();
-                continue;
-            }
-            ArmorStandEntity stand = new ArmorStandEntity(EntityType.ARMOR_STAND, world);
-            stand.setPosition(d.x, d.y + 3, d.z);
-            stand.setSilent(true);
-            stand.setInvisible(true);
-            stand.setInvulnerable(true);
-            stand.addCommandTag("e2_boss_lbl");
-            stand.addCommandTag("e2_lbl_" + d.key);
-            stand.setCustomName(Text.literal("👑 " + d.name).formatted(Formatting.RED, Formatting.BOLD)
-                    .append(Text.literal(" Lv" + d.lvl + " · " + d.loc).formatted(Formatting.GRAY)));
-            stand.setCustomNameVisible(true);
-            world.spawnEntity(stand);
-        }
     }
 
     // ---------- диагностика/команды ----------

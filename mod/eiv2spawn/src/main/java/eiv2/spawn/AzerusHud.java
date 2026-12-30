@@ -6,6 +6,7 @@ import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.NbtComponent;
 import net.minecraft.item.ItemStack;
+import net.minecraft.scoreboard.ScoreHolder;
 
 /**
  * Кастомный HUD в стиле Azerus RPG: крупный блок HP/XP/уровня прямо над хотбаром слева,
@@ -27,6 +28,20 @@ public class AzerusHud {
     private static final int COL_TRACK = 0xFF3D9BFF;
 
     private static int score(MinecraftClient client, String objective) {
+        // v65: в сингле читаем СЕРВЕРНЫЙ скорборд напрямую — клиентская копия dummy-объективов
+        // может не синхронизироваться, и трекер навсегда оставался на stage 0 («Возьми первое задание»)
+        try {
+            var server = client.getServer();
+            if (server != null && client.player != null) {
+                var sboard = server.getScoreboard();
+                var sobj = sboard.getNullableObjective(objective);
+                if (sobj != null) {
+                    var ss = sboard.getScore(ScoreHolder.fromName(client.player.getName().getString()), sobj);
+                    if (ss != null) return ss.getScore();
+                }
+            }
+        } catch (Throwable ignored) {
+        }
         try {
             var board = client.world.getScoreboard();
             var obj = board.getNullableObjective(objective);

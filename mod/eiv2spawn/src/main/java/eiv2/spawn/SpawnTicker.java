@@ -62,7 +62,10 @@ public class SpawnTicker {
             while (it.hasNext()) {
                 Map.Entry<UUID, Integer> e = it.next();
                 Entity ent = world.getEntity(e.getKey());
-                if (ent == null || e.getValue() <= 0) {
+                if (ent == null) {
+                    it.remove();
+                } else if (e.getValue() <= 0) {
+                    ent.removeCommandTag("e2fall");
                     it.remove();
                 } else {
                     ent.fallDistance = 0F;
@@ -84,7 +87,7 @@ public class SpawnTicker {
                 for (Entity ent : world.iterateEntities()) {
                     census.merge(ent.getType().toString(), 1, Integer::sum);
                     var tags = ent.getCommandTags();
-                    if (ent.getType() == EntityType.TEXT_DISPLAY && tags.contains("e2_boss_lbl")) { stale.add(ent); continue; }
+                    if (tags.contains("e2_boss_lbl")) { stale.add(ent); continue; }
                     if (!tags.contains("e2_mob") || tags.contains("e2_boss")) continue;
                     if (!TRACKED.contains(ent.getUuid())) stale.add(ent);
                 }
@@ -157,7 +160,8 @@ public class SpawnTicker {
                 for (Entity m : mobs) setScore(server, m, "e2_lasthp", -1);
             }
 
-            if (best > (double) p.trigger * p.trigger) continue;
+            double trig = Math.min(32.0, p.trigger + 8.0); // v65: спавн раньше — пачки не оставались пустыми вплотную
+            if (best > trig * trig) continue;
             if (mobs.size() >= p.cap) {
                 p.timer = p.respawn;
                 continue;
@@ -199,15 +203,17 @@ public class SpawnTicker {
         pnbt.putBoolean("PersistenceRequired", true);
         e.readNbt(pnbt);
 
-        e.setPosition(p.x, p.y + p.drop, p.z);
+        e.setPosition(p.x, p.y + Math.max(0, Math.min(p.drop, 10)), p.z); // v65: drop 40 уводил моба в void-leash датапака (>32 от игрока)
         e.setSilent(true);
         e.addCommandTag("e2_mob");
         e.addCommandTag(p.elite ? "e2_elite" : "e2_white");
         e.addCommandTag("e2pt_" + p.key);
         e.addCommandTag("e2sp_" + p.key);
         e.addCommandTag("e2_tmp");
+        e.addCommandTag("e2fall"); // датапак combat_leash не трогает падающих (снимает SpawnTicker)
 
         if (e instanceof LivingEntity living) {
+            if (e instanceof SlimeEntity slime) slime.setSize(1, false); // v65: ДО атрибутов — setSize пересчитывал max_health в 1 (HP 22/1)
             setAttr(living, EntityAttributes.MAX_HEALTH, p.hp);
             setAttr(living, EntityAttributes.ATTACK_DAMAGE, p.pd);
             setAttr(living, EntityAttributes.ARMOR, p.arm);
@@ -220,7 +226,7 @@ public class SpawnTicker {
             living.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, StatusEffectInstance.INFINITE, 0, false, false));
 
             Text name = Text.literal("Lv" + p.lvl + " " + (p.elite ? "⭐ " : "") + p.name)
-                    .formatted(p.elite ? Formatting.GOLD : Formatting.WHITE);
+                    .formatted(p.elite ? Formatting.RED : Formatting.WHITE); // v65: элитки красные (датапак prep — тоже red)
             e.setCustomName(name);
             e.setCustomNameVisible(true);
 
@@ -229,9 +235,9 @@ public class SpawnTicker {
             if (p.helmet != null && !p.helmet.isEmpty()) {
                 equip(living, EquipmentSlot.HEAD, "minecraft:" + p.helmet + "_helmet");
             }
-            if (e instanceof SlimeEntity slime) {
-                slime.setSize(1, false);
-            }
+            // переутверждаем max HP после экипировки/сайза: страховка от пересчёта атрибута
+            setAttr(living, EntityAttributes.MAX_HEALTH, p.hp);
+            living.setHealth((float) p.hp);
         }
 
         if (!world.spawnEntity(e)) return false;
@@ -242,6 +248,9 @@ public class SpawnTicker {
         // prep — по временному тегу e2init (спавн последовательный, гонок limit=1 нет)
         setScore(server, e, "e2_typeid", p.typeId);
         setScore(server, e, "e2_mlvl", p.lvl);
+        setScore(server, e, "e2_hx", p.x * 10);
+        setScore(server, e, "e2_hy", p.y * 10);
+        setScore(server, e, "e2_hz", p.z * 10);
         e.addCommandTag("e2init");
         dispatch(server, world, "execute as @e[tag=e2init,limit=1] run function eiv2:combat_nameplate_prep");
         dispatch(server, world, "execute as @e[tag=e2init,limit=1] run tag @s remove e2init");
