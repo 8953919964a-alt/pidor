@@ -297,8 +297,8 @@ public class BossManager {
             var board = server.getScoreboard();
             var obj = board.getNullableObjective(objective);
             if (obj == null) return;
-            var sc = board.getScore(ScoreHolder.fromName(e.getUuidAsString()), obj);
-            if (sc != null) sc.setScore(value);
+            var sc = board.getOrCreateScore(obj, ScoreHolder.fromName(e.getUuidAsString()), true);
+            sc.setScore(value);
         } catch (Throwable ignored) {
         }
     }
@@ -390,7 +390,8 @@ public class BossManager {
     /** Команда от лица игрока (без селекторов @e[uuid=...] — они молча не матчились). */
     private static int runAs(MinecraftServer server, ServerPlayerEntity p, String cmd) {
         try {
-            return server.getCommandManager().executeWithPrefix(p.getCommandSource().withSilent(), cmd);
+            server.getCommandManager().executeWithPrefix(p.getCommandSource().withSilent(), cmd);
+            return 1;
         } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: boss runAs failed: " + cmd, ex);
             return 0;

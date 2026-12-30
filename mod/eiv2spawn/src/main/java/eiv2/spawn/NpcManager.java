@@ -326,7 +326,8 @@ public class NpcManager {
     /** Команда от лица игрока — селекторы @e[uuid=...] в integrated молча не матчились, из-за них не работала отрисовка GUI. */
     private static int runAs(MinecraftServer server, ServerPlayerEntity p, String cmd) {
         try {
-            return server.getCommandManager().executeWithPrefix(p.getCommandSource().withSilent(), cmd);
+            server.getCommandManager().executeWithPrefix(p.getCommandSource().withSilent(), cmd);
+            return 1;
         } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: runAs failed: " + cmd, ex);
             return 0;
