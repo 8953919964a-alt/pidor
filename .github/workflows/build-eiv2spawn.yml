@@ -22,6 +22,17 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
+      - name: Probe loom availability
+        continue-on-error: true
+        run: |
+          for u in \
+            "https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml" \
+            "https://maven.fabricmc.net/fabric-loom/fabric-loom.gradle.plugin/maven-metadata.xml" \
+            "https://plugins.gradle.org/m2/fabric-loom/fabric-loom.gradle.plugin/maven-metadata.xml" ; do
+            echo "::error::PROBE $u"
+            curl -fsS "$u" | grep -oE '<version>[^<]+</version>' | sed 's/<[^>]*>//g' | tail -35 | while IFS= read -r v; do echo "::error::  VER $v"; done
+            echo "::error::PROBE-END"
+          done
       - name: Build mod jar
         working-directory: mod/eiv2spawn
         run: |
