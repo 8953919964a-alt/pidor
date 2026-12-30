@@ -21,7 +21,7 @@ execute unless score #bt_cur e2_state = #bt_prev e2_state run scoreboard players
 execute unless score #bd_cur e2_state = #bd_prev e2_state run scoreboard players set #bt_wait e2_state 0
 scoreboard players operation #bt_prev e2_state = #bt_cur e2_state
 scoreboard players operation #bd_prev e2_state = #bd_cur e2_state
-execute if score #bt_wait e2_state matches 10.. run schedule function eiv2:main_driver 1t
+execute if score #bt_wait e2_state matches 10.. run scoreboard players set #bt_wait e2_state 0
 execute if score #bt_wait e2_state matches 10.. run scoreboard players set #bt_wait e2_state 0
 scoreboard players operation #bl_cur e2_state = #hb_loop e2_state
 execute if score #bl_cur e2_state = #bl_prev e2_state run scoreboard players add #bl_wait e2_state 1

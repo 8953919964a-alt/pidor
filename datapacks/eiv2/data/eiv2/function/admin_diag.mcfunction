@@ -1,4 +1,4 @@
-tellraw @s [{"text":"=== DIAG v30 ===","color":"gold","bold":true}]
+tellraw @s [{"text":"=== DIAG v31 ===","color":"gold","bold":true}]
 tellraw @s ["loop: ",{"score":{"name":"#loopn","objective":"e2_state"}}," tick20: ",{"score":{"name":"#t20n","objective":"e2_state"}}," loadn: ",{"score":{"name":"#loadn","objective":"e2_state"}}]
 tellraw @s ["ты: lvl ",{"score":{"name":"@s","objective":"e2_lvl"}}," cls ",{"score":{"name":"@s","objective":"e2_cls"}}," stage ",{"score":{"name":"@s","objective":"e2_qstage"}}," loadid ",{"score":{"name":"@s","objective":"e2_loadid"}}," hp ",{"score":{"name":"@s","objective":"e2_hpd"}}," heal10 ",{"score":{"name":"@s","objective":"e2_heal10"}}]
 execute if entity @e[tag=e2_elder,type=minecraft:zombie_villager] run tellraw @s [{"text":"Бран: тело OK","color":"green"}]

@@ -1,5 +1,5 @@
-tellraw @a [{"text":"[EIV2] v30 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
-title @a title {"text":"EIVARA II v30","color":"gold","bold":true}
+tellraw @a [{"text":"[EIV2] v31 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
+title @a title {"text":"EIVARA II v31","color":"gold","bold":true}
 gamerule doDaylightCycle false
 time set day
 weather clear 1000000
@@ -45,19 +45,19 @@ scoreboard objectives add e2_side dummy
 scoreboard objectives modify e2_side displayname {"text":"⚔ Задания","color":"gold","bold":true,"italic":false}
 scoreboard objectives setdisplay sidebar e2_side
 team add e2q1
-scoreboard players join e2q1 #q1
+team join e2q1 #q1
 scoreboard players set #q1 e2_side 5
 team add e2q2
-scoreboard players join e2q2 #q2
+team join e2q2 #q2
 scoreboard players set #q2 e2_side 4
 team add e2q3
-scoreboard players join e2q3 #q3
+team join e2q3 #q3
 scoreboard players set #q3 e2_side 3
 team add e2q4
-scoreboard players join e2q4 #q4
+team join e2q4 #q4
 scoreboard players set #q4 e2_side 2
 team add e2q5
-scoreboard players join e2q5 #q5
+team join e2q5 #q5
 scoreboard players set #q5 e2_side 1
 scoreboard objectives add e2_trig trigger
 scoreboard objectives add e2_rc minecraft.used:minecraft.carrot_on_a_stick

@@ -31,7 +31,7 @@ execute if score #wtag e2_tmp matches 1.. if score #roll2 e2_tmp <= #wtag e2_tmp
 scoreboard players operation #heal e2_tmp = #wdp e2_tmp
 scoreboard players operation #heal e2_tmp += #wdm e2_tmp
 scoreboard players operation #heal e2_tmp *= #wvamp e2_tmp
-scoreboard players operation #heal e2_tmp /= #c100 e2_tmp
+# vamp: #heal в сотых HP, остаток копим в heal_attacker
 execute if score #wvamp e2_tmp matches 1.. if score #heal e2_tmp matches 1.. run function eiv2:combat_heal_attacker
 execute if score @s e2_typeid matches 10 if score @s e2_tmp matches 0 run function eiv2:combat_captain_summon
 execute unless score #critf e2_tmp matches 1 run function eiv2:combat_popup_normal

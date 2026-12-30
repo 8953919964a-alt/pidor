@@ -1,4 +1,5 @@
 scoreboard players set #alive_raid e2_state 0
+scoreboard players set #bage_raid e2_state 0
 scoreboard players set #t_raid e2_state 1200
 scoreboard players set #ph_raid e2_state 0
 scoreboard players set #ph1_raid e2_state 0
