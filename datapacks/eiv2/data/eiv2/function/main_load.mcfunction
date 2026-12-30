@@ -1,5 +1,5 @@
-tellraw @a [{"text":"[EIV2] v22 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
-title @a title {"text":"EIVARA II v22","color":"gold","bold":true}
+tellraw @a [{"text":"[EIV2] v23 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
+title @a title {"text":"EIVARA II v23","color":"gold","bold":true}
 gamerule doDaylightCycle false
 time set day
 weather clear 1000000
@@ -66,6 +66,11 @@ bossbar add eiv2:quest {"text":"","italic":false}
 bossbar set eiv2:quest visible false
 execute unless entity @e[tag=e2_npc] run function eiv2:setup
 schedule function eiv2:loop_fast 10t replace
+schedule function eiv2:sess_pulse 10t replace
+scoreboard players set #hb_sess e2_state 0
+scoreboard players set #hb_tick e2_state 0
+scoreboard players set #hb_drv e2_state 0
+scoreboard players set #hb_loop e2_state 0
 function eiv2:load_reset
 scoreboard objectives add e2_vshow dummy
 scoreboard players set #10 e2_state 10
