@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "phobias.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MinecraftServerMixin",
+    "CommandManagerMixin",
+    "EntityDamageMixin",
+    "ItemMaxUseMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

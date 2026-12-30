@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "phobias",
+  "version": "1.0.0",
+  "name": "Phobias",
+  "description": "Gain a new random phobia every 5 minutes (configurable). 30 phobias from OddSense Phobias, recreated for Minecraft 1.21.4. Press ` (backtick) to toggle the phobia list HUD.",
+  "authors": ["OddSense (original idea)", "Recreated for 1.21.4"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "phobias.PhobiasMod"
+    ],
+    "client": [
+      "phobias.client.PhobiasClient"
+    ]
+  },
+  "mixins": [
+    "phobias.mixins.json",
+    "phobias.client.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21"
+  }
+}
