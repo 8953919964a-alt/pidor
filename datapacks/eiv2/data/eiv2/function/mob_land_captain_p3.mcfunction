@@ -1,4 +1,4 @@
-execute at @e[tag=e2_drop_captain_p3,limit=1] run summon minecraft:zombie_villager ~ ~1 ~ {CustomName:'{"text":"Lv6 ⭐ Капитан утопленников","color":"red","bold":false}',CustomNameVisible:1b,Silent:1b,PersistenceRequired:1b,Tags:["e2_tmp","e2_mob","e2_elite","e2pt_captain_p3"]}
+execute at @e[tag=e2_drop_captain_p3,limit=1] run summon minecraft:zombie_villager ~ ~1 ~ {CustomName:'{"text":"Lv6 ⭐ Капитан утопленников","color":"red","bold":false}',CustomNameVisible:1b,Silent:1b,ActiveEffects:[{id:"minecraft:fire_resistance",duration:2147483647,amplifier:0b,ambient:1b,show_particles:0b}],PersistenceRequired:1b,Tags:["e2_tmp","e2_mob","e2_elite","e2pt_captain_p3"]}
 execute store result score @e[tag=e2_tmp,limit=1] e2_hx run data get entity @e[tag=e2_drop_captain_p3,limit=1] Pos[0] 10
 execute store result score @e[tag=e2_tmp,limit=1] e2_hy run data get entity @e[tag=e2_drop_captain_p3,limit=1] Pos[1] 10
 execute store result score @e[tag=e2_tmp,limit=1] e2_hz run data get entity @e[tag=e2_drop_captain_p3,limit=1] Pos[2] 10

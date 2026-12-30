@@ -1,3 +1,4 @@
+tellraw @a [{"text":"[EIV2] мир сброшен: NPC, мобы и персонаж — с чистого листа","color":"gold"}]
 kill @e[tag=e2_mob]
 kill @e[type=minecraft:chest_minecart,tag=e2_gui]
 kill @e[tag=e2_npc]

@@ -1,4 +1,4 @@
-tellraw @s [{"text":"=== DIAG v20 ===","color":"gold","bold":true}]
+tellraw @s [{"text":"=== DIAG v21 ===","color":"gold","bold":true}]
 tellraw @s ["loop: ",{"score":{"name":"#loopn","objective":"e2_state"}}," tick20: ",{"score":{"name":"#t20n","objective":"e2_state"}}," loadn: ",{"score":{"name":"#loadn","objective":"e2_state"}}]
 tellraw @s ["ты: lvl ",{"score":{"name":"@s","objective":"e2_lvl"}}," cls ",{"score":{"name":"@s","objective":"e2_cls"}}," stage ",{"score":{"name":"@s","objective":"e2_qstage"}}," loadid ",{"score":{"name":"@s","objective":"e2_loadid"}}," hp ",{"score":{"name":"@s","objective":"e2_hpd"}}," heal10 ",{"score":{"name":"@s","objective":"e2_heal10"}}]
 execute if entity @e[tag=e2_elder,type=minecraft:zombie_villager] run tellraw @s [{"text":"Бран: тело OK","color":"green"}]
@@ -31,3 +31,7 @@ execute if entity @e[type=minecraft:chest_minecart,tag=e2_gui_crafter] run tellr
 execute unless entity @e[type=minecraft:chest_minecart,tag=e2_gui_crafter] run tellraw @s [{"text":"Рем: НЕТ вагонетки","color":"red"}]
 execute store result score #by e2_tmp run data get entity @e[tag=e2_crafter,type=minecraft:zombie_villager,limit=1] Pos[1] 1
 tellraw @s ["Рем тело Y: ",{"score":{"name":"#by","objective":"e2_tmp"}}]
+execute if items entity @e[type=minecraft:chest_minecart,tag=e2_gui_trainer,limit=1] container.11 * run tellraw @s [{"text":"Олаф: кнопка на месте (слот 11 занят)","color":"green"}]
+execute unless items entity @e[type=minecraft:chest_minecart,tag=e2_gui_trainer,limit=1] container.11 * run tellraw @s [{"text":"Олаф: слот 11 ПУСТ (окно не нарисовано)","color":"red"}]
+execute if entity @e[tag=e2_hit_trainer] run tellraw @s [{"text":"Олаф: хитбокс OK","color":"green"}]
+execute unless entity @e[tag=e2_hit_trainer] run tellraw @s [{"text":"Олаф: НЕТ хитбокса","color":"red"}]
