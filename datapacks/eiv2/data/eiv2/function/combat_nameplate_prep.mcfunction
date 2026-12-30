@@ -1,3 +1,6 @@
+execute store result score #chp e2_tmp run data get entity @s Health 10
+execute if score #chp e2_tmp = @s e2_lasthp run return 0
+scoreboard players operation @s e2_lasthp = #chp e2_tmp
 data remove storage e2:tmpname name
 data remove storage e2:tmpname c
 execute store result storage e2:tmpname lvl int 1 run scoreboard players get @s e2_mlvl

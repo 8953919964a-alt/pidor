@@ -16,6 +16,4 @@ execute unless score @s e2_trig matches 1.. run scoreboard players enable @s e2_
 execute if score @s e2_trig matches 1.. run function eiv2:admin_menu
 execute if score @s e2_trig matches 1.. run scoreboard players set @s e2_trig 0
 execute if score #gt e2_state matches 0 run function eiv2:player_tick20
-execute if score #gt e2_state matches 0 run function eiv2:hud_bar
-execute if score #gt e2_state matches 0 run function eiv2:hud_quest
 execute if score @s e2_hintcd matches 1.. run scoreboard players remove @s e2_hintcd 1

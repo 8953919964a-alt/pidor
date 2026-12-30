@@ -16,16 +16,3 @@ tp @e[tag=e2_trainer,type=minecraft:zombie_villager] 991 70 186
 tp @e[tag=e2_smith,type=minecraft:zombie_villager] 984 70 171
 tp @e[tag=e2_crafter,type=minecraft:zombie_villager] 1000 70 182
 tp @e[tag=e2_archivist,type=minecraft:zombie_villager] 984 70 189
-
-execute as @a[scores={e2_lvl=1..}] run scoreboard players operation @s e2_mhpd = @s e2_mhpdisp
-execute as @a[scores={e2_lvl=1..}] run scoreboard players operation @s e2_hpd = @s e2_ph
-execute as @a[scores={e2_lvl=1..}] run scoreboard players operation @s e2_hpd /= #c10 e2_tmp
-execute as @a[scores={e2_lvl=1..}] run scoreboard players operation @s e2_heal10 = @s e2_heal100
-execute as @a[scores={e2_lvl=1..}] if score @s e2_hflash matches 1.. run scoreboard players remove @s e2_hflash 1
-execute as @a[scores={e2_lvl=1..}] run scoreboard players operation @s e2_heal10 += #c5 e2_tmp
-execute as @a[scores={e2_lvl=1..}] run scoreboard players operation @s e2_heal10 /= #c10 e2_tmp
-execute as @a[scores={e2_lvl=1..}] run scoreboard players operation @s e2_healw = @s e2_heal10
-execute as @a[scores={e2_lvl=1..}] run scoreboard players operation @s e2_healw /= #c10 e2_tmp
-execute as @a[scores={e2_lvl=1..}] run scoreboard players operation @s e2_healf = @s e2_heal10
-execute as @a[scores={e2_lvl=1..}] run scoreboard players operation @s e2_healf %= #c10 e2_tmp
-execute as @a[scores={e2_lvl=1..}] if score @s e2_heal10 matches ..9 if score @s e2_hflash matches 1.. run title @s actionbar ["",{"text":"+0.","color":"green","bold":true,"italic":false},{"score":{"name":"@s","objective":"e2_heal10"},"color":"green","bold":true},{"text":"  ❤ ","color":"red","italic":false},{"score":{"name":"@s","objective":"e2_hpd"},"color":"red"},{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_mhpd"},"color":"red"},{"text":" ◆ ","color":"gold","italic":false},{"score":{"name":"@s","objective":"e2_money"},"color":"gold"},{"text":"  Ур.","color":"aqua","italic":false},{"score":{"name":"@s","objective":"e2_lvl"},"color":"yellow"},{"text":"  XP ","color":"green","italic":false},{"score":{"name":"@s","objective":"e2_xp"},"color":"green"},{"text":"/","color":"gray","italic":false},{"score":{"name":"@s","objective":"e2_need"},"color":"green"}]

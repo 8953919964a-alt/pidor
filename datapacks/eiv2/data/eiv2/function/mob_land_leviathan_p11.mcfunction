@@ -12,8 +12,8 @@ execute as @e[tag=e2_new,limit=1] run attribute @s minecraft:scale base set 1.3
 execute as @e[tag=e2_new,limit=1] store result entity @s Health float 1 run scoreboard players set #v e2_tmp 135
 execute store result score @e[tag=e2_new,limit=1] e2_typeid run scoreboard players set #v e2_tmp 11
 execute store result score @e[tag=e2_new,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 4
-execute as @e[tag=e2_new,limit=1] store result score @s e2_lasthp run scoreboard players set #v e2_tmp 1350
 execute as @e[tag=e2_new,limit=1] run function eiv2:combat_nameplate_prep
+execute as @e[tag=e2_new,limit=1] store result score @s e2_lasthp run scoreboard players set #v e2_tmp 1350
 tag @e[tag=e2_new] remove e2_new
 # init по уникальному тегу завершена
 kill @e[tag=e2_drop_leviathan_p11]
