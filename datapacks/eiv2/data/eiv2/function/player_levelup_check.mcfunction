@@ -1,16 +1,16 @@
 execute if score @s e2_xp < @s e2_need run return 0
 scoreboard players operation @s e2_xp -= @s e2_need
 scoreboard players add @s e2_lvl 1
-execute if score @s e2_lvl matches 2 run scoreboard players set @s e2_need 500
-execute if score @s e2_lvl matches 3 run scoreboard players set @s e2_need 1500
-execute if score @s e2_lvl matches 4 run scoreboard players set @s e2_need 2800
-execute if score @s e2_lvl matches 5 run scoreboard players set @s e2_need 4500
-execute if score @s e2_lvl matches 6 run scoreboard players set @s e2_need 4300
-execute if score @s e2_lvl matches 7 run scoreboard players set @s e2_need 1800
-execute if score @s e2_lvl matches 8 run scoreboard players set @s e2_need 1800
-execute if score @s e2_lvl matches 9 run scoreboard players set @s e2_need 1200
-execute if score @s e2_lvl matches 10 run scoreboard players set @s e2_need 1800
-execute if score @s e2_lvl matches 11 run scoreboard players set @s e2_need 1600
+execute if score @s e2_lvl matches 2 run scoreboard players set @s e2_need 300
+execute if score @s e2_lvl matches 3 run scoreboard players set @s e2_need 600
+execute if score @s e2_lvl matches 4 run scoreboard players set @s e2_need 1000
+execute if score @s e2_lvl matches 5 run scoreboard players set @s e2_need 2000000000
+execute if score @s e2_lvl matches 6 run scoreboard players set @s e2_need 2000000000
+execute if score @s e2_lvl matches 7 run scoreboard players set @s e2_need 2000000000
+execute if score @s e2_lvl matches 8 run scoreboard players set @s e2_need 2000000000
+execute if score @s e2_lvl matches 9 run scoreboard players set @s e2_need 2000000000
+execute if score @s e2_lvl matches 10 run scoreboard players set @s e2_need 2000000000
+execute if score @s e2_lvl matches 11 run scoreboard players set @s e2_need 2000000000
 execute if score @s e2_lvl matches 12 run scoreboard players set @s e2_need 2000000000
 scoreboard players operation #hp e2_tmp = @s e2_lvl
 scoreboard players operation #hp e2_tmp -= #c1 e2_tmp

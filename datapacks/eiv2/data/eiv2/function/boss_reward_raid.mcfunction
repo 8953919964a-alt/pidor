@@ -5,10 +5,10 @@ scoreboard players operation #q e2_tmp /= #bk0 e2_tmp
 scoreboard players operation #q e2_tmp %= #c2 e2_tmp
 scoreboard players operation #bk e2_tmp = #q e2_tmp
 scoreboard players operation #bk e2_tmp *= #bk0 e2_tmp
-execute if score #bk e2_tmp matches 0 run scoreboard players add @s e2_xp 2500
-execute if score #bk e2_tmp matches 0 run scoreboard players add @s e2_money 3000
-execute if score #bk e2_tmp matches 1.. run scoreboard players add @s e2_xp 500
-execute if score #bk e2_tmp matches 1.. run scoreboard players add @s e2_money 1000
+execute if score #bk e2_tmp matches 0 run scoreboard players add @s e2_xp 1500
+execute if score #bk e2_tmp matches 0 run scoreboard players add @s e2_money 2000
+execute if score #bk e2_tmp matches 1.. run scoreboard players add @s e2_xp 300
+execute if score #bk e2_tmp matches 1.. run scoreboard players add @s e2_money 666
 scoreboard players set #bk e2_tmp 16
 scoreboard players operation #q e2_tmp = @s e2_bk
 scoreboard players operation #q e2_tmp /= #bk e2_tmp

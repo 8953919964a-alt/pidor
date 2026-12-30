@@ -1,17 +1,17 @@
 execute if entity @e[tag=e2_boss_mage] run return 0
-execute at @e[tag=e2_drop_mage,limit=1] run summon minecraft:evoker ~ ~1 ~ {CustomName:'{"text":"Lv6 👑 Хранитель Маяка","color":"red","bold":true}',CustomNameVisible:1b,Silent:1b,ActiveEffects:[{id:"minecraft:fire_resistance",duration:2147483647,amplifier:0b,ambient:1b,show_particles:0b}],PersistenceRequired:1b,Tags:["e2_tmp","e2_mob","e2_boss","e2_boss_mage"]}
+execute at @e[tag=e2_drop_mage,limit=1] run summon minecraft:evoker ~ ~1 ~ {CustomName:'{"text":"Lv3 👑 Хранитель Маяка","color":"red","bold":true}',CustomNameVisible:1b,Silent:1b,ActiveEffects:[{id:"minecraft:fire_resistance",duration:2147483647,amplifier:0b,ambient:1b,show_particles:0b}],PersistenceRequired:1b,Tags:["e2_tmp","e2_mob","e2_boss","e2_boss_mage"]}
 execute store result score @e[tag=e2_tmp,limit=1] e2_hx run data get entity @e[tag=e2_drop_mage,limit=1] Pos[0] 10
 execute store result score @e[tag=e2_tmp,limit=1] e2_hy run data get entity @e[tag=e2_drop_mage,limit=1] Pos[1] 10
 execute store result score @e[tag=e2_tmp,limit=1] e2_hz run data get entity @e[tag=e2_drop_mage,limit=1] Pos[2] 10
-attribute @e[tag=e2_tmp,limit=1] minecraft:max_health base set 140
+attribute @e[tag=e2_tmp,limit=1] minecraft:max_health base set 120
 attribute @e[tag=e2_tmp,limit=1] minecraft:attack_damage base set 2
 attribute @e[tag=e2_tmp,limit=1] minecraft:armor base set 3
 attribute @e[tag=e2_tmp,limit=1] minecraft:knockback_resistance base set 1
 attribute @e[tag=e2_tmp,limit=1] minecraft:movement_speed base set 0.26
 attribute @e[tag=e2_tmp,limit=1] minecraft:scale base set 1.15
-execute store result entity @e[tag=e2_tmp,limit=1] Health double 1 run scoreboard players set #v e2_tmp 140
+execute store result entity @e[tag=e2_tmp,limit=1] Health double 1 run scoreboard players set #v e2_tmp 120
 execute store result score @e[tag=e2_tmp,limit=1] e2_typeid run scoreboard players set #v e2_tmp 21
-execute store result score @e[tag=e2_tmp,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 6
+execute store result score @e[tag=e2_tmp,limit=1] e2_mlvl run scoreboard players set #v e2_tmp 3
 execute as @e[tag=e2_tmp,limit=1] run function eiv2:combat_nameplate_prep
 tag @e[tag=e2_tmp,limit=1] remove e2_tmp
 scoreboard players set #alive_mage e2_state 1
@@ -20,6 +20,6 @@ bossbar set e2_bossbar visible true
 bossbar set e2_bossbar name {"text":"Хранитель Маяка","color":"red","bold":true}
 execute at @e[tag=e2_drop_mage,limit=1] run bossbar set e2_bossbar players @a[distance=..60]
 execute store result bossbar e2_bossbar value run scoreboard players set #v e2_state 100
-execute at @e[tag=e2_drop_mage,limit=1] run tellraw @a[distance=..80] {"text":"⚔ Появился босс: Хранитель Маяка (Lv6)","color":"red","bold":true}
+execute at @e[tag=e2_drop_mage,limit=1] run tellraw @a[distance=..80] {"text":"⚔ Появился босс: Хранитель Маяка (Lv3)","color":"red","bold":true}
 playsound minecraft:entity.evoker.ambient master @a[distance=..60] 991 69 48
 kill @e[tag=e2_drop_mage]

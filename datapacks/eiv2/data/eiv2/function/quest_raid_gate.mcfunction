@@ -4,4 +4,4 @@ execute if score #alive_raid e2_state matches 1 run tellraw @s [{"text":"Рей�
 execute if score #alive_raid e2_state matches 1 run return 0
 clear @s minecraft:amethyst_shard 3
 function eiv2:boss_spawn_raid
-tellraw @s [{"text":"🌀 Врата открыты! Архаэль ждёт на Кольцевой арене (1010, 265).","color":"light_purple","bold":true}]
+tellraw @s [{"text":"🌀 Врата открыты! Архаэль ждёт на юго-западной арене (881, 283).","color":"light_purple","bold":true}]
