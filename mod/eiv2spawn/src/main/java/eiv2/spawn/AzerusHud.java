@@ -31,7 +31,7 @@ public class AzerusHud {
             var m = board.getScoreHolderObjectives(client.player);
             if (m == null) return 0;
             for (var e : m.entrySet()) {
-                if (e.getKey() != null && objective.equals(e.getKey().getName())) return e.getIntValue();
+                if (e.getKey() != null && objective.equals(e.getKey().getName())) return e.getValue();
             }
             return 0;
         } catch (Throwable ex) {
