@@ -16,7 +16,7 @@ public final class ModEntities {
             Registries.ENTITY_TYPE, NPC_ID,
             EntityType.Builder.create(Eiv2NpcEntity::new, SpawnGroup.MISC)
                     .dimensions(0.6f, 1.95f)
-                    .build(RegistryKey.of(Registries.ENTITY_TYPE, NPC_ID)));
+                    .build(RegistryKey.of(Identifier.of("minecraft", "entity_type"), NPC_ID)));
 
     private ModEntities() {
     }

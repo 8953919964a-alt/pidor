@@ -223,11 +223,11 @@ public class NpcManager {
                 Eiv2Spawn.LOGGER.warn("EIV2Spawn: no GUI cart for NPC " + role);
                 return;
             }
-            Inventory inv = cart.getInventory();
+            Inventory inv = cart;
             Text title = Text.literal(d != null ? d.name : role)
                     .formatted(d != null ? d.color : Formatting.WHITE, Formatting.BOLD);
             player.openHandledScreen(new SimpleNamedScreenHandlerFactory(
-                    (syncId, pi, p) -> new GenericContainerScreenHandler(syncId, pi, inv, 3), title));
+                    (syncId, pi, p) -> GenericContainerScreenHandler.createGeneric9x3(syncId, pi, inv), title));
         } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: NPC openGui error", ex);
         }
