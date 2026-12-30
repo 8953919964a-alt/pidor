@@ -71,6 +71,8 @@ public class NpcManager {
     /** Открытые GUI-сессии: игрок -> инвентарь экрана (живёт только в моде). */
     private static final Map<UUID, SimpleInventory> SESSIONS = new HashMap<>();
     private static final Map<UUID, Integer> SESSION_ROLES = new HashMap<>();
+    /** Последняя ошибка спавна NPC (для /eiv2spawn list). */
+    public static volatile String lastSpawnError = "";
 
     public static void reset() {
         tickCounter = 0;
@@ -182,6 +184,7 @@ public class NpcManager {
         try {
             Entity ent = ModEntities.NPC.create(world, SpawnReason.COMMAND);
             if (!(ent instanceof Eiv2NpcEntity npc)) {
+                lastSpawnError = "create null/non-npc " + d.key;
                 Eiv2Spawn.LOGGER.warn("EIV2Spawn: NPC create returned null/non-npc for " + d.key);
                 return;
             }
@@ -204,14 +207,47 @@ public class NpcManager {
                 // профессия и персистентность — тем же NBT, что раньше писал датапак summon'ом
                 Eiv2Spawn.runSilent(world.getServer(),
                         "data merge entity @e[uuid=" + npc.getUuid() + "] {PersistenceRequired:1b,VillagerData:{type:\"minecraft:plains\",profession:\"minecraft:" + d.prof + "\",level:5}}");
+                lastSpawnError = "";
                 Eiv2Spawn.LOGGER.info("EIV2Spawn: NPC spawned " + d.key + " at " + d.x + " " + d.y + " " + d.z);
             } else {
+                lastSpawnError = "spawnEntity=false " + d.key;
                 Eiv2Spawn.LOGGER.warn("EIV2Spawn: NPC spawnEntity=false for " + d.key + " (chunk not loaded?)");
             }
         } catch (Throwable ex) {
+            lastSpawnError = d.key + ": " + ex;
             Eiv2Spawn.LOGGER.error("EIV2Spawn: NPC spawn failed " + d.key, ex);
         }
     }
+    /** Диагностика: спавнит одного NPC перед игроком и возвращает пошаговый результат. */
+    public static String debugSpawn(ServerWorld world, ServerPlayerEntity player) {
+        try {
+            Entity ent = ModEntities.NPC.create(world, SpawnReason.COMMAND);
+            if (ent == null) { lastSpawnError = "debug create=null"; return "create=null"; }
+            if (!(ent instanceof Eiv2NpcEntity npc)) { lastSpawnError = "debug wrong type"; return "wrong type: " + ent.getType(); }
+            npc.role = "elder";
+            double rad = Math.toRadians(player.getYaw());
+            double x = player.getX() - Math.sin(rad) * 2.5;
+            double z = player.getZ() + Math.cos(rad) * 2.5;
+            npc.setPosition(x, player.getY(), z);
+            npc.setYaw(player.getYaw() + 180F);
+            npc.setHeadYaw(player.getYaw() + 180F);
+            npc.setPitch(0F);
+            npc.setSilent(true);
+            npc.setInvulnerable(true);
+            npc.addCommandTag("e2_npc");
+            npc.addCommandTag("e2_elder");
+            npc.setCustomName(Text.literal("DEBUG NPC — ПКМ"));
+            npc.setCustomNameVisible(true);
+            boolean ok = world.spawnEntity(npc);
+            lastSpawnError = ok ? "" : "debug spawnEntity=false";
+            return "spawnEntity=" + ok + " uuid=" + npc.getUuid() + " removed=" + npc.isRemoved()
+                    + " pos=" + (int) x + "," + (int) player.getY() + "," + (int) z;
+        } catch (Throwable ex) {
+            lastSpawnError = "debug: " + ex;
+            return "EXCEPTION " + ex;
+        }
+    }
+
     private static NbtCompound guiStorage(ServerWorld world) {
         try {
             return world.getServer().getDataCommandStorage().get(GUI_STORAGE);

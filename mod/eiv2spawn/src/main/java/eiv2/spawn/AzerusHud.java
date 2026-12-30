@@ -29,12 +29,10 @@ public class AzerusHud {
     private static int score(MinecraftClient client, String objective) {
         try {
             var board = client.world.getScoreboard();
+            var obj = board.getNullableObjective(objective);
+            if (obj == null) return 0;
             var m = board.getScoreHolderObjectives(client.player);
-            if (m == null) return 0;
-            for (var e : m.entrySet()) {
-                if (e.getKey() != null && objective.equals(e.getKey().getName())) return e.getValue();
-            }
-            return 0;
+            return m == null ? 0 : m.getInt(obj);
         } catch (Throwable ex) {
             return 0;
         }
@@ -103,7 +101,7 @@ public class AzerusHud {
 
         // --- крупный блок слева, прямо над хотбаром: уровень + HP/XP + монеты ---
         int bw = 236, bh = 58;
-        int bx = 10, by = sh - 34 - bh;
+        int bx = sw / 2 - bw / 2, by = sh - 26 - bh;
         panel(ctx, bx, by, bw, bh);
         // значок уровня
         ctx.fill(bx + 6, by + 6, bx + 46, by + 46, 0xFF2A3547);
