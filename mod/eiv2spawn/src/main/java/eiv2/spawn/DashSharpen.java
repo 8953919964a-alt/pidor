@@ -7,7 +7,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Hand;
-import net.minecraft.util.TypedActionResult;
+import net.minecraft.util.ActionResult;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
@@ -46,14 +46,14 @@ public class DashSharpen {
     }
 
     /** Клик звездой заточки (star_s/star_b) по оружию в другой руке. */
-    public static TypedActionResult<ItemStack> onUseItem(PlayerEntity player, World world, Hand hand) {
+    public static ActionResult onUseItem(PlayerEntity player, World world, Hand hand) {
         ItemStack used = player.getStackInHand(hand);
-        if (world.isClient()) return TypedActionResult.pass(used);
-        if (!(player instanceof ServerPlayerEntity sp)) return TypedActionResult.pass(used);
+        if (world.isClient()) return ActionResult.PASS;
+        if (!(player instanceof ServerPlayerEntity sp)) return ActionResult.PASS;
 
         Hand other = hand == Hand.MAIN_HAND ? Hand.OFF_HAND : Hand.MAIN_HAND;
         ItemStack otherStack = player.getStackInHand(other);
-        if (!isSharpener(used) || !isEnhanceable(otherStack)) return TypedActionResult.pass(used);
+        if (!isSharpener(used) || !isEnhanceable(otherStack)) return ActionResult.PASS;
 
         String cmd = "execute as @e[uuid=" + sp.getUuid() + "] run function eiv2:enhance_start";
         if (other == Hand.MAIN_HAND) {
@@ -65,7 +65,7 @@ public class DashSharpen {
             Eiv2Spawn.runSilent(sp.getServer(), cmd);
             swapHands(sp);
         }
-        return TypedActionResult.success(used);
+        return ActionResult.SUCCESS;
     }
 
     private static void swapHands(ServerPlayerEntity p) {
