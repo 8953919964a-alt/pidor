@@ -5,8 +5,7 @@
   "client": [
     "InGameHudMixin",
     "TitlePanoramaMixin",
-    "TitleLogoMixin",
-    "MenuBackgroundMixin"
+    "TitleLogoMixin"
   ],
   "injectors": {
     "defaultRequire": 1
