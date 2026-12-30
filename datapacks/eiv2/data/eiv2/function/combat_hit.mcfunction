@@ -32,8 +32,8 @@ scoreboard players operation #heal e2_tmp = #wdp e2_tmp
 scoreboard players operation #heal e2_tmp += #wdm e2_tmp
 scoreboard players operation #heal e2_tmp *= #wvamp e2_tmp
 scoreboard players operation #heal e2_tmp /= #c10 e2_tmp
-# vamp: #heal в сотых HP, остаток копим в heal_attacker
-execute if score #wvamp e2_tmp matches 1.. if score #heal e2_tmp matches 1.. run function eiv2:combat_heal_attacker
+# vamp: #heal в сотых HP -> pend игрока; применение (instant_health) в player_tick
+execute if score #wvamp e2_tmp matches 1.. if score #heal e2_tmp matches 1.. run scoreboard players operation @a[tag=e2_atk,limit=1] e2_pend += #heal e2_tmp
 execute if score @s e2_typeid matches 10 if score @s e2_tmp matches 0 run function eiv2:combat_captain_summon
 execute unless score #critf e2_tmp matches 1 run function eiv2:combat_popup_normal
 function eiv2:combat_nameplate_prep

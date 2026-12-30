@@ -1,5 +1,5 @@
-tellraw @a [{"text":"[EIV2] v36 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
-title @a title {"text":"EIVARA II v36","color":"gold","bold":true}
+tellraw @a [{"text":"[EIV2] v37 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
+title @a title {"text":"EIVARA II v37","color":"gold","bold":true}
 gamerule doDaylightCycle false
 time set day
 weather clear 1000000
@@ -48,6 +48,8 @@ scoreboard objectives add e2_wdm dummy
 scoreboard objectives add e2_wcrit dummy
 scoreboard objectives add e2_wvamp dummy
 scoreboard objectives add e2_wtag dummy
+scoreboard objectives add e2_pend dummy
+scoreboard objectives add e2_hst dummy
 scoreboard objectives modify e2_side displayname {"text":"⚔ Задания","color":"gold","bold":true,"italic":false}
 scoreboard objectives setdisplay sidebar e2_side
 team add e2q1
