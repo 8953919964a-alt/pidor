@@ -7,6 +7,8 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.attribute.EntityAttribute;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.SlimeEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
@@ -168,7 +170,6 @@ public class SpawnTicker {
         e.addCommandTag("e2pt_" + p.key);
         e.addCommandTag("e2sp_" + p.key);
         e.addCommandTag("e2_tmp");
-        e.addCommandTag("e2_new");
 
         if (e instanceof LivingEntity living) {
             setAttr(living, EntityAttributes.MAX_HEALTH, p.hp);
@@ -200,13 +201,12 @@ public class SpawnTicker {
         if (!world.spawnEntity(e)) return false;
         fallGuard.put(e.getUuid(), 80);
 
-        // инит датапака: уровень/тип для неймплейта и гарда, бесконечный fire_resistance
-        dispatch(server, world, "execute as @e[tag=e2_new,limit=1] run scoreboard players set @s e2_typeid " + p.typeId);
-        dispatch(server, world, "execute as @e[tag=e2_new,limit=1] run scoreboard players set @s e2_mlvl " + p.lvl);
-        dispatch(server, world, "execute as @e[tag=e2_new,limit=1] run scoreboard players set @s e2_lasthp " + (int) Math.round(p.hp * 10));
-        dispatch(server, world, "execute as @e[tag=e2_new,limit=1] run effect give @s minecraft:fire_resistance infinite 0 true");
-        dispatch(server, world, "execute as @e[tag=e2_new,limit=1] run function eiv2:combat_nameplate_prep");
-        dispatch(server, world, "tag @e[tag=e2_new] remove e2_new");
+        // инит датапака по точному UUID этой сущности (без гонок limit=1 при нескольких спавнах в тик)
+        String sel = "@e[uuid=" + e.getUuid() + "]";
+        dispatch(server, world, "execute as " + sel + " run scoreboard players set @s e2_typeid " + p.typeId);
+        dispatch(server, world, "execute as " + sel + " run scoreboard players set @s e2_mlvl " + p.lvl);
+        dispatch(server, world, "execute as " + sel + " run scoreboard players set @s e2_lasthp " + (int) Math.round(p.hp * 10));
+        dispatch(server, world, "execute as " + sel + " run function eiv2:combat_nameplate_prep");
         return true;
       } catch (Throwable ex) {
         Eiv2Spawn.LOGGER.error("EIV2Spawn: spawn failed for point " + (p == null ? "?" : p.key), ex);
@@ -228,10 +228,6 @@ public class SpawnTicker {
     }
 
     private static void dispatch(MinecraftServer server, ServerWorld world, String command) {
-        try {
-            server.getCommandManager().executeWithPrefix(server.getCommandSource(), command);
-        } catch (Throwable ex) {
-            Eiv2Spawn.LOGGER.error("EIV2Spawn: dispatch failed: " + command, ex);
-        }
+        Eiv2Spawn.runSilent(server, command);
     }
 }

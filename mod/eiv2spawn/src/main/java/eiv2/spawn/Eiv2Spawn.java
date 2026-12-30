@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
  * Заменяет датапачный spawner_tick/mли mob_spawn+land: точки, кап и таймер
  * респавна живут в config/eiv2spawn.json и обрабатываются в коде раз в секунду.
  * Стат/неймплейт/лут мобов по-прежнему ставит датапак eiv2 (инит командами ниже).
+ * NPC-жители тоже живут в моде (NpcManager): датапак только рисует их GUI.
  */
 public class Eiv2Spawn implements ModInitializer {
     public static final String MOD_ID = "eiv2spawn";
@@ -20,18 +21,20 @@ public class Eiv2Spawn implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ModEntities.register();
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 Eiv2SpawnCommands.register(dispatcher));
         ServerTickEvents.END_SERVER_TICK.register(SpawnTicker::onServerTick);
+        ServerTickEvents.END_SERVER_TICK.register(NpcManager::onServerTick);
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
           try {
             SpawnConfig.load(server);
             SpawnTicker.reset();
+            NpcManager.reset();
             var world = server.getOverworld();
             if (world != null) {
                 // Датапак eiv2 видит флаг и отключает свой spawner_tick.
-                server.getCommandManager().executeWithPrefix(server.getCommandSource(),
-                        "scoreboard players set #spmode e2_state 1");
+                runSilent(server, "scoreboard players set #spmode e2_state 1");
             }
           } catch (Throwable ex) {
             LOGGER.error("EIV2Spawn: SERVER_STARTED error", ex);
@@ -41,8 +44,7 @@ public class Eiv2Spawn implements ModInitializer {
             try {
                 var world = server.getOverworld();
                 if (world != null) {
-                    server.getCommandManager().executeWithPrefix(server.getCommandSource(),
-                            "scoreboard players set #spmode e2_state 0");
+                    runSilent(server, "scoreboard players set #spmode e2_state 0");
                 }
             } catch (Exception ex) {
                 LOGGER.warn("EIV2Spawn: failed to reset #spmode on stopping", ex);

@@ -36,7 +36,7 @@ public class Eiv2NpcEntity extends VillagerEntity {
     }
 
     @Override
-    protected ActionResult interactMob(PlayerEntity player, Hand hand) {
+    public ActionResult interactMob(PlayerEntity player, Hand hand) {
         if (hand == Hand.OFF_HAND) return ActionResult.PASS;
         if (getWorld().isClient()) return ActionResult.SUCCESS;
         if (player instanceof ServerPlayerEntity sp && getWorld() instanceof ServerWorld sw) {
