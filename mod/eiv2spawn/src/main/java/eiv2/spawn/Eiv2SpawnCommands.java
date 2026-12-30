@@ -85,7 +85,6 @@ public class Eiv2SpawnCommands {
             try {
                 var player = ctx.getSource().getPlayerOrThrow();
                 boolean ok = DashSharpen.tryDash(player);
-                if (!ok) ctx.getSource().sendError(Text.literal("Дэш ещё на перезарядке (2 сек)"));
                 return ok ? 1 : 0;
             } catch (Exception ex) {
                 return 0;

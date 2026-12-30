@@ -1,4 +1,4 @@
-data modify storage e2:gui set value {items:[],dirty:0b}
+data modify storage e2:gui items set value []
 data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
 data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}
 data modify storage e2:gui items append value {"id":"minecraft:black_stained_glass_pane","count":1,"components":{"minecraft:custom_data":{e2_gui:1b},"minecraft:hide_tooltip":{}}}

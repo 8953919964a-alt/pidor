@@ -24,16 +24,57 @@ import java.util.UUID;
 public class DashSharpen {
     private static final Map<UUID, Long> LAST_DASH = new HashMap<>();
     private static final Map<UUID, Vec3d> LAST_POS = new HashMap<>();
+    private static final Map<UUID, Long> PENDING = new HashMap<>();
     private static final long DASH_CD_TICKS = 40;
 
-    /** Позиции игроков прошлого тика — чтобы не делать второй импульс поверх клиентского предикта. */
+    /** Позиции игроков прошлого тика + отложенные дэши: подхватываем клиентский предикт без второго импульса. */
     public static void onServerTick(net.minecraft.server.MinecraftServer server) {
         try {
+            long now = server.getTicks();
             for (var p : server.getPlayerManager().getPlayerList()) {
-                LAST_POS.put(p.getUuid(), p.getPos());
+                Vec3d cur = p.getPos();
+                Vec3d prev = LAST_POS.get(p.getUuid());
+                Long until = PENDING.get(p.getUuid());
+                if (until != null && prev != null) {
+                    if (adoptIfFast(p, prev, cur)) {
+                        PENDING.remove(p.getUuid());
+                    } else if (now > until) {
+                        applyFull(p);
+                        PENDING.remove(p.getUuid());
+                    }
+                }
+                LAST_POS.put(p.getUuid(), cur);
             }
+            LAST_POS.keySet().removeIf(id -> server.getPlayerManager().getPlayer(id) == null);
+            PENDING.keySet().removeIf(id -> server.getPlayerManager().getPlayer(id) == null);
         } catch (Throwable ignored) {
         }
+    }
+
+    /** Если игрок уже несётся быстро (клиентский предикт) — берём его текущую скорость как серверную. */
+    private static boolean adoptIfFast(ServerPlayerEntity player, Vec3d prev, Vec3d cur) {
+        double dx = cur.x - prev.x;
+        double dz = cur.z - prev.z;
+        if (Math.sqrt(dx * dx + dz * dz) <= 1.1) return false;
+        double vy = Math.max(cur.y - prev.y, player.isOnGround() ? 0.42 : 0.22);
+        player.setVelocity(dx, vy, dz);
+        player.velocityModified = true;
+        player.fallDistance = 0F;
+        return true;
+    }
+
+    /** Полный серверный рывок по взгляду (команда из чата / если предикта не было). */
+    private static void applyFull(ServerPlayerEntity player) {
+        Vec3d look = player.getRotationVec(1.0f);
+        Vec3d horiz = new Vec3d(look.x, 0, look.z);
+        if (horiz.lengthSquared() < 1e-6) horiz = Vec3d.fromPolar(0, player.getYaw());
+        horiz = horiz.normalize();
+        double speed = 1.9; // блоков/тик ~ 38 б/с: ~15 блоков плавным рывком
+        double vy = player.getVelocity().y;
+        double newY = player.isOnGround() ? 0.42 : Math.max(vy, 0.22);
+        player.setVelocity(horiz.x * speed, newY, horiz.z * speed);
+        player.velocityModified = true;
+        player.fallDistance = 0F;
     }
 
     /** Попытка дэша. true — рывок сделан. */
@@ -45,26 +86,13 @@ public class DashSharpen {
 
         Vec3d cur = player.getPos();
         Vec3d prev = LAST_POS.get(player.getUuid());
-        double dx = prev != null ? cur.x - prev.x : 0;
-        double dz = prev != null ? cur.z - prev.z : 0;
-        double horizSpeed = Math.sqrt(dx * dx + dz * dz);
-        if (horizSpeed > 1.1) {
-            // клиент уже сделал предикт-рывок: подхватываем текущую скорость, без второго импульса
-            double vy2 = Math.max(cur.y - (prev != null ? prev.y : cur.y), player.isOnGround() ? 0.42 : 0.22);
-            player.setVelocity(dx, vy2, dz);
-        } else {
-            Vec3d look = player.getRotationVec(1.0f);
-            Vec3d horiz = new Vec3d(look.x, 0, look.z);
-            if (horiz.lengthSquared() < 1e-6) horiz = Vec3d.fromPolar(0, player.getYaw());
-            horiz = horiz.normalize();
-            double speed = 1.9; // блоков/тик ~ 38 б/с: ~15 блоков плавным рывком
-            double vy = player.getVelocity().y;
-            double newY = player.isOnGround() ? 0.42 : Math.max(vy, 0.22);
-            player.setVelocity(horiz.x * speed, newY, horiz.z * speed);
+        if (prev != null && adoptIfFast(player, prev, cur)) {
+            LAST_POS.put(player.getUuid(), cur);
+            return true;
         }
-        player.velocityModified = true;
-        player.fallDistance = 0F;
-        LAST_POS.put(player.getUuid(), cur);
+        // предикт ещё не дошёл в пакетах движения: onServerTick подхватит скорость клиента,
+        // а если её не будет (команда из чата) — даст полный рывок через 3 тика
+        PENDING.put(player.getUuid(), now + 3);
         return true;
     }
 

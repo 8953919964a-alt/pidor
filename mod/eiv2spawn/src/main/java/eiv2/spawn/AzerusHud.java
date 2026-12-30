@@ -31,8 +31,8 @@ public class AzerusHud {
             var board = client.world.getScoreboard();
             var obj = board.getNullableObjective(objective);
             if (obj == null) return 0;
-            var m = board.getScoreHolderObjectives(client.player);
-            return m == null ? 0 : m.getInt(obj);
+            var s = board.getScore(client.player, obj);
+            return s == null ? 0 : s.getScore();
         } catch (Throwable ex) {
             return 0;
         }
@@ -96,6 +96,9 @@ public class AzerusHud {
         }
         int xp = score(client, "e2_xp");
         int need = score(client, "e2_need");
+        if (need <= 0 && lvl >= 1 && lvl <= 4) {
+            need = new int[]{0, 120, 300, 600, 1000}[lvl]; // фолбэк, если клиент не видит скор
+        }
         float xpFrac = need > 0 ? xp / (float) need : 0f;
         int money = score(client, "e2_money");
 

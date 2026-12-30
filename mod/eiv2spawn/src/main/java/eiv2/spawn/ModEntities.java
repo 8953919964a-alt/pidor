@@ -1,6 +1,8 @@
 package eiv2.spawn;
 
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.entity.SpawnGroup;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -22,7 +24,8 @@ public final class ModEntities {
     private ModEntities() {
     }
 
-    /** Триггерит загрузку класса (регистрация типа полем выше). */
+    /** Регистрация типа (поле выше) + дефолтные атрибуты жителя: без них конструктор сущности падает с NPE. */
     public static void register() {
+        FabricDefaultAttributeRegistry.register(NPC, VillagerEntity.createVillagerAttributes());
     }
 }
