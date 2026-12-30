@@ -1,5 +1,5 @@
-tellraw @a [{"text":"[EIV2] v62 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
-title @a title {"text":"EIVARA II v62","color":"gold","bold":true}
+tellraw @a [{"text":"[EIV2] v63 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
+title @a title {"text":"EIVARA II v63","color":"gold","bold":true}
 gamerule doDaylightCycle false
 time set day
 weather clear 1000000
@@ -59,6 +59,9 @@ scoreboard objectives add e2_vflag dummy
 scoreboard objectives add e2_mhpdisp dummy
 scoreboard objectives modify e2_side displayname {"text":"⚔ Задания","color":"gold","bold":true,"italic":false}
 scoreboard objectives setdisplay sidebar
+kill @e[tag=e2_mob,tag=!e2_boss]
+kill @e[type=minecraft:wither,tag=e2_boss_baron]
+kill @e[type=minecraft:wither,tag=e2_boss]
 team add e2q1
 team join e2q1 #q1
 scoreboard players set #q1 e2_side 5

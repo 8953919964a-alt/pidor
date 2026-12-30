@@ -69,6 +69,26 @@ public class SpawnTicker {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: fallGuard error", ex);
         }
 
+        // чистка при входе: мобы прошлого сеанса (без e2pt_ и не боссы) умирают в первую минуту;
+        // свежие спавны мода имеют тег e2pt_ и не трогаются, у NPC нет e2_mob
+        try {
+            int st = server.getTicks();
+            if (st > 0 && st < 1200 && st % 200 == 0) {
+                List<Entity> stale = new ArrayList<>();
+                for (Entity ent : world.iterateEntities()) {
+                    var tags = ent.getCommandTags();
+                    if (!tags.contains("e2_mob") || tags.contains("e2_boss")) continue;
+                    boolean fresh = false;
+                    for (String tg : tags) if (tg.startsWith("e2pt_")) { fresh = true; break; }
+                    if (!fresh) stale.add(ent);
+                }
+                for (Entity ent : stale) ent.discard();
+                if (!stale.isEmpty()) Eiv2Spawn.LOGGER.info("EIV2Spawn: cleaned {} stale mobs on join", stale.size());
+            }
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: join mob cleanup error", ex);
+        }
+
         tickCounter++;
         if (tickCounter % 20 != 0) return;
         if (SpawnConfig.config.points.isEmpty()) return;

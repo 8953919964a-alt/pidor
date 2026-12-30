@@ -128,6 +128,15 @@ public class BossManager {
                         break;
                     }
                 }
+                // старый визер из сейва: тип + общий тег босса или имя с Хозяйкой
+                if (!dead.contains(e) && Registries.ENTITY_TYPE.getId(e.getType()).equals(Identifier.of("minecraft", "wither"))) {
+                    boolean tag = e.getCommandTags().contains("e2_boss") || e.getCommandTags().contains("e2_boss_baron");
+                    String nm = e.getCustomName() != null ? e.getCustomName().getString() : "";
+                    if (tag || nm.contains("Хозяйка")) {
+                        dead.add(e);
+                        Eiv2Spawn.LOGGER.warn("EIV2Spawn: removed legacy wither body name=" + nm);
+                    }
+                }
             }
             for (Entity e : dead) e.discard();
         } catch (Throwable ex) {
@@ -142,7 +151,7 @@ public class BossManager {
             // старый визер из сейва может лежать в незагруженном чанке: повторный скан каждые 10 сек
             if (tickCounter % 200 == 0) cleanupLegacy(world);
             for (State st : STATES) tickState(server, world, st);
-            if (tickCounter++ % 20 == 0) ensureLabels(world);
+            if (tickCounter++ % 200 == 0) ensureLabels(world);
         } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: BossManager tick error", ex);
         }

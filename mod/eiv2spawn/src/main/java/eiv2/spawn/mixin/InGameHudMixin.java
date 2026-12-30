@@ -22,6 +22,11 @@ public abstract class InGameHudMixin {
         ci.cancel();
     }
 
+    @Inject(method = "renderHealthBar", at = @At("HEAD"), cancellable = true)
+    private void eiv2$hideHealthBar(DrawContext context, PlayerEntity player, int a, int b, int c, int d, float e, int f, int g, int h, boolean i, CallbackInfo ci) {
+        ci.cancel();
+    }
+
     @Inject(method = "renderExperienceLevel", at = @At("HEAD"), cancellable = true)
     private void eiv2$hideXpLevel(DrawContext context, RenderTickCounter tick, CallbackInfo ci) {
         ci.cancel();

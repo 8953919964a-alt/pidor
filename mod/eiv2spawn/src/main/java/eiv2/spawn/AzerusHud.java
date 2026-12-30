@@ -126,6 +126,8 @@ public class AzerusHud {
         textRight(ctx, client, xpText, bx + bw - 8, by + 24, COL_GRAY);
         text(ctx, client, "⛃ " + money, barX, by + 42, COL_GOLD);
 
+        // --- правый верхний трекер задания ---
+        drawQuestTracker(ctx, client, sw);
 
         // --- индикатор дэша (справа, над хотбаром) ---
         long age = client.player.age;
@@ -144,4 +146,92 @@ public class AzerusHud {
         return frac == 0 ? String.valueOf(whole) : whole + "." + frac;
     }
 
+    private static void drawQuestTracker(DrawContext ctx, MinecraftClient client, int sw) {
+        int stage = score(client, "e2_qstage");
+        int qprog = score(client, "e2_qprog");
+        int qneed = score(client, "e2_qneed");
+
+        String title;
+        String[] desc;
+        int cur = -1, need = -1;
+        boolean done = false;
+
+        switch (stage) {
+            case 0 -> {
+                title = "Старейшина Ульрик";
+                desc = new String[]{"Возьми первое задание", "на площади: 988 70 178"};
+            }
+            case 1 -> {
+                title = "Первые мобы";
+                desc = new String[]{"Убей обычных тварей за городом", "(белые имена у воды и полей)"};
+                cur = qprog; need = qneed;
+            }
+            case 2 -> {
+                title = "Первые мобы";
+                desc = new String[]{"Задание готово — вернись", "к Старейшине за следующим"};
+                done = true;
+            }
+            case 21 -> {
+                title = "Руки из озера";
+                desc = new String[]{"Собери 8 Цветков залива", "(красные маки у города и берега)"};
+                cur = countItem(client, "bay_flower"); need = 8;
+            }
+            case 3 -> {
+                title = "Слабые элитки";
+                desc = new String[]{"Убей Портового надзирателя", "или Стража маяка (ур. 3)"};
+                cur = qprog; need = qneed;
+            }
+            case 4 -> {
+                title = "Хранитель Маяка";
+                desc = new String[]{"Босс ур. 3 на северной арене", "у воды. Иди с вещами Слабых элиток"};
+                cur = qprog; need = qneed;
+            }
+            case 5 -> {
+                title = "Боссы четвёртого ранга";
+                desc = new String[]{"Страж Карьера · Громила Залива", "· Хозяйка Глубин"};
+                cur = qprog; need = qneed;
+            }
+            case 6 -> {
+                title = "Левиафан-молодняк";
+                desc = new String[]{"Крутая элитка ур. 4 стережет", "южные перевалы"};
+                cur = qprog; need = qneed;
+            }
+            case 7 -> {
+                title = "Врата в Бездну";
+                desc = new String[]{"Собери 3 Осколка врат", "с боссов и сильных элиток"};
+                cur = countItem(client, "shard"); need = 3;
+            }
+            default -> {
+                title = "Эйвара II";
+                desc = new String[]{"Свободная игра"};
+            }
+        }
+
+        if (cur >= 0 && need > 0 && cur >= need) done = true;
+
+        int w = 236;
+        int x = sw - w - 10, y = 10;
+        int lines = 2 + desc.length + (cur >= 0 ? 2 : 0) + (done ? 1 : 0);
+        int h = 8 + lines * 13 + 8;
+        panel(ctx, x, y, w, h);
+        int tx = x + 10, ty = y + 8;
+        text(ctx, client, "✦ ЗАДАНИЕ", tx, ty, COL_GOLD);
+        ty += 13;
+        text(ctx, client, title, tx, ty, COL_WHITE);
+        ty += 13;
+        for (String d : desc) {
+            text(ctx, client, d, tx, ty, COL_GRAY);
+            ty += 13;
+        }
+        if (cur >= 0 && need > 0) {
+            bar(ctx, tx, ty + 1, w - 20, 8, cur / (float) need, done ? COL_GREEN : COL_TRACK);
+            ty += 12;
+            String p = cur + " / " + need;
+            text(ctx, client, p, tx, ty, done ? COL_GREEN : COL_WHITE);
+            ty += 13;
+        }
+        if (done) {
+            text(ctx, client, "✔ Готово — к Старейшине", tx, ty, COL_GREEN);
+        }
+    }
 }

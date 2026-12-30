@@ -9,15 +9,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Главный экран: вместо логотипа MINECRAFT — золотой логотип EIVARA II. */
+/** Главный экран — только картинка: логотип (vanilla и наш) не рисуем. */
 @Mixin(LogoDrawer.class)
 public abstract class TitleLogoMixin {
     private static final Identifier EIV2_LOGO = Identifier.of("eiv2spawn", "textures/gui/title_logo.png");
 
     private static void eiv2$drawLogo(DrawContext ctx, int width) {
-        int logoW = Math.min(width, 1024);
-        int logoH = logoW / 2;
-        ctx.drawTexture(RenderLayer::getGuiTextured, EIV2_LOGO, (width - logoW) / 2, 30, 0f, 0f, logoW, logoH, 1024, 512);
+        // v63: на главном экране только картинка — логотип не рисуем
     }
 
     @Inject(method = "draw(Lnet/minecraft/client/gui/DrawContext;IF)V", at = @At("HEAD"), cancellable = true)
