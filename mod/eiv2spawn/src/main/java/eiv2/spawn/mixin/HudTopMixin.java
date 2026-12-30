@@ -24,7 +24,7 @@ public abstract class HudTopMixin {
             if (client == null || client.player == null || client.world == null) return;
             if (client.currentScreen == null) return; // без экрана работает HudRenderCallback
             if (client.player.isSpectator()) return;
-            DrawContext ctx = new DrawContext(client, client.getBufferBuilders().getEffectVertexConsumerProvider());
+            DrawContext ctx = new DrawContext(client, client.getBufferBuilders().getEffectVertexConsumers());
             AzerusHud.render(ctx, tickCounter);
             ctx.draw();
         } catch (Throwable ignored) {
