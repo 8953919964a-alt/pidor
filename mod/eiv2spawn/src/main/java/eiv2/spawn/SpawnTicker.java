@@ -17,7 +17,6 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 
 import java.util.ArrayList;
@@ -154,10 +153,13 @@ public class SpawnTicker {
         if (id == null) return false;
         var type = Registries.ENTITY_TYPE.get(id);
         if (type == null) { Eiv2Spawn.LOGGER.warn("EIV2Spawn: unknown entity type " + p.mob); return false; }
-        NbtCompound nbt = new NbtCompound();
-        nbt.putBoolean("PersistenceRequired", true);
-        Entity e = type.create(world, nbt);
+        Entity e = type.create(world, SpawnReason.COMMAND);
         if (e == null) return false;
+        // create(World,SpawnReason) - единственная валидная фабрика в Yarn 1.21.4;
+        // персистентность (не деспавнится) ставим чтением NBT
+        NbtCompound pnbt = new NbtCompound();
+        pnbt.putBoolean("PersistenceRequired", true);
+        e.readNbt(pnbt);
 
         e.setPosition(p.x, p.y + p.drop, p.z);
         e.setSilent(true);
