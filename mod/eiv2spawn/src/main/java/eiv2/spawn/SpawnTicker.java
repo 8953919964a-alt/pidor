@@ -24,6 +24,8 @@ import net.minecraft.util.math.Vec3d;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -39,11 +41,14 @@ public class SpawnTicker {
     public static int lastAliveCount = 0;
     // защита от урона падения у свежезаспавненных (падают с drop высоты, как в датапаке)
     private static final Map<UUID, Integer> fallGuard = new HashMap<>();
+    // свои мобы по UUID: скан мира на 38k сущностей каждый тик — главный тормоз сервера
+    private static final Set<UUID> TRACKED = new HashSet<>();
 
     public static void reset() {
         tickCounter = 0;
         lastAliveCount = 0;
         fallGuard.clear();
+        TRACKED.clear();
     }
 
     public static void onServerTick(MinecraftServer server) {
@@ -75,12 +80,19 @@ public class SpawnTicker {
             int st = server.getTicks();
             if (st > 0 && st < 1200 && st % 200 == 0) {
                 List<Entity> stale = new ArrayList<>();
+                Map<String, Integer> census = new HashMap<>();
                 for (Entity ent : world.iterateEntities()) {
+                    census.merge(ent.getType().toString(), 1, Integer::sum);
                     var tags = ent.getCommandTags();
+                    if (ent.getType() == EntityType.TEXT_DISPLAY && tags.contains("e2_boss_lbl")) { stale.add(ent); continue; }
                     if (!tags.contains("e2_mob") || tags.contains("e2_boss")) continue;
-                    boolean fresh = false;
-                    for (String tg : tags) if (tg.startsWith("e2pt_")) { fresh = true; break; }
-                    if (!fresh) stale.add(ent);
+                    if (!TRACKED.contains(ent.getUuid())) stale.add(ent);
+                }
+                if (st == 200) {
+                    StringBuilder sb = new StringBuilder();
+                    census.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(8)
+                            .forEach(en -> sb.append(en.getKey()).append("=").append(en.getValue()).append(" "));
+                    Eiv2Spawn.LOGGER.warn("EIV2Spawn: entity census top: " + sb);
                 }
                 for (Entity ent : stale) ent.discard();
                 if (!stale.isEmpty()) Eiv2Spawn.LOGGER.info("EIV2Spawn: cleaned {} stale mobs on join", stale.size());
@@ -95,8 +107,10 @@ public class SpawnTicker {
 
         Map<String, List<Entity>> byPoint = new HashMap<>();
       try {
-        for (Entity ent : world.iterateEntities()) {
-            if (ent.getCommandTags().isEmpty()) continue;
+        Iterator<UUID> tit = TRACKED.iterator();
+        while (tit.hasNext()) {
+            Entity ent = world.getEntity(tit.next());
+            if (ent == null || ent.isRemoved()) { tit.remove(); continue; }
             for (String tag : ent.getCommandTags()) {
                 if (tag.startsWith("e2pt_")) {
                     byPoint.computeIfAbsent(tag.substring(5), k -> new ArrayList<>()).add(ent);
@@ -222,6 +236,7 @@ public class SpawnTicker {
 
         if (!world.spawnEntity(e)) return false;
         fallGuard.put(e.getUuid(), 80);
+        TRACKED.add(e.getUuid());
 
         // инит датапака: скоры напрямую через API (селекторы @e[uuid=] молча не матчились -> npc_tick20 убивал мобов без e2_mlvl);
         // prep — по временному тегу e2init (спавн последовательный, гонок limit=1 нет)

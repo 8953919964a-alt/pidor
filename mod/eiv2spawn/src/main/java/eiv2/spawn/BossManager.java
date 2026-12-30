@@ -626,11 +626,16 @@ public class BossManager {
 
     private static void ensureLabels(ServerWorld world) {
         for (Def d : DEFS) {
-            boolean found = false;
+            // v64: без игрока рядом чанк арены выгружен — спавн туда плодил дубли стендов в сейве (38k сущностей в F3)
+            if (nearestDist(world, d.x, d.y, d.z) > 160) continue;
+            List<Entity> found = new ArrayList<>();
             for (Entity e : world.iterateEntities()) {
-                if (e.getCommandTags().contains("e2_lbl_" + d.key)) { found = true; break; }
+                if (e.getCommandTags().contains("e2_lbl_" + d.key)) found.add(e);
             }
-            if (found) continue;
+            if (!found.isEmpty()) {
+                for (int i = 1; i < found.size(); i++) found.get(i).discard();
+                continue;
+            }
             ArmorStandEntity stand = new ArmorStandEntity(EntityType.ARMOR_STAND, world);
             stand.setPosition(d.x, d.y + 3, d.z);
             stand.setSilent(true);
