@@ -89,11 +89,9 @@ public class BossManager {
     }
 
     private static int tickCounter = 0;
-    private static boolean legacyCleaned = false;
 
     public static void reset() {
         tickCounter = 0;
-        legacyCleaned = false;
         for (State st : STATES) {
             resetAlive(st);
             st.respawnTimer = 0;
@@ -141,10 +139,8 @@ public class BossManager {
         ServerWorld world = server.getOverworld();
         if (world == null) return;
         try {
-            if (!legacyCleaned) {
-                legacyCleaned = true;
-                cleanupLegacy(world);
-            }
+            // старый визер из сейва может лежать в незагруженном чанке: повторный скан каждые 10 сек
+            if (tickCounter % 200 == 0) cleanupLegacy(world);
             for (State st : STATES) tickState(server, world, st);
             if (tickCounter++ % 20 == 0) ensureLabels(world);
         } catch (Throwable ex) {
@@ -180,7 +176,7 @@ public class BossManager {
                 st.respawnTimer = d.resp;
                 return;
             }
-            updateBar(world, st, boss);
+            if (tickCounter % 10 == 0) updateBar(world, st, boss); // троттлинг пакетов боссбара
             runSkills(server, world, st, boss);
             return;
         }
@@ -193,7 +189,7 @@ public class BossManager {
             st.respawnTimer--;
             return;
         }
-        if (nearestDist(world, d.x, d.y, d.z) <= 20) {
+        if (nearestDist(world, d.x, d.y, d.z) <= 20 && tickCounter % 20 == 0) {
             if (!tryAdopt(world, st)) spawnBoss(server, world, st);
         }
     }
@@ -390,7 +386,7 @@ public class BossManager {
     /** Команда от лица игрока (без селекторов @e[uuid=...] — они молча не матчились). */
     private static int runAs(MinecraftServer server, ServerPlayerEntity p, String cmd) {
         try {
-            server.getCommandManager().executeWithPrefix(p.getCommandSource().withSilent(), cmd);
+            server.getCommandManager().executeWithPrefix(p.getCommandSource().withLevel(4).withSilent(), cmd);
             return 1;
         } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: boss runAs failed: " + cmd, ex);

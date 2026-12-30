@@ -46,6 +46,7 @@ public class SpawnConfig {
     }
 
     public static class Root {
+        public int version = 0;
         public List<Point> points = new ArrayList<>();
     }
 
@@ -67,6 +68,14 @@ public class SpawnConfig {
             if (Files.exists(file)) {
                 String text = Files.readString(file, StandardCharsets.UTF_8);
                 Root parsed = GSON.fromJson(text, Root.class);
+                if (parsed == null || parsed.version < 2) {
+                    // v2: все точки мобов вынесены за город — заменяем устаревший конфиг дефолтом из jar
+                    try (InputStream in = SpawnConfig.class.getResourceAsStream("/eiv2spawn/default_points.json")) {
+                        if (in != null) Files.copy(in, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                    }
+                    text = Files.readString(file, StandardCharsets.UTF_8);
+                    parsed = GSON.fromJson(text, Root.class);
+                }
                 config = parsed != null && parsed.points != null ? parsed : new Root();
             }
             for (Point p : config.points) {

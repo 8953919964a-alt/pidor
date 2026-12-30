@@ -323,10 +323,10 @@ public class NpcManager {
         return nonEmpty;
     }
 
-    /** Команда от лица игрока — селекторы @e[uuid=...] в integrated молча не матчились, из-за них не работала отрисовка GUI. */
+    /** Команда от лица игрока с правами 4: без withLevel(4) source игрока (lvl 0 без читов) не проходит node function — молчаливый отказ. */
     private static int runAs(MinecraftServer server, ServerPlayerEntity p, String cmd) {
         try {
-            server.getCommandManager().executeWithPrefix(p.getCommandSource().withSilent(), cmd);
+            server.getCommandManager().executeWithPrefix(p.getCommandSource().withLevel(4).withSilent(), cmd);
             return 1;
         } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: runAs failed: " + cmd, ex);

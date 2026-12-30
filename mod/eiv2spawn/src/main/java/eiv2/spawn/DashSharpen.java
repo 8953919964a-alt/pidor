@@ -62,11 +62,11 @@ public class DashSharpen {
         String cmd = "function eiv2:enhance_start";
         if (other == Hand.MAIN_HAND) {
             // оружие уже в главной руке — enhance/start работает по mainhand, звезда подхватится из offhand/инвентаря
-            try { sp.getServer().getCommandManager().executeWithPrefix(sp.getCommandSource().withSilent(), cmd); } catch (Throwable ignored) { }
+            try { sp.getServer().getCommandManager().executeWithPrefix(sp.getCommandSource().withLevel(4).withSilent(), cmd); } catch (Throwable ignored) { }
         } else {
             // оружие в левой руке: переносим в главную, точим, возвращаем обратно
             swapHands(sp);
-            try { sp.getServer().getCommandManager().executeWithPrefix(sp.getCommandSource().withSilent(), cmd); } catch (Throwable ignored) { }
+            try { sp.getServer().getCommandManager().executeWithPrefix(sp.getCommandSource().withLevel(4).withSilent(), cmd); } catch (Throwable ignored) { }
             swapHands(sp);
         }
         return ActionResult.SUCCESS;

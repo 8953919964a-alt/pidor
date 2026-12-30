@@ -76,6 +76,7 @@ public class SpawnTicker {
         Map<String, List<Entity>> byPoint = new HashMap<>();
       try {
         for (Entity ent : world.iterateEntities()) {
+            if (ent.getCommandTags().isEmpty()) continue;
             for (String tag : ent.getCommandTags()) {
                 if (tag.startsWith("e2pt_")) {
                     byPoint.computeIfAbsent(tag.substring(5), k -> new ArrayList<>()).add(ent);
