@@ -26,7 +26,6 @@ execute if score @s e2_mtype matches 11 run scoreboard players set #rxp e2_tmp 4
 execute if score @s e2_mtype matches 11 run scoreboard players set #rmon e2_tmp 45
 execute if score #rxp e2_tmp matches 1.. run scoreboard players operation @s e2_xp += #rxp e2_tmp
 execute if score #rmon e2_tmp matches 1.. run scoreboard players operation @s e2_money += #rmon e2_tmp
-execute if score #rxp e2_tmp matches 1.. run function eiv2:player_levelup_check
 execute if score #rxp e2_tmp matches 1.. run tag @s add e2_killer
 scoreboard players operation #hx e2_tmp = #rxp e2_tmp
 scoreboard players operation #hx e2_tmp /= #c2 e2_tmp

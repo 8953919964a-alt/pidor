@@ -12,7 +12,7 @@ def F(name, text):  # mcfunction
 def J(rel, obj):
     W(rel, json.dumps(obj, ensure_ascii=False, indent=1))
 MODROOT='mod/eiv2spawn/src/main/resources'
-def JM(rel, obj):  # v72: лут-таблицы живут в моде, а не в датапаке
+def JM(rel, obj):  # v73: лут-таблицы живут в моде, а не в датапаке
     p=os.path.join(MODROOT,rel); os.makedirs(os.path.dirname(p),exist_ok=True)
     open(p,'w',encoding='utf-8').write(json.dumps(obj, ensure_ascii=False, indent=1))
 
@@ -409,7 +409,7 @@ ENH_COST=lambda l: 10+15*l
 print('part2: items',len(ITEMS),'loot tables + spawns + enhance written')
 
 # ---------- мета: пак, теги, тип урона ----------
-J('pack.mcmeta', {'pack':{'pack_format':61,'description':'Эйвара II v72 — локация 1: Портовый город'}})
+J('pack.mcmeta', {'pack':{'pack_format':61,'description':'Эйвара II v73 — локация 1: Портовый город'}})
 J('data/minecraft/tags/function/load.json', {'values':['eiv2:main_load']})
 J('data/minecraft/tags/function/tick.json', {'values':['eiv2:main_tick']})
 J('data/eiv2/advancement/boot_tick.json',{'criteria':{'tick':{'trigger':'minecraft:tick'},'inv':{'trigger':'minecraft:inventory_changed'}},'requirements':[['tick'],['inv']],'rewards':{'function':'eiv2:boot'}})
@@ -466,7 +466,7 @@ F('main_tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:npc/tick20']))
 F('main_driver','\n'.join(['scoreboard players set #drvdead e2_tmp 1','scoreboard players add #hb_drv e2_state 1','function eiv2:main_tick']))
 F('sess_pulse','\n'.join(['scoreboard players add #hb_sess e2_state 1','schedule function eiv2:sess_pulse 10t replace']))
-F('welcome','title @a title {"text":"EIVARA II v72","color":"gold","bold":true}\ntellraw @a [{"text":"[EIV2] v72 LOAD OK","color":"green"}]')
+F('welcome','title @a title {"text":"EIVARA II v73","color":"gold","bold":true}\ntellraw @a [{"text":"[EIV2] v73 LOAD OK","color":"green"}]')
 F('load','function eiv2:main_load')
 F('tick','function eiv2:main_tick')
 F('boot','\n'.join([
@@ -524,31 +524,14 @@ F('player/init','\n'.join([
  'give @s minecraft:carrot_on_a_stick'+CARROT_NBT+' 1',
  'give @s '+give_str('bread2',0,6),
  'tellraw @s [{"text":"⚓ Эйвара II: Портовый город","color":"gold","bold":true}]',
- 'tellraw @s [{"text":"ПКМ по груди NPC. v72 · diag: /trigger e2_trig set 200","color":"gray"}]',
+ 'tellraw @s [{"text":"ПКМ по груди NPC. v73 · diag: /trigger e2_trig set 200","color":"gray"}]',
  'playsound minecraft:ui.button.click master @s']))
-lines=['execute if score @s e2_xp < @s e2_need run return 0',
- 'scoreboard players operation @s e2_xp -= @s e2_need',
- 'scoreboard players add @s e2_lvl 1']
-for l in range(2,13):
-    lines.append(f'execute if score @s e2_lvl matches {l} run scoreboard players set @s e2_need {NEEDTAB.get(l,2000000000)}')
-lines+=['scoreboard players operation #hp e2_tmp = @s e2_lvl',
- 'scoreboard players operation #hp e2_tmp -= #c1 e2_tmp',
- 'scoreboard players operation #hp e2_tmp *= #c3 e2_tmp',
- 'scoreboard players operation #hp e2_tmp += #c20 e2_tmp',
- 'scoreboard players operation #hp e2_tmp += @s e2_ghp',
- 'execute store result storage e2:tmp hp int 1 run scoreboard players get #hp e2_tmp',
- 'function eiv2:player_sethp with storage e2:tmp',
- 'execute store result entity @s Health float 1 run scoreboard players get #hp e2_tmp',
- 'tellraw @s [{"text":"⬆ Новый уровень: ","color":"gold"},{"score":{"name":"@s","objective":"e2_lvl"},"color":"gold","bold":true}]',
- 'playsound minecraft:entity.player.levelup master @s ~ ~ ~ 0.6 1',
- 'particle minecraft:happy_villager ~ ~1 ~ 0.5 0.5 0.5 0.1 24',
- 'function eiv2:player/levelup_check']
-F('player/levelup_check','\n'.join(lines))
-F('player/gain_xp','$scoreboard players add @s e2_xp $(amt)\nfunction eiv2:player/levelup_check')
+# v73 (этап 2): player/levelup_check переехала в мод (PlayerStats) — мод следит за e2_xp>=e2_need
+F('player/gain_xp','$scoreboard players add @s e2_xp $(amt)')
 F('player/gain_money','$scoreboard players add @s e2_money $(amt)')
 F('player/reward','\n'.join([
  '$scoreboard players add @s e2_xp $(xp)','$scoreboard players add @s e2_money $(money)',
- 'function eiv2:player/levelup_check','tag @s add e2_killer',
+ 'tag @s add e2_killer',
  '$execute store result storage e2:tmph xp int 1 run scoreboard players set #hx e2_tmp $(xp)',
  '$execute store result storage e2:tmph money int 1 run scoreboard players set #hm e2_tmp $(money)',
  'scoreboard players operation #hx e2_tmp /= #c2 e2_tmp',
@@ -557,7 +540,7 @@ F('player/reward','\n'.join([
  'execute store result storage e2:tmph money int 1 run scoreboard players get #hm e2_tmp',
  'execute as @a[distance=..32,limit=10,sort=nearest] unless entity @s[tag=e2_killer] run function eiv2:player/reward_half with storage e2:tmph',
  'tag @s remove e2_killer']))
-F('player/reward_half','$scoreboard players add @s e2_xp $(xp)\n$scoreboard players add @s e2_money $(money)\nfunction eiv2:player/levelup_check')
+F('player/reward_half','$scoreboard players add @s e2_xp $(xp)\n$scoreboard players add @s e2_money $(money)')
 F('player_sethp','$attribute @s minecraft:max_health base set $(hp)')
 # constants c1,c2,c4,c20
 load_extra=['scoreboard players set #c1 e2_tmp 1','scoreboard players set #c2 e2_tmp 2','scoreboard players set #c4 e2_tmp 4','scoreboard players set #c20 e2_tmp 20','gamerule doDaylightCycle false','time set day','weather clear 1000000','difficulty normal','gamerule doMobSpawning false','gamerule doFireTick false','gamerule naturalRegeneration false','data modify storage e2:hud heal set value 0.0']
@@ -565,30 +548,7 @@ _t=open(os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction')).read()
 _t=_t.replace('scoreboard players set #c3 e2_tmp 3', 'scoreboard players set #c3 e2_tmp 3\n'+'\n'.join(load_extra))
 open(os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction'),'w').write(_t)
 
-gear=['scoreboard players set @s e2_marm 0','scoreboard players set @s e2_gres 0','scoreboard players set @s e2_ghp 0']
-for slot in (103,102,101,100,-106):
-    gear.append(f'execute store result score #g e2_tmp run data get entity @s Inventory[{{Slot:{slot}b}}].components."minecraft:custom_data".e2_marm 1')
-    gear.append('scoreboard players operation @s e2_marm += #g e2_tmp')
-    gear.append(f'execute store result score #g e2_tmp run data get entity @s Inventory[{{Slot:{slot}b}}].components."minecraft:custom_data".e2_res 1')
-    gear.append('scoreboard players operation @s e2_gres += #g e2_tmp')
-    gear.append(f'execute store result score #g e2_tmp run data get entity @s Inventory[{{Slot:{slot}b}}].components."minecraft:custom_data".e2_hp 1')
-    gear.append('scoreboard players operation @s e2_ghp += #g e2_tmp')
-gear+=['execute store result score #hdp e2_tmp run data get entity @s SelectedItem.components."minecraft:custom_data".e2_dp 1',
- 'execute store result score #hdm e2_tmp run data get entity @s SelectedItem.components."minecraft:custom_data".e2_dm 1',
- 'execute store result score #hv e2_tmp run data get entity @s SelectedItem.components."minecraft:custom_data".e2_vamp 1',
- 'execute store result score #hc e2_tmp run data get entity @s SelectedItem.components."minecraft:custom_data".e2_crit 1',
- 'execute store result score #ht e2_tmp run data get entity @s SelectedItem.components."minecraft:custom_data".e2_tag 1',
- 'scoreboard players operation @s e2_wdp = #hdp e2_tmp',
- 'scoreboard players operation @s e2_wdm = #hdm e2_tmp',
- 'scoreboard players operation @s e2_wvamp = #hv e2_tmp',
- 'scoreboard players operation @s e2_wcrit = #hc e2_tmp',
- 'scoreboard players operation @s e2_wtag = #ht e2_tmp',
- 'scoreboard players operation @s e2_heal100 = #hdp e2_tmp',
- 'scoreboard players operation @s e2_heal100 += #hdm e2_tmp',
- 'scoreboard players operation @s e2_heal100 *= #hv e2_tmp',
- 'scoreboard players operation @s e2_heal100 /= #c10 e2_tmp',
- 'execute store result storage e2:hud heal float 0.01 run scoreboard players get @s e2_heal100']
-F('player/gear_stats','\n'.join(gear))
+# v73 (этап 2): player/gear_stats переехала в мод (PlayerStats.recomputeGear)
 F('player/gap_aura','\n'.join([
  'scoreboard players set #ml e2_tmp 0',
  'execute store result score #ml e2_tmp run scoreboard players get @e[tag=e2_mob,sort=nearest,limit=1,distance=..6] e2_mlvl',
@@ -608,7 +568,6 @@ F('player/tick','\n'.join([
  'execute if score @s e2_hst matches 1 run function eiv2:combat/heal_done',
  'execute if score @s e2_hst matches 1 run scoreboard players set @s e2_hst 0',
  'execute if score @s e2_pend matches 100.. unless score @s e2_hst matches 1.. run function eiv2:combat/heal_apply',
- 'execute if score @s e2_ph matches 1.. run function eiv2:player/regen_food',
  'execute if score @s e2_rc matches 1.. run function eiv2:npc/interact',
  'execute if score @s e2_rc matches 1.. run scoreboard players set @s e2_rc 0',
  'execute if score @s e2_trig matches 1.. run function eiv2:admin/menu',
@@ -616,33 +575,14 @@ F('player/tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:player/tick20',
  'execute if score #gt e2_state matches 4 run function eiv2:player/recipe_scan',
    'execute if score @s e2_hintcd matches 1.. run scoreboard players remove @s e2_hintcd 1']))
-F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v72","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v72: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
+F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v73","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v73: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
 F('player/tick20','\n'.join([
- 'function eiv2:player/gear_stats',
  'function eiv2:player/gap_aura',
- 'attribute @s minecraft:attack_speed base set 1024',
- 'scoreboard players operation @s e2_tmp = @s e2_lvl',
- 'scoreboard players operation @s e2_tmp -= #c1 e2_tmp',
- 'scoreboard players operation @s e2_tmp *= #c3 e2_tmp',
- 'scoreboard players operation @s e2_tmp += #c20 e2_tmp',
- 'scoreboard players operation @s e2_tmp += @s e2_ghp',
- 'execute store result storage e2:tmph hp int 1 run scoreboard players get @s e2_tmp',
- 'scoreboard players operation @s e2_mhpdisp = @s e2_tmp',
- 'function eiv2:player_sethp with storage e2:tmph',
- 'scoreboard players operation @s e2_mhpd = @s e2_mhpdisp',
- 'scoreboard players operation @s e2_mhp10 = @s e2_mhpdisp',
- 'scoreboard players operation @s e2_mhp10 *= #c10 e2_tmp',
  'execute store result score @s e2_sat10 run data get entity @s saturationLevel 10',
  'execute store result score @s e2_food run data get entity @s foodLevel 1',
  'execute store result score @s e2_ph run data get entity @s Health 10',
- # v71: пассивный реген 5%/с перенесён в мод (SpawnTicker.onPlayerRegenTick) — из датапака убран
- 'execute unless score @s e2_trig matches 1.. run scoreboard players enable @s e2_trig',
- 'scoreboard players operation #mt e2_tmp = @s e2_mhpdisp',
- 'scoreboard players operation #mt e2_tmp *= #c10 e2_tmp',
- 'scoreboard players operation #over e2_tmp = @s e2_ph',
- 'scoreboard players operation #over e2_tmp -= #mt e2_tmp',
- 'execute store result storage e2:ovx v double 0.1 run scoreboard players get #over e2_tmp',
- 'execute if score #over e2_tmp matches 1.. run function eiv2:player/clamp_over with storage e2:ovx']))
+ # v73: gear_stats/maxHP/attack_speed=1024/clamp_over — в моде (PlayerStats); здесь gap_aura + синк еды/HP
+ 'execute unless score @s e2_trig matches 1.. run scoreboard players enable @s e2_trig']))
 F('admin/menu','\n'.join([
  'execute if score @s e2_trig matches 1 run effect give @s minecraft:instant_health 1 4 true',
  'execute if score @s e2_trig matches 1 run effect give @s minecraft:saturation 1 10 true',
@@ -752,12 +692,7 @@ F('combat/taghit','\n'.join([
  'execute store result storage e2:tmpdmg amt double 0.1 run scoreboard players get #bd e2_tmp',
  'function eiv2:combat/bonus_dmg with storage e2:tmpdmg']))
 F('combat/bonus_dmg','$damage @s $(amt) minecraft:player_attack by @a[tag=e2_atk,limit=1,distance=..10]')
-F('player/regen_food','\n'.join([
- 'data modify entity @s foodLevel set value 20',
- 'data modify entity @s foodSaturationLevel set value 20.0f',
- 'data modify entity @s saturationLevel set value 20.0f',
- 'scoreboard players set @s e2_fcd 0']))
-F('player/clamp_over','$damage @s $(v) minecraft:fell_out_of_world')
+# v73 (этап 2): regen_food (еда=20) и clamp_over переехали в мод (PlayerStats)
 F('combat/healmod','$attribute @s minecraft:max_health modifier add e2:heal $(d) add_value')
 F('combat/heal_done','attribute @s minecraft:max_health modifier remove e2:heal')
 F('combat/heal_apply','\n'.join([
@@ -837,7 +772,6 @@ for _tid,_m in sorted(MOBS.items()):
     _dl.append(f'execute if score @s e2_mtype matches {_tid} run scoreboard players set #rmon e2_tmp {_m["money"]}')
 _dl+=['execute if score #rxp e2_tmp matches 1.. run scoreboard players operation @s e2_xp += #rxp e2_tmp',
  'execute if score #rmon e2_tmp matches 1.. run scoreboard players operation @s e2_money += #rmon e2_tmp',
- 'execute if score #rxp e2_tmp matches 1.. run function eiv2:player/levelup_check',
  'execute if score #rxp e2_tmp matches 1.. run tag @s add e2_killer',
  'scoreboard players operation #hx e2_tmp = #rxp e2_tmp',
  'scoreboard players operation #hx e2_tmp /= #c2 e2_tmp',
@@ -944,7 +878,7 @@ _lr.append('kill @e[type=minecraft:text_display,tag=e2_npc_text]')
 _lr.append('function eiv2:npc/ensure')
 F('load_reset','\n'.join(_lr))
 F('admin/give','\n'.join('give @s '+give_str(_iid,0,1) for _iid in ['sword_t1','sword_t2l','sword_t2m','sword_t3','sword_leg','sword_art']))
-_diag=['tellraw @s [{"text":"=== DIAG v72 ===","color":"gold","bold":true}]',
+_diag=['tellraw @s [{"text":"=== DIAG v73 ===","color":"gold","bold":true}]',
  'tellraw @s ["loop: ",{"score":{"name":"#loopn","objective":"e2_state"}}," tick20: ",{"score":{"name":"#t20n","objective":"e2_state"}}," loadn: ",{"score":{"name":"#loadn","objective":"e2_state"}}]',
  'tellraw @s ["ты: lvl ",{"score":{"name":"@s","objective":"e2_lvl"}}," cls ",{"score":{"name":"@s","objective":"e2_cls"}}," stage ",{"score":{"name":"@s","objective":"e2_qstage"}}," loadid ",{"score":{"name":"@s","objective":"e2_loadid"}}," hp ",{"score":{"name":"@s","objective":"e2_hpd"}}," heal10 ",{"score":{"name":"@s","objective":"e2_heal10"}}]']
 for _nm3,_tg3 in (('Бран','elder'),('Мира','merchant'),('Олаф','trainer'),('Гром','smith'),('Рем','crafter')):
@@ -1005,7 +939,6 @@ def quest_fn(fn,stage,prog,need,rewards,give=None,msg=None):
         if kind=='money': L.append(f'scoreboard players add @s e2_money {amt}')
     if give:
         for iid,cnt in give: L.append('give @s '+give_str(iid,0,cnt))
-    L.append('execute if score @s e2_xp >= @s e2_need run function eiv2:player/levelup_check')
     L.append('playsound minecraft:ui.toast.challenge_complete master @s')
     L.append('tellraw @s '+J_([{'text':msg or '✔ Квест принят/сдан!','color':'green'}]))
     F('quest/'+fn,'\n'.join(L))
@@ -1018,7 +951,6 @@ F('quest/q2turn','\n'.join([
  'scoreboard players add @s e2_xp 51','scoreboard players add @s e2_money 60',
  'scoreboard players set @s e2_qstage 3','scoreboard players set @s e2_qprog 0','scoreboard players set @s e2_qneed 1',
  'give @s '+give_str('star_s',0,1),
- 'function eiv2:player/levelup_check',
  'tellraw @s [{"text":"✔ «Руки из озера» сдано! Дальше: слабая элитка 3 уровня (Надзиратель или Страж маяка).","color":"green"}]']))
 def turn_fn(fn,need_stage,chk,stage,need,rewards,give=None,msg=''):
     L=[f'execute unless score @s e2_qprog >= @s e2_qneed run tellraw @s [{{"text":"Цель ещё не выполнена ({chk}).","color":"red"}}]',
@@ -1030,7 +962,7 @@ def turn_fn(fn,need_stage,chk,stage,need,rewards,give=None,msg=''):
         L.append(f'scoreboard players add @s e2_{kind} {amt}')
     if give:
         for iid,cnt in give: L.append('give @s '+give_str(iid,0,cnt))
-    L+=['function eiv2:player/levelup_check','tellraw @s [{"text":"%s","color":"green"}]'%msg]
+    L+=['tellraw @s [{"text":"%s","color":"green"}]'%msg]
     F('quest/'+fn,'\n'.join(L))
 turn_fn('q1turn',1,'обычные мобы 0/10',2,0,[('xp',41),('money',50)],[('star_s',1)],'✔ Первые мобы готовы! Дальше: 8 Цветков залива у Ульрика.')
 turn_fn('q3turn',3,'слабая элитка ур.3',4,1,[('xp',85),('money',100)],[('star_s',1),('bread2',4)],'✔ Слабые элитки готовы! Теперь босс 3 уровня: Хранитель Маяка на северной арене.')
@@ -1056,8 +988,7 @@ for c in (1,2,3):
     for iid in STARTER[c]+ARMOR_T1: L.append('give @s '+give_str(iid,0,1))
     L+=['scoreboard players add @s e2_xp 30',
      'scoreboard players add @s e2_money 20',
-     'function eiv2:player/levelup_check',
-     'tellraw @s [{"text":"✔ Класс выбран! Квесты — у Старейшины Ульрика на площади.","color":"green"}]',
+         'tellraw @s [{"text":"✔ Класс выбран! Квесты — у Старейшины Ульрика на площади.","color":"green"}]',
      'playsound minecraft:entity.player.levelup master @s ~ ~ ~ 0.5 1.2']
     F(f'class/choose_{c}','\n'.join(L))
 emit_tell('npc/merchant', say('Торговка Ярина','aqua',['Ярина с Дальнего рынка. Скупаю руду, цветы и трофеи: Ремиусу нужны реагенты, Дурину — железо. Зелья варю не я, но продаю честно.'])+[
@@ -1183,7 +1114,7 @@ for _dp,_dn,_fs in os.walk(os.path.join(ROOT,'data')):
 _lf=os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction')
 _lt=open(_lf,encoding='utf-8').read()
 if 'EIV2 LOAD OK' not in _lt:
-    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v72 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v70\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
+    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v73 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v73\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
 
 # ---------- инлайн ensure в tick + диагностика в чат ----------
 try:

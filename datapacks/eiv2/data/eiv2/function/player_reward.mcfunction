@@ -1,6 +1,5 @@
 $scoreboard players add @s e2_xp $(xp)
 $scoreboard players add @s e2_money $(money)
-function eiv2:player_levelup_check
 tag @s add e2_killer
 $execute store result storage e2:tmph xp int 1 run scoreboard players set #hx e2_tmp $(xp)
 $execute store result storage e2:tmph money int 1 run scoreboard players set #hm e2_tmp $(money)

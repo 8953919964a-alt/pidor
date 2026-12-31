@@ -52,6 +52,14 @@ public class Eiv2SpawnClient implements ClientModInitializer {
                 swapUnbound = true;
             }
             if (client.player == null || client.world == null) return;
+            // v73: экраны по клавишам (X — бестиарий, J — журнал квестов); раньше открытие бестиария
+            // вообще отсутствовало в коде (только регистрация клавиши) — экран было не открыть.
+            while (bestiaryKey.wasPressed()) {
+                if (client.currentScreen == null) client.setScreen(new BestiaryScreen());
+            }
+            while (questsKey.wasPressed()) {
+                if (client.currentScreen == null) client.setScreen(new QuestJournalScreen());
+            }
             // заточка в мире: звезда в главной руке, вещь в левой, клик ЛКМ в воздух
             boolean attackNow = client.options.attackKey.isPressed();
             if (attackNow && !prevAttackPressed && client.currentScreen == null

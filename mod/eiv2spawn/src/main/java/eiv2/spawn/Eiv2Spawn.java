@@ -31,6 +31,7 @@ public class Eiv2Spawn implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(NpcManager::onServerTick);
         ServerTickEvents.END_SERVER_TICK.register(DashSharpen::onServerTick);
         ServerTickEvents.END_SERVER_TICK.register(BossManager::onServerTick);
+        ServerTickEvents.END_SERVER_TICK.register(PlayerStats::onServerTick); // v73 этап 2: статы игрока в моде
         // v65: полный сброс персонажа при КАЖДОМ входе (JOIN — надёжный сигнал, в отличие от loadid датапака)
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             var player = handler.player;

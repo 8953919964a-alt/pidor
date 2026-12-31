@@ -30,7 +30,7 @@ public class AzerusHud {
     private static final int COL_XP = 0xFF59D867;
     private static final int COL_TRACK = 0xFF3D9BFF;
 
-    private static int score(MinecraftClient client, String objective) {
+    static int score(MinecraftClient client, String objective) { // v73: переиспользуется журналом квестов
         // v65: в сингле читаем СЕРВЕРНЫЙ скорборд напрямую — клиентская копия dummy-объективов
         // может не синхронизироваться, и трекер навсегда оставался на stage 0 («Возьми первое задание»)
         try {
@@ -56,7 +56,7 @@ public class AzerusHud {
         }
     }
 
-    private static int countItem(MinecraftClient client, String iid) {
+    static int countItem(MinecraftClient client, String iid) { // v73: журнал квестов
         int n = 0;
         var inv = client.player.getInventory();
         for (int i = 0; i < 36; i++) {

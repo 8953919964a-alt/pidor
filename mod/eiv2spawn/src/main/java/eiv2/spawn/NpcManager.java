@@ -75,6 +75,8 @@ public class NpcManager {
     /** Открытые GUI-сессии: игрок -> инвентарь экрана (живёт только в моде). */
     private static final Map<UUID, SimpleInventory> SESSIONS = new HashMap<>();
     private static final Map<UUID, Integer> SESSION_ROLES = new HashMap<>();
+    /** v73: последний маркер квеста по NPC (UUID -> ""/"!"/"?"), чтобы не спамить именами. */
+    private static final Map<UUID, String> MARKERS = new HashMap<>();
     /** Последняя ошибка спавна NPC (для /eiv2spawn list). */
     public static volatile String lastSpawnError = "";
 
@@ -99,6 +101,11 @@ public class NpcManager {
         } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: NPC ensure error", ex);
         }
+        try {
+            updateQuestMarkers(server, world);
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: quest markers error", ex);
+        }
     }
 
     private static Def defByKey(String key) {
@@ -110,6 +117,70 @@ public class NpcManager {
         if (npc.role != null && !npc.role.isEmpty()) return npc.role;
         for (Def d : DEFS) if (npc.getCommandTags().contains("e2_" + d.key)) return d.key;
         return null;
+    }
+
+    /** v73: маркеры квестов Cristalix-стиля — «!» есть квест, «?» можно сдать. По ближайшему игроку. */
+    private static void updateQuestMarkers(MinecraftServer server, ServerWorld world) {
+        for (Entity e : world.iterateEntities()) {
+            if (!(e instanceof Eiv2NpcEntity npc)) continue;
+            String role = roleOf(npc);
+            if (!"elder".equals(role) && !"trainer".equals(role)) continue;
+            Def d = defByKey(role);
+            if (d == null) continue;
+            String mark = questMarker(server, npc, role);
+            if (mark.equals(MARKERS.getOrDefault(npc.getUuid(), ""))) continue;
+            MARKERS.put(npc.getUuid(), mark);
+            Text name = Text.literal(d.name).formatted(d.color, Formatting.BOLD)
+                    .append(Text.literal(" — ПКМ: " + d.hint).formatted(Formatting.GRAY));
+            if (mark.equals("!")) {
+                name = name.copy().append(Text.literal(" !").formatted(Formatting.GOLD, Formatting.BOLD));
+            } else if (mark.equals("?")) {
+                name = name.copy().append(Text.literal(" ?").formatted(Formatting.YELLOW, Formatting.BOLD));
+            }
+            npc.setCustomName(name);
+            npc.setCustomNameVisible(true);
+        }
+    }
+
+    private static String questMarker(MinecraftServer server, Eiv2NpcEntity npc, String role) {
+        ServerPlayerEntity best = null;
+        double bd = Double.MAX_VALUE;
+        for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
+            double dd = p.squaredDistanceTo(npc);
+            if (dd < bd) {
+                bd = dd;
+                best = p;
+            }
+        }
+        if (best == null) return "";
+        if ("trainer".equals(role)) {
+            return PlayerStats.getScore(server, best, "e2_cls") == 0 ? "!" : "";
+        }
+        int stage = PlayerStats.getScore(server, best, "e2_qstage");
+        switch (stage) {
+            case 0:
+            case 2:
+            case 7:
+                return "!";
+            case 21:
+                return countServerItem(best, "bay_flower") >= 8 ? "?" : "";
+            default: {
+                int prog = PlayerStats.getScore(server, best, "e2_qprog");
+                int need = PlayerStats.getScore(server, best, "e2_qneed");
+                return (need > 0 && prog >= need) ? "?" : "";
+            }
+        }
+    }
+
+    private static int countServerItem(ServerPlayerEntity p, String iid) {
+        int n = 0;
+        var inv = p.getInventory();
+        for (int i = 0; i < 36; i++) {
+            ItemStack s = inv.getStack(i);
+            if (s.isEmpty()) continue;
+            if (iid.equals(Sharpen.customData(s).getString("e2_item"))) n += s.getCount();
+        }
+        return n;
     }
 
     /** Легаси-сущности старых версий в сохранённых мирах: тела-зомби-жители, хитбоксы, тексты, вагонетки. */

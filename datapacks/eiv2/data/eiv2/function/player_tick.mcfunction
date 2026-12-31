@@ -6,7 +6,6 @@ execute if score @s e2_hst matches 2.. run scoreboard players remove @s e2_hst 1
 execute if score @s e2_hst matches 1 run function eiv2:combat_heal_done
 execute if score @s e2_hst matches 1 run scoreboard players set @s e2_hst 0
 execute if score @s e2_pend matches 100.. unless score @s e2_hst matches 1.. run function eiv2:combat_heal_apply
-execute if score @s e2_ph matches 1.. run function eiv2:player_regen_food
 execute if score @s e2_rc matches 1.. run function eiv2:npc_interact
 execute if score @s e2_rc matches 1.. run scoreboard players set @s e2_rc 0
 execute if score @s e2_trig matches 1.. run function eiv2:admin_menu
