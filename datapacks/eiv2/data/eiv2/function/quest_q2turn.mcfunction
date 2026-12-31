@@ -1,7 +1,7 @@
 execute unless items entity @s container.* minecraft:poppy[custom_data~{e2_item:"bay_flower"}] run tellraw @s [{"text":"Не хватает Цветков залива (нужно 8).","color":"red"}]
 execute unless items entity @s container.* minecraft:poppy[custom_data~{e2_item:"bay_flower"}] run return 0
 clear @s minecraft:poppy 8
-scoreboard players add @s e2_xp 150
+scoreboard players add @s e2_xp 51
 scoreboard players add @s e2_money 60
 scoreboard players set @s e2_qstage 3
 scoreboard players set @s e2_qprog 0

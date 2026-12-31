@@ -23,6 +23,7 @@ import org.lwjgl.glfw.GLFW;
 /** Клиент: рендер жителей, дэш на F (ванилла-свап рук на F убран), кастомный HUD. */
 public class Eiv2SpawnClient implements ClientModInitializer {
     public static KeyBinding dashKey;
+    public static KeyBinding bestiaryKey;
     private static boolean swapUnbound = false;
     /** Тик клиента (player.age) последнего дэша — для индикатора кулдауна в HUD. */
     public static volatile long lastDashClientTick = -10000;
@@ -33,6 +34,8 @@ public class Eiv2SpawnClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.NPC, VillagerEntityRenderer::new);
         dashKey = KeyBindingHelper.registerKeyBinding(
                 new KeyBinding("key.eiv2spawn.dash", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F, "category.eiv2spawn"));
+        bestiaryKey = KeyBindingHelper.registerKeyBinding(
+                new KeyBinding("key.eiv2spawn.bestiary", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_X, "category.eiv2spawn"));
         HudRenderCallback.EVENT.register(AzerusHud::render);
         // шанс заточки прямо в подсказке при наведении (не в чат)
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {

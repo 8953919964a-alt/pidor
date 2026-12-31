@@ -2,27 +2,27 @@ advancement revoke @s only eiv2:combat/death
 execute if score @s e2_mtype matches 21..25 run return 0
 scoreboard players set #rxp e2_tmp 0
 scoreboard players set #rmon e2_tmp 0
-execute if score @s e2_mtype matches 1 run scoreboard players set #rxp e2_tmp 12
+execute if score @s e2_mtype matches 1 run scoreboard players set #rxp e2_tmp 4
 execute if score @s e2_mtype matches 1 run scoreboard players set #rmon e2_tmp 5
-execute if score @s e2_mtype matches 2 run scoreboard players set #rxp e2_tmp 18
+execute if score @s e2_mtype matches 2 run scoreboard players set #rxp e2_tmp 6
 execute if score @s e2_mtype matches 2 run scoreboard players set #rmon e2_tmp 7
-execute if score @s e2_mtype matches 3 run scoreboard players set #rxp e2_tmp 18
+execute if score @s e2_mtype matches 3 run scoreboard players set #rxp e2_tmp 6
 execute if score @s e2_mtype matches 3 run scoreboard players set #rmon e2_tmp 5
-execute if score @s e2_mtype matches 4 run scoreboard players set #rxp e2_tmp 26
+execute if score @s e2_mtype matches 4 run scoreboard players set #rxp e2_tmp 9
 execute if score @s e2_mtype matches 4 run scoreboard players set #rmon e2_tmp 3
-execute if score @s e2_mtype matches 5 run scoreboard players set #rxp e2_tmp 30
+execute if score @s e2_mtype matches 5 run scoreboard players set #rxp e2_tmp 10
 execute if score @s e2_mtype matches 5 run scoreboard players set #rmon e2_tmp 7
-execute if score @s e2_mtype matches 6 run scoreboard players set #rxp e2_tmp 36
+execute if score @s e2_mtype matches 6 run scoreboard players set #rxp e2_tmp 12
 execute if score @s e2_mtype matches 6 run scoreboard players set #rmon e2_tmp 9
-execute if score @s e2_mtype matches 7 run scoreboard players set #rxp e2_tmp 45
+execute if score @s e2_mtype matches 7 run scoreboard players set #rxp e2_tmp 15
 execute if score @s e2_mtype matches 7 run scoreboard players set #rmon e2_tmp 20
-execute if score @s e2_mtype matches 8 run scoreboard players set #rxp e2_tmp 50
+execute if score @s e2_mtype matches 8 run scoreboard players set #rxp e2_tmp 17
 execute if score @s e2_mtype matches 8 run scoreboard players set #rmon e2_tmp 22
-execute if score @s e2_mtype matches 9 run scoreboard players set #rxp e2_tmp 70
+execute if score @s e2_mtype matches 9 run scoreboard players set #rxp e2_tmp 24
 execute if score @s e2_mtype matches 9 run scoreboard players set #rmon e2_tmp 28
-execute if score @s e2_mtype matches 10 run scoreboard players set #rxp e2_tmp 90
+execute if score @s e2_mtype matches 10 run scoreboard players set #rxp e2_tmp 31
 execute if score @s e2_mtype matches 10 run scoreboard players set #rmon e2_tmp 34
-execute if score @s e2_mtype matches 11 run scoreboard players set #rxp e2_tmp 120
+execute if score @s e2_mtype matches 11 run scoreboard players set #rxp e2_tmp 41
 execute if score @s e2_mtype matches 11 run scoreboard players set #rmon e2_tmp 45
 execute if score #rxp e2_tmp matches 1.. run scoreboard players operation @s e2_xp += #rxp e2_tmp
 execute if score #rmon e2_tmp matches 1.. run scoreboard players operation @s e2_money += #rmon e2_tmp

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Симуляция полного прохождения «Эйвары II» (кап 5 ур.) — от спавна до убийства Архаэля.
 Все числа — из gen_eiv2.py (MOBS/BOSSES/NEEDTAB/квесты) и BossManager.Def:
-  NEEDTAB {1:300, 2:900, 3:2000, 4:3300} (v69: опыт набивается фармом, не сдачей квестов); треш даёт полный xp/money за убийство;
+  NEEDTAB старая {1:120, 2:300, 3:600, 4:1000}; v70: весь опыт (мобы/квесты/боссы) урезан x0.34 — темп прохождения прежний; треш даёт полный xp/money за убийство;
   боссы: первый килл полный xp/money, повторы xp//5, money//3 (логика мода);
   осколок с босса — 40% на килл; босс-лут звёзд: star_s 80% x2-4, star_b 35%.
 Заточка — модовая (v68): шансы 85/78/70/..., цена 10+15*lvl монет, обычная звезда при провале
@@ -14,9 +14,10 @@ import random, statistics, math
 
 random.seed(20261231)
 
-NEED = {1: 300, 2: 900, 3: 2000, 4: 3300}          # NEEDTAB из gen_eiv2.py, кап — 5 уровень
+NEED = {1: 120, 2: 300, 3: 600, 4: 1000}   # СТАРАЯ кривая (v70: опыт с мобов/квестов/боссов урезан коэффициентом XP_SCALE)          # NEEDTAB из gen_eiv2.py, кап — 5 уровень
 CHANCE = [85, 78, 70, 60, 50, 42, 34, 26, 18, 12]  # заточка (Sharpen.CHANCE)
 CAP = 5
+XP_SCALE = 0.34
 
 # (key, lvl, hp, xp, money, zones) — MOBS из gen_eiv2.py
 MOBS = [
@@ -72,7 +73,7 @@ class Sim:
         self.log.append(f"{self.step:>3}. [{fmt(self.t)}] {text}")
 
     def gain(self, xp=0, money=0, why=""):
-        self.xp += xp; self.money += money
+        self.xp += int(round(xp * XP_SCALE)); self.money += money
         while self.lvl < CAP and self.xp >= NEED[self.lvl]:
             self.xp -= NEED[self.lvl]; self.lvl += 1
             if self.verbose:
