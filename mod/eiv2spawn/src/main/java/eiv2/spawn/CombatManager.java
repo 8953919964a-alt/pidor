@@ -420,7 +420,7 @@ public class CombatManager {
         int d = Math.min(ph + add, max10) - max10;
         try {
             var inst = p.getAttributeInstance(EntityAttributes.MAX_HEALTH);
-            if (inst != null) inst.overwriteModifier(new EntityAttributeModifier(HEAL_ID, d / 10.0, EntityAttributeModifier.Operation.ADD_VALUE));
+            if (inst != null) inst.updateModifier(new EntityAttributeModifier(HEAL_ID, d / 10.0, EntityAttributeModifier.Operation.ADD_VALUE));
         } catch (Throwable ignored) {
         }
         p.addStatusEffect(new StatusEffectInstance(StatusEffects.INSTANT_HEALTH, 20, 5, true, false));
