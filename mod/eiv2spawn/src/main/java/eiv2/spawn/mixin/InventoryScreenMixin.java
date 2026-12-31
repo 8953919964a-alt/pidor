@@ -4,6 +4,7 @@ import eiv2.spawn.AzerusHud;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ingame.InventoryScreen;
+import net.minecraft.client.gui.screen.ingame.HandledScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -13,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Инвентарь и HUD — одна панель: окно инвентаря перекрашивается в цвет HUD-панели
  * (модель игрока и стрелку крафта не трогаем), а панель статов рисуется вплотную под окном.
  */
-@Mixin(InventoryScreen.class)
+@Mixin(HandledScreen.class)
 public abstract class InventoryScreenMixin {
     private static final int COL_BG = 0xFF101418;     // тот же цвет, что COL_BG/COL_BG_SOLID в AzerusHud
     private static final int COL_BORDER = 0xFF46566B; // тот же, что COL_BORDER в AzerusHud
@@ -21,6 +22,8 @@ public abstract class InventoryScreenMixin {
     @Inject(method = "drawBackground", at = @At("TAIL"))
     private void eiv2$repaint(DrawContext context, float delta, int mouseX, int mouseY, CallbackInfo ci) {
         try {
+            // drawBackground живёт в HandledScreen и наследуется всеми окнами — красим только инвентарь
+            if (!((Object) this instanceof InventoryScreen)) return;
             MinecraftClient client = MinecraftClient.getInstance();
             if (client == null || client.player == null) return;
             int sw = context.getScaledWindowWidth(), sh = context.getScaledWindowHeight();

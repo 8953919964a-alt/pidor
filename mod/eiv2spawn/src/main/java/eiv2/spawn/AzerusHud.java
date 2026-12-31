@@ -194,7 +194,7 @@ public class AzerusHud {
             if (st.isEmpty()) continue;
             int ix = hx + 3 + i * 20, iy = hy + 3;
             ctx.drawItem(st, ix, iy);
-            ctx.drawItemStackOverlay(client.textRenderer, st, ix, iy);
+            ctx.drawStackOverlay(client.textRenderer, st, ix, iy);
         }
         // рамка выбранного слота
         int sx = hx - 1 + inv.selectedSlot * 20, sy = hy - 1;
