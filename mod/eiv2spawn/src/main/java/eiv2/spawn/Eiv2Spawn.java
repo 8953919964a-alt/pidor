@@ -27,6 +27,7 @@ public class Eiv2Spawn implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 Eiv2SpawnCommands.register(dispatcher));
         ServerTickEvents.END_SERVER_TICK.register(SpawnTicker::onServerTick);
+        ServerTickEvents.END_SERVER_TICK.register(SpawnTicker::onPlayerRegenTick); // v71: реген 5%/с в моде (было в датапаке)
         ServerTickEvents.END_SERVER_TICK.register(NpcManager::onServerTick);
         ServerTickEvents.END_SERVER_TICK.register(DashSharpen::onServerTick);
         ServerTickEvents.END_SERVER_TICK.register(BossManager::onServerTick);

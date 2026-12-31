@@ -154,7 +154,7 @@ text(tx, ty, '4 / 10', COL_WHITE)
 
 # --- индикатор дэша (готов) ---
 dw, dh = 112, 20
-dx, dy = SW - dw - 10, SH - 34 - dh
+dx, dy = SW - dw - 10, SH - dh - 10
 panel(dx, dy, dw, dh)
 text(dx + 8, dy + 6, 'ДЭШ [F]', COL_WHITE)
 bar(dx + 58, dy + 7, dw - 66, 6, 1.0, COL_TRACK)

@@ -116,7 +116,7 @@ public class AzerusHud {
         long left = 40 - (age - Eiv2SpawnClient.lastDashClientTick);
         boolean ready = left <= 0;
         int dw = 112, dh = 20;
-        int dx = sw - dw - 10, dy = sh - 34 - dh;
+        int dx = sw - dw - 10, dy = sh - dh - 10; // v71: правый нижний угол, отступ 10px от краёв
         panel(ctx, dx, dy, dw, dh);
         text(ctx, client, "ДЭШ [F]", dx + 8, dy + 6, ready ? COL_WHITE : COL_GRAY);
         bar(ctx, dx + 58, dy + 7, dw - 66, 6, ready ? 1f : 1f - left / 40f, ready ? COL_TRACK : 0xFF5A6B80);
