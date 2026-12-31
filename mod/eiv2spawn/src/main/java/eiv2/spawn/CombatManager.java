@@ -19,6 +19,7 @@ import net.minecraft.entity.DamageUtil;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.Registries;
+import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.tag.TagKey;
@@ -83,6 +84,7 @@ public class CombatManager {
     }
 
     private static final Identifier MELEE_ID = Identifier.of("eiv2spawn", "melee");
+    private static final RegistryKey<DamageType> MELEE_KEY = RegistryKey.of(RegistryKeys.DAMAGE_TYPE, MELEE_ID);
     private static final Identifier HEAL_ID = Identifier.of("e2", "heal");
     private static final TagKey<DamageType> MAGIC_TAG = TagKey.of(RegistryKeys.DAMAGE_TYPE, Identifier.of("eiv2", "magic_dmg"));
 
@@ -174,7 +176,7 @@ public class CombatManager {
     private static boolean allowDamage(LivingEntity entity, DamageSource source, float amount) {
         try {
             var bypass = bypassEntry((ServerWorld) entity.getWorld());
-            if (bypass != null && source.isOf(bypass)) return true; // наш собственный урон — не трогаем
+            if (source.isOf(MELEE_KEY)) return true; // наш собственный урон — не трогаем
             if (!entity.getCommandTags().contains("e2_mob")) return true;
             if (!(source.getAttacker() instanceof ServerPlayerEntity player)) return true;
             if (!source.isOf(DamageTypes.PLAYER_ATTACK)) return true; // стрелы и прочее — ванильно
@@ -256,9 +258,9 @@ public class CombatManager {
             // применяем посчитанный урон своим типом (броня уже учтена по частям)
             if (total > 0) {
                 if (bypass != null) {
-                    entity.damage(new DamageSource(bypass, player, player), total);
+                    entity.sidedDamage(new DamageSource(bypass, player, player), total);
                 } else {
-                    entity.damage(src, total);
+                    entity.sidedDamage(src, total);
                 }
             }
             return false; // ванильный удар отменяем — урон уже применён
@@ -418,7 +420,7 @@ public class CombatManager {
         int d = Math.min(ph + add, max10) - max10;
         try {
             var inst = p.getAttributeInstance(EntityAttributes.MAX_HEALTH);
-            if (inst != null) inst.addModifier(new EntityAttributeModifier(HEAL_ID, d / 10.0, EntityAttributeModifier.Operation.ADD_VALUE));
+            if (inst != null) inst.overwriteModifier(new EntityAttributeModifier(HEAL_ID, d / 10.0, EntityAttributeModifier.Operation.ADD_VALUE));
         } catch (Throwable ignored) {
         }
         p.addStatusEffect(new StatusEffectInstance(StatusEffects.INSTANT_HEALTH, 20, 5, true, false));
@@ -437,7 +439,7 @@ public class CombatManager {
 
     private static void spawnPopup(ServerWorld world, LivingEntity mob, String text, Formatting color) {
         try {
-            var td = EntityType.TEXT_DISPLAY.create(world);
+            var td = EntityType.TEXT_DISPLAY.create(world, SpawnReason.COMMAND);
             if (td == null) return;
             double off = (RAND.nextInt(11) - 5) / 10.0;
             td.setPosition(mob.getX() + off, mob.getY() + 1.7, mob.getZ());
