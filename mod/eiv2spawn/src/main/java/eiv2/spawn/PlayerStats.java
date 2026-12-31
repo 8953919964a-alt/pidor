@@ -8,7 +8,6 @@ import net.minecraft.scoreboard.ScoreHolder;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.registry.Registries;
-import net.minecraft.sound.SoundCategory;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
@@ -88,7 +87,7 @@ public class PlayerStats {
                     .append(Text.literal(String.valueOf(lvl)).formatted(Formatting.GOLD, Formatting.BOLD)), false);
             // в yarn 1.21.4 поля PLAYER_LEVELUP у SoundEvents нет — берём из реестра по id
             Registries.SOUND_EVENT.getOptionalValue(Identifier.of("minecraft", "entity.player.levelup"))
-                    .ifPresent(ev -> p.playSound(ev, SoundCategory.PLAYERS, 0.6f, 1.0f));
+                    .ifPresent(ev -> p.playSound(ev, 0.6f, 1.0f));
             p.getServerWorld().spawnParticles(ParticleTypes.HAPPY_VILLAGER,
                     p.getX(), p.getY() + 1, p.getZ(), 24, 0.5, 0.5, 0.5, 0.1);
         }
