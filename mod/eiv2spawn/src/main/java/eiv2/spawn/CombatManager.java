@@ -240,7 +240,10 @@ public class CombatManager {
             if (rec != null && now - rec.tick < 10 && total <= rec.amt) {
                 return false;
             }
-            LAST_HIT.put(entity.getUuid(), new HitRec() {{ this.tick = now; this.amt = total; }});
+            HitRec newRec = new HitRec();
+            newRec.tick = now;
+            newRec.amt = total;
+            LAST_HIT.put(entity.getUuid(), newRec);
             if (LAST_HIT.size() > 10000) LAST_HIT.clear();
 
             // Капитан (typeid 10) на первом ударе зовёт утопленников
