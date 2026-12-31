@@ -198,5 +198,9 @@ out.append('    );')
 out.append('}')
 
 dst = pathlib.Path('mod/eiv2spawn/src/main/java/eiv2/spawn/BestiaryData.java')
-dst.write_text('\n'.join(out) + '\n', encoding='utf-8')
+lines = list(out)
+for i in range(len(lines) - 1):
+    if lines[i].lstrip().startswith('new Entry(') and lines[i + 1].lstrip().startswith('new Entry('):
+        lines[i] += ','
+dst.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 print(f"BestiaryData.java: items={len(items_sorted)} mobs={len(mobs)} bosses={len(bosses)} -> {dst}")
