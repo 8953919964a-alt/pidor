@@ -5,6 +5,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.NbtComponent;
+import net.minecraft.client.gui.screen.ingame.InventoryScreen;
 import net.minecraft.item.ItemStack;
 import net.minecraft.scoreboard.ScoreHolder;
 
@@ -18,6 +19,8 @@ import net.minecraft.scoreboard.ScoreHolder;
  */
 public class AzerusHud {
     private static final int COL_BG = 0xB8101418;
+    private static final int COL_BG_SOLID = 0xFF101418; // тот же цвет, полностью непрозрачный — для перекраски хотбара/инвентаря
+    private static final int COL_SLOT = 0xFF18202A; // лунки слотов на тёмной панели
     private static final int COL_BORDER = 0xFF46566B;
     private static final int COL_GOLD = 0xFFFFD75E;
     private static final int COL_WHITE = 0xFFFFFFFF;
@@ -97,6 +100,34 @@ public class AzerusHud {
         int sw = ctx.getScaledWindowWidth();
         int sh = ctx.getScaledWindowHeight();
 
+        // --- центральная панель: статы + хотбар одним блоком до нижнего края экрана.
+        // При открытом инвентаре эту панель рисует InventoryScreenMixin поверх окна (см. ниже). ---
+        if (!(client.currentScreen instanceof InventoryScreen)) {
+            int bw = 236, bh = 58;
+            int bx = sw / 2 - bw / 2, by = sh - 26 - bh;
+            drawMainPanel(ctx, client, bx, by, bw, bh, true, sw, sh);
+        }
+
+        // --- правый верхний трекер задания ---
+        drawQuestTracker(ctx, client, sw);
+
+        // --- индикатор дэша (справа, над хотбаром) ---
+        long age = client.player.age;
+        long left = 40 - (age - Eiv2SpawnClient.lastDashClientTick);
+        boolean ready = left <= 0;
+        int dw = 112, dh = 20;
+        int dx = sw - dw - 10, dy = sh - 34 - dh;
+        panel(ctx, dx, dy, dw, dh);
+        text(ctx, client, "ДЭШ [F]", dx + 8, dy + 6, ready ? COL_WHITE : COL_GRAY);
+        bar(ctx, dx + 58, dy + 7, dw - 66, 6, ready ? 1f : 1f - left / 40f, ready ? COL_TRACK : 0xFF5A6B80);
+    }
+
+    /**
+     * Главная панель по центру: значок уровня + HP/XP/монеты.
+     * withHotbar=true — панель тянется вниз и включает хотбар тем же цветом (один блок).
+     * Вызывается также из InventoryScreenMixin при открытом инвентаре (withHotbar=false, панель под окном).
+     */
+    public static void drawMainPanel(DrawContext ctx, MinecraftClient client, int bx, int by, int bw, int bh, boolean withHotbar, int sw, int sh) {
         int lvl = score(client, "e2_lvl");
         int hpd = score(client, "e2_hpd");
         int hpm = score(client, "e2_mhpd");
@@ -112,15 +143,18 @@ public class AzerusHud {
         int xp = score(client, "e2_xp");
         int need = score(client, "e2_need");
         if (need <= 0 && lvl >= 1 && lvl <= 4) {
-            need = new int[]{0, 120, 300, 600, 1000}[lvl]; // фолбэк, если клиент не видит скор
+            need = new int[]{0, 120, 300, 600, 1000}[lvl];
         }
         float xpFrac = need > 0 ? xp / (float) need : 0f;
         int money = score(client, "e2_money");
 
-        // --- крупный блок слева, прямо над хотбаром: уровень + HP/XP + монеты ---
-        int bw = 236, bh = 58;
-        int bx = sw / 2 - bw / 2, by = sh - 26 - bh;
-        panel(ctx, bx, by, bw, bh);
+        if (withHotbar) {
+            // единая рама: от верхней границы статов до нижнего края экрана (хотбар внутри)
+            ctx.fill(bx - 1, by - 1, bx + bw + 1, sh, COL_BORDER);
+            ctx.fill(bx, by, bx + bw, sh, COL_BG);
+        } else {
+            panel(ctx, bx, by, bw, bh);
+        }
         // значок уровня
         ctx.fill(bx + 6, by + 6, bx + 46, by + 46, 0xFF2A3547);
         ctx.fill(bx + 6, by + 6, bx + 46, by + 7, COL_GOLD);
@@ -141,18 +175,33 @@ public class AzerusHud {
         textRight(ctx, client, xpText, bx + bw - 8, by + 24, COL_GRAY);
         text(ctx, client, "⛃ " + money, barX, by + 42, COL_GOLD);
 
-        // --- правый верхний трекер задания ---
-        drawQuestTracker(ctx, client, sw);
+        if (withHotbar) drawHotbarSection(ctx, client, bx, bw, by + bh, sw, sh);
+    }
 
-        // --- индикатор дэша (справа, над хотбаром) ---
-        long age = client.player.age;
-        long left = 40 - (age - Eiv2SpawnClient.lastDashClientTick);
-        boolean ready = left <= 0;
-        int dw = 112, dh = 20;
-        int dx = sw - dw - 10, dy = sh - 34 - dh;
-        panel(ctx, dx, dy, dw, dh);
-        text(ctx, client, "ДЭШ [F]", dx + 8, dy + 6, ready ? COL_WHITE : COL_GRAY);
-        bar(ctx, dx + 58, dy + 7, dw - 66, 6, ready ? 1f : 1f - left / 40f, ready ? COL_TRACK : 0xFF5A6B80);
+    /** Хотбар внутри общей панели: лунки слотов тем же цветом, предметы перерисовываем поверх заливки. */
+    private static void drawHotbarSection(DrawContext ctx, MinecraftClient client, int bx, int bw, int statsBottom, int sw, int sh) {
+        int hx = sw / 2 - 91, hy = sh - 22;
+        // разделитель между статами и хотбаром
+        ctx.fill(bx, statsBottom, bx + bw, statsBottom + 1, COL_BORDER);
+        var inv = client.player.getInventory();
+        for (int i = 0; i < 9; i++) {
+            int sx = hx + i * 20;
+            ctx.fill(sx, hy, sx + 20, hy + 22, COL_BG_SOLID);
+            ctx.fill(sx + 1, hy + 1, sx + 19, hy + 21, COL_SLOT);
+        }
+        for (int i = 0; i < 9; i++) {
+            ItemStack st = inv.getStack(i);
+            if (st.isEmpty()) continue;
+            int ix = hx + 3 + i * 20, iy = hy + 3;
+            ctx.drawItem(st, ix, iy);
+            ctx.drawItemStackOverlay(client.textRenderer, st, ix, iy);
+        }
+        // рамка выбранного слота
+        int sx = hx - 1 + inv.selectedSlot * 20, sy = hy - 1;
+        ctx.fill(sx, sy, sx + 24, sy + 1, COL_GOLD);
+        ctx.fill(sx, sy + 21, sx + 24, sy + 22, COL_GOLD);
+        ctx.fill(sx, sy, sx + 1, sy + 22, COL_GOLD);
+        ctx.fill(sx + 23, sy, sx + 24, sy + 22, COL_GOLD);
     }
 
     private static String fmtTenths(int tenths) {
