@@ -85,7 +85,9 @@ public class PlayerStats {
             setScore(server, p, "e2_need", need);
             p.sendMessage(Text.literal("⬆ Новый уровень: ").formatted(Formatting.GOLD)
                     .append(Text.literal(String.valueOf(lvl)).formatted(Formatting.GOLD, Formatting.BOLD)), false);
-            p.playSound(SoundEvents.PLAYER_LEVELUP, SoundCategory.PLAYERS, 0.6f, 1.0f);
+            // в yarn 1.21.4 поля PLAYER_LEVELUP у SoundEvents нет — берём из реестра по id
+            Registries.SOUND_EVENT.getOptionalValue(Identifier.of("minecraft", "entity.player.levelup"))
+                    .ifPresent(ev -> p.playSound(ev, SoundCategory.PLAYERS, 0.6f, 1.0f));
             p.getServerWorld().spawnParticles(ParticleTypes.HAPPY_VILLAGER,
                     p.getX(), p.getY() + 1, p.getZ(), 24, 0.5, 0.5, 0.5, 0.1);
         }
