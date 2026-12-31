@@ -8,7 +8,8 @@
     "TitlePanoramaMixin",
     "TitleLogoMixin",
     "HandledScreenAccessor",
-    "InventorySharpenMixin"
+    "InventorySharpenMixin",
+    "TooltipMixin"
   ],
   "injectors": {
     "defaultRequire": 1

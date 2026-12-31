@@ -57,7 +57,7 @@ bosses = parse_section('BOSSES={', 'ALLMOBS=')
 
 # ---------- лут из JSON датапака ----------
 loot_by_et = {}
-for f in glob.glob('datapacks/eiv2/data/minecraft/loot_table/entities/*.json'):
+for f in glob.glob('mod/eiv2spawn/src/main/resources/data/minecraft/loot_table/entities/*.json'):
     et = pathlib.Path(f).stem
     d = json.load(open(f, encoding='utf-8'))
     ents = []
