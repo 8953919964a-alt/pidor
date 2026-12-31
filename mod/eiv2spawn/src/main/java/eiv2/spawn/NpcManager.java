@@ -354,7 +354,8 @@ public class NpcManager {
 
     private static int runAs(MinecraftServer server, ServerPlayerEntity p, String cmd) {
         try {
-            return server.getCommandManager().executeWithPrefix(p.getCommandSource().withLevel(4).withSilent(), cmd);
+            server.getCommandManager().executeWithPrefix(p.getCommandSource().withLevel(4).withSilent(), cmd);
+            return 1;
         } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: runAs failed: " + cmd, ex);
             return 0;
@@ -365,7 +366,7 @@ public class NpcManager {
         String snbt = ItemData.SNBT.get(iid);
         if (snbt == null) return ItemStack.EMPTY;
         try {
-            NbtCompound c = new StringNbtReader(new StringReader(snbt)).readCompound();
+            NbtCompound c = StringNbtReader.parse(snbt);
             ItemStack s = ItemStack.fromNbtOrEmpty(world.getRegistryManager(), c);
             if (s == null || s.isEmpty()) return ItemStack.EMPTY;
             s.setCount(Math.max(1, count));
@@ -452,7 +453,7 @@ public class NpcManager {
     /** Кастомный обработчик: предметы из верха GUI брать нельзя (иначе кнопки утащат в инвентарь). */
     private static class GuiHandler extends GenericContainerScreenHandler {
         GuiHandler(int syncId, net.minecraft.entity.player.PlayerInventory pi, SimpleInventory inv) {
-            super(net.minecraft.screen.ScreenHandlerType.GENERIC_9x3, syncId, pi, inv, 3);
+            super(net.minecraft.screen.ScreenHandlerType.GENERIC_9X3, syncId, pi, inv, 3);
         }
 
         @Override
