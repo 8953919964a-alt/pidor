@@ -468,7 +468,7 @@ public class NpcManager {
         }
 
         @Override
-        public ItemStack quickMoveAndStack(int slot) {
+        public ItemStack quickMove(net.minecraft.entity.player.PlayerEntity player, int slot) {
             return ItemStack.EMPTY;
         }
 
