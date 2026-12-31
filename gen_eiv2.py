@@ -41,6 +41,11 @@ BOSS_PTS={
  'phys':   [1070,85,94],
  'baron':  [1040,71,283],
  'raid':   [902,69,304],
+ 'storm':[1330,72,90],
+ 'colossus':[960,70,480],
+ 'broodmother':[990,66,-300],
+ 'nightlord':[660,70,120],
+ 'abyss':[1340,70,-300],
 }
 
 # ---------- предметы ----------
@@ -128,6 +133,16 @@ for iid in ['sword_t2l','sword_t2m','axe_t2l','axe_t2m','scep_t2','staff_t2m','h
 for iid in ['sword_t3','axe_t3','staff_t3','helm_t3','chest_t3','legs_t3','boots_t3']:
     recipe_item('rec_'+iid, 'Рецепт: '+ITEMS[iid]['name'])
 
+# --- v75: тир Бездны (ур.6-9 контент; предметы добавляем в КОНЕЦ ITEMS — cmd-индексы старых не сдвигаются) ---
+mat('ember','blaze_powder','Тлеющий уголёк','gold',tier=3)
+mat('ice_crystal','packed_ice','Ледяной кристалл','aqua',tier=3)
+it('sword_abyss','netherite_sword','Клинок Бездны','light_purple',4,'sword',1,dp=100,crit=16,vamp=16,spd=1.6)
+it('axe_abyss','netherite_axe','Секира Бездны','light_purple',4,'axe',3,dp=102,crit=12,vamp=20,spd=1.0)
+it('staff_abyss','blaze_rod','Посох Бездны','light_purple',4,'staff',2,dm=92,crit=14,vamp=16,spd=1.6)
+recipe_item('rec_sword_abyss','Рецепт: Клинок Бездны')
+recipe_item('rec_axe_abyss','Рецепт: Секира Бездны')
+recipe_item('rec_staff_abyss','Рецепт: Посох Бездны')
+
 # ---------- мобы (локация = зоны арен; шкала 1-5) ----------
 # typeid: 1..6 белые (ур.1-2), 7..8 слабые элитки (ур.3), 9..11 крутые элитки (ур.4), 21 босс ур.3, 22..24 боссы ур.4, 25 финальный ур.5
 MOBS={
@@ -142,6 +157,19 @@ MOBS={
  9:dict(key='shadow', et='wither_skeleton',         name='Тень под пирсом',     lvl=4,hp=80,pd=5, md=0, arm=3, spd=0.36,xp=24,money=28,scale=1.05, elite=True),
  10:dict(key='captain',et='zombie_villager',name='Капитан утопленников',lvl=4,hp=105,pd=5, md=2, arm=4, spd=0.25,xp=31,money=34,scale=1.2, elite=True),
  11:dict(key='leviathan',et='zombified_piglin',name='Левиафан-молодняк',lvl=4,hp=135,pd=6,md=0, arm=5, spd=0.24,xp=41,money=45,scale=1.3, elite=True),
+ # --- v75: новая граница (белые ур.5-7) ---
+ 12:dict(key='hoglin',et='hoglin',      name='Шипастый вепрь',     lvl=5,hp=46,pd=6,md=0,arm=2,spd=0.30,xp=24,money=16,scale=1.1),
+ 13:dict(key='roadspider',et='spider',  name='Дорожный паук',      lvl=5,hp=40,pd=6,md=0,arm=0,spd=0.38,xp=23,money=14,scale=1.0),
+ 14:dict(key='bonesentry',et='skeleton',name='Костяной страж',     lvl=6,hp=50,pd=7,md=0,arm=1,spd=0.28,xp=28,money=20,scale=1.0),
+ 15:dict(key='frostskel',et='stray',    name='Мёрзлый скелет',     lvl=6,hp=56,pd=7,md=2,arm=1,spd=0.28,xp=31,money=22,scale=1.0),
+ 16:dict(key='magma',   et='magma_cube',name='Магмовый слизень',   lvl=6,hp=68,pd=8,md=0,arm=0,spd=0.24,xp=34,money=18,scale=1.5),
+ 17:dict(key='bogman',  et='bogged',    name='Болотный мертвец',   lvl=7,hp=62,pd=7,md=3,arm=1,spd=0.26,xp=36,money=26,scale=1.0),
+ # --- v75: элитки новой границы (ур.7-9) ---
+ 31:dict(key='zogchief',et='zoglin',        name='Вождь Стада',     lvl=7,hp=230,pd=11,md=0,arm=6,spd=0.30,xp=86,money=95,scale=1.35,elite=True),
+ 32:dict(key='frostpriest',et='illusioner',name='Мёрзлый жрец',     lvl=7,hp=185,pd=6,md=9,arm=4,spd=0.26,xp=81,money=88,scale=1.0,elite=True),
+ 33:dict(key='bogmother',et='elder_guardian',name='Матерь Топи',   lvl=8,hp=265,pd=9,md=6,arm=6,spd=0.22,xp=105,money=120,scale=1.2,elite=True),
+ 34:dict(key='executioner',et='enderman',  name='Теневой палач',    lvl=8,hp=245,pd=12,md=0,arm=3,spd=0.34,xp=111,money=125,scale=1.15,elite=True),
+ 35:dict(key='abyssguard',et='guardian',   name='Страж Бездны',     lvl=9,hp=310,pd=10,md=8,arm=7,spd=0.26,xp=155,money=170,scale=1.25,elite=True),
 }
 BOSSES={
  21:dict(key='mage',  et='evoker',    name='Хранитель Маяка',   lvl=3, hp=120,pd=2, md=4, arm=3, marm=3, spd=0.26,xp=136, money=200, scale=1.15, resp=300, leg='leg_boots', sig=['staff_t3','rec_staff_t3']),
@@ -149,13 +177,19 @@ BOSSES={
  23:dict(key='phys',  et='ravager',   name='Громила Залива',    lvl=4, hp=180,pd=7,md=0, arm=4,  marm=6,spd=0.28,xp=238, money=400,scale=1.35, resp=300, leg='leg_legs',  sig=['axe_leg','rec_axe_t3']),
  24:dict(key='baron', et='blaze',    name='Хозяйка Глубин',    lvl=4, hp=240,pd=5,md=6,arm=6, marm=6,spd=0.32,xp=374, money=800,scale=1.0,  resp=600, leg='leg_helm',  sig=['sword_leg','rec_sword_t3']),
  25:dict(key='raid',  et='warden',    name='Архаэль, Утопший Бог',lvl=5,hp=350,pd=7,md=6,arm=7, marm=7,spd=0.30,xp=510,money=2000,scale=1.2, resp=1200,leg=None,       sig=['essence_fallen']),
+ # --- v75: боссы новой границы (ур.6-9) ---
+ 26:dict(key='storm', et='breeze',   name='Владыка Штормов',    lvl=6,hp=430,pd=8,md=9,arm=6,marm=6,spd=0.30,xp=880,money=2600,scale=1.2,resp=900,leg=None,sig=['sword_abyss','rec_sword_abyss']),
+ 27:dict(key='colossus',et='creaking',name='Морозный колосс',   lvl=7,hp=580,pd=11,md=4,arm=9,marm=6,spd=0.24,xp=1090,money=3400,scale=1.6,resp=900,leg='leg_chest',sig=['axe_abyss','rec_axe_abyss']),
+ 28:dict(key='broodmother',et='shulker',name='Матерь Панцирей', lvl=8,hp=650,pd=7,md=13,arm=7,marm=10,spd=0.20,xp=1380,money=4400,scale=1.3,resp=1200,leg='leg_helm',sig=['staff_abyss','rec_staff_abyss']),
+ 29:dict(key='nightlord',et='phantom', name='Повелитель Ночи',  lvl=8,hp=720,pd=13,md=6,arm=6,marm=8,spd=0.34,xp=1620,money=5400,scale=1.4,resp=1200,leg='leg_legs',sig=['sword_abyss','rec_sword_abyss']),
+ 30:dict(key='abyss', et='ghast',    name='Сердце Бездны',      lvl=9,hp=950,pd=11,md=15,arm=8,marm=11,spd=0.26,xp=2080,money=8000,scale=1.6,resp=1800,leg=None,sig=['essence_fallen']),
 }
 ALLMOBS={**MOBS,**BOSSES}
 
 # ---------- SNBT предметов ----------
 def uuid_for(s):
     h=hashlib.md5(s.encode()).digest()
-    return '[I;%d,%d,%d,%d]'%(int.from_bytes(h[0:4],'little',signed=True),int.from_bytes(h[4:8],'little',signed=True),int.from_bytes(h[8:12],'little',signed=True),int.from_bytes(h[12:16],'little',signed=True))
+    return '[I;%d,%d,%d,%d]'%(i,int.from_bytes(h[12:16],'little',signed=True))
 def J_(o): return json.dumps(o,ensure_ascii=False,separators=(',',':'))
 def snbt_item(iid, lvl=0):
     it=ITEMS[iid]; k=it['kind']
@@ -305,9 +339,14 @@ def elite_entries(mob):
            'keeper':['staff_t2m','chest_t2m','rec_staff_t2m','rec_chest_t2m','shard'],
            'shadow':['axe_t2l','scep_t2','rec_axe_t2l','rec_scep_t2','rec_living_gold','shard'],
            'captain':['sword_t2m','legs_t2p','rec_sword_t2m','rec_legs_t2p','rec_sword_t3','rec_chest_t3','shard'],
-           'leviathan':['axe_t2m','chest_t2p','rec_axe_t2m','rec_chest_t2p','rec_axe_t3','rec_legs_t3']}
+           'leviathan':['axe_t2m','chest_t2p','rec_axe_t2m','rec_chest_t2p','rec_axe_t3','rec_legs_t3'],
+           'zogchief':['axe_t2m','chest_t2p','rec_axe_t2m','rec_chest_t2p','shard','rec_axe_abyss'],
+           'frostpriest':['staff_t2m','helm_t2p','rec_staff_t2m','rec_helm_t2p','shard','rec_staff_t3'],
+           'bogmother':['scep_t2','chest_t2m','rec_scep_t2','rec_chest_t2m','shard','rec_sword_abyss'],
+           'executioner':['sword_t2m','legs_t2p','rec_sword_t2m','rec_legs_t2p','shard','rec_sword_abyss'],
+           'abyssguard':['axe_t3','chest_t3','rec_axe_t3','rec_chest_t3','alloy','living_gold','shard']}
     for iid in theme.get(k,[]):
-        ch=.02 if iid=='shard' else (.015 if iid.startswith('rec_') and not iid.endswith('_t3') else .006 if iid.endswith('_t3') else .015)
+        ch=.02 if iid=='shard' else (.015 if iid.startswith('rec_') and not iid.endswith(('_t3','_abyss')) else .006 if iid.endswith(('_t3','_abyss')) else .015)
         e.append(L(iid,ch))
     if k=='leviathan': e+=[L('alloy',.01),L('living_gold',.01)]
     if k=='keeper': e+=[L('rec_living_gold',.02)]
@@ -324,11 +363,19 @@ def boss_entries(b):
     if k=='raid':   e+=[L('essence_fallen',1.0,(2,2)),L('leg_helm',.35),L('leg_chest',.35),L('leg_legs',.35),L('leg_boots',.35),
                         L('star_b',.5,(1,2)),L('alloy',.4),L('living_gold',.3),L('sword_leg',.01),
                         L('rec_helm_t3',.03),L('rec_legs_t3',.03),L('rec_boots_t3',.03)]
+    # v75: боссы новой границы
+    if k=='storm': e+=[L('sword_abyss',.02),L('rec_sword_abyss',.008),L('ember',.25),L('star_b',.3)]
+    if k=='colossus': e+=[L('axe_abyss',.02),L('rec_axe_abyss',.008),L('leg_chest',.01),L('ice_crystal',.3)]
+    if k=='broodmother': e+=[L('staff_abyss',.02),L('rec_staff_abyss',.008),L('leg_helm',.01),L('shard',.5)]
+    if k=='nightlord': e+=[L('sword_abyss',.015),L('rec_sword_abyss',.006),L('leg_legs',.01),L('star_b',.4)]
+    if k=='abyss': e+=[L('essence_fallen',1.0,(2,3)),L('sword_abyss',.03),L('axe_abyss',.03),L('staff_abyss',.03),
+                       L('rec_sword_abyss',.015),L('rec_axe_abyss',.015),L('rec_staff_abyss',.015),
+                       L('alloy',.5),L('living_gold',.4),L('star_b',.6,(1,2)),L('shard',.6)]
     return e
 for mid,m in ALLMOBS.items():
-    if mid<7: ent=white_entries(m)
-    elif mid<21: ent=elite_entries(m)
-    else: ent=boss_entries(m)
+    if mid in BOSSES: ent=boss_entries(m)
+    elif m.get('elite'): ent=elite_entries(m)
+    else: ent=white_entries(m)
     JM(f'data/minecraft/loot_table/entities/{m["et"]}.json', loot_table(ent))
 # лут блоков-узлов (руда/цветы)
 def block_loot(iid, extra=None):
@@ -378,7 +425,7 @@ def spawn_fn(mid, point=None):
     lines.append(f"execute store result score @e[tag={uniq},limit=1] e2_typeid run scoreboard players set #v e2_tmp {mid}")
     lines.append(f"execute store result score @e[tag={uniq},limit=1] e2_mlvl run scoreboard players set #v e2_tmp {m['lvl']}")
     pass
-    lines.append("# v74: nameplate_prep в моде (CombatManager)")
+    lines.append("# v75: nameplate_prep в моде (CombatManager)")
     lines.append(f"execute as @e[tag={uniq},limit=1] store result score @s e2_lasthp run scoreboard players set #v e2_tmp {m['hp']*10}")
     lines.append("tag @e[tag=e2_new] remove e2_new")
     lines.append("# init по уникальному тегу завершена")
@@ -409,7 +456,7 @@ ENH_COST=lambda l: 10+15*l
 print('part2: items',len(ITEMS),'loot tables + spawns + enhance written')
 
 # ---------- мета: пак, теги, тип урона ----------
-J('pack.mcmeta', {'pack':{'pack_format':61,'description':'Эйвара II v74 — локация 1: Портовый город'}})
+J('pack.mcmeta', {'pack':{'pack_format':61,'description':'Эйвара II v75 — локация 1: Портовый город'}})
 J('data/minecraft/tags/function/load.json', {'values':['eiv2:main_load']})
 J('data/minecraft/tags/function/tick.json', {'values':['eiv2:main_tick']})
 J('data/eiv2/advancement/boot_tick.json',{'criteria':{'tick':{'trigger':'minecraft:tick'},'inv':{'trigger':'minecraft:inventory_changed'}},'requirements':[['tick'],['inv']],'rewards':{'function':'eiv2:boot'}})
@@ -466,7 +513,7 @@ F('main_tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:npc/tick20']))
 F('main_driver','\n'.join(['scoreboard players set #drvdead e2_tmp 1','scoreboard players add #hb_drv e2_state 1','function eiv2:main_tick']))
 F('sess_pulse','\n'.join(['scoreboard players add #hb_sess e2_state 1','schedule function eiv2:sess_pulse 10t replace']))
-F('welcome','title @a title {"text":"EIVARA II v74","color":"gold","bold":true}\ntellraw @a [{"text":"[EIV2] v74 LOAD OK","color":"green"}]')
+F('welcome','title @a title {"text":"EIVARA II v75","color":"gold","bold":true}\ntellraw @a [{"text":"[EIV2] v75 LOAD OK","color":"green"}]')
 F('load','function eiv2:main_load')
 F('tick','function eiv2:main_tick')
 F('boot','\n'.join([
@@ -507,7 +554,7 @@ F('boot/watchdog','\n'.join([
  'execute if score #bl_wait e2_state matches 30.. run scoreboard players set #bl_wait e2_state 0']))
 
 # ---------- игрок ----------
-NEEDTAB={1:120,2:300,3:600,4:1000}  # СТАРАЯ кривая e2 (кап 5); v70: опыт с мобов/квестов/боссов урезан x0.34 — темп как при новой кривой
+NEEDTAB={1:120,2:300,3:600,4:1000,5:1050,6:1300,7:1600,8:2000,9:2500}  # v75: кап 10. Сумма 5→10 = 8450 при доходе XP/час ~x3 (граничные мобы/элитки/боссы) — время 5→10 ≈ времени 1→5
 CARROT_NBT='[minecraft:custom_data={e2_menu:1b},minecraft:custom_name=\'{"text":"Меню Эйвары","color":"yellow"}\',minecraft:lore=[\'{"text":"ПКМ рядом с NPC","color":"gray"}\']]'
 F('player/init','\n'.join([
  'scoreboard players set @s e2_lvl 1','scoreboard players set @s e2_xp 0','scoreboard players set @s e2_need %d'%NEEDTAB[1],
@@ -524,7 +571,7 @@ F('player/init','\n'.join([
  'give @s minecraft:carrot_on_a_stick'+CARROT_NBT+' 1',
  'give @s '+give_str('bread2',0,6),
  'tellraw @s [{"text":"⚓ Эйвара II: Портовый город","color":"gold","bold":true}]',
- 'tellraw @s [{"text":"ПКМ по груди NPC. v74 · diag: /trigger e2_trig set 200","color":"gray"}]',
+ 'tellraw @s [{"text":"ПКМ по груди NPC. v75 · diag: /trigger e2_trig set 200","color":"gray"}]',
  'playsound minecraft:ui.button.click master @s']))
 # v73 (этап 2): player/levelup_check переехала в мод (PlayerStats) — мод следит за e2_xp>=e2_need
 F('player/gain_xp','$scoreboard players add @s e2_xp $(amt)')
@@ -571,7 +618,7 @@ F('player/tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:player/tick20',
  'execute if score #gt e2_state matches 4 run function eiv2:player/recipe_scan',
    'execute if score @s e2_hintcd matches 1.. run scoreboard players remove @s e2_hintcd 1']))
-F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v74","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v74: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
+F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v75","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v75: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
 F('player/tick20','\n'.join([
  'function eiv2:player/gap_aura',
  'execute store result score @s e2_sat10 run data get entity @s saturationLevel 10',
@@ -601,19 +648,19 @@ F('admin/menu','\n'.join([
 print('part3a done')
 
 # ---------- бой ----------
-# v74 (этап 3): весь combat/* переехал в мод (CombatManager) — урон/крит/вамп/смерть/неймплейты/поводок/капитан/вакуум/попапы
+# v75 (этап 3): весь combat/* переехал в мод (CombatManager) — урон/крит/вамп/смерть/неймплейты/поводок/капитан/вакуум/попапы
 F('quest/progress','\n'.join([
  'scoreboard players add @s e2_qprog 1',
  'execute if score @s e2_qprog >= @s e2_qneed run tellraw @s [{"text":"✔ Цель квеста выполнена! Возвращайся к Старейшине.","color":"green","bold":true}]',
  'execute if score @s e2_qprog >= @s e2_qneed run playsound minecraft:ui.toast.challenge_complete master @s']))
 # адвансменты боя
-# v74: боевые адвансменты удалены — бой ведёт мод (ServerLivingEntityEvents)
+# v75: боевые адвансменты удалены — бой ведёт мод (ServerLivingEntityEvents)
 abc=1
 # NPC открывает мод по ПКМ (кастомный житель eiv2:npc), адвансмент клика по хитбоксу не нужен
 
 # ---------- рецепты-предметы (разблокировки) ----------
 RECBITS={}
-for _i,_rid in enumerate(['rec_living_gold']+['rec_'+x for x in ['sword_t2l','sword_t2m','axe_t2l','axe_t2m','scep_t2','staff_t2m','helm_t2p','chest_t2p','legs_t2p','boots_t2p','helm_t2m','chest_t2m','legs_t2m','boots_t2m']]+['rec_'+x for x in ['sword_t3','axe_t3','staff_t3','helm_t3','chest_t3','legs_t3','boots_t3']]):
+for _i,_rid in enumerate(['rec_living_gold']+['rec_'+x for x in ['sword_t2l','sword_t2m','axe_t2l','axe_t2m','scep_t2','staff_t2m','helm_t2p','chest_t2p','legs_t2p','boots_t2p','helm_t2m','chest_t2m','legs_t2m','boots_t2m']]+['rec_'+x for x in ['sword_t3','axe_t3','staff_t3','helm_t3','chest_t3','legs_t3','boots_t3']]+['rec_sword_abyss','rec_axe_abyss','rec_staff_abyss']):
     RECBITS[_rid]=_i
 ARTIFACT_BIT=len(RECBITS)
 for _rid,_bi in RECBITS.items():
@@ -690,7 +737,7 @@ _lr.append('kill @e[type=minecraft:text_display,tag=e2_npc_text]')
 _lr.append('function eiv2:npc/ensure')
 F('load_reset','\n'.join(_lr))
 F('admin/give','\n'.join('give @s '+give_str(_iid,0,1) for _iid in ['sword_t1','sword_t2l','sword_t2m','sword_t3','sword_leg','sword_art']))
-_diag=['tellraw @s [{"text":"=== DIAG v74 ===","color":"gold","bold":true}]',
+_diag=['tellraw @s [{"text":"=== DIAG v75 ===","color":"gold","bold":true}]',
  'tellraw @s ["loop: ",{"score":{"name":"#loopn","objective":"e2_state"}}," tick20: ",{"score":{"name":"#t20n","objective":"e2_state"}}," loadn: ",{"score":{"name":"#loadn","objective":"e2_state"}}]',
  'tellraw @s ["ты: lvl ",{"score":{"name":"@s","objective":"e2_lvl"}}," cls ",{"score":{"name":"@s","objective":"e2_cls"}}," stage ",{"score":{"name":"@s","objective":"e2_qstage"}}," loadid ",{"score":{"name":"@s","objective":"e2_loadid"}}," hp ",{"score":{"name":"@s","objective":"e2_hpd"}}," heal10 ",{"score":{"name":"@s","objective":"e2_heal10"}}]']
 for _nm3,_tg3 in (('Бран','elder'),('Мира','merchant'),('Олаф','trainer'),('Гром','smith'),('Рем','crafter')):
@@ -703,7 +750,7 @@ for _nm3,_tg3 in (('Бран','elder'),('Мира','merchant'),('Олаф','trai
 _diag+=['scoreboard players set #dcnt e2_tmp 0','execute as @e[tag=e2_mob] run scoreboard players add #dcnt e2_tmp 1','tellraw @s ["E2_mob count: ",{"score":{"name":"#dcnt","objective":"e2_tmp"}}]','scoreboard players set #dcnt e2_tmp 0','execute as @e[tag=e2_npc] run scoreboard players add #dcnt e2_tmp 1','tellraw @s ["E2_npc count: ",{"score":{"name":"#dcnt","objective":"e2_tmp"}}]','scoreboard players set #dcnt e2_tmp 0','execute as @e[type=minecraft:text_display,tag=e2_pop] run scoreboard players add #dcnt e2_tmp 1','tellraw @s ["Pops: ",{"score":{"name":"#dcnt","objective":"e2_tmp"}}]','scoreboard players set #dcnt e2_tmp 0','execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run scoreboard players add #dcnt e2_tmp 1','tellraw @s ["GUI carts (must be 0): ",{"score":{"name":"#dcnt","objective":"e2_tmp"}}]']
 F('admin/diag','\n'.join(_diag))
 F('npc/tick20','\n'.join(['scoreboard players add #t20n e2_state 1','execute as @e[tag=e2_npc] at @s facing entity @a[sort=nearest,limit=1,distance=..14] feet run tp @s ~ ~ ~']))
-# v74: kill-without-mlvl/nameplate/fire-res/leash переехали в мод (CombatManager скан)
+# v75: kill-without-mlvl/nameplate/fire-res/leash переехали в мод (CombatManager скан)
 _int=['scoreboard players set #done e2_tmp 0']
 for key,*_ in NPCS:
     _int.append(f'execute if score #done e2_tmp matches 0 if entity @e[tag=e2_{key},sort=nearest,limit=1,distance=..5] run function eiv2:npc/{key}')
@@ -732,7 +779,11 @@ _el=['execute if score @s e2_qstage matches 0 run function eiv2:npc/elder_s0',
  'execute if score @s e2_qstage matches 4 run function eiv2:npc/elder_s4',
  'execute if score @s e2_qstage matches 5 run function eiv2:npc/elder_s5',
  'execute if score @s e2_qstage matches 6 run function eiv2:npc/elder_s6',
- 'execute if score @s e2_qstage matches 7 run function eiv2:npc/elder_s7']
+ 'execute if score @s e2_qstage matches 7 run function eiv2:npc/elder_s7',
+ 'execute if score @s e2_qstage matches 8 run function eiv2:npc/elder_s8',
+ 'execute if score @s e2_qstage matches 9 run function eiv2:npc/elder_s9',
+ 'execute if score @s e2_qstage matches 10 run function eiv2:npc/elder_s10',
+ 'execute if score @s e2_qstage matches 11 run function eiv2:npc/elder_s11']
 F('npc/elder','advancement revoke @s only eiv2:npc/elder\n'+'\n'.join(_el))
 emit_tell('npc/elder_s0', say('Старейшина Ульрик','gold',['Лощины — мой дом тридцать лет. Залив кишит тварями, дорога к маяку мертва, а в глубине кто-то большой не спит. Начнём с простого: убей 10 обычных тварей за городом.'])+[[btn('▶ Взять квест «Первые мобы»','/function eiv2:quest/q1a')]])
 emit_tell('npc/elder_s2', say('Старейшина Ульрик','gold',['Цветы залива — не букеты. Ремиус варит из них эссенцию: она идёт в зелья лечения, живое злато и ремонт снаряжения. Собери 8 Цветков залива.'])+[[btn('▶ Взять квест «Руки из озера»','/function eiv2:quest/q2a')]])
@@ -742,6 +793,10 @@ emit_tell('npc/elder_s4', say('Старейшина Ульрик','gold',['Хр�
 emit_tell('npc/elder_s5', say('Старейшина Ульрик','gold',['Три босса четвёртого ранга: Страж Карьера, Громила Залива и Хозяйка Глубин. Иди по одному, с вещами Хранителя.'])+[[btn('✔ Завершить','/function eiv2:quest/q5turn')]])
 emit_tell('npc/elder_s6', say('Старейшина Ульрик','gold',['Левиафан-молодняк — крутая элитка четвёртого ранга. Стережёт южные перевалы. Проверь себя перед вратами.'])+[[btn('✔ Завершить','/function eiv2:quest/q6turn')]])
 emit_tell('npc/elder_s7', say('Старейшина Ульрик','gold',['Врата в Бездну — на юго-западной арене. Нужны 3 осколка врат: падают с боссов и сильных элиток. Архаэль, утопший бог, — пятый ранг. Без живого злата туда не ходи.'])+[[btn('▶ Открыть врата (3 осколка)','/function eiv2:quest/raid_gate','light_purple')]])
+emit_tell('npc/elder_s8', say('Старейшина Ульрик','gold',['Врата открыты — Архаэль ждёт на юго-западной арене. А когда он падёт, возвращайся: из Бездны уже выползает новая граница тварей.'])+[[btn('▶ Взять квест «Новая граница»','/function eiv2:quest/q7a','gold')]])
+emit_tell('npc/elder_s9', say('Старейшина Ульрик','gold',['Граница кипит: восток, север, юг, запад за кольцом дорог. Убей 15 обычных тварей — белых имён.'])+[[btn('✔ Завершить границу','/function eiv2:quest/q7turn','gold')]])
+emit_tell('npc/elder_s10', say('Старейшина Ульрик','gold',['Теперь красные имена границы. Двух любых элиток хватит — Вождя Стада на востоке, Жреца на севере, Матерь Топи на юге, Палача на западе, Стража Бездны на дальнем юго-востоке.'])+[[btn('✔ Завершить элиток','/function eiv2:quest/q8turn','gold')]])
+emit_tell('npc/elder_s11', say('Старейшина Ульрик','gold',['Боссы границы: Владыка Штормов (восток), Морозный колосс (север), Матерь Панцирей (юг), Повелитель Ночи (запад). Троих — и Сердце Бездны на дальнем юго-востоке открыто для тебя.'])+[[btn('✔ Завершить боссов','/function eiv2:quest/q9turn','gold')]])
 def quest_fn(fn,stage,prog,need,rewards,give=None,msg=None):
     L=[f'scoreboard players set @s e2_qstage {stage}']
     if need is not None: L.append(f'scoreboard players set @s e2_qneed {need}')
@@ -785,7 +840,13 @@ F('quest/raid_gate','\n'.join([
  'execute unless items entity @s container.* minecraft:amethyst_shard[custom_data~{e2_item:"shard"}] run tellraw @s [{"text":"Нужно 3 Осколка врат (падают с боссов).","color":"red"}]',
  'execute unless items entity @s container.* minecraft:amethyst_shard[custom_data~{e2_item:"shard"}] run return 0',
  'clear @s minecraft:amethyst_shard 3',
+ 'scoreboard players set @s e2_qstage 8',
  'tellraw @s [{"text":"🌀 Врата открыты! Архаэль ждёт на юго-западной арене (902, 304).","color":"light_purple","bold":true}]']))
+# --- v75: квесты новой границы (стадии 9-11; прогресс белых/элиток — CombatManager, боссов — BossManager questStage=11) ---
+quest_fn('q7a',9,0,15,[('xp',10)],msg='✔ Квест «Новая граница»: Архаэль пал, но из Бездны выползают новые твари — за кольцом дорог: восток, север, юг и запад. Убей 15 обычных тварей (белые имена; старые тоже считаются). Сдай — Старейшине Ульрику.')
+turn_fn('q7turn',9,'новая граница 0/15',10,2,[('xp',400),('money',800)],[('star_b',1)],'✔ Граница удержана! Теперь красные элитки границы: Вождь Стада, Мёрзлый жрец, Матерь Топи, Теневой палач или Страж Бездны — любых двух.')
+turn_fn('q8turn',10,'граничные элитки 0/2',11,3,[('xp',700),('money',1500)],[('star_b',2)],'✔ Элитки границы пали! Дальше — боссы новой границы: Владыка Штормов, Морозный колосс, Матерь Панцирей, Повелитель Ночи. Понадобятся клинки Бездны.')
+turn_fn('q9turn',11,'боссы границы 0/3',12,0,[('xp',1200),('money',3000)],[('essence_fallen',1),('star_b',2)],'✔ Боссы границы повержены! Осталось Сердце Бездны на дальнем юго-востоке — последний враг Лощин. Оно того стоит.')
 # тренер и классы
 STARTER={1:['sword_t1'],2:['wand_t1'],3:['axe_t1','shield_t1']}
 ARMOR_T1=['helm_t1','chest_t1','legs_t1','boots_t1']
@@ -863,6 +924,10 @@ for _iid in ['helm_t3','chest_t3','legs_t3','boots_t3']:
 CREC.append(CR('sword_art','sword_art',[('sword_leg',1),('essence_fallen',2),('living_gold',3)],ARTIFACT_BIT))
 CREC.append(CR('axe_art','axe_art',[('axe_leg',1),('essence_fallen',2),('living_gold',3)],ARTIFACT_BIT))
 CREC.append(CR('wand_art','wand_art',[('staff_t3',1),('essence_fallen',2),('living_gold',3)],ARTIFACT_BIT))
+# v75: тир Бездны (рецепты падают с граничных элиток/боссов)
+CREC.append(CR('sword_abyss','sword_abyss',[('sword_t3',1),('alloy',2),('living_gold',2),('ember',2)],RECBITS['rec_sword_abyss']))
+CREC.append(CR('axe_abyss','axe_abyss',[('axe_t3',1),('alloy',2),('living_gold',2),('ember',2)],RECBITS['rec_axe_abyss']))
+CREC.append(CR('staff_abyss','staff_abyss',[('staff_t3',1),('alloy',2),('living_gold',2),('ice_crystal',2)],RECBITS['rec_staff_abyss']))
 for c in CREC:
     L=[]
     if c.unlock is not None:
@@ -926,7 +991,7 @@ for _dp,_dn,_fs in os.walk(os.path.join(ROOT,'data')):
 _lf=os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction')
 _lt=open(_lf,encoding='utf-8').read()
 if 'EIV2 LOAD OK' not in _lt:
-    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v74 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v74\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
+    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v75 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v75\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
 
 # ---------- инлайн ensure в tick + диагностика в чат ----------
 try:
@@ -1028,7 +1093,7 @@ try:
     _ga(103,['function eiv2:class_choose_3'],close=True)
     # старейшина: динамическая кнопка по стадии
     _d=_fill()+[_btn(4,'writable_book','Задания','yellow',900,'Текущий квест')]
-    for _st,_act,_fx,_lb in [(0,201,'quest_q1a','Взять квест: Первые мобы'),(2,202,'quest_q2a','Взять квест: Руки из озера'),(3,203,'quest_q3turn','Завершить квест'),(4,204,'quest_q4turn','Завершить квест'),(5,205,'quest_q5turn','Завершить квест'),(6,206,'quest_q6turn','Завершить квест'),(7,207,'quest_raid_gate','Открыть врата (3 осколка)')]:
+    for _st,_act,_fx,_lb in [(0,201,'quest_q1a','Взять квест: Первые мобы'),(2,202,'quest_q2a','Взять квест: Руки из озера'),(3,203,'quest_q3turn','Завершить квест'),(4,204,'quest_q4turn','Завершить квест'),(5,205,'quest_q5turn','Завершить квест'),(6,206,'quest_q6turn','Завершить квест'),(7,207,'quest_raid_gate','Открыть врата (3 осколка)'),(8,209,'quest_q7a','Взять квест: Новая граница'),(9,210,'quest_q7turn','Завершить квест'),(10,211,'quest_q8turn','Завершить квест'),(11,212,'quest_q9turn','Завершить квест')]:
         _d.append(f"execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches {_st} run data modify storage e2:gui items[13] set value "+_itemnbt('writable_book',_lb,'yellow',_act))
         _ga(_act,[f'function eiv2:{_fx}'])
     _d.append("execute as @a[distance=..10,sort=nearest,limit=1] if score @s e2_qstage matches 1 if score @s e2_qprog < @s e2_qneed run data modify storage e2:gui items[13] set value "+_itemnbt('paper','Первые мобы: убей 10 обычных тварей','gray',900))
@@ -1076,7 +1141,7 @@ try:
     print('v7 craft recipes in GUI:',len(_res_list),'pages:',_maxp+1)
     # архивариус: база мобов и боссов
     _GT['archivist']=('Архивариус Таль','yellow')
-    _ARCH=[ALLMOBS[i] for i in range(1,12)]+[BOSSES[i] for i in range(21,26)]
+    _ARCH=[ALLMOBS[i] for i in sorted(ALLMOBS) if i not in BOSSES]+[BOSSES[i] for i in sorted(BOSSES)]
     def _L2(iid, chance, cnt=1):
         _e={'type':'minecraft:item','name':'minecraft:'+ITEMS[iid]['mat'],
            'functions':[{'function':'minecraft:set_components','components':comp_item(iid)}]}
@@ -1192,9 +1257,9 @@ try:
      'execute if score @s e2_qneed matches 1.. run scoreboard players operation #qpc e2_tmp *= #c100 e2_tmp',
      'execute if score @s e2_qneed matches 1.. run scoreboard players operation #qpc e2_tmp /= @s e2_qneed',
      'execute store result bossbar eiv2:quest value run scoreboard players get #qpc e2_tmp',
-     'execute if score @s e2_qstage matches 1..8 run bossbar set eiv2:quest players @s',
+     'execute if score @s e2_qstage matches 1..11 run bossbar set eiv2:quest players @s',
      'execute if score @s e2_qstage matches 21 run bossbar set eiv2:quest players @s',
-     'execute if score @s e2_qstage matches 1..8 run bossbar set eiv2:quest visible false',
+     'execute if score @s e2_qstage matches 1..11 run bossbar set eiv2:quest visible false',
      'execute if score @s e2_qstage matches 21 run bossbar set eiv2:quest visible false',
      'execute unless score @s e2_qstage matches 1..8 unless score @s e2_qstage matches 21 run bossbar set eiv2:quest visible false',
      'execute if score @s e2_qstage matches 0 run bossbar set eiv2:quest name ["",{"text":"Первые мобы","color":"yellow","italic":false},{"text":": возьми квест у Ульрика","color":"white","italic":false}]',
@@ -1207,6 +1272,9 @@ try:
      'execute if score @s e2_qstage matches 6 run bossbar set eiv2:quest name ["",{"text":"Крутая элитка","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"e2_qprog"},"color":"green"},{"text":"/","color":"green","italic":false},{"score":{"name":"@s","objective":"e2_qneed"},"color":"green"},{"text":"  Левиафан (ур.4)","color":"gray","italic":false}]',
      'execute if score @s e2_qstage matches 7 run bossbar set eiv2:quest name ["",{"text":"Врата в Бездну","color":"yellow","italic":false},{"text":": нужны 3 осколка","color":"white","italic":false}]',
      'execute if score @s e2_qstage matches 8 run bossbar set eiv2:quest name ["",{"text":"Архаэль ур.5","color":"light_purple","italic":false},{"text":": финальный босс на юго-западной арене","color":"white","italic":false}]',
+     'execute if score @s e2_qstage matches 9 run bossbar set eiv2:quest name ["",{"text":"Новая граница","color":"yellow","italic":false},{"text":": убей 15 обычных тварей","color":"white","italic":false}]',
+     'execute if score @s e2_qstage matches 10 run bossbar set eiv2:quest name ["",{"text":"Элитки границы","color":"yellow","italic":false},{"text":": убей 2 красные элитки границы","color":"white","italic":false}]',
+     'execute if score @s e2_qstage matches 11 run bossbar set eiv2:quest name ["",{"text":"Боссы границы","color":"yellow","italic":false},{"text":": убей 3 боссов новой границы","color":"white","italic":false}]',
      'function eiv2:hud_side',
     ]
     F('hud/bar','\n'.join(_HUDL[:11]))
@@ -1255,22 +1323,34 @@ try:
      'execute if score @s e2_qstage matches 8 run team modify e2q2 prefix {"text":"финальный босс","color":"gray","italic":true}',
      'execute if score @s e2_qstage matches 8 run team modify e2q3 prefix {"text":"Юго-западная арена","color":"gray","italic":true}',
      'execute if score @s e2_qstage matches 8 run team modify e2q4 prefix {"text":"","color":"yellow","italic":false}',
+     'execute if score @s e2_qstage matches 9 run team modify e2q1 prefix {"text":"Новая граница","color":"gold","bold":true,"italic":false}',
+     'execute if score @s e2_qstage matches 9 run team modify e2q2 prefix {"text":"15 обычных тварей","color":"gray","italic":true}',
+     'execute if score @s e2_qstage matches 9 run team modify e2q3 prefix {"text":"За кольцом дорог","color":"gray","italic":true}',
+     'execute if score @s e2_qstage matches 9 run team modify e2q4 prefix {"text":"Ульрик","color":"yellow","italic":false}',
+     'execute if score @s e2_qstage matches 10 run team modify e2q1 prefix {"text":"Элитки границы","color":"gold","bold":true,"italic":false}',
+     'execute if score @s e2_qstage matches 10 run team modify e2q2 prefix {"text":"2 красные элитки","color":"gray","italic":true}',
+     'execute if score @s e2_qstage matches 10 run team modify e2q3 prefix {"text":"Новая граница","color":"gray","italic":true}',
+     'execute if score @s e2_qstage matches 10 run team modify e2q4 prefix {"text":"Ульрик","color":"yellow","italic":false}',
+     'execute if score @s e2_qstage matches 11 run team modify e2q1 prefix {"text":"Боссы границы","color":"gold","bold":true,"italic":false}',
+     'execute if score @s e2_qstage matches 11 run team modify e2q2 prefix {"text":"3 босса границы","color":"gray","italic":true}',
+     'execute if score @s e2_qstage matches 11 run team modify e2q3 prefix {"text":"Новая граница","color":"gray","italic":true}',
+     'execute if score @s e2_qstage matches 11 run team modify e2q4 prefix {"text":"Ульрик","color":"yellow","italic":false}',
     ]))
     F('hud/quest','\n'.join(_HUDL[12:]))
     _lfp=os.path.join(ROOT,'data/eiv2/function/loop_fast.mcfunction')
     _lft=open(_lfp,encoding='utf-8').read()
     pass # hud_bar via function call only
     open(_lfp,'w',encoding='utf-8').write(_lft)
-    # v74: попапы-цифры в моде (CombatManager.spawnPopup)
+    # v75: попапы-цифры в моде (CombatManager.spawnPopup)
     _FD=os.path.join(ROOT,'data/eiv2/function')
-    # v74: патчи combat_hit/crit/heal_attacker удалены вместе с файлами (бой в моде)
+    # v75: патчи combat_hit/crit/heal_attacker удалены вместе с файлами (бой в моде)
     _p=os.path.join(_FD,'player_tick20.mcfunction'); _t=open(_p,encoding='utf-8').read()
     if 'hud_bar' not in _t:
         _ls=_t.split('\n')
         for _i,_l in enumerate(_ls):
             if _l.startswith('title @s actionbar'): _ls[_i]='# hud вынесен в player_tick (v13)'
         open(_p,'w',encoding='utf-8').write('\n'.join(_ls))
-    # v74: pop_float в main_tick удалён — попапы ведёт мод
+    # v75: pop_float в main_tick удалён — попапы ведёт мод
     _p=os.path.join(_FD,'main_load.mcfunction'); _t=open(_p,encoding='utf-8').read()
     if 'e2_vshow' not in _t:
         _t=_t.rstrip('\n')+'\n'+'\n'.join([

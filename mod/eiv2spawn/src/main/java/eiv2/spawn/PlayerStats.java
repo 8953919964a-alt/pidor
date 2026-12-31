@@ -66,13 +66,18 @@ public class PlayerStats {
         if (lvl < 1) return;
         int xp = getScore(server, p, "e2_xp");
         int need = getScore(server, p, "e2_need");
-        while (lvl < 5 && need > 0 && xp >= need) {
+        while (lvl < 10 && need > 0 && xp >= need) {
             xp -= need;
             lvl++;
             need = switch (lvl) {
                 case 2 -> 300;
                 case 3 -> 600;
                 case 4 -> 1000;
+                case 5 -> 1050;
+                case 6 -> 1300;
+                case 7 -> 1600;
+                case 8 -> 2000;
+                case 9 -> 2500;
                 default -> 2000000000;
             };
             int ghp = getScore(server, p, "e2_ghp");

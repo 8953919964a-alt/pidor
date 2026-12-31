@@ -1,0 +1,992 @@
+{
+ "type": "minecraft:entity",
+ "pools": [
+  {
+   "rolls": 1,
+   "conditions": [
+    {
+     "condition": "minecraft:killed_by_player"
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:iron_sword",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "sword_t1",
+         "e2_tier": 1,
+         "e2_enh": 0,
+         "e2_dp": 45,
+         "e2_dm": 0,
+         "e2_crit": 12,
+         "e2_vamp": 4,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 45,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 12,
+         "e2_bvamp": 4,
+         "e2_gear": 1
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          1000.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Прибрежный клинок",
+         "color": "green",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Меч • Мечник",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "⚔ Физ. урон: 4.5",
+          "color": "red",
+          "italic": false
+         },
+         {
+          "text": "💥 Крит: 12%",
+          "color": "yellow",
+          "italic": false
+         },
+         {
+          "text": "🩸 Вампиризм: 4%",
+          "color": "dark_red",
+          "italic": false
+         }
+        ],
+        "minecraft:attribute_modifiers": [
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 3.5,
+          "operation": "add_value",
+          "id": "e2:sword_t1_atk",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 0.0,
+          "operation": "add_value",
+          "id": "e2:sword_t1_mag",
+          "slot": "mainhand"
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.03
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:iron_axe",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "axe_t1",
+         "e2_tier": 1,
+         "e2_enh": 0,
+         "e2_dp": 60,
+         "e2_dm": 0,
+         "e2_crit": 8,
+         "e2_vamp": 6,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 60,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 8,
+         "e2_bvamp": 6,
+         "e2_gear": 1
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          1006.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Прибрежный тесак",
+         "color": "green",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Топор • Танк",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "⚔ Физ. урон: 6",
+          "color": "red",
+          "italic": false
+         },
+         {
+          "text": "💥 Крит: 8%",
+          "color": "yellow",
+          "italic": false
+         },
+         {
+          "text": "🩸 Вампиризм: 6%",
+          "color": "dark_red",
+          "italic": false
+         }
+        ],
+        "minecraft:attribute_modifiers": [
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 5.0,
+          "operation": "add_value",
+          "id": "e2:axe_t1_atk",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 0.0,
+          "operation": "add_value",
+          "id": "e2:axe_t1_mag",
+          "slot": "mainhand"
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.03
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:blaze_rod",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "wand_t1",
+         "e2_tier": 1,
+         "e2_enh": 0,
+         "e2_dp": 42,
+         "e2_dm": 0,
+         "e2_crit": 10,
+         "e2_vamp": 4,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 42,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 10,
+         "e2_bvamp": 4,
+         "e2_gear": 1
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          1012.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Прибрежная палочка",
+         "color": "green",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Посох • Маг",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "⚔ Физ. урон: 4.2",
+          "color": "red",
+          "italic": false
+         },
+         {
+          "text": "💥 Крит: 10%",
+          "color": "yellow",
+          "italic": false
+         },
+         {
+          "text": "🩸 Вампиризм: 4%",
+          "color": "dark_red",
+          "italic": false
+         }
+        ],
+        "minecraft:attribute_modifiers": [
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 3.2,
+          "operation": "add_value",
+          "id": "e2:wand_t1_atk",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 0.0,
+          "operation": "add_value",
+          "id": "e2:wand_t1_mag",
+          "slot": "mainhand"
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.03
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:shield",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "shield_t1",
+         "e2_tier": 1,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 2,
+         "e2_res": 1,
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 2,
+         "e2_bhp": 0,
+         "e2_bres": 1,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0,
+         "e2_gear": 1
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          1037.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Прибрежный щит",
+         "color": "green",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "🔮 Маг. броня: +2",
+          "color": "blue",
+          "italic": false
+         },
+         {
+          "text": "✺ Сопротивление: +1",
+          "color": "gray",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.025
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:leather_helmet",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "helm_t1",
+         "e2_tier": 1,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 1,
+         "e2_marm": 2,
+         "e2_res": 0,
+         "e2_hp": 2,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 1,
+         "e2_bmarm": 2,
+         "e2_bhp": 2,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0,
+         "e2_gear": 1
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          1017.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Прибрежный берет",
+         "color": "green",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Броня",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "🛡 Физ. броня: +1",
+          "color": "white",
+          "italic": false
+         },
+         {
+          "text": "🔮 Маг. броня: +2",
+          "color": "blue",
+          "italic": false
+         },
+         {
+          "text": "❤ Здоровье: +2",
+          "color": "green",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.05
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:leather_chestplate",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "chest_t1",
+         "e2_tier": 1,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 3,
+         "e2_marm": 3,
+         "e2_res": 0,
+         "e2_hp": 4,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 3,
+         "e2_bmarm": 3,
+         "e2_bhp": 4,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0,
+         "e2_gear": 1
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          1018.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Прибрежный мундир",
+         "color": "green",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Броня",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "🛡 Физ. броня: +3",
+          "color": "white",
+          "italic": false
+         },
+         {
+          "text": "🔮 Маг. броня: +3",
+          "color": "blue",
+          "italic": false
+         },
+         {
+          "text": "❤ Здоровье: +4",
+          "color": "green",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.035
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:leather_leggings",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "legs_t1",
+         "e2_tier": 1,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 2,
+         "e2_marm": 3,
+         "e2_res": 0,
+         "e2_hp": 3,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 2,
+         "e2_bmarm": 3,
+         "e2_bhp": 3,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0,
+         "e2_gear": 1
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          1019.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Прибрежные поножи",
+         "color": "green",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Броня",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "🛡 Физ. броня: +2",
+          "color": "white",
+          "italic": false
+         },
+         {
+          "text": "🔮 Маг. броня: +3",
+          "color": "blue",
+          "italic": false
+         },
+         {
+          "text": "❤ Здоровье: +3",
+          "color": "green",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.04
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:leather_boots",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "boots_t1",
+         "e2_tier": 1,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 1,
+         "e2_marm": 2,
+         "e2_res": 0,
+         "e2_hp": 2,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 1,
+         "e2_bmarm": 2,
+         "e2_bhp": 2,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0,
+         "e2_gear": 1
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          1020.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Прибрежные боты",
+         "color": "green",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Броня",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "🛡 Физ. броня: +1",
+          "color": "white",
+          "italic": false
+         },
+         {
+          "text": "🔮 Маг. броня: +2",
+          "color": "blue",
+          "italic": false
+         },
+         {
+          "text": "❤ Здоровье: +2",
+          "color": "green",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.05
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:raw_iron",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "lake_ore",
+         "e2_tier": 0,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          2038.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Озёрная руда",
+         "color": "white",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Материал • Ресурс",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.18
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:poppy",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "bay_flower",
+         "e2_tier": 0,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          2040.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Цветок залива",
+         "color": "white",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Материал • Ресурс",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.16
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:iron_ingot",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "lake_iron",
+         "e2_tier": 0,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          2039.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Озёрное железо",
+         "color": "white",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Материал • Ресурс",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.08
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:glow_berries",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "flower_essence",
+         "e2_tier": 0,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          2041.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Эссенция цветка",
+         "color": "white",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Материал • Ресурс",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.07
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:nether_star",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "star_s",
+         "e2_tier": 0,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          2048.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Звезда заточки",
+         "color": "white",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Материал • Ресурс",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "Расходник заточки: у кузнеца или ПКМ звездой по оружию.",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "При провале предмет ЛОМАЕТСЯ.",
+          "color": "red",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.08
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

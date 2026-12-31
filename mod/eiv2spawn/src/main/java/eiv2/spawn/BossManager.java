@@ -80,6 +80,11 @@ public class BossManager {
             new Def("phys", "ravager", "Громила Залива", "Пирс · залив", 23, 4, 180, 7, 4, 0.28, 1.35, 300, 238, 400, 4, 5, 1070, 85, 94, "minecraft:netherite_leggings[minecraft:custom_data={\"e2_item\":\"leg_legs\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":16,\"e2_marm\":6,\"e2_res\":3,\"e2_hp\":16},minecraft:custom_model_data={\"floats\":[1035.0f]},minecraft:custom_name='{\"text\":\"Поножи Колосса\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +16\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +6\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +3\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +16\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
             new Def("baron", "blaze", "Хозяйка Глубин", "Южный берег", 24, 4, 240, 5, 6, 0.32, 1.0, 600, 374, 800, 8, 5, 1040, 71, 283, "minecraft:netherite_helmet[minecraft:custom_data={\"e2_item\":\"leg_helm\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":8,\"e2_marm\":16,\"e2_res\":4,\"e2_hp\":14},minecraft:custom_model_data={\"floats\":[1033.0f]},minecraft:custom_name='{\"text\":\"Корона Бездны\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +8\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +16\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +4\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +14\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
             new Def("raid", "warden", "Архаэль, Утопший Бог", "Кольцевая арена · Врата в Бездну", 25, 5, 350, 7, 7, 0.30, 1.2, 1200, 510, 2000, 16, 0, 902, 69, 304, "minecraft:echo_shard[minecraft:custom_data={\"e2_item\":\"essence_fallen\",\"e2_tier\":5,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":0,\"e2_marm\":0,\"e2_res\":0,\"e2_hp\":0},minecraft:custom_model_data={\"floats\":[2047.0f]},minecraft:custom_name='{\"text\":\"Эссенция падшего\",\"color\":\"light_purple\",\"italic\":false}',minecraft:lore=['{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
+            new Def("storm", "breeze", "Владыка Штормов", "Вулканические пустоши · восток", 26, 6, 430, 8, 6, 0.30, 1.2, 900, 880, 2600, 32, 11, 1330, 72, 90, "minecraft:netherite_sword[minecraft:custom_data={\"e2_item\":\"sword_abyss\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":100,\"e2_dm\":0,\"e2_crit\":16,\"e2_vamp\":16,\"e2_tag\":0,\"e2_par\":0,\"e2_marm\":0,\"e2_res\":0,\"e2_hp\":0},minecraft:custom_model_data={\"floats\":[2080.0f]},minecraft:custom_name='{\"text\":\"Клинок Бездны\",\"color\":\"light_purple\",\"italic\":false}',minecraft:lore=[{\"text\":\"Меч • Мечник\",\"color\":\"gray\",\"italic\":false},{\"text\":\"\",\"color\":\"gray\",\"italic\":false},{\"text\":\"⚔ Физ. урон: 10\",\"color\":\"red\",\"italic\":false},{\"text\":\"💥 Крит: 16%\",\"color\":\"yellow\",\"italic\":false},{\"text\":\"🩸 Вампиризм: 16%\",\"color\":\"dark_red\",\"italic\":false}],minecraft:unbreakable={}] 1"),
+            new Def("colossus", "creaking", "Морозный колосс", "Мёрзлые земли · север", 27, 7, 580, 11, 9, 0.24, 1.6, 900, 1090, 3400, 64, 11, 960, 70, 480, "minecraft:netherite_axe[minecraft:custom_data={\"e2_item\":\"axe_abyss\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":102,\"e2_dm\":0,\"e2_crit\":12,\"e2_vamp\":20,\"e2_tag\":0,\"e2_par\":0,\"e2_marm\":0,\"e2_res\":0,\"e2_hp\":0},minecraft:custom_model_data={\"floats\":[2081.0f]},minecraft:custom_name='{\"text\":\"Секира Бездны\",\"color\":\"light_purple\",\"italic\":false}',minecraft:lore=[{\"text\":\"Топор • Танк\",\"color\":\"gray\",\"italic\":false},{\"text\":\"\",\"color\":\"gray\",\"italic\":false},{\"text\":\"⚔ Физ. урон: 10.2\",\"color\":\"red\",\"italic\":false},{\"text\":\"💥 Крит: 12%\",\"color\":\"yellow\",\"italic\":false},{\"text\":\"🩸 Вампиризм: 20%\",\"color\":\"dark_red\",\"italic\":false}],minecraft:unbreakable={}] 1"),
+            new Def("broodmother", "shulker", "Матерь Панцирей", "Глубокие топи · юг", 28, 8, 650, 7, 7, 0.20, 1.3, 1200, 1380, 4400, 128, 11, 990, 66, -300, "minecraft:blaze_rod[minecraft:custom_data={\"e2_item\":\"staff_abyss\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":92,\"e2_crit\":14,\"e2_vamp\":16,\"e2_tag\":0,\"e2_par\":0,\"e2_marm\":0,\"e2_res\":0,\"e2_hp\":0},minecraft:custom_model_data={\"floats\":[2082.0f]},minecraft:custom_name='{\"text\":\"Посох Бездны\",\"color\":\"light_purple\",\"italic\":false}',minecraft:lore=[{\"text\":\"Посох • Маг\",\"color\":\"gray\",\"italic\":false},{\"text\":\"\",\"color\":\"gray\",\"italic\":false},{\"text\":\"✦ Маг. урон: 9.2\",\"color\":\"light_purple\",\"italic\":false},{\"text\":\"💥 Крит: 14%\",\"color\":\"yellow\",\"italic\":false},{\"text\":\"🩸 Вампиризм: 16%\",\"color\":\"dark_red\",\"italic\":false}],minecraft:unbreakable={}] 1"),
+            new Def("nightlord", "phantom", "Повелитель Ночи", "Разбойничьи дороги · запад", 29, 8, 720, 13, 6, 0.34, 1.4, 1200, 1620, 5400, 256, 11, 660, 70, 120, "minecraft:netherite_sword[minecraft:custom_data={\"e2_item\":\"sword_abyss\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":100,\"e2_dm\":0,\"e2_crit\":16,\"e2_vamp\":16,\"e2_tag\":0,\"e2_par\":0,\"e2_marm\":0,\"e2_res\":0,\"e2_hp\":0},minecraft:custom_model_data={\"floats\":[2080.0f]},minecraft:custom_name='{\"text\":\"Клинок Бездны\",\"color\":\"light_purple\",\"italic\":false}',minecraft:lore=[{\"text\":\"Меч • Мечник\",\"color\":\"gray\",\"italic\":false},{\"text\":\"\",\"color\":\"gray\",\"italic\":false},{\"text\":\"⚔ Физ. урон: 10\",\"color\":\"red\",\"italic\":false},{\"text\":\"💥 Крит: 16%\",\"color\":\"yellow\",\"italic\":false},{\"text\":\"🩸 Вампиризм: 16%\",\"color\":\"dark_red\",\"italic\":false}],minecraft:unbreakable={}] 1"),
+            new Def("abyss", "ghast", "Сердце Бездны", "Дальний юго-восток · Врата Бездны", 30, 9, 950, 11, 8, 0.26, 1.6, 1800, 2080, 8000, 512, 0, 1340, 70, -300, "minecraft:echo_shard[minecraft:custom_data={\"e2_item\":\"essence_fallen\",\"e2_tier\":5,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":0,\"e2_marm\":0,\"e2_res\":0,\"e2_hp\":0},minecraft:custom_model_data={\"floats\":[2047.0f]},minecraft:custom_name='{\"text\":\"Эссенция падшего\",\"color\":\"light_purple\",\"italic\":false}',minecraft:lore=['{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
     };
 
     private static final State[] STATES = new State[DEFS.length];
@@ -384,7 +389,7 @@ public class BossManager {
         if (d.key.equals("raid")) {
             runAs(server, p, "scoreboard players add @s e2_raidkills 1");
             int rec = score(p, "e2_recipes");
-            if ((rec & (1 << 22)) == 0) runAs(server, p, "scoreboard players set @s e2_recipes " + (rec | (1 << 22)));
+            if ((rec & (1 << 25)) == 0) runAs(server, p, "scoreboard players set @s e2_recipes " + (rec | (1 << 25)));
             runAs(server, p, "tellraw @s [{\"text\":\"🔓 Открыты рецепты артефактов у Алхимика!\",\"color\":\"light_purple\"}]");
         }
         if (d.questStage > 0 && score(p, "e2_qstage") == d.questStage) {
@@ -452,6 +457,11 @@ public class BossManager {
             case "phys" -> skillPhys(server, world, st, boss, pct);
             case "baron" -> skillBaron(server, world, st, boss, pct);
             case "raid" -> skillRaid(server, world, st, boss, pct);
+            case "storm" -> skillStorm(server, world, st, boss, pct);
+            case "colossus" -> skillColossus(server, world, st, boss, pct);
+            case "broodmother" -> skillBrood(server, world, st, boss, pct);
+            case "nightlord" -> skillNight(server, world, st, boss, pct);
+            case "abyss" -> skillAbyss(server, world, st, boss, pct);
             default -> { }
         }
     }
@@ -618,6 +628,130 @@ public class BossManager {
         }
     }
 
+    private static void skillStorm(MinecraftServer server, ServerWorld world, State st, LivingEntity boss, float pct) {
+        st.ab++;
+        if (st.ab == 45) tellNear(server, boss, 30, "[{\"text\":\"Владыка Штормов заряжает грозу!\",\"color\":\"aqua\"}]");
+        if (st.ab == 50) {
+            damageNear(server, boss, 7, 12, "eiv2:magic");
+            particleAt(server, boss, "electric_spark", "1", "0.5 0.5 0.5 0.1 26");
+            soundAt(server, boss, 30, "entity.evoker.cast_spell");
+        }
+        if (st.ab == 190) { // блинк к ближайшему игроку (как у Хранителя)
+            String sel = selOf(boss);
+            dispatch(server, "execute at " + sel + " run particle minecraft:portal ~ ~1 ~ 0.4 0.4 0.4 0.2 24");
+            dispatch(server, "execute at " + sel + " as " + sel + " at @a[sort=nearest,limit=1,distance=..24] run tp @s ~ ~1 ~");
+            dispatch(server, "execute at " + sel + " run particle minecraft:portal ~ ~1 ~ 0.4 0.4 0.4 0.2 24");
+        }
+        if (st.ab >= 240) st.ab = 0;
+        if (pct <= 50 && !st.phase1) {
+            st.phase1 = true;
+            tellNear(server, boss, 30, "[{\"text\":\"Шторм зовёт мёрзлых скелетов!\",\"color\":\"aqua\"}]");
+            boss.heal(boss.getMaxHealth() * 0.1f);
+            summonAdd(server, world, boss, "stray", 56, 7, 1, 0.28, 1.0, 15, 6);
+            summonAdd(server, world, boss, "stray", 56, 7, 1, 0.28, 1.0, 15, 6);
+        }
+        if (pct <= 25 && !st.enraged) enrage(server, boss, st, 14, 0.40, 30, "[{\"text\":\"Владыка Штормов в ярости!\",\"color\":\"aqua\"}]");
+    }
+
+    private static void skillColossus(MinecraftServer server, ServerWorld world, State st, LivingEntity boss, float pct) {
+        st.ab++;
+        if (st.ab == 55) tellNear(server, boss, 30, "[{\"text\":\"Морозный колосс топчет землю...\",\"color\":\"white\"}]");
+        if (st.ab == 60) {
+            damageNear(server, boss, 5, 18, "minecraft:mob_attack");
+            particleAt(server, boss, "large_smoke", "0.5", "1.2 0.3 1.2 0.1 30");
+            soundAt(server, boss, 30, "entity.ravager.roar");
+        }
+        if (st.ab == 150) {
+            dispatch(server, "execute at " + selOf(boss) + " run effect give @a[distance=..8] minecraft:slowness 2 1 true");
+            tellNear(server, boss, 30, "[{\"text\":\"Колосс ревёт! Мороз сковывает ноги!\",\"color\":\"white\"}]");
+        }
+        if (st.ab >= 200) st.ab = 0;
+        if (pct <= 66 && !st.phase1) {
+            st.phase1 = true;
+            tellNear(server, boss, 30, "[{\"text\":\"Колосс зовёт костяных стражей!\",\"color\":\"white\"}]");
+            summonAdd(server, world, boss, "skeleton", 50, 7, 1, 0.28, 1.0, 14, 6);
+            summonAdd(server, world, boss, "skeleton", 50, 7, 1, 0.28, 1.0, 14, 6);
+        }
+        if (pct <= 25 && !st.enraged) enrage(server, boss, st, 18, 0.34, 30, "[{\"text\":\"Морозный колосс в ярости!\",\"color\":\"white\"}]");
+    }
+
+    private static void skillBrood(MinecraftServer server, ServerWorld world, State st, LivingEntity boss, float pct) {
+        st.ab++;
+        st.ab2++;
+        if (st.ab2 == 25) damageNear(server, boss, 5, 3, "eiv2:magic");
+        if (st.ab2 >= 25) st.ab2 = 0;
+        if (st.ab == 50) tellNear(server, boss, 30, "[{\"text\":\"Матерь Панцирей взывает к глубине!\",\"color\":\"dark_purple\"}]");
+        if (st.ab == 55) {
+            damageNear(server, boss, 6, 15, "eiv2:magic");
+            particleAt(server, boss, "soul", "1", "0.6 0.4 0.6 0.05 24");
+            soundAt(server, boss, 30, "entity.shulker.shoot");
+        }
+        if (st.ab >= 120) st.ab = 0;
+        if (pct <= 66 && !st.phase1) {
+            st.phase1 = true;
+            tellNear(server, boss, 30, "[{\"text\":\"Матерь зовёт болотных мертвецов!\",\"color\":\"dark_green\"}]");
+            summonAdd(server, world, boss, "bogged", 62, 7, 1, 0.26, 1.0, 17, 7);
+            summonAdd(server, world, boss, "bogged", 62, 7, 1, 0.26, 1.0, 17, 7);
+        }
+        if (pct <= 33 && !st.phase2) {
+            st.phase2 = true;
+            tellNear(server, boss, 30, "[{\"text\":\"Матерь зовёт болотных мертвецов!\",\"color\":\"dark_green\"}]");
+            summonAdd(server, world, boss, "bogged", 62, 7, 1, 0.26, 1.0, 17, 7);
+            summonAdd(server, world, boss, "bogged", 62, 7, 1, 0.26, 1.0, 17, 7);
+        }
+        if (pct <= 25 && !st.enraged) enrage(server, boss, st, 11, 0.30, 30, "[{\"text\":\"Матерь Панцирей в ярости!\",\"color\":\"dark_purple\"}]");
+    }
+
+    private static void skillNight(MinecraftServer server, ServerWorld world, State st, LivingEntity boss, float pct) {
+        st.ab++;
+        if (st.ab == 30) { // пикирование к ближайшему игроку
+            String sel = selOf(boss);
+            dispatch(server, "execute at " + sel + " as " + sel + " at @a[sort=nearest,limit=1,distance=..24] run tp @s ~ ~2 ~");
+        }
+        if (st.ab == 40) tellNear(server, boss, 30, "[{\"text\":\"Повелитель Ночи визжит! Отойди от тени!\",\"color\":\"dark_red\"}]");
+        if (st.ab == 45) {
+            damageNear(server, boss, 5, 16, "minecraft:mob_attack");
+            particleAt(server, boss, "sweep_attack", "1", "0.5 0.3 0.5 0.1 20");
+            soundAt(server, boss, 30, "entity.phantom.swoop");
+        }
+        if (st.ab >= 200) st.ab = 0;
+        if (pct <= 66 && !st.phase1) {
+            st.phase1 = true;
+            tellNear(server, boss, 30, "[{\"text\":\"Ночь зовёт дорожных пауков!\",\"color\":\"dark_red\"}]");
+            summonAdd(server, world, boss, "spider", 40, 6, 0, 0.38, 1.0, 13, 5);
+            summonAdd(server, world, boss, "spider", 40, 6, 0, 0.38, 1.0, 13, 5);
+        }
+        if (pct <= 25 && !st.enraged) enrage(server, boss, st, 20, 0.44, 30, "[{\"text\":\"Повелитель Ночи в ярости!\",\"color\":\"dark_red\"}]");
+    }
+
+    private static void skillAbyss(MinecraftServer server, ServerWorld world, State st, LivingEntity boss, float pct) {
+        st.ab++;
+        st.ab2++;
+        if (st.ab2 == 30) damageNear(server, boss, 6, 4, "eiv2:magic");
+        if (st.ab2 >= 30) st.ab2 = 0;
+        if (st.ab == 80) tellNear(server, boss, 40, "[{\"text\":\"☄ Сердце Бездны заряжает взрывы! Отойди!\",\"color\":\"light_purple\",\"bold\":true}]");
+        if (st.ab == 85 || st.ab == 95 || st.ab == 105) {
+            damageNear(server, boss, 6, 16, "eiv2:magic");
+            particleAt(server, boss, "explosion", "1", "0.8 0.5 0.8 0.1 18");
+            soundAt(server, boss, 40, "entity.generic.explode");
+        }
+        if (st.ab >= 170) st.ab = 0;
+        if (pct <= 66 && !st.phase1) {
+            st.phase1 = true;
+            tellNear(server, boss, 40, "[{\"text\":\"☠ Сердце Бездны зовёт Стражей Бездны!\",\"color\":\"light_purple\",\"bold\":true}]");
+            boss.heal(boss.getMaxHealth() * 0.08f);
+            summonAdd(server, world, boss, "guardian", 160, 8, 5, 0.26, 1.25, 35, 8);
+            summonAdd(server, world, boss, "guardian", 160, 8, 5, 0.26, 1.25, 35, 8);
+        }
+        if (pct <= 33 && !st.phase2) {
+            st.phase2 = true;
+            tellNear(server, boss, 40, "[{\"text\":\"☠ Теневые палачи выходят из Бездны!\",\"color\":\"light_purple\",\"bold\":true}]");
+            summonAdd(server, world, boss, "enderman", 150, 10, 3, 0.34, 1.15, 34, 8);
+            summonAdd(server, world, boss, "enderman", 150, 10, 3, 0.34, 1.15, 34, 8);
+        }
+        if (pct <= 20 && !st.enraged) enrage(server, boss, st, 18, 0.36, 40, "[{\"text\":\"☠ СЕРДЦЕ БЕЗДНЫ В ЯРОСТИ! КОНЕЦ БЛИЗОК!\",\"color\":\"light_purple\",\"bold\":true}]");
+    }
+
     private static void enrage(MinecraftServer server, LivingEntity boss, State st, double pd, double spd, int radius, String json) {
         st.enraged = true;
         setAttr(boss, EntityAttributes.ATTACK_DAMAGE, pd);
@@ -636,7 +770,7 @@ public class BossManager {
             spawnBoss(server, world, st);
             return key + " spawned=" + (st.id != null);
         }
-        return "unknown boss " + key + " (mage/hybrid/phys/baron/raid)";
+        return "unknown boss " + key + " (mage/hybrid/phys/baron/raid/storm/colossus/broodmother/nightlord/abyss)";
     }
 
     public static String statusLine() {

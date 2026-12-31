@@ -42,3 +42,15 @@ execute if score @s e2_qstage matches 8 run team modify e2q1 prefix {"text":"А�
 execute if score @s e2_qstage matches 8 run team modify e2q2 prefix {"text":"финальный босс","color":"gray","italic":true}
 execute if score @s e2_qstage matches 8 run team modify e2q3 prefix {"text":"Юго-западная арена","color":"gray","italic":true}
 execute if score @s e2_qstage matches 8 run team modify e2q4 prefix {"text":"","color":"yellow","italic":false}
+execute if score @s e2_qstage matches 9 run team modify e2q1 prefix {"text":"Новая граница","color":"gold","bold":true,"italic":false}
+execute if score @s e2_qstage matches 9 run team modify e2q2 prefix {"text":"15 обычных тварей","color":"gray","italic":true}
+execute if score @s e2_qstage matches 9 run team modify e2q3 prefix {"text":"За кольцом дорог","color":"gray","italic":true}
+execute if score @s e2_qstage matches 9 run team modify e2q4 prefix {"text":"Ульрик","color":"yellow","italic":false}
+execute if score @s e2_qstage matches 10 run team modify e2q1 prefix {"text":"Элитки границы","color":"gold","bold":true,"italic":false}
+execute if score @s e2_qstage matches 10 run team modify e2q2 prefix {"text":"2 красные элитки","color":"gray","italic":true}
+execute if score @s e2_qstage matches 10 run team modify e2q3 prefix {"text":"Новая граница","color":"gray","italic":true}
+execute if score @s e2_qstage matches 10 run team modify e2q4 prefix {"text":"Ульрик","color":"yellow","italic":false}
+execute if score @s e2_qstage matches 11 run team modify e2q1 prefix {"text":"Боссы границы","color":"gold","bold":true,"italic":false}
+execute if score @s e2_qstage matches 11 run team modify e2q2 prefix {"text":"3 босса границы","color":"gray","italic":true}
+execute if score @s e2_qstage matches 11 run team modify e2q3 prefix {"text":"Новая граница","color":"gray","italic":true}
+execute if score @s e2_qstage matches 11 run team modify e2q4 prefix {"text":"Ульрик","color":"yellow","italic":false}

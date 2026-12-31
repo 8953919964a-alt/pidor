@@ -1,0 +1,1212 @@
+{
+ "type": "minecraft:entity",
+ "pools": [
+  {
+   "rolls": 1,
+   "conditions": [
+    {
+     "condition": "minecraft:killed_by_player"
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:nether_star",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "star_s",
+         "e2_tier": 0,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          2048.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Звезда заточки",
+         "color": "white",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Материал • Ресурс",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "Расходник заточки: у кузнеца или ПКМ звездой по оружию.",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "При провале предмет ЛОМАЕТСЯ.",
+          "color": "red",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 4
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.8
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:dragon_head",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "star_b",
+         "e2_tier": 0,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          2049.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Благословенная звезда заточки",
+         "color": "aqua",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Материал • Ресурс",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "Расходник заточки: у кузнеца или ПКМ звездой по оружию.",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "При провале предмет НЕ ломается,",
+          "color": "aqua",
+          "italic": false
+         },
+         {
+          "text": "а теряет 1 уровень заточки.",
+          "color": "aqua",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.35
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:netherite_ingot",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "alloy",
+         "e2_tier": 3,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          2044.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Штормовой сплав",
+         "color": "gold",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Материал • Ресурс",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.25
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:candle",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "candle",
+         "e2_tier": 0,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          2042.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Свеча маяка",
+         "color": "white",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Материал • Ресурс",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.15
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:ender_pearl",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "pearl",
+         "e2_tier": 0,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          2043.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Жемчужина левиафана",
+         "color": "aqua",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Материал • Ресурс",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.15
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:amethyst_shard",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "shard",
+         "e2_tier": 3,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          2046.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Осколок врат",
+         "color": "light_purple",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Материал • Ресурс",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.4
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:diamond_sword",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "sword_t2l",
+         "e2_tier": 2,
+         "e2_enh": 0,
+         "e2_dp": 65,
+         "e2_dm": 0,
+         "e2_crit": 22,
+         "e2_vamp": 4,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 65,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 22,
+         "e2_bvamp": 4,
+         "e2_gear": 1
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          1001.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Катана стража залива",
+         "color": "blue",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Меч • Мечник",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "⚔ Физ. урон: 6.5",
+          "color": "red",
+          "italic": false
+         },
+         {
+          "text": "💥 Крит: 22%",
+          "color": "yellow",
+          "italic": false
+         },
+         {
+          "text": "🩸 Вампиризм: 4%",
+          "color": "dark_red",
+          "italic": false
+         }
+        ],
+        "minecraft:attribute_modifiers": [
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 5.5,
+          "operation": "add_value",
+          "id": "e2:sword_t2l_atk",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 0.0,
+          "operation": "add_value",
+          "id": "e2:sword_t2l_mag",
+          "slot": "mainhand"
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.003
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:blaze_rod",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "staff_t2m",
+         "e2_tier": 2,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 62,
+         "e2_crit": 20,
+         "e2_vamp": 6,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 62,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 20,
+         "e2_bvamp": 6,
+         "e2_gear": 1
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          1014.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Великий посох глубин",
+         "color": "dark_purple",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Посох • Маг",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "✦ Маг. урон: 6.2",
+          "color": "light_purple",
+          "italic": false
+         },
+         {
+          "text": "💥 Крит: 20%",
+          "color": "yellow",
+          "italic": false
+         },
+         {
+          "text": "🩸 Вампиризм: 6%",
+          "color": "dark_red",
+          "italic": false
+         }
+        ],
+        "minecraft:attribute_modifiers": [
+         {
+          "type": "minecraft:attack_damage",
+          "amount": -1.0,
+          "operation": "add_value",
+          "id": "e2:staff_t2m_atk",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 6.2,
+          "operation": "add_value",
+          "id": "e2:staff_t2m_mag",
+          "slot": "mainhand"
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.003
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:diamond_axe",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "axe_t2m",
+         "e2_tier": 2,
+         "e2_enh": 0,
+         "e2_dp": 50,
+         "e2_dm": 35,
+         "e2_crit": 8,
+         "e2_vamp": 14,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 50,
+         "e2_bdm": 35,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 8,
+         "e2_bvamp": 14,
+         "e2_gear": 1
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          1008.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Булава глубин",
+         "color": "dark_purple",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Топор • Танк",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "⚔ Физ. урон: 5",
+          "color": "red",
+          "italic": false
+         },
+         {
+          "text": "✦ Маг. урон: 3.5",
+          "color": "light_purple",
+          "italic": false
+         },
+         {
+          "text": "💥 Крит: 8%",
+          "color": "yellow",
+          "italic": false
+         },
+         {
+          "text": "🩸 Вампиризм: 14%",
+          "color": "dark_red",
+          "italic": false
+         }
+        ],
+        "minecraft:attribute_modifiers": [
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 4.0,
+          "operation": "add_value",
+          "id": "e2:axe_t2m_atk",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 3.5,
+          "operation": "add_value",
+          "id": "e2:axe_t2m_mag",
+          "slot": "mainhand"
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.003
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:netherite_sword",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "sword_t3",
+         "e2_tier": 3,
+         "e2_enh": 0,
+         "e2_dp": 80,
+         "e2_dm": 0,
+         "e2_crit": 14,
+         "e2_vamp": 14,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 80,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 14,
+         "e2_bvamp": 14,
+         "e2_gear": 1
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          1003.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Клеймор шторма",
+         "color": "gold",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Меч • Мечник",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "⚔ Физ. урон: 8",
+          "color": "red",
+          "italic": false
+         },
+         {
+          "text": "💥 Крит: 14%",
+          "color": "yellow",
+          "italic": false
+         },
+         {
+          "text": "🩸 Вампиризм: 14%",
+          "color": "dark_red",
+          "italic": false
+         }
+        ],
+        "minecraft:attribute_modifiers": [
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 7.0,
+          "operation": "add_value",
+          "id": "e2:sword_t3_atk",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 0.0,
+          "operation": "add_value",
+          "id": "e2:sword_t3_mag",
+          "slot": "mainhand"
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.0006
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:blaze_rod",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "staff_t3",
+         "e2_tier": 3,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 72,
+         "e2_crit": 12,
+         "e2_vamp": 14,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 72,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 12,
+         "e2_bvamp": 14,
+         "e2_gear": 1
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          1015.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Посох архимага шторма",
+         "color": "gold",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Посох • Маг",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "✦ Маг. урон: 7.2",
+          "color": "light_purple",
+          "italic": false
+         },
+         {
+          "text": "💥 Крит: 12%",
+          "color": "yellow",
+          "italic": false
+         },
+         {
+          "text": "🩸 Вампиризм: 14%",
+          "color": "dark_red",
+          "italic": false
+         }
+        ],
+        "minecraft:attribute_modifiers": [
+         {
+          "type": "minecraft:attack_damage",
+          "amount": -1.0,
+          "operation": "add_value",
+          "id": "e2:staff_t3_atk",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 7.2,
+          "operation": "add_value",
+          "id": "e2:staff_t3_mag",
+          "slot": "mainhand"
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.0006
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:netherite_sword",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "sword_abyss",
+         "e2_tier": 4,
+         "e2_enh": 0,
+         "e2_dp": 100,
+         "e2_dm": 0,
+         "e2_crit": 16,
+         "e2_vamp": 16,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 100,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 16,
+         "e2_bvamp": 16,
+         "e2_gear": 1
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          2080.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Клинок Бездны",
+         "color": "light_purple",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Меч • Мечник",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "⚔ Физ. урон: 10",
+          "color": "red",
+          "italic": false
+         },
+         {
+          "text": "💥 Крит: 16%",
+          "color": "yellow",
+          "italic": false
+         },
+         {
+          "text": "🩸 Вампиризм: 16%",
+          "color": "dark_red",
+          "italic": false
+         }
+        ],
+        "minecraft:attribute_modifiers": [
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 9.0,
+          "operation": "add_value",
+          "id": "e2:sword_abyss_atk",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_damage",
+          "amount": 0.0,
+          "operation": "add_value",
+          "id": "e2:sword_abyss_mag",
+          "slot": "mainhand"
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.015
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:paper",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "rec_sword_abyss",
+         "e2_tier": 2,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0,
+         "e2_recipe": "rec_sword_abyss"
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          2083.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Рецепт: Клинок Бездны",
+         "color": "yellow",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Материал • Ресурс",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.006
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:netherite_leggings",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "leg_legs",
+         "e2_tier": 4,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 16,
+         "e2_marm": 6,
+         "e2_res": 3,
+         "e2_hp": 16,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 16,
+         "e2_bmarm": 6,
+         "e2_bhp": 16,
+         "e2_bres": 3,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0,
+         "e2_gear": 1
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          1035.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Поножи Колосса",
+         "color": "gold",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Броня",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "🛡 Физ. броня: +16",
+          "color": "white",
+          "italic": false
+         },
+         {
+          "text": "🔮 Маг. броня: +6",
+          "color": "blue",
+          "italic": false
+         },
+         {
+          "text": "✺ Сопротивление: +3",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "❤ Здоровье: +16",
+          "color": "green",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.01
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:dragon_head",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": {
+         "e2_item": "star_b",
+         "e2_tier": 0,
+         "e2_enh": 0,
+         "e2_dp": 0,
+         "e2_dm": 0,
+         "e2_crit": 0,
+         "e2_vamp": 0,
+         "e2_tag": 0,
+         "e2_par": 0,
+         "e2_marm": 0,
+         "e2_res": 0,
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0
+        },
+        "minecraft:custom_model_data": {
+         "floats": [
+          2049.0
+         ]
+        },
+        "minecraft:custom_name": {
+         "text": "Благословенная звезда заточки",
+         "color": "aqua",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "text": "Материал • Ресурс",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "Расходник заточки: у кузнеца или ПКМ звездой по оружию.",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "При провале предмет НЕ ломается,",
+          "color": "aqua",
+          "italic": false
+         },
+         {
+          "text": "а теряет 1 уровень заточки.",
+          "color": "aqua",
+          "italic": false
+         }
+        ],
+        "minecraft:unbreakable": {}
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.4
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

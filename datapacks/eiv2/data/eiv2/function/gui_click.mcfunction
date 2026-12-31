@@ -9,6 +9,10 @@ execute if score #act e2_state matches 204 run return run function eiv2:gui_a_20
 execute if score #act e2_state matches 205 run return run function eiv2:gui_a_205
 execute if score #act e2_state matches 206 run return run function eiv2:gui_a_206
 execute if score #act e2_state matches 207 run return run function eiv2:gui_a_207
+execute if score #act e2_state matches 209 run return run function eiv2:gui_a_209
+execute if score #act e2_state matches 210 run return run function eiv2:gui_a_210
+execute if score #act e2_state matches 211 run return run function eiv2:gui_a_211
+execute if score #act e2_state matches 212 run return run function eiv2:gui_a_212
 execute if score #act e2_state matches 208 run return run function eiv2:gui_a_208
 execute if score #act e2_state matches 301 run return run function eiv2:gui_a_301
 execute if score #act e2_state matches 302 run return run function eiv2:gui_a_302
@@ -56,6 +60,9 @@ execute if score #act e2_state matches 532 run return run function eiv2:gui_a_53
 execute if score #act e2_state matches 533 run return run function eiv2:gui_a_533
 execute if score #act e2_state matches 534 run return run function eiv2:gui_a_534
 execute if score #act e2_state matches 535 run return run function eiv2:gui_a_535
+execute if score #act e2_state matches 536 run return run function eiv2:gui_a_536
+execute if score #act e2_state matches 537 run return run function eiv2:gui_a_537
+execute if score #act e2_state matches 538 run return run function eiv2:gui_a_538
 execute if score #act e2_state matches 590 run return run function eiv2:gui_a_590
 execute if score #act e2_state matches 591 run return run function eiv2:gui_a_591
 execute if score #act e2_state matches 600 run return run function eiv2:gui_a_600
@@ -75,5 +82,21 @@ execute if score #act e2_state matches 613 run return run function eiv2:gui_a_61
 execute if score #act e2_state matches 614 run return run function eiv2:gui_a_614
 execute if score #act e2_state matches 615 run return run function eiv2:gui_a_615
 execute if score #act e2_state matches 616 run return run function eiv2:gui_a_616
+execute if score #act e2_state matches 617 run return run function eiv2:gui_a_617
+execute if score #act e2_state matches 618 run return run function eiv2:gui_a_618
+execute if score #act e2_state matches 619 run return run function eiv2:gui_a_619
+execute if score #act e2_state matches 620 run return run function eiv2:gui_a_620
+execute if score #act e2_state matches 621 run return run function eiv2:gui_a_621
+execute if score #act e2_state matches 622 run return run function eiv2:gui_a_622
+execute if score #act e2_state matches 623 run return run function eiv2:gui_a_623
+execute if score #act e2_state matches 624 run return run function eiv2:gui_a_624
+execute if score #act e2_state matches 625 run return run function eiv2:gui_a_625
+execute if score #act e2_state matches 626 run return run function eiv2:gui_a_626
+execute if score #act e2_state matches 627 run return run function eiv2:gui_a_627
+execute if score #act e2_state matches 628 run return run function eiv2:gui_a_628
+execute if score #act e2_state matches 629 run return run function eiv2:gui_a_629
+execute if score #act e2_state matches 630 run return run function eiv2:gui_a_630
+execute if score #act e2_state matches 631 run return run function eiv2:gui_a_631
+execute if score #act e2_state matches 632 run return run function eiv2:gui_a_632
 scoreboard players set @s e2_guirole 0
 clear @s *[custom_data~{e2_gui:1b}]

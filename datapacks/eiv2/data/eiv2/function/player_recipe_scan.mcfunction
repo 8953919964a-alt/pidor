@@ -1,5 +1,13 @@
 execute if score @s e2_recipes matches 4194303 run return 0
 execute store result score #bits e2_tmp run scoreboard players get @s e2_recipes
+scoreboard players set #bit23 e2_tmp 8388608
+scoreboard players operation #q e2_tmp = #bits e2_tmp
+scoreboard players operation #q e2_tmp /= #bit23 e2_tmp
+scoreboard players operation #q e2_tmp %= #c2 e2_tmp
+scoreboard players operation #bits e2_tmp = #q e2_tmp
+scoreboard players operation #bits e2_tmp *= #bit23 e2_tmp
+execute if score #bits e2_tmp matches 0 if items entity @s container.* *[custom_data~{e2_recipe:"rec_axe_abyss"}] run function eiv2:unlock_rec_axe_abyss
+execute store result score #bits e2_tmp run scoreboard players get @s e2_recipes
 scoreboard players set #bit3 e2_tmp 8
 scoreboard players operation #q e2_tmp = #bits e2_tmp
 scoreboard players operation #q e2_tmp /= #bit3 e2_tmp
@@ -136,6 +144,14 @@ scoreboard players operation #bits e2_tmp = #q e2_tmp
 scoreboard players operation #bits e2_tmp *= #bit5 e2_tmp
 execute if score #bits e2_tmp matches 0 if items entity @s container.* *[custom_data~{e2_recipe:"rec_scep_t2"}] run function eiv2:unlock_rec_scep_t2
 execute store result score #bits e2_tmp run scoreboard players get @s e2_recipes
+scoreboard players set #bit24 e2_tmp 16777216
+scoreboard players operation #q e2_tmp = #bits e2_tmp
+scoreboard players operation #q e2_tmp /= #bit24 e2_tmp
+scoreboard players operation #q e2_tmp %= #c2 e2_tmp
+scoreboard players operation #bits e2_tmp = #q e2_tmp
+scoreboard players operation #bits e2_tmp *= #bit24 e2_tmp
+execute if score #bits e2_tmp matches 0 if items entity @s container.* *[custom_data~{e2_recipe:"rec_staff_abyss"}] run function eiv2:unlock_rec_staff_abyss
+execute store result score #bits e2_tmp run scoreboard players get @s e2_recipes
 scoreboard players set #bit6 e2_tmp 64
 scoreboard players operation #q e2_tmp = #bits e2_tmp
 scoreboard players operation #q e2_tmp /= #bit6 e2_tmp
@@ -151,6 +167,14 @@ scoreboard players operation #q e2_tmp %= #c2 e2_tmp
 scoreboard players operation #bits e2_tmp = #q e2_tmp
 scoreboard players operation #bits e2_tmp *= #bit17 e2_tmp
 execute if score #bits e2_tmp matches 0 if items entity @s container.* *[custom_data~{e2_recipe:"rec_staff_t3"}] run function eiv2:unlock_rec_staff_t3
+execute store result score #bits e2_tmp run scoreboard players get @s e2_recipes
+scoreboard players set #bit22 e2_tmp 4194304
+scoreboard players operation #q e2_tmp = #bits e2_tmp
+scoreboard players operation #q e2_tmp /= #bit22 e2_tmp
+scoreboard players operation #q e2_tmp %= #c2 e2_tmp
+scoreboard players operation #bits e2_tmp = #q e2_tmp
+scoreboard players operation #bits e2_tmp *= #bit22 e2_tmp
+execute if score #bits e2_tmp matches 0 if items entity @s container.* *[custom_data~{e2_recipe:"rec_sword_abyss"}] run function eiv2:unlock_rec_sword_abyss
 execute store result score #bits e2_tmp run scoreboard players get @s e2_recipes
 scoreboard players set #bit1 e2_tmp 2
 scoreboard players operation #q e2_tmp = #bits e2_tmp

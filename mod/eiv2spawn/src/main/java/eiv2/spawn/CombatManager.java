@@ -53,12 +53,14 @@ import java.util.UUID;
  * Боссы (typeid 21..25) награды не получают здесь — ими рулит BossManager.
  */
 public class CombatManager {
-    // награды по e2_typeid 1..11 (бывш. combat/death)
-    private static final int[] XP = {0, 4, 6, 6, 9, 10, 12, 15, 17, 24, 31, 41};
-    private static final int[] MON = {0, 5, 7, 5, 3, 7, 9, 20, 22, 28, 34, 45};
+    // награды по e2_typeid: 1..6 белые, 7..11 элитки, 12..17 белые границы, 21..30 боссы (BossManager), 31..35 элитки границы (v75)
+    private static final int[] XP = {0, 4, 6, 6, 9, 10, 12, 15, 17, 24, 31, 41,
+            24, 23, 28, 31, 34, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 86, 81, 105, 111, 155};
+    private static final int[] MON = {0, 5, 7, 5, 3, 7, 9, 20, 22, 28, 34, 45,
+            16, 14, 20, 22, 18, 26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 95, 88, 120, 125, 170};
 
-    private static final String[] NAMES = new String[26];
-    private static final Formatting[] NAME_COLORS = new Formatting[26];
+    private static final String[] NAMES = new String[36];
+    private static final Formatting[] NAME_COLORS = new Formatting[36];
 
     static {
         NAMES[1] = "Прибрежный вор";
@@ -77,10 +79,30 @@ public class CombatManager {
         NAMES[23] = "Громила Залива";
         NAMES[24] = "Хозяйка Глубин";
         NAMES[25] = "Архаэль, Утопший Бог";
+        NAMES[12] = "Шипастый вепрь";
+        NAMES[13] = "Дорожный паук";
+        NAMES[14] = "Костяной страж";
+        NAMES[15] = "Мёрзлый скелет";
+        NAMES[16] = "Магмовый слизень";
+        NAMES[17] = "Болотный мертвец";
+        NAMES[26] = "Владыка Штормов";
+        NAMES[27] = "Морозный колосс";
+        NAMES[28] = "Матерь Панцирей";
+        NAMES[29] = "Повелитель Ночи";
+        NAMES[30] = "Сердце Бездны";
+        NAMES[31] = "Вождь Стада";
+        NAMES[32] = "Мёрзлый жрец";
+        NAMES[33] = "Матерь Топи";
+        NAMES[34] = "Теневой палач";
+        NAMES[35] = "Страж Бездны";
         for (int i = 1; i <= 6; i++) NAME_COLORS[i] = Formatting.WHITE;
         for (int i = 7; i <= 11; i++) NAME_COLORS[i] = Formatting.RED;
+        for (int i = 12; i <= 17; i++) NAME_COLORS[i] = Formatting.WHITE;
         for (int i = 21; i <= 24; i++) NAME_COLORS[i] = Formatting.DARK_RED;
         NAME_COLORS[25] = Formatting.GOLD;
+        for (int i = 26; i <= 29; i++) NAME_COLORS[i] = Formatting.DARK_RED;
+        NAME_COLORS[30] = Formatting.GOLD;
+        for (int i = 31; i <= 35; i++) NAME_COLORS[i] = Formatting.RED;
     }
 
     private static final Identifier MELEE_ID = Identifier.of("eiv2spawn", "melee");
@@ -344,8 +366,8 @@ public class CombatManager {
             ServerWorld world = (ServerWorld) entity.getWorld();
             int typeId = getEntityScore(server, entity, "e2_typeid");
             LAST_HIT.remove(entity.getUuid());
-            if (typeId >= 21 && typeId <= 25) return; // боссы — BossManager
-            if (typeId < 1 || typeId > 11) return;
+            if (typeId >= 21 && typeId <= 30) return; // боссы — BossManager
+            if ((typeId < 1 || typeId > 17) && (typeId < 31 || typeId > 35)) return;
             if (!(source.getAttacker() instanceof ServerPlayerEntity killer)) return;
             int xp = XP[typeId];
             int mon = MON[typeId];
@@ -368,7 +390,10 @@ public class CombatManager {
             }
             // прогресс квеста убийцы
             int qstage = PlayerStats.getScore(server, killer, "e2_qstage");
-            if ((qstage == 1 && typeId >= 1 && typeId <= 6) || (qstage == 3 && typeId >= 7 && typeId <= 8)) {
+            if ((qstage == 1 && typeId >= 1 && typeId <= 6)
+                    || (qstage == 3 && typeId >= 7 && typeId <= 8)
+                    || (qstage == 9 && ((typeId >= 1 && typeId <= 6) || (typeId >= 12 && typeId <= 17)))
+                    || (qstage == 10 && typeId >= 31 && typeId <= 35)) {
                 Eiv2Spawn.runSilent(server, "execute as " + killer.getName().getString() + " run function eiv2:quest_progress");
             }
             scheduleVacuum(killer);

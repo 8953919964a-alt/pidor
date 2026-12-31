@@ -1,12 +1,12 @@
 execute store result score #bits e2_tmp run scoreboard players get @s e2_recipes
-scoreboard players set #bit22 e2_tmp 4194304
+scoreboard players set #bit25 e2_tmp 33554432
 scoreboard players operation #q e2_tmp = #bits e2_tmp
-scoreboard players operation #q e2_tmp /= #bit22 e2_tmp
+scoreboard players operation #q e2_tmp /= #bit25 e2_tmp
 scoreboard players operation #q e2_tmp %= #c2 e2_tmp
 scoreboard players operation #bits e2_tmp = #q e2_tmp
-scoreboard players operation #bits e2_tmp *= #bit22 e2_tmp
-execute unless score #bits e2_tmp matches 4194304 run tellraw @s [{"text":"Сначала изучи рецепт (предмет с элит/боссов).","color":"red"}]
-execute unless score #bits e2_tmp matches 4194304 run return 0
+scoreboard players operation #bits e2_tmp *= #bit25 e2_tmp
+execute unless score #bits e2_tmp matches 33554432 run tellraw @s [{"text":"Сначала изучи рецепт (предмет с элит/боссов).","color":"red"}]
+execute unless score #bits e2_tmp matches 33554432 run return 0
 execute unless items entity @s container.* minecraft:netherite_axe[custom_data~{e2_item:"axe_leg"}] run tellraw @s [{"text":"Не хватает: Фрагр Глубины ×1","color":"red"}]
 execute unless items entity @s container.* minecraft:netherite_axe[custom_data~{e2_item:"axe_leg"}] run return 0
 execute unless items entity @s container.* minecraft:echo_shard[custom_data~{e2_item:"essence_fallen"}] run tellraw @s [{"text":"Не хватает: Эссенция падшего ×2","color":"red"}]
