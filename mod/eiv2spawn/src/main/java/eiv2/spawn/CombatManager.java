@@ -12,8 +12,7 @@ import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.damage.DamageType;
 import net.minecraft.entity.damage.DamageTypes;
-import net.minecraft.entity.display.DisplayEntity;
-import net.minecraft.entity.display.TextDisplayEntity;
+import net.minecraft.entity.decoration.DisplayEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.DamageUtil;
@@ -443,10 +442,9 @@ public class CombatManager {
             td.setPosition(mob.getX() + off, mob.getY() + 1.7, mob.getZ());
             td.setSilent(true);
             td.addCommandTag("e2_pop"); // как в датапаке (диагностика считает попапы по тегу)
-            td.setBillboardConstraints(DisplayEntity.BillboardMode.CENTER);
-            td.setSeeThrough(true);
-            td.setShadow(true);
-            td.setBackgroundColor(0);
+            td.setBillboardMode(DisplayEntity.BillboardMode.CENTER);
+            td.setBackground(0);
+            td.setDisplayFlags((byte) 0x03); // SHADOW_FLAG | SEE_THROUGH_FLAG (как NBT shadow:1b,see_through:1b)
             td.setText(Text.literal(text).formatted(color, Formatting.BOLD));
             if (world.spawnEntity(td)) POPUPS.add(new Popup(td.getUuid()));
         } catch (Throwable ex) {
