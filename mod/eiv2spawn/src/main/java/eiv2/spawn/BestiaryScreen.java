@@ -104,12 +104,12 @@ public class BestiaryScreen extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double verticalAmount) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
         if (verticalAmount != 0) {
             scrollBy(verticalAmount > 0 ? -2 : 2);
             return true;
         }
-        return super.mouseScrolled(mouseX, mouseY, verticalAmount);
+        return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
     }
 
     @Override
@@ -136,7 +136,7 @@ public class BestiaryScreen extends Screen {
     }
 
     @Override
-    public boolean shouldPauseGame() {
+    public boolean shouldPause() {
         return false;
     }
 
