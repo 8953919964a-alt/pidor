@@ -104,12 +104,12 @@ public class BestiaryScreen extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double verticalAmount) {
         if (verticalAmount != 0) {
             scrollBy(verticalAmount > 0 ? -2 : 2);
             return true;
         }
-        return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
+        return super.mouseScrolled(mouseX, mouseY, verticalAmount);
     }
 
     @Override
@@ -203,11 +203,11 @@ public class BestiaryScreen extends Screen {
             boolean hasIcon = e.mat != null && !e.mat.isEmpty();
             int headerY = y + 48;
             if (hasIcon) {
-                context.getMatrices().pushMatrix();
+                context.getMatrices().push();
                 context.getMatrices().translate(dx + dw - 34, headerY - 4, 0);
                 context.getMatrices().scale(2.0f, 2.0f, 1.0f);
                 drawItemIcon(context, e.mat, 0, 0);
-                context.getMatrices().popMatrix();
+                context.getMatrices().pop();
             }
             String title = this.textRenderer.trimToWidth(e.name, dw - (hasIcon ? 40 : 0));
             context.drawText(this.textRenderer, title, dx, headerY, 0xFFD75F, false);
