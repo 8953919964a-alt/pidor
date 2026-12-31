@@ -24,6 +24,7 @@ import org.lwjgl.glfw.GLFW;
 public class Eiv2SpawnClient implements ClientModInitializer {
     public static KeyBinding dashKey;
     public static KeyBinding bestiaryKey;
+    public static KeyBinding questsKey; // v73: журнал квестов на J
     private static boolean swapUnbound = false;
     /** Тик клиента (player.age) последнего дэша — для индикатора кулдауна в HUD. */
     public static volatile long lastDashClientTick = -10000;
