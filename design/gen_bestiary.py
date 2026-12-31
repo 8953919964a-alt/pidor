@@ -179,21 +179,21 @@ for iid, it in items_sorted:
     sub = f"Тир {it['tier']}" if it['tier'] else KINDNAME.get(it['kind'], '')
     if it['tier'] and it['kind'] != 'mat':
         sub += f" • {KINDNAME.get(it['kind'], it['kind'])}"
-    out.append(f"        {entry(it['name'], sub, it['mat'], item_lines(iid, it))},")
+    out.append(f"        {entry(it['name'], sub, it['mat'], item_lines(iid, it))}")
 out.append('    );')
 out.append('')
 
 out.append('    public static final List<Entry> MOBS = Arrays.asList(')
 for m in sorted(mobs, key=lambda x: (x['lvl'], x['name'])):
     sub = f"Уровень {m['lvl']}" + (' • Элитка' if m['elite'] else '')
-    out.append(f"        {entry(m['name'], sub, '', mob_lines(m, False))},")
+    out.append(f"        {entry(m['name'], sub, '', mob_lines(m, False))}")
 out.append('    );')
 out.append('')
 
 out.append('    public static final List<Entry> BOSSES = Arrays.asList(')
 for m in sorted(bosses, key=lambda x: x['lvl']):
     bsub = f"Уровень {m['lvl']} • Босс"
-    out.append(f"        {entry(m['name'], bsub, '', mob_lines(m, True))},")
+    out.append(f"        {entry(m['name'], bsub, '', mob_lines(m, True))}")
 out.append('    );')
 out.append('}')
 
