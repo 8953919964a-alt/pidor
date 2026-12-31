@@ -1,6 +1,7 @@
 package eiv2.spawn;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
@@ -90,6 +91,31 @@ public class Eiv2SpawnCommands {
                         })))
         );
         // дэш по клавише F: клиент шлёт эту команду себе (кулдаун 2 сек на сервере)
+        // заточка кликом (клиент шлёт после ЛКМ звездой по предмету): gui <slot> <kind> | hand <kind>
+        dispatcher.register(CommandManager.literal("eiv2sharpen")
+                .then(CommandManager.literal("gui")
+                        .then(CommandManager.argument("slot", IntegerArgumentType.integer(0, 500))
+                                .then(CommandManager.argument("kind", IntegerArgumentType.integer(0, 1))
+                                        .executes(ctx -> {
+                                            try {
+                                                var pl = ctx.getSource().getPlayerOrThrow();
+                                                return Sharpen.sharpenGui(pl,
+                                                        IntegerArgumentType.getInteger(ctx, "slot"),
+                                                        IntegerArgumentType.getInteger(ctx, "kind")) ? 1 : 0;
+                                            } catch (Exception ex) {
+                                                return 0;
+                                            }
+                                        }))))
+                .then(CommandManager.literal("hand")
+                        .then(CommandManager.argument("kind", IntegerArgumentType.integer(0, 1))
+                                .executes(ctx -> {
+                                    try {
+                                        var pl = ctx.getSource().getPlayerOrThrow();
+                                        return Sharpen.sharpenHand(pl, IntegerArgumentType.getInteger(ctx, "kind")) ? 1 : 0;
+                                    } catch (Exception ex) {
+                                        return 0;
+                                    }
+                                }))));
         dispatcher.register(CommandManager.literal("eiv2dash").executes(ctx -> {
             try {
                 var player = ctx.getSource().getPlayerOrThrow();

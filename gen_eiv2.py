@@ -224,7 +224,8 @@ def comp_item(iid, lvl=0):
     if it['spd'] and k in('sword','axe','staff'): mod('minecraft:attack_speed','%.2f'%(it['spd']-4),'spd')
     if par: mod('minecraft:armor',par,'arm')
     if hp: mod('minecraft:max_health',hp,'hp')
-    cd={'e2_item':iid,'e2_tier':it['tier'],'e2_enh':lvl,'e2_dp':dp,'e2_dm':dm,'e2_crit':crit,'e2_vamp':vamp,'e2_tag':it['tag'],'e2_par':par,'e2_marm':marm,'e2_res':res,'e2_hp':hp}
+    cd={'e2_item':iid,'e2_tier':it['tier'],'e2_enh':lvl,'e2_dp':dp,'e2_dm':dm,'e2_crit':crit,'e2_vamp':vamp,'e2_tag':it['tag'],'e2_par':par,'e2_marm':marm,'e2_res':res,'e2_hp':hp,'e2_bdp':it['dp'],'e2_bdm':it['dm'],'e2_bpar':it['par'],'e2_bmarm':it['marm'],'e2_bhp':it['hp'],'e2_bres':it['res'],'e2_bcrit':it['crit'],'e2_bvamp':it['vamp']}
+    if k!='mat': cd['e2_gear']=1
     if iid in RECIPE_ITEMS: cd['e2_recipe']=iid
     cmd=1000+ITORDER.index(iid) if iid in ITORDER else 2000+list(ITEMS).index(iid)
     comp={'minecraft:custom_data':cd,'minecraft:custom_model_data':{'floats':[float(cmd)]},
@@ -398,24 +399,13 @@ def spawn_fn(mid, point=None):
 # обычных мобов спавнит мод eiv2spawn; spawn_fn для MOBS не вызывается
 # боссов (21-25) спавнит мод eiv2spawn (BossManager) — в датапаке боссов больше нет
 
-# ---------- заточка (функции по предметам) ----------
+# ---------- заточка: механика ЖИВЁТ В МОДЕ (Sharpen.java), датапак её не делает ----------
 ENH_CHANCE=[85,78,70,60,50,42,34,26,18,12]
 ENH_COST=lambda l: 10+15*l
-for iid,it in ITEMS.items():
-    if it['kind'] in ('mat',) or iid=='shield_t1': continue
-    lines=['# %s: caller задал #el #roll; успех ставит #succeed'%iid,'scoreboard players set #succeed e2_tmp 0']
-    for lvl in range(10):
-        ch=ENH_CHANCE[lvl]
-        lines.append(f'execute if score #el e2_tmp matches {lvl} if score #roll e2_tmp matches ..{ch} run item replace entity @s weapon.mainhand with {give_str(iid,lvl+1)}')
-        lines.append(f'execute if score #el e2_tmp matches {lvl} if score #roll e2_tmp matches ..{ch} run scoreboard players set #succeed e2_tmp 1')
-        if lvl>=1:
-            lines.append(f'execute if score #el e2_tmp matches {lvl} if score #roll e2_tmp matches {ch+1}.. if score #bstar e2_tmp matches 1 run item replace entity @s weapon.mainhand with {give_str(iid,lvl-1)}')
-            lines.append(f'execute if score #el e2_tmp matches {lvl} if score #roll e2_tmp matches {ch+1}.. if score #bstar e2_tmp matches 1 run scoreboard players set #degraded e2_tmp 1')
-    F(f'enhance/{iid}', '\n'.join(lines))
 print('part2: items',len(ITEMS),'loot tables + spawns + enhance written')
 
 # ---------- мета: пак, теги, тип урона ----------
-J('pack.mcmeta', {'pack':{'pack_format':61,'description':'Эйвара II v67 — локация 1: Портовый город'}})
+J('pack.mcmeta', {'pack':{'pack_format':61,'description':'Эйвара II v68 — локация 1: Портовый город'}})
 J('data/minecraft/tags/function/load.json', {'values':['eiv2:main_load']})
 J('data/minecraft/tags/function/tick.json', {'values':['eiv2:main_tick']})
 J('data/eiv2/advancement/boot_tick.json',{'criteria':{'tick':{'trigger':'minecraft:tick'},'inv':{'trigger':'minecraft:inventory_changed'}},'requirements':[['tick'],['inv']],'rewards':{'function':'eiv2:boot'}})
@@ -472,7 +462,7 @@ F('main_tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:npc/tick20']))
 F('main_driver','\n'.join(['scoreboard players set #drvdead e2_tmp 1','scoreboard players add #hb_drv e2_state 1','function eiv2:main_tick']))
 F('sess_pulse','\n'.join(['scoreboard players add #hb_sess e2_state 1','schedule function eiv2:sess_pulse 10t replace']))
-F('welcome','title @a title {"text":"EIVARA II v67","color":"gold","bold":true}\ntellraw @a [{"text":"[EIV2] v67 LOAD OK","color":"green"}]')
+F('welcome','title @a title {"text":"EIVARA II v68","color":"gold","bold":true}\ntellraw @a [{"text":"[EIV2] v68 LOAD OK","color":"green"}]')
 F('load','function eiv2:main_load')
 F('tick','function eiv2:main_tick')
 F('boot','\n'.join([
@@ -530,7 +520,7 @@ F('player/init','\n'.join([
  'give @s minecraft:carrot_on_a_stick'+CARROT_NBT+' 1',
  'give @s '+give_str('bread2',0,6),
  'tellraw @s [{"text":"⚓ Эйвара II: Портовый город","color":"gold","bold":true}]',
- 'tellraw @s [{"text":"ПКМ по груди NPC. v67 · diag: /trigger e2_trig set 200","color":"gray"}]',
+ 'tellraw @s [{"text":"ПКМ по груди NPC. v68 · diag: /trigger e2_trig set 200","color":"gray"}]',
  'playsound minecraft:ui.button.click master @s']))
 lines=['execute if score @s e2_xp < @s e2_need run return 0',
  'scoreboard players operation @s e2_xp -= @s e2_need',
@@ -622,7 +612,7 @@ F('player/tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:player/tick20',
  'execute if score #gt e2_state matches 4 run function eiv2:player/recipe_scan',
    'execute if score @s e2_hintcd matches 1.. run scoreboard players remove @s e2_hintcd 1']))
-F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v67","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v67: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
+F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v68","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v68: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
 F('player/tick20','\n'.join([
  'function eiv2:player/gear_stats',
  'function eiv2:player/gap_aura',
@@ -911,7 +901,7 @@ _npc=['kill @e[type=minecraft:villager,tag=e2_npc]','kill @e[type=minecraft:zomb
 _ensure=['kill @e[type=minecraft:zombie_villager,tag=!e2_npc,x=900,dx=200,y=40,dy=70,z=120,dz=140]','kill @e[type=minecraft:villager,tag=!e2_npc,x=900,dx=200,y=40,dy=70,z=120,dz=140]']
 for key,name,col,x,y,z,prof,hint in NPCS:
     nj=J_({'text':name,'color':col,'bold':True})
-    pass  # v67: предметы у NPC не удаляем
+    pass  # v68: предметы у NPC не удаляем
 F('npc/spawn_all','\n'.join(_npc))
 import re as _re
 _ensure2=[]
@@ -952,7 +942,7 @@ _lr.append('kill @e[type=minecraft:text_display,tag=e2_npc_text]')
 _lr.append('function eiv2:npc/ensure')
 F('load_reset','\n'.join(_lr))
 F('admin/give','\n'.join('give @s '+give_str(_iid,0,1) for _iid in ['sword_t1','sword_t2l','sword_t2m','sword_t3','sword_leg','sword_art']))
-_diag=['tellraw @s [{"text":"=== DIAG v67 ===","color":"gold","bold":true}]',
+_diag=['tellraw @s [{"text":"=== DIAG v68 ===","color":"gold","bold":true}]',
  'tellraw @s ["loop: ",{"score":{"name":"#loopn","objective":"e2_state"}}," tick20: ",{"score":{"name":"#t20n","objective":"e2_state"}}," loadn: ",{"score":{"name":"#loadn","objective":"e2_state"}}]',
  'tellraw @s ["ты: lvl ",{"score":{"name":"@s","objective":"e2_lvl"}}," cls ",{"score":{"name":"@s","objective":"e2_cls"}}," stage ",{"score":{"name":"@s","objective":"e2_qstage"}}," loadid ",{"score":{"name":"@s","objective":"e2_loadid"}}," hp ",{"score":{"name":"@s","objective":"e2_hpd"}}," heal10 ",{"score":{"name":"@s","objective":"e2_heal10"}}]']
 for _nm3,_tg3 in (('Бран','elder'),('Мира','merchant'),('Олаф','trainer'),('Гром','smith'),('Рем','crafter')):
@@ -1098,44 +1088,6 @@ for iid,cost in [('lake_ore',4),('bay_flower',3),('lake_iron',10),('flower_essen
      f'scoreboard players add @s e2_money {cost}',
      'playsound minecraft:entity.experience_orb.pickup master @s ~ ~ ~ 0.6 1.2']))
 F('npc/merchant2','function eiv2:npc/merchant')  # заглушка совместимости
-emit_tell('npc/smith', say('Кузнец Дурин','red',['Дурин — кузнец третьего поколения Лощин. Заточка — дело нервное: с обычной звездой предмет при провале ЛОМАЕТСЯ. Благословенная звезда спасает: предмет не ломается, а теряет 1 уровень заточки. Звезды: с мобов и боссов, либо у Миры.'])+[
- [btn('🔨 Заточить предмет в руке','/function eiv2:enhance/start','gold')]])
-_sb=['scoreboard players set #c15 e2_tmp 15',
- 'execute unless entity @e[tag=e2_smith,distance=..7] run tellraw @s [{"text":"Нужен кузнец рядом (7 блоков).","color":"red"}]',
- 'execute unless entity @e[tag=e2_smith,distance=..7] run return 0',
- 'execute unless data entity @s SelectedItem.components."minecraft:custom_data".e2_enh run tellraw @s [{"text":"Держи в руке предмет Эйвары для заточки.","color":"red"}]',
- 'execute unless data entity @s SelectedItem.components."minecraft:custom_data".e2_enh run return 0',
- 'execute store result score #el e2_tmp run data get entity @s SelectedItem.components."minecraft:custom_data".e2_enh 1',
- 'execute if score #el e2_tmp matches 10.. run tellraw @s [{"text":"Предел заточки +10.","color":"red"}]',
- 'execute if score #el e2_tmp matches 10.. run return 0',
- 'scoreboard players operation #cost e2_tmp = #el e2_tmp',
- 'scoreboard players operation #cost e2_tmp *= #c15 e2_tmp',
- 'scoreboard players operation #cost e2_tmp += #c10 e2_tmp',
- 'execute unless score @s e2_money >= #cost e2_tmp run tellraw @s [{"text":"Не хватает монет на заточку.","color":"red"}]',
- 'execute unless score @s e2_money >= #cost e2_tmp run return 0',
- 'scoreboard players set #starok e2_tmp 0','scoreboard players set #bstar e2_tmp 0','scoreboard players set #degraded e2_tmp 0',
- 'execute if items entity @s container.* minecraft:nether_star[custom_data~{e2_item:"star_s"}] run scoreboard players set #starok e2_tmp 1',
- 'execute if score #starok e2_tmp matches 1 run clear @s minecraft:nether_star 1',
- 'execute if score #starok e2_tmp matches 0 if items entity @s container.* minecraft:dragon_head[custom_data~{e2_item:"star_b"}] run scoreboard players set #bstar e2_tmp 1',
- 'execute if score #bstar e2_tmp matches 1 run clear @s minecraft:dragon_head 1',
- 'execute if score #bstar e2_tmp matches 1 run scoreboard players set #starok e2_tmp 1',
- 'execute if score #starok e2_tmp matches 0 run tellraw @s [{"text":"Нужна Звезда заточки (с мобов/боссов или у Миры).","color":"red"}]',
- 'execute if score #starok e2_tmp matches 0 run return 0',
- 'scoreboard players operation @s e2_money -= #cost e2_tmp',
- 'execute store result score #roll e2_tmp run random value 1..100',
- 'scoreboard players set #succeed e2_tmp 0']
-for _iid,_it in ITEMS.items():
-    if _it['kind']=='mat' or _iid=='shield_t1': continue
-    _sb.append(f'execute if items entity @s weapon.mainhand *[custom_data~{{e2_item:\"{_iid}\"}}] run function eiv2:enhance/{_iid}')
-_sb+=['execute if score #succeed e2_tmp matches 0 if score #bstar e2_tmp matches 0 run item replace entity @s weapon.mainhand with minecraft:air',
- 'execute if score #succeed e2_tmp matches 0 if score #bstar e2_tmp matches 0 run tellraw @s [{"text":"💥 Предмет СЛОМАЛСЯ при заточке!","color":"red","bold":true}]',
- 'execute if score #succeed e2_tmp matches 0 if score #bstar e2_tmp matches 0 run playsound minecraft:entity.item.break master @s',
- 'execute if score #succeed e2_tmp matches 0 if score #degraded e2_tmp matches 1 run tellraw @s [{"text":"🛡 Благословенная звезда спасла предмет: заточка −1 уровень.","color":"gold"}]',
- 'execute if score #succeed e2_tmp matches 0 if score #degraded e2_tmp matches 1 run playsound minecraft:block.anvil.land master @s ~ ~ ~ 0.5 0.8',
- 'execute if score #succeed e2_tmp matches 0 if score #bstar e2_tmp matches 1 if score #degraded e2_tmp matches 0 run tellraw @s [{"text":"🛡 Предмет уцелел (заточка уже +0, падать некуда).","color":"gold"}]',
- 'execute if score #succeed e2_tmp matches 1 run tellraw @s [{"text":"✔ Заточка успешна!","color":"green"}]',
- 'execute if score #succeed e2_tmp matches 1 run playsound minecraft:entity.player.levelup master @s ~ ~ ~ 0.5 1.4']
-F('enhance/start','\n'.join(_sb))
 print('part3b done')
 
 # ---------- крафты ----------
@@ -1229,7 +1181,7 @@ for _dp,_dn,_fs in os.walk(os.path.join(ROOT,'data')):
 _lf=os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction')
 _lt=open(_lf,encoding='utf-8').read()
 if 'EIV2 LOAD OK' not in _lt:
-    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v67 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v67\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
+    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v68 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v68\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
 
 # ---------- инлайн ensure в tick + диагностика в чат ----------
 try:
@@ -1350,8 +1302,7 @@ try:
         _ga(_act,[f'function eiv2:shop_sell_{_iid}'])
     F('gui/draw_merchant','\n'.join(_d))
     # кузнец
-    F('gui/draw_smith','\n'.join(_fill()+[_btn(4,'paper','Заточка Грома','red',900,'Цена: 10+15 за уровень'),_btn(13,'anvil','Заточить предмет в руке','red',401,'Обычная звезда: провал ломает предмет. Благословенная: предмет цел, −1 уровень.')]))
-    _ga(401,['function eiv2:enhance_start'])
+    F('gui/draw_smith','\n'.join(_fill()+[_btn(4,'paper','Заточка Грома','red',900,'Звезда + ЛКМ по предмету в инвентаре')]))
     # крафты: страницы по 18 рецептов
     _res_list=[]
     for _c in CREC:
@@ -1687,7 +1638,8 @@ README='''ЭЙВАРА II — локация 1: Портовый город (д�
 
 АДМИН: /trigger e2_trig set 1..6 (хил/звёзды/монеты/телепорт/спавн маг-босса/уровень 8), 9 — справка.
 
-ЗАТОЧКА: держи предмет в руке у кузнеца, жми кнопку в диалоге — или кликай звездой по оружию в другой руке.
+ЗАТОЧКА (делает МОД eiv2spawn, не датапак): возьми звезду и жми ЛКМ по предмету в инвентаре
+(или звезда в главной руке + клик в воздух с предметом в левой руке). Шанс виден в подсказке при наведении.
 Обычная звезда: при провале предмет ЛОМАЕТСЯ. Благословенная звезда: предмет не ломается, а теряет 1 уровень заточки.
 Макс +10.
 
@@ -1695,7 +1647,7 @@ README='''ЭЙВАРА II — локация 1: Портовый город (д�
 (наши узлы сбора). Игроки в выживании (survival). Рейд: 3 Осколка врат → кнопка у Старейшины (этап 7 квеста).
 '''
 open('EIVARA2_README.txt','w',encoding='utf-8').write(README)
-# ---------- v67: revoke боевых адвансментов (после flatten, id с прямым слешем) ----------
+# ---------- v68: revoke боевых адвансментов (после flatten, id с прямым слешем) ----------
 try:
     _FD2=os.path.join(ROOT,'data/eiv2/function')
     for _fn,_adv in (('combat_hurt_entity','eiv2:combat/hurt_entity'),('combat_death','eiv2:combat/death'),('combat_player_hurt_magic','eiv2:combat/hurt_magic')):
@@ -1708,7 +1660,7 @@ try:
     if 'eiv2:combat/hurt_entity' not in _t:
         open(_p,'w',encoding='utf-8').write(_t.rstrip('\n')+'\nadvancement revoke @a only eiv2:combat/hurt_entity\nadvancement revoke @a only eiv2:combat/death\nadvancement revoke @a only eiv2:combat/hurt_magic\n')
 except Exception as _e:
-    print('v67 combat revokes skipped:',_e)
+    print('v68 combat revokes skipped:',_e)
 
 with zipfile.ZipFile('Eivara2_loc1.zip','w',zipfile.ZIP_DEFLATED) as z:
     z.write('EIVARA2_README.txt')
@@ -1729,7 +1681,7 @@ B+=['- Тир-1 Прибрежный (белые мобы): оружие 3%, ш�
  '- Тир-3 шторм (эпик+): рецепты только с элит (капитан/левиафан 0.6%) и боссов (2%); готовое 0.06% боссы / 0.2% рейд',
  '- Легендарный сет: по 0.8% с босса-витрины + ГАРАНТ за 8 убийств (пити); рейд даёт все 4 части по 35%',
  '- Рейд-осколки: с боссов 30% (нужно 3 на врата)']
-B.append('\n## Заточка: шансы +0→+10 = '+', '.join(map(str,ENH_CHANCE))+'%; цена 10+15×ур монет; провал с обычной звездой = предмет сломан; благословенная звезда при провале снимает 1 уровень заточки.')
+B.append('\\n## Заточка (механика в МОДЕ eiv2spawn: звезда + ЛКМ по предмету в инвентаре; датапак заточку НЕ делает): шансы +0→+10 = '+', '.join(map(str,ENH_CHANCE))+'%; цена 10+15×ур монет; провал с обычной звездой = предмет сломан; благословенная звезда при провале снимает 1 уровень заточки.')
 B.append('\n## Гейтинг: 3 босса — тир2 броня + тир3 оружие; Хозяйка — тир3 сет+оружие; рейд — легендарные части.')
 B.append('\n## Броня: кап = уровень×10 (75%). Маг. броня режет магазинный урон через хильбэк (резист −1 ед. входящего).')
 B.append('\n## География: маг — порт север '+str(BOSS_PTS['mage'])+', гибрид — запад '+str(BOSS_PTS['hybrid'])+', физ — пирс '+str(BOSS_PTS['phys'])+', баронесса — южный берег '+str(BOSS_PTS['baron'])+', рейд — Кольцевая арена '+str(BOSS_PTS['raid'])+'.')

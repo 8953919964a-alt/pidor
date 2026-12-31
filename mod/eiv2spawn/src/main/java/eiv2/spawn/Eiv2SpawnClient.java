@@ -4,8 +4,17 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.screen.ingame.HandledScreen;
 import net.minecraft.client.option.KeyBinding;
+import net.minecraft.item.ItemStack;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import net.minecraft.util.hit.HitResult;
+
+import java.util.List;
 import net.minecraft.client.render.entity.VillagerEntityRenderer;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.util.math.Vec3d;
@@ -17,6 +26,7 @@ public class Eiv2SpawnClient implements ClientModInitializer {
     private static boolean swapUnbound = false;
     /** Тик клиента (player.age) последнего дэша — для индикатора кулдауна в HUD. */
     public static volatile long lastDashClientTick = -10000;
+    private static boolean prevAttackPressed = false;
 
     @Override
     public void onInitializeClient() {
@@ -24,6 +34,13 @@ public class Eiv2SpawnClient implements ClientModInitializer {
         dashKey = KeyBindingHelper.registerKeyBinding(
                 new KeyBinding("key.eiv2spawn.dash", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F, "category.eiv2spawn"));
         HudRenderCallback.EVENT.register(AzerusHud::render);
+        // шанс заточки прямо в подсказке при наведении (не в чат)
+        ItemTooltipCallback.EVENT.register((stack, context, lines) -> {
+            try {
+                addSharpenTooltip(stack, lines);
+            } catch (Throwable ignored) {
+            }
+        });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (!swapUnbound && client.options != null) {
                 // F больше не меняет руки: эту клавишу занимает дэш
@@ -32,6 +49,17 @@ public class Eiv2SpawnClient implements ClientModInitializer {
                 swapUnbound = true;
             }
             if (client.player == null || client.world == null) return;
+            // заточка в мире: звезда в главной руке, вещь в левой, клик ЛКМ в воздух
+            boolean attackNow = client.options.attackKey.isPressed();
+            if (attackNow && !prevAttackPressed && client.currentScreen == null
+                    && client.player.networkHandler != null
+                    && client.crosshairTarget != null && client.crosshairTarget.getType() == HitResult.Type.MISS) {
+                int kind = Sharpen.starKind(client.player.getMainHandStack());
+                if (kind >= 0 && Sharpen.isEnhanceable(client.player.getOffHandStack())) {
+                    client.player.networkHandler.sendChatCommand("eiv2sharpen hand " + kind);
+                }
+            }
+            prevAttackPressed = attackNow;
             while (dashKey.wasPressed()) {
                 if (client.currentScreen == null && client.player.age - lastDashClientTick >= 40) {
                     lastDashClientTick = client.player.age;
@@ -51,5 +79,35 @@ public class Eiv2SpawnClient implements ClientModInitializer {
                 }
             }
         });
+    }
+
+    /** При наведении на вещь Эйвары с звездой (на курсоре или в руке) — шанс прямо в тултипе. */
+    private static void addSharpenTooltip(ItemStack stack, List<Text> lines) {
+        if (stack == null || stack.isEmpty()) return;
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.player == null) return;
+        if (Sharpen.starKind(stack) >= 0) {
+            lines.add(Text.literal("ЛКМ по предмету в инвентаре — заточка").formatted(Formatting.GRAY));
+            return;
+        }
+        if (!Sharpen.isEnhanceable(stack)) return;
+        int kind = -1;
+        if (client.currentScreen instanceof HandledScreen) {
+            kind = Sharpen.starKind(((eiv2.spawn.mixin.HandledScreenAccessor) client.currentScreen).getHandler().cursorStack);
+        }
+        if (kind < 0) kind = Sharpen.starKind(client.player.getMainHandStack());
+        if (kind < 0) kind = Sharpen.starKind(client.player.getOffHandStack());
+        if (kind < 0) return;
+        int lvl = Sharpen.customData(stack).getInt("e2_enh");
+        if (lvl >= 10) {
+            lines.add(Text.literal("Заточка максимальная: +10").formatted(Formatting.GOLD));
+            return;
+        }
+        lines.add(Text.literal("Шанс заточки: " + Sharpen.CHANCE[Math.max(0, lvl)] + "%").formatted(Formatting.GOLD));
+        if (kind == 0) {
+            lines.add(Text.literal("При провале предмет сломается").formatted(Formatting.RED));
+        } else {
+            lines.add(Text.literal("При провале: предмет цел, −1 уровень").formatted(Formatting.AQUA));
+        }
     }
 }

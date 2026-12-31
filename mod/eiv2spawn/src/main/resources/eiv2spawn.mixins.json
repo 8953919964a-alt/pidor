@@ -6,7 +6,9 @@
     "InGameHudMixin",
     "InventoryScreenMixin",
     "TitlePanoramaMixin",
-    "TitleLogoMixin"
+    "TitleLogoMixin",
+    "HandledScreenAccessor",
+    "InventorySharpenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

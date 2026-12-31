@@ -23,7 +23,15 @@
          "e2_par": 0,
          "e2_marm": 0,
          "e2_res": 0,
-         "e2_hp": 0
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [
@@ -85,7 +93,15 @@
          "e2_par": 0,
          "e2_marm": 0,
          "e2_res": 0,
-         "e2_hp": 0
+         "e2_hp": 0,
+         "e2_bdp": 0,
+         "e2_bdm": 0,
+         "e2_bpar": 0,
+         "e2_bmarm": 0,
+         "e2_bhp": 0,
+         "e2_bres": 0,
+         "e2_bcrit": 0,
+         "e2_bvamp": 0
         },
         "minecraft:custom_model_data": {
          "floats": [

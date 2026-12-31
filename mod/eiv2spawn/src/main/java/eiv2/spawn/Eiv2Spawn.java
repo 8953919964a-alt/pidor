@@ -4,7 +4,6 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.server.MinecraftServer;
 import org.slf4j.Logger;
@@ -31,7 +30,6 @@ public class Eiv2Spawn implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(NpcManager::onServerTick);
         ServerTickEvents.END_SERVER_TICK.register(DashSharpen::onServerTick);
         ServerTickEvents.END_SERVER_TICK.register(BossManager::onServerTick);
-        UseItemCallback.EVENT.register(DashSharpen::onUseItem);
         // v65: полный сброс персонажа при КАЖДОМ входе (JOIN — надёжный сигнал, в отличие от loadid датапака)
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             var player = handler.player;

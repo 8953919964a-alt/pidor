@@ -20,7 +20,6 @@ execute if score #act e2_state matches 313 run return run function eiv2:gui_a_31
 execute if score #act e2_state matches 314 run return run function eiv2:gui_a_314
 execute if score #act e2_state matches 315 run return run function eiv2:gui_a_315
 execute if score #act e2_state matches 316 run return run function eiv2:gui_a_316
-execute if score #act e2_state matches 401 run return run function eiv2:gui_a_401
 execute if score #act e2_state matches 500 run return run function eiv2:gui_a_500
 execute if score #act e2_state matches 501 run return run function eiv2:gui_a_501
 execute if score #act e2_state matches 502 run return run function eiv2:gui_a_502
