@@ -1,1 +1,0 @@
-{"criteria":{"a":{"trigger":"minecraft:consume_item","conditions":{"item":{"predicates":{"minecraft:custom_data":{"use":"tp_village"}}}}}},"rewards":{"function":"eivar:use/tp_village"}}

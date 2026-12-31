@@ -1,2 +1,0 @@
-scoreboard players set @s track 1
-bossbar set eivar:quest name ["",{"text":"Заказ: Проклятая солома","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"p304"},"color":"green"},{"text":"/6  ","color":"green","italic":false},{"text":"Ожившее пугало: -65, 142","color":"gray","italic":false},{"text":"  → Фермерша Марта","color":"dark_gray","italic":false}]

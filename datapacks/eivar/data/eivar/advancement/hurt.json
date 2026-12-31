@@ -1,1 +1,0 @@
-{"criteria":{"a":{"trigger":"minecraft:entity_hurt_player","conditions":{}}},"rewards":{"function":"eivar:abuse/hurt"}}

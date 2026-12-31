@@ -1,2 +1,0 @@
-scoreboard players set @s track 1
-bossbar set eivar:quest name ["",{"text":"Жабьи камни","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"p109"},"color":"green"},{"text":"/5  ","color":"green","italic":false},{"text":"Болотная знахарка: -145, -20","color":"gray","italic":false},{"text":"  → Алхимик Фелис","color":"dark_gray","italic":false}]

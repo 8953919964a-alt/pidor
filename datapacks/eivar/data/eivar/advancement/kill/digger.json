@@ -1,1 +1,0 @@
-{"criteria":{"a":{"trigger":"minecraft:player_killed_entity","conditions":{"entity":{"nbt":"{Tags:[\"m_digger\"]}"}}}},"rewards":{"function":"eivar:kill/digger"}}

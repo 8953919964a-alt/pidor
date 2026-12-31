@@ -5,7 +5,11 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,6 +28,10 @@ public class Eiv2Spawn implements ModInitializer {
     @Override
     public void onInitialize() {
         ModEntities.register();
+        // v77: звук смерти Elden Ring-стиля (assets/eiv2spawn/sounds/death.ogg, синтезирован)
+        Registry.register(Registries.SOUND_EVENT, Identifier.of(MOD_ID, "death"),
+                SoundEvent.of(Identifier.of(MOD_ID, "death")));
+        ServerTickEvents.END_SERVER_TICK.register(DeathManager::onServerTick); // v77: авто-возрождение через 2с
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 Eiv2SpawnCommands.register(dispatcher));
         ServerTickEvents.END_SERVER_TICK.register(SpawnTicker::onServerTick);
@@ -47,7 +55,12 @@ public class Eiv2Spawn implements ModInitializer {
             BossManager.reset();
             var world = server.getOverworld();
             if (world != null) {
-                // Датапак eiv2 видит флаг и отключает свой spawner_tick.
+                // v77: загрузка мира из RpgData (бывший main_load датапака, датапак удалён).
+                // Команды с вызовами функций пропускаем — их логика теперь в моде.
+                for (String cmd : RpgData.LOAD_CMDS) {
+                    if (cmd.contains("function eiv2:")) continue;
+                    runSilent(server, cmd);
+                }
                 runSilent(server, "scoreboard players set #spmode e2_state 1");
             }
           } catch (Throwable ex) {
@@ -78,7 +91,11 @@ public class Eiv2Spawn implements ModInitializer {
             } catch (Throwable ignored) { }
             var src = player.getCommandSource().withLevel(4).withSilent();
             server.getCommandManager().executeWithPrefix(src, "clear @s");
-            server.getCommandManager().executeWithPrefix(src, "function eiv2:player/init");
+            // v77: инициализация персонажа из RpgData (бывший player/init датапака)
+            for (String cmd : RpgData.INIT_CMDS) {
+                if (cmd.contains("function eiv2:")) continue;
+                server.getCommandManager().executeWithPrefix(src, cmd);
+            }
             server.getCommandManager().executeWithPrefix(src, "scoreboard players operation @s e2_loadid = #loadn e2_state");
         } catch (Throwable ex) {
             LOGGER.error("EIV2Spawn: full reset on join failed", ex);

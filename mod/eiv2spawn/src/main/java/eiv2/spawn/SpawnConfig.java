@@ -68,8 +68,8 @@ public class SpawnConfig {
             if (Files.exists(file)) {
                 String text = Files.readString(file, StandardCharsets.UTF_8);
                 Root parsed = GSON.fromJson(text, Root.class);
-                if (parsed == null || parsed.version < 3) {
-                    // v3: точки у повозки/вдоль дорог + drop 8 — заменяем устаревший конфиг дефолтом из jar
+                if (parsed == null || parsed.version < 4) {
+                    // v4: 217 точек v75 (контент до 10 ур.) — заменяем устаревший конфиг дефолтом из jar
                     try (InputStream in = SpawnConfig.class.getResourceAsStream("/eiv2spawn/default_points.json")) {
                         if (in != null) Files.copy(in, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
                     }

@@ -1,0 +1,53 @@
+package eiv2.spawn;
+
+import net.minecraft.entity.Entity;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.network.ServerPlayerEntity;
+
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * v77: смерть a la Elden Ring. Игрок умирает — мод сразу играет глубокий звук смерти,
+ * клиент показывает чёрный экран «ВЫ ПОГИБЛИ» (DeathScreen), через 2 секунды сервер
+ * сам возрождает игрока без кнопки «Возродиться».
+ */
+public class DeathManager {
+    private static final Map<UUID, Long> PENDING = new HashMap<>();
+    private static long tick = 0;
+
+    public static void onServerTick(MinecraftServer server) {
+        tick++;
+        var players = server.getPlayerManager().getPlayerList();
+        for (ServerPlayerEntity p : players) {
+            UUID id = p.getUuid();
+            if (p.getHealth() <= 0.0F) {
+                Long at = PENDING.get(id);
+                if (at == null) {
+                    PENDING.put(id, tick + 40);
+                    Eiv2Spawn.runSilent(server, "playsound eiv2spawn:death master " + p.getName().getString());
+                } else if (tick >= at) {
+                    PENDING.remove(id);
+                    try {
+                        server.getPlayerManager().respawnPlayer(p, false, Entity.RemovalReason.KILLED);
+                    } catch (Throwable ex) {
+                        Eiv2Spawn.LOGGER.error("EIV2Spawn: auto-respawn failed", ex);
+                    }
+                }
+            } else {
+                PENDING.remove(id);
+            }
+        }
+        if (!PENDING.isEmpty()) {
+            Iterator<UUID> it = PENDING.keySet().iterator();
+            while (it.hasNext()) {
+                UUID id = it.next();
+                boolean online = false;
+                for (ServerPlayerEntity p : players) if (p.getUuid().equals(id)) { online = true; break; }
+                if (!online) it.remove();
+            }
+        }
+    }
+}

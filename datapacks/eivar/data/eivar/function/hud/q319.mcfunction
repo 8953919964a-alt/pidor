@@ -1,2 +1,0 @@
-scoreboard players set @s track 1
-bossbar set eivar:quest name ["",{"text":"Зачистка: Неупокоенный","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"p319"},"color":"green"},{"text":"/8  ","color":"green","italic":false},{"text":"около 140, 79","color":"gray","italic":false},{"text":"  → Могильщик Сидор","color":"dark_gray","italic":false}]

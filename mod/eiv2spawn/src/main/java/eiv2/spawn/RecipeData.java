@@ -1,0 +1,47 @@
+package eiv2.spawn;
+
+/** СГЕНЕРИРОВАНО gen_eiv2.py (v77): рецепты крафта для мода. Не править вручную. */
+public class RecipeData {
+    public record Recipe(String out, int bit, String[] mats, int[] counts, int cnt) {}
+    public static final Recipe[] RECIPES = {
+        new Recipe("lake_iron", -1, new String[]{"lake_ore"}, new int[]{2}, 1),
+        new Recipe("flower_essence", -1, new String[]{"bay_flower"}, new int[]{2}, 1),
+        new Recipe("living_gold", 0, new String[]{"lake_iron","flower_essence","candle"}, new int[]{2,1,1}, 1),
+        new Recipe("sword_t1", -1, new String[]{"lake_iron","flower_essence"}, new int[]{4,2}, 1),
+        new Recipe("axe_t1", -1, new String[]{"lake_iron","flower_essence"}, new int[]{4,2}, 1),
+        new Recipe("wand_t1", -1, new String[]{"lake_iron","flower_essence"}, new int[]{2,2}, 1),
+        new Recipe("helm_t1", -1, new String[]{"lake_iron","flower_essence","flesh"}, new int[]{2,1,1}, 1),
+        new Recipe("chest_t1", -1, new String[]{"lake_iron","flower_essence"}, new int[]{4,2}, 1),
+        new Recipe("legs_t1", -1, new String[]{"lake_iron","flower_essence"}, new int[]{3,2}, 1),
+        new Recipe("boots_t1", -1, new String[]{"lake_iron","flower_essence","fiber"}, new int[]{2,1,1}, 1),
+        new Recipe("shield_t1", -1, new String[]{"lake_iron","flower_essence"}, new int[]{2,1}, 1),
+        new Recipe("potion_hp", -1, new String[]{"hide","flower_essence"}, new int[]{1,1}, 1),
+        new Recipe("sword_t2l", 1, new String[]{"lake_iron","flower_essence","living_gold"}, new int[]{6,3,1}, 1),
+        new Recipe("sword_t2m", 2, new String[]{"lake_iron","flower_essence","living_gold"}, new int[]{6,3,1}, 1),
+        new Recipe("axe_t2l", 3, new String[]{"lake_iron","flower_essence","living_gold"}, new int[]{6,3,1}, 1),
+        new Recipe("axe_t2m", 4, new String[]{"lake_iron","flower_essence","living_gold"}, new int[]{6,3,1}, 1),
+        new Recipe("scep_t2", 5, new String[]{"lake_iron","flower_essence","living_gold"}, new int[]{6,3,1}, 1),
+        new Recipe("staff_t2m", 6, new String[]{"lake_iron","flower_essence","living_gold"}, new int[]{6,3,1}, 1),
+        new Recipe("helm_t2p", 7, new String[]{"lake_iron","flower_essence","living_gold"}, new int[]{5,2,1}, 1),
+        new Recipe("legs_t2p", 9, new String[]{"lake_iron","flower_essence","living_gold"}, new int[]{5,2,1}, 1),
+        new Recipe("boots_t2p", 10, new String[]{"lake_iron","flower_essence","living_gold"}, new int[]{5,2,1}, 1),
+        new Recipe("helm_t2m", 11, new String[]{"lake_iron","flower_essence","living_gold"}, new int[]{5,2,1}, 1),
+        new Recipe("legs_t2m", 13, new String[]{"lake_iron","flower_essence","living_gold"}, new int[]{5,2,1}, 1),
+        new Recipe("boots_t2m", 14, new String[]{"lake_iron","flower_essence","living_gold"}, new int[]{5,2,1}, 1),
+        new Recipe("chest_t2p", 8, new String[]{"lake_iron","flower_essence","living_gold"}, new int[]{6,3,2}, 1),
+        new Recipe("chest_t2m", 12, new String[]{"lake_iron","flower_essence","living_gold"}, new int[]{6,3,2}, 1),
+        new Recipe("sword_t3", 15, new String[]{"living_gold","alloy","flower_essence"}, new int[]{2,1,2}, 1),
+        new Recipe("axe_t3", 16, new String[]{"living_gold","alloy","flower_essence"}, new int[]{2,1,2}, 1),
+        new Recipe("staff_t3", 17, new String[]{"living_gold","alloy","flower_essence"}, new int[]{2,1,2}, 1),
+        new Recipe("helm_t3", 18, new String[]{"living_gold","alloy","flower_essence"}, new int[]{2,1,1}, 1),
+        new Recipe("chest_t3", 19, new String[]{"living_gold","alloy","flower_essence"}, new int[]{2,1,1}, 1),
+        new Recipe("legs_t3", 20, new String[]{"living_gold","alloy","flower_essence"}, new int[]{2,1,1}, 1),
+        new Recipe("boots_t3", 21, new String[]{"living_gold","alloy","flower_essence"}, new int[]{2,1,1}, 1),
+        new Recipe("sword_art", 25, new String[]{"sword_leg","essence_fallen","living_gold"}, new int[]{1,2,3}, 1),
+        new Recipe("axe_art", 25, new String[]{"axe_leg","essence_fallen","living_gold"}, new int[]{1,2,3}, 1),
+        new Recipe("wand_art", 25, new String[]{"staff_t3","essence_fallen","living_gold"}, new int[]{1,2,3}, 1),
+        new Recipe("sword_abyss", 22, new String[]{"sword_t3","alloy","living_gold","ember"}, new int[]{1,2,2,2}, 1),
+        new Recipe("axe_abyss", 23, new String[]{"axe_t3","alloy","living_gold","ember"}, new int[]{1,2,2,2}, 1),
+        new Recipe("staff_abyss", 24, new String[]{"staff_t3","alloy","living_gold","ice_crystal"}, new int[]{1,2,2,2}, 1),
+    };
+}

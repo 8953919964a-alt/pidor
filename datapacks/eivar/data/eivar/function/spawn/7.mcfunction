@@ -1,6 +1,0 @@
-execute store result score #c tmp if entity @e[tag=sp7]
-execute if score #c tmp matches 3.. run return run scoreboard players set #sp7 spt 30
-execute if score #sp7 spt matches 1.. run return run scoreboard players remove #sp7 spt 1
-execute if score #c tmp matches ..2 unless entity @a[distance=..7] run summon minecraft:spider ~1 ~ ~1 {Tags:["mob","m_spider","sp7","new","early"],CustomName:'{"text":"Чащобный ткач [5]","color":"white","italic":false}',CustomNameVisible:1b,Health:46f,attributes:[{id:"minecraft:max_health",base:46},{id:"minecraft:attack_damage",base:5.8},{id:"minecraft:scale",base:1.1},{id:"minecraft:follow_range",base:20},{id:"minecraft:knockback_resistance",base:1.0},{id:"minecraft:fall_damage_multiplier",base:0.0}],DeathLootTable:"minecraft:empty",PersistenceRequired:1b,CanPickUpLoot:0b,active_effects:[{id:"minecraft:fire_resistance",duration:-1,show_particles:0b}]}
-team join foes @e[tag=new]
-tag @e[tag=new] remove new

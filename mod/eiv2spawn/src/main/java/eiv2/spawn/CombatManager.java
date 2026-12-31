@@ -394,7 +394,7 @@ public class CombatManager {
                     || (qstage == 3 && typeId >= 7 && typeId <= 8)
                     || (qstage == 9 && ((typeId >= 1 && typeId <= 6) || (typeId >= 12 && typeId <= 17)))
                     || (qstage == 10 && typeId >= 31 && typeId <= 35)) {
-                Eiv2Spawn.runSilent(server, "execute as " + killer.getName().getString() + " run function eiv2:quest_progress");
+                QuestProgress.credit(server, killer); // v77: прогресс квеста в Java
             }
             scheduleVacuum(killer);
             setEntityScore(server, entity, "e2_mtype", 0);

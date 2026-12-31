@@ -1,2 +1,0 @@
-scoreboard players set @s track 1
-bossbar set eivar:quest name ["",{"text":"Трофеи: Чёрная жемчужина","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"p308"},"color":"green"},{"text":"/6  ","color":"green","italic":false},{"text":"Пират прилива: 47, 142","color":"gray","italic":false},{"text":"  → Боцман Рик","color":"dark_gray","italic":false}]

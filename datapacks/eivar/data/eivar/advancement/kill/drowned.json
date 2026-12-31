@@ -1,1 +1,0 @@
-{"criteria":{"a":{"trigger":"minecraft:player_killed_entity","conditions":{"entity":{"nbt":"{Tags:[\"m_drowned\"]}"}}}},"rewards":{"function":"eivar:kill/drowned"}}

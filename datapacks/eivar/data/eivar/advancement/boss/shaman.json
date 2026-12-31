@@ -1,1 +1,0 @@
-{"criteria":{"a":{"trigger":"minecraft:player_killed_entity","conditions":{"entity":{"nbt":"{Tags:[\"b_shaman\"]}"}}}},"rewards":{"function":"eivar:boss/shaman/dead"}}

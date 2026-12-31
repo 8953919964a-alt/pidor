@@ -55,6 +55,12 @@ public class Eiv2SpawnClient implements ClientModInitializer {
                 swapUnbound = true;
             }
             if (client.player == null || client.world == null) return;
+            // v77: смерть a la Elden Ring — ванильный экран смерти подменяем своим чёрным (авто-возрождение сервером)
+            if (client.player.getHealth() <= 0.0F
+                    && client.currentScreen instanceof net.minecraft.client.gui.screen.DeathScreen) {
+                client.setScreen(new DeathScreen());
+                return;
+            }
             // v73: экраны по клавишам (X — бестиарий, J — журнал квестов); раньше открытие бестиария
             // вообще отсутствовало в коде (только регистрация клавиши) — экран было не открыть.
             while (bestiaryKey.wasPressed()) {

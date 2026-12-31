@@ -1,1 +1,0 @@
-function eiv2:gui_open_elder

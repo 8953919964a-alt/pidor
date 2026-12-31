@@ -1,1 +1,0 @@
-{"criteria":{"a":{"trigger":"minecraft:player_killed_entity","conditions":{"entity":{"nbt":"{Tags:[\"b_bog\"]}"}}}},"rewards":{"function":"eivar:boss/bog/dead"}}

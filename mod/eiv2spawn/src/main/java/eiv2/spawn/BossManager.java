@@ -393,7 +393,7 @@ public class BossManager {
             runAs(server, p, "tellraw @s [{\"text\":\"🔓 Открыты рецепты артефактов у Алхимика!\",\"color\":\"light_purple\"}]");
         }
         if (d.questStage > 0 && score(p, "e2_qstage") == d.questStage) {
-            runAs(server, p, "function eiv2:quest_progress");
+            QuestProgress.credit(server, p); // v77: прогресс квеста в Java
         }
         // v74: levelup_check в датапаке нет с v73 — повышение уровня обрабатывает PlayerStats по e2_xp
         CombatManager.scheduleVacuum(p); // v74: вакуум в моде (бывш. combat_vacuum)

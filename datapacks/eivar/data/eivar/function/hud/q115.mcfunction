@@ -1,2 +1,0 @@
-scoreboard players set @s track 1
-bossbar set eivar:quest name ["",{"text":"Утраченная летопись","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"p115"},"color":"green"},{"text":"/7  ","color":"green","italic":false},{"text":"тайники (сундуки) по миру","color":"gray","italic":false},{"text":"  → Летописец Орм","color":"dark_gray","italic":false}]

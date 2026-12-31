@@ -1,2 +1,0 @@
-scoreboard players set @s track 1
-bossbar set eivar:quest name ["",{"text":"Ядовитая охота","color":"yellow","italic":false},{"text":": ","color":"white","italic":false},{"score":{"name":"@s","objective":"p105"},"color":"green"},{"text":"/5  ","color":"green","italic":false},{"text":"Ядовитый ткач: -125, 80","color":"gray","italic":false},{"text":"  → Охотник Савва","color":"dark_gray","italic":false}]
