@@ -143,7 +143,7 @@ public class AzerusHud {
         int xp = score(client, "e2_xp");
         int need = score(client, "e2_need");
         if (need <= 0 && lvl >= 1 && lvl <= 4) {
-            need = new int[]{0, 120, 300, 600, 1000}[lvl];
+            need = new int[]{0, 300, 900, 2000, 3300}[lvl];
         }
         float xpFrac = need > 0 ? xp / (float) need : 0f;
         int money = score(client, "e2_money");

@@ -1,5 +1,5 @@
-tellraw @a [{"text":"[EIV2] v68 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
-title @a title {"text":"EIVARA II v68","color":"gold","bold":true}
+tellraw @a [{"text":"[EIV2] v69 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]
+title @a title {"text":"EIVARA II v69","color":"gold","bold":true}
 gamerule doDaylightCycle false
 time set day
 weather clear 1000000
