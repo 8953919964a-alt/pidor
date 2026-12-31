@@ -293,9 +293,7 @@ public class BossManager {
         setScore(server, e, "e2_hx", (int) Math.round(e.getX() * 10));
         setScore(server, e, "e2_hy", (int) Math.round(e.getY() * 10));
         setScore(server, e, "e2_hz", (int) Math.round(e.getZ() * 10));
-        e.addCommandTag("e2init");
-        dispatch(server, "execute as @e[tag=e2init,limit=1] run function eiv2:combat_nameplate_prep");
-        dispatch(server, "execute as @e[tag=e2init,limit=1] run tag @s remove e2init");
+        CombatManager.updateNameplate(server, e); // v74: неймплейт в моде (бывш. combat_nameplate_prep)
         setScore(server, e, "e2_lasthp", hp * 10);
     }
 
@@ -392,9 +390,8 @@ public class BossManager {
         if (d.questStage > 0 && score(p, "e2_qstage") == d.questStage) {
             runAs(server, p, "function eiv2:quest_progress");
         }
-        runAs(server, p, "function eiv2:player_levelup_check");
-        runAs(server, p, "tag @s add e2_vac");
-        dispatch(server, "schedule function eiv2:combat_vacuum 2t");
+        // v74: levelup_check в датапаке нет с v73 — повышение уровня обрабатывает PlayerStats по e2_xp
+        CombatManager.scheduleVacuum(p); // v74: вакуум в моде (бывш. combat_vacuum)
     }
 
     /** Команда от лица игрока (без селекторов @e[uuid=...] — они молча не матчились). */

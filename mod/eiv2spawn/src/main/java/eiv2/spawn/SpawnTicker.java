@@ -261,9 +261,7 @@ public class SpawnTicker {
         setScore(server, e, "e2_hx", p.x * 10);
         setScore(server, e, "e2_hy", p.y * 10);
         setScore(server, e, "e2_hz", p.z * 10);
-        e.addCommandTag("e2init");
-        dispatch(server, world, "execute as @e[tag=e2init,limit=1] run function eiv2:combat_nameplate_prep");
-        dispatch(server, world, "execute as @e[tag=e2init,limit=1] run tag @s remove e2init");
+        CombatManager.updateNameplate(server, living); // v74: неймплейт в моде (бывш. combat_nameplate_prep)
         setScore(server, e, "e2_lasthp", (int) Math.round(p.hp * 10));
         return true;
       } catch (Throwable ex) {

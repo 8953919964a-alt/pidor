@@ -378,7 +378,7 @@ def spawn_fn(mid, point=None):
     lines.append(f"execute store result score @e[tag={uniq},limit=1] e2_typeid run scoreboard players set #v e2_tmp {mid}")
     lines.append(f"execute store result score @e[tag={uniq},limit=1] e2_mlvl run scoreboard players set #v e2_tmp {m['lvl']}")
     pass
-    lines.append(f"execute as @e[tag={uniq},limit=1] run function eiv2:combat/nameplate_prep")
+    lines.append("# v74: nameplate_prep в моде (CombatManager)")
     lines.append(f"execute as @e[tag={uniq},limit=1] store result score @s e2_lasthp run scoreboard players set #v e2_tmp {m['hp']*10}")
     lines.append("tag @e[tag=e2_new] remove e2_new")
     lines.append("# init по уникальному тегу завершена")
@@ -409,7 +409,7 @@ ENH_COST=lambda l: 10+15*l
 print('part2: items',len(ITEMS),'loot tables + spawns + enhance written')
 
 # ---------- мета: пак, теги, тип урона ----------
-J('pack.mcmeta', {'pack':{'pack_format':61,'description':'Эйвара II v73 — локация 1: Портовый город'}})
+J('pack.mcmeta', {'pack':{'pack_format':61,'description':'Эйвара II v74 — локация 1: Портовый город'}})
 J('data/minecraft/tags/function/load.json', {'values':['eiv2:main_load']})
 J('data/minecraft/tags/function/tick.json', {'values':['eiv2:main_tick']})
 J('data/eiv2/advancement/boot_tick.json',{'criteria':{'tick':{'trigger':'minecraft:tick'},'inv':{'trigger':'minecraft:inventory_changed'}},'requirements':[['tick'],['inv']],'rewards':{'function':'eiv2:boot'}})
@@ -466,7 +466,7 @@ F('main_tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:npc/tick20']))
 F('main_driver','\n'.join(['scoreboard players set #drvdead e2_tmp 1','scoreboard players add #hb_drv e2_state 1','function eiv2:main_tick']))
 F('sess_pulse','\n'.join(['scoreboard players add #hb_sess e2_state 1','schedule function eiv2:sess_pulse 10t replace']))
-F('welcome','title @a title {"text":"EIVARA II v73","color":"gold","bold":true}\ntellraw @a [{"text":"[EIV2] v73 LOAD OK","color":"green"}]')
+F('welcome','title @a title {"text":"EIVARA II v74","color":"gold","bold":true}\ntellraw @a [{"text":"[EIV2] v74 LOAD OK","color":"green"}]')
 F('load','function eiv2:main_load')
 F('tick','function eiv2:main_tick')
 F('boot','\n'.join([
@@ -524,7 +524,7 @@ F('player/init','\n'.join([
  'give @s minecraft:carrot_on_a_stick'+CARROT_NBT+' 1',
  'give @s '+give_str('bread2',0,6),
  'tellraw @s [{"text":"⚓ Эйвара II: Портовый город","color":"gold","bold":true}]',
- 'tellraw @s [{"text":"ПКМ по груди NPC. v73 · diag: /trigger e2_trig set 200","color":"gray"}]',
+ 'tellraw @s [{"text":"ПКМ по груди NPC. v74 · diag: /trigger e2_trig set 200","color":"gray"}]',
  'playsound minecraft:ui.button.click master @s']))
 # v73 (этап 2): player/levelup_check переехала в мод (PlayerStats) — мод следит за e2_xp>=e2_need
 F('player/gain_xp','$scoreboard players add @s e2_xp $(amt)')
@@ -564,10 +564,6 @@ F('player/tick','\n'.join([
  'execute unless score @s e2_lvl matches 1.. run function eiv2:player/init',
  'execute if score @s e2_lvl matches 1.. if score @s e2_need matches ..0 run scoreboard players set @s e2_need 120',
  'execute store result score @s e2_ph run data get entity @s Health 10',
- 'execute if score @s e2_hst matches 2.. run scoreboard players remove @s e2_hst 1',
- 'execute if score @s e2_hst matches 1 run function eiv2:combat/heal_done',
- 'execute if score @s e2_hst matches 1 run scoreboard players set @s e2_hst 0',
- 'execute if score @s e2_pend matches 100.. unless score @s e2_hst matches 1.. run function eiv2:combat/heal_apply',
  'execute if score @s e2_rc matches 1.. run function eiv2:npc/interact',
  'execute if score @s e2_rc matches 1.. run scoreboard players set @s e2_rc 0',
  'execute if score @s e2_trig matches 1.. run function eiv2:admin/menu',
@@ -575,7 +571,7 @@ F('player/tick','\n'.join([
  'execute if score #gt e2_state matches 0 run function eiv2:player/tick20',
  'execute if score #gt e2_state matches 4 run function eiv2:player/recipe_scan',
    'execute if score @s e2_hintcd matches 1.. run scoreboard players remove @s e2_hintcd 1']))
-F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v73","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v73: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
+F('player/reset','\n'.join(['title @s title {"text":"EIVARA II v74","color":"gold","bold":true}','tellraw @s [{"text":"EIV2 v74: пак активен. Диагностика: /trigger e2_trig set 200","color":"green"}]','clear @s','function eiv2:player/init','scoreboard players set @s e2_hintcd 0','scoreboard players operation @s e2_loadid = #loadn e2_state']))
 F('player/tick20','\n'.join([
  'function eiv2:player/gap_aura',
  'execute store result score @s e2_sat10 run data get entity @s saturationLevel 10',
@@ -605,198 +601,14 @@ F('admin/menu','\n'.join([
 print('part3a done')
 
 # ---------- бой ----------
-F('combat/hurt_entity','tag @s add e2_atk\nexecute as @e[tag=e2_mob,sort=nearest,limit=1,distance=..8] run function eiv2:combat/hit\ntag @s remove e2_atk')
-_np=['execute store result score #chp e2_tmp run data get entity @s Health 10','execute if score #chp e2_tmp = @s e2_lasthp run return 0','scoreboard players operation @s e2_lasthp = #chp e2_tmp','data remove storage e2:tmpname name','data remove storage e2:tmpname c','execute store result storage e2:tmpname lvl int 1 run scoreboard players get @s e2_mlvl',
-     'execute store result storage e2:tmpname hp int 1 run data get entity @s Health 1',
-     'execute store result storage e2:tmpname max int 1 run attribute @s minecraft:max_health get']
-for _mid,_m in sorted(ALLMOBS.items()):
-    _np.append(f'execute if score @s e2_typeid matches {_mid} run data modify storage e2:tmpname name set value "{_m["name"]}"')
-    _cc='gold' if _mid==25 else ('dark_red' if _mid>=21 else ('red' if _m.get('elite') else 'white'))
-    _np.append(f'execute if score @s e2_typeid matches {_mid} run data modify storage e2:tmpname c set value "{_cc}"')
-_np.append('function eiv2:combat/nameplate with storage e2:tmpname')
-F('combat/nameplate_prep','\n'.join(_np))
-F('combat/nameplate','''$data modify entity @s CustomName set value '{"text":"Lv$(lvl) ","extra":[{"text":"$(name)","color":"$(c)"},{"text":" ❤$(hp)/$(max)","color":"red"}]}' ''')
-def summon_inline(et,hp,pd,arm,spd,scale,typid,lvl,extra_tags=''):
-    tg='"e2csum","e2_mob"'+extra_tags
-    return [f'summon minecraft:{et} ~ ~ ~ {{Tags:[{tg}],PersistenceRequired:1b,Silent:1b,NoAI:0b,active_effects:[{{id:"minecraft:fire_resistance",duration:-1,show_particles:0b}}]}}',
-      f'execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:max_health base set {hp}',
-      f'execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:attack_damage base set {pd}',
-      f'execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:armor base set {arm}',
-      f'execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:knockback_resistance base set 1',
-      f'execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:follow_range base set 32',
-      f'execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:movement_speed base set {spd}',
-      f'execute as @e[tag=e2csum,limit=1] run attribute @s minecraft:scale base set {scale}',
-      f'execute as @e[tag=e2csum,limit=1] store result entity @s Health float 1 run scoreboard players set #v e2_tmp {hp}',
-      f'execute store result score @e[tag=e2csum,limit=1] e2_typeid run scoreboard players set #v e2_tmp {typid}',
-      f'execute store result score @e[tag=e2csum,limit=1] e2_mlvl run scoreboard players set #v e2_tmp {lvl}',
-      f'execute as @e[tag=e2csum,limit=1] store result score @s e2_hx run data get entity @s Pos[0] 10',
-      f'execute as @e[tag=e2csum,limit=1] store result score @s e2_hy run data get entity @s Pos[1] 10',
-      f'execute as @e[tag=e2csum,limit=1] store result score @s e2_hz run data get entity @s Pos[2] 10',
-      'execute as @e[tag=e2csum,limit=1] run function eiv2:combat/nameplate_prep',
-      f'execute as @e[tag=e2csum,limit=1] store result score @s e2_lasthp run scoreboard players set #v e2_tmp {hp*10}',
-      'tag @e[tag=e2csum,limit=1] remove e2csum']
-F('combat/captain_summon', '\n'.join(['scoreboard players set @s e2_tmp 1',
-  'tellraw @a[distance=..20] [{"text":"Капитан зовёт утопленников!","color":"red"}]']+summon_inline('drowned',22,3,1,0.26,1.0,6,4)+summon_inline('drowned',22,3,1,0.26,1.0,6,4)))
-F('combat/hit','\n'.join([
- 'scoreboard players set #swept e2_tmp 0',
- 'execute if score @a[tag=e2_atk,limit=1] e2_swing = #tickn e2_state run scoreboard players set #swept e2_tmp 1',
- 'execute unless score @a[tag=e2_atk,limit=1] e2_swing = #tickn e2_state run scoreboard players operation @a[tag=e2_atk,limit=1] e2_swing = #tickn e2_state',
- 'execute store result score @a[tag=e2_atk,limit=1] e2_mlvl run scoreboard players get @s e2_mlvl',
- 'execute store result score @a[tag=e2_atk,limit=1] e2_mtype run scoreboard players get @s e2_typeid',
- 'scoreboard players operation #wdp e2_tmp = @a[tag=e2_atk,limit=1] e2_wdp',
- 'scoreboard players operation #wdm e2_tmp = @a[tag=e2_atk,limit=1] e2_wdm',
- 'scoreboard players operation #wcrit e2_tmp = @a[tag=e2_atk,limit=1] e2_wcrit',
- 'scoreboard players operation #wvamp e2_tmp = @a[tag=e2_atk,limit=1] e2_wvamp',
- 'scoreboard players operation #wtag e2_tmp = @a[tag=e2_atk,limit=1] e2_wtag',
- 'execute store result score #curhp e2_tmp run data get entity @s Health 10',
- 'scoreboard players operation #expd e2_tmp = #wdp e2_tmp',
- 'scoreboard players operation #expd e2_tmp += #wdm e2_tmp',
- 'scoreboard players set #dealt e2_tmp 0',
- 'scoreboard players set #fixf e2_tmp 0',
- 'execute if score @s e2_lasthp matches 1.. if score #curhp e2_tmp matches 1.. if score #expd e2_tmp matches 1.. run scoreboard players operation #dealt e2_tmp = @s e2_lasthp',
- 'execute if score #dealt e2_tmp matches 1.. run scoreboard players operation #dealt e2_tmp -= #curhp e2_tmp',
- 'execute if score #dealt e2_tmp > #expd e2_tmp run scoreboard players set #fixf e2_tmp 1',
- 'execute if score #fixf e2_tmp matches 1 run scoreboard players operation #curhp e2_tmp = @s e2_lasthp',
- 'execute if score #fixf e2_tmp matches 1 run scoreboard players operation #curhp e2_tmp -= #expd e2_tmp',
- 'execute if score #fixf e2_tmp matches 1 run execute store result entity @s Health float 0.1 run scoreboard players get #curhp e2_tmp',
- 'execute if score #swept e2_tmp matches 1 if score @s e2_lasthp matches 1.. run execute store result entity @s Health float 0.1 run scoreboard players get @s e2_lasthp',
- 'execute if score #swept e2_tmp matches 1 run return 0',
- 'execute if entity @s[tag=e2_boss] run scoreboard players operation @a[tag=e2_atk,limit=1] e2_bossdmg += #wdp e2_tmp',
- 'execute if entity @s[tag=e2_boss] run scoreboard players operation @a[tag=e2_atk,limit=1] e2_bossdmg += #wdm e2_tmp',
- 'execute store result score #roll e2_tmp run random value 1..100',
- 'execute if score #roll e2_tmp <= #wcrit e2_tmp run function eiv2:combat/crit',
- 'execute store result score #roll2 e2_tmp run random value 1..100',
- 'execute if score #wtag e2_tmp matches 1.. if score #roll2 e2_tmp <= #wtag e2_tmp run function eiv2:combat/taghit',
- 'scoreboard players operation #heal e2_tmp = #wdp e2_tmp',
- 'scoreboard players operation #heal e2_tmp += #wdm e2_tmp',
- 'scoreboard players operation #heal e2_tmp *= #wvamp e2_tmp',
- 'scoreboard players operation #heal e2_tmp /= #c10 e2_tmp',
- '# vamp: #heal в сотых HP -> pend игрока; применение (instant_health) в player_tick',
- 'execute if score #wvamp e2_tmp matches 1.. if score #heal e2_tmp matches 1.. run scoreboard players operation @a[tag=e2_atk,limit=1] e2_pend += #heal e2_tmp',
- 'execute if score #wvamp e2_tmp matches 1.. if score #heal e2_tmp matches 1.. run scoreboard players set @a[tag=e2_atk,limit=1] e2_vflag 1',
- 'execute if score @s e2_typeid matches 10 if score @s e2_tmp matches 0 run function eiv2:combat/captain_summon',
- 'function eiv2:combat/nameplate_prep',
- 'execute store result score @s e2_lasthp run data get entity @s Health 10']))
-F('combat/crit','\n'.join([
- 'scoreboard players operation #bd e2_tmp = #wdp e2_tmp',
- 'scoreboard players operation #bd e2_tmp += #wdm e2_tmp',
- 'scoreboard players operation #bd e2_tmp *= #15 e2_state',
- 'scoreboard players operation #bd e2_tmp /= #c100 e2_tmp',
- 'execute store result storage e2:tmpdmg amt double 0.1 run scoreboard players get #bd e2_tmp',
- 'function eiv2:combat/bonus_dmg with storage e2:tmpdmg',
- 'particle minecraft:crit ~ ~1 ~ 0.4 0.4 0.4 0.1 8']))
-F('combat/taghit','\n'.join([
- 'scoreboard players operation #bd e2_tmp = #wdp e2_tmp',
- 'scoreboard players operation #bd e2_tmp += #wdm e2_tmp',
- 'scoreboard players operation #bd e2_tmp /= #c2 e2_tmp',
- 'execute store result storage e2:tmpdmg amt double 0.1 run scoreboard players get #bd e2_tmp',
- 'function eiv2:combat/bonus_dmg with storage e2:tmpdmg']))
-F('combat/bonus_dmg','$damage @s $(amt) minecraft:player_attack by @a[tag=e2_atk,limit=1,distance=..10]')
-# v73 (этап 2): regen_food (еда=20) и clamp_over переехали в мод (PlayerStats)
-F('combat/healmod','$attribute @s minecraft:max_health modifier add e2:heal $(d) add_value')
-F('combat/heal_done','attribute @s minecraft:max_health modifier remove e2:heal')
-F('combat/heal_apply','\n'.join([
- 'execute store result score @s e2_ph run data get entity @s Health 10',
- 'execute if score @s e2_ph matches ..0 run scoreboard players set @s e2_vflag 0',
- 'execute if score @s e2_ph matches ..0 run return run scoreboard players set @s e2_pend 0',
- 'execute store result score #m e2_tmp run attribute @s minecraft:max_health get 10',
- 'execute if score @s e2_ph >= #m e2_tmp run scoreboard players set @s e2_vflag 0',
- 'execute if score @s e2_ph >= #m e2_tmp run return run scoreboard players set @s e2_pend 0',
- 'scoreboard players operation #add e2_tmp = @s e2_pend',
- 'scoreboard players operation #add e2_tmp /= #c10 e2_tmp',
- 'scoreboard players operation #d e2_tmp = @s e2_ph',
- 'scoreboard players operation #d e2_tmp += #add e2_tmp',
- 'scoreboard players operation #d e2_tmp < #m e2_tmp',
- 'scoreboard players operation #d e2_tmp -= #m e2_tmp',
- 'execute store result storage e2:hv d double 0.1 run scoreboard players get #d e2_tmp',
- 'function eiv2:combat/healmod with storage e2:hv',
- 'effect give @s minecraft:instant_health 1 5 true',
- 'scoreboard players operation #addx e2_tmp = #add e2_tmp',
- 'scoreboard players operation #addx e2_tmp *= #c10 e2_tmp',
- 'scoreboard players operation @s e2_pend -= #addx e2_tmp',
- 'scoreboard players set @s e2_hst 2',
- 'scoreboard players operation #appl e2_tmp = #d e2_tmp',
- 'scoreboard players operation #appl e2_tmp += #m e2_tmp',
- 'scoreboard players operation #appl e2_tmp -= @s e2_ph',
- 'execute if score @s e2_vflag matches 1 if score #appl e2_tmp matches 1.. run scoreboard players operation @s e2_heal100 = #appl e2_tmp',
- 'execute if score @s e2_vflag matches 1 if score #appl e2_tmp matches 1.. run scoreboard players operation @s e2_heal100 *= #c10 e2_tmp',
- 'execute if score @s e2_vflag matches 1 if score #appl e2_tmp matches 1.. run scoreboard players set @s e2_hflash 3',
- 'execute if score @s e2_vflag matches 1 if score #appl e2_tmp matches 1.. run particle minecraft:heart ~ ~1.9 ~ 0.3 0.2 0.3 0 1',
- 'scoreboard players set @s e2_vflag 0']))
-F('combat/heal_attacker','\n'.join([
- 'execute store result score @a[tag=e2_atk,limit=1] e2_ph run data get entity @a[tag=e2_atk,limit=1] Health 10',
- 'scoreboard players operation @a[tag=e2_atk,limit=1] e2_vrem += #heal e2_tmp',
- 'scoreboard players operation #appl e2_tmp = @a[tag=e2_atk,limit=1] e2_vrem',
- 'scoreboard players operation #appl e2_tmp /= #c10 e2_tmp',
- 'scoreboard players operation #hvd e2_tmp = #appl e2_tmp',
- 'scoreboard players operation #hvd e2_tmp *= #c10 e2_tmp',
- 'execute if score #appl e2_tmp matches 1.. run scoreboard players operation @a[tag=e2_atk,limit=1] e2_vrem -= #hvd e2_tmp',
- 'execute if score #appl e2_tmp matches 1.. run scoreboard players operation @a[tag=e2_atk,limit=1] e2_ph += #appl e2_tmp',
- 'execute store result score @a[tag=e2_atk,limit=1] e2_mhpd run attribute @a[tag=e2_atk,limit=1] minecraft:max_health get 1',
- 'scoreboard players operation @a[tag=e2_atk,limit=1] e2_mhpd *= #c10 e2_tmp',
- 'execute if score @a[tag=e2_atk,limit=1] e2_ph > @a[tag=e2_atk,limit=1] e2_mhpd run scoreboard players operation @a[tag=e2_atk,limit=1] e2_ph = @a[tag=e2_atk,limit=1] e2_mhpd',
- 'execute if score #appl e2_tmp matches 1.. run scoreboard players set @a[tag=e2_atk,limit=1] e2_hflash 2',
- 'execute store result entity @a[tag=e2_atk,limit=1] Health float 0.1 run scoreboard players get @a[tag=e2_atk,limit=1] e2_ph',
- 'execute if score #appl e2_tmp matches 1.. at @a[tag=e2_atk,limit=1] run function eiv2:combat/popup_heal']))
-F('combat/player_hurt_magic','\n'.join([
- 'execute store result score #cur e2_tmp run data get entity @s Health 10',
- 'scoreboard players operation #taken e2_tmp = @s e2_ph',
- 'scoreboard players operation #taken e2_tmp -= #cur e2_tmp',
- 'execute if score #taken e2_tmp matches ..0 run return 0',
- 'scoreboard players operation #cap e2_tmp = @s e2_lvl',
- 'scoreboard players operation #cap e2_tmp *= #c10 e2_tmp',
- 'execute if score #cap e2_tmp matches 0 run scoreboard players set #cap e2_tmp 10',
- 'scoreboard players operation #red e2_tmp = @s e2_marm',
- 'scoreboard players operation #red e2_tmp *= #c75 e2_tmp',
- 'scoreboard players operation #red e2_tmp /= #cap e2_tmp',
- 'execute if score #red e2_tmp matches 76.. run scoreboard players set #red e2_tmp 75',
- 'scoreboard players operation #res10 e2_tmp = @s e2_gres',
- 'scoreboard players operation #res10 e2_tmp *= #c10 e2_tmp',
- 'scoreboard players operation #taken2 e2_tmp = #taken e2_tmp',
- 'scoreboard players operation #taken2 e2_tmp -= #res10 e2_tmp',
- 'execute if score #taken2 e2_tmp matches ..-1 run scoreboard players set #taken2 e2_tmp 0',
- 'scoreboard players operation #heal e2_tmp = #taken e2_tmp',
- 'scoreboard players operation #heal e2_tmp -= #taken2 e2_tmp',
- 'scoreboard players operation #x e2_tmp = #taken2 e2_tmp',
- 'scoreboard players operation #x e2_tmp *= #red e2_tmp',
- 'scoreboard players operation #x e2_tmp /= #c100 e2_tmp',
- 'scoreboard players operation #heal e2_tmp += #x e2_tmp',
- 'scoreboard players operation #nh e2_tmp = #cur e2_tmp',
- 'scoreboard players operation #nh e2_tmp += #heal e2_tmp',
- 'execute store result entity @s Health float 0.1 run scoreboard players get #nh e2_tmp',
- 'scoreboard players operation @s e2_ph = #nh e2_tmp']))
-_dl=['execute if score @s e2_mtype matches 21..25 run return 0']  # смерть/награды боссов — мод eiv2spawn
-_dl+=['scoreboard players set #rxp e2_tmp 0','scoreboard players set #rmon e2_tmp 0']
-for _tid,_m in sorted(MOBS.items()):
-    _dl.append(f'execute if score @s e2_mtype matches {_tid} run scoreboard players set #rxp e2_tmp {_m["xp"]}')
-    _dl.append(f'execute if score @s e2_mtype matches {_tid} run scoreboard players set #rmon e2_tmp {_m["money"]}')
-_dl+=['execute if score #rxp e2_tmp matches 1.. run scoreboard players operation @s e2_xp += #rxp e2_tmp',
- 'execute if score #rmon e2_tmp matches 1.. run scoreboard players operation @s e2_money += #rmon e2_tmp',
- 'execute if score #rxp e2_tmp matches 1.. run tag @s add e2_killer',
- 'scoreboard players operation #hx e2_tmp = #rxp e2_tmp',
- 'scoreboard players operation #hx e2_tmp /= #c2 e2_tmp',
- 'scoreboard players operation #hm e2_tmp = #rmon e2_tmp',
- 'scoreboard players operation #hm e2_tmp /= #c2 e2_tmp',
- 'execute store result storage e2:tmph xp int 1 run scoreboard players get #hx e2_tmp',
- 'execute store result storage e2:tmph money int 1 run scoreboard players get #hm e2_tmp',
- 'execute if score #rxp e2_tmp matches 1.. as @a[distance=..32,limit=10,sort=nearest] unless entity @s[tag=e2_killer] run function eiv2:player/reward_half with storage e2:tmph',
- 'tag @s remove e2_killer',
- 'execute if score @s e2_qstage matches 1 if score @s e2_mtype matches 1..6 run function eiv2:quest/progress',
- 'execute if score @s e2_qstage matches 3 if score @s e2_mtype matches 7..8 run function eiv2:quest/progress',
- 'tag @s add e2_vac','schedule function eiv2:combat/vacuum 2t','scoreboard players set @s e2_mtype 0']
-F('combat/death','\n'.join(_dl))
-F('combat/vacuum','\n'.join(['execute as @a[tag=e2_vac] at @s as @e[type=minecraft:item,distance=..6] run tp @s ~ ~1 ~','tag @a[tag=e2_vac] remove e2_vac']))
-F('combat/leash','execute as @e[tag=e2_mob,tag=!e2_boss,tag=!e2fall] at @s unless entity @a[distance=..32] run tp @s ~ -300 ~')
-F('combat/leash_home','\n'.join(['scoreboard players add @s e2_hx 0','execute if score @s e2_hx matches 0 run return run kill @s','execute store result entity @s Pos[0] double 0.1 run scoreboard players get @s e2_hx','execute store result entity @s Pos[1] double 0.1 run scoreboard players get @s e2_hy','execute store result entity @s Pos[2] double 0.1 run scoreboard players get @s e2_hz']))
-F('combat/leash_back','\n'.join(['execute as @s run function eiv2:combat/leash_home','execute store result entity @s Health float 1 run attribute @s minecraft:max_health get 1','scoreboard players set @s e2_lasthp -1']))
+# v74 (этап 3): весь combat/* переехал в мод (CombatManager) — урон/крит/вамп/смерть/неймплейты/поводок/капитан/вакуум/попапы
 F('quest/progress','\n'.join([
  'scoreboard players add @s e2_qprog 1',
  'execute if score @s e2_qprog >= @s e2_qneed run tellraw @s [{"text":"✔ Цель квеста выполнена! Возвращайся к Старейшине.","color":"green","bold":true}]',
  'execute if score @s e2_qprog >= @s e2_qneed run playsound minecraft:ui.toast.challenge_complete master @s']))
 # адвансменты боя
-J('data/eiv2/advancement/combat/hurt_entity.json', {'criteria':{'hit':{'trigger':'minecraft:player_hurt_entity'}},'rewards':{'function':'eiv2:combat/hurt_entity'}})
-J('data/eiv2/advancement/combat/death.json', {'criteria':{'kill':{'trigger':'minecraft:player_killed_entity'}},'rewards':{'function':'eiv2:combat/death'}})
-J('data/eiv2/advancement/combat/hurt_magic.json', {'criteria':{'hurt':{'trigger':'minecraft:entity_hurt_player','conditions':{'damage':{'type':{'tag':'eiv2:magic_dmg'}}}}},'rewards':{'function':'eiv2:combat/player_hurt_magic'}})
+# v74: боевые адвансменты удалены — бой ведёт мод (ServerLivingEntityEvents)
+abc=1
 # NPC открывает мод по ПКМ (кастомный житель eiv2:npc), адвансмент клика по хитбоксу не нужен
 
 # ---------- рецепты-предметы (разблокировки) ----------
@@ -878,7 +690,7 @@ _lr.append('kill @e[type=minecraft:text_display,tag=e2_npc_text]')
 _lr.append('function eiv2:npc/ensure')
 F('load_reset','\n'.join(_lr))
 F('admin/give','\n'.join('give @s '+give_str(_iid,0,1) for _iid in ['sword_t1','sword_t2l','sword_t2m','sword_t3','sword_leg','sword_art']))
-_diag=['tellraw @s [{"text":"=== DIAG v73 ===","color":"gold","bold":true}]',
+_diag=['tellraw @s [{"text":"=== DIAG v74 ===","color":"gold","bold":true}]',
  'tellraw @s ["loop: ",{"score":{"name":"#loopn","objective":"e2_state"}}," tick20: ",{"score":{"name":"#t20n","objective":"e2_state"}}," loadn: ",{"score":{"name":"#loadn","objective":"e2_state"}}]',
  'tellraw @s ["ты: lvl ",{"score":{"name":"@s","objective":"e2_lvl"}}," cls ",{"score":{"name":"@s","objective":"e2_cls"}}," stage ",{"score":{"name":"@s","objective":"e2_qstage"}}," loadid ",{"score":{"name":"@s","objective":"e2_loadid"}}," hp ",{"score":{"name":"@s","objective":"e2_hpd"}}," heal10 ",{"score":{"name":"@s","objective":"e2_heal10"}}]']
 for _nm3,_tg3 in (('Бран','elder'),('Мира','merchant'),('Олаф','trainer'),('Гром','smith'),('Рем','crafter')):
@@ -890,8 +702,8 @@ for _nm3,_tg3 in (('Бран','elder'),('Мира','merchant'),('Олаф','trai
     _diag.append(f'tellraw @s ["{_nm3} тело Y: ",{{"score":{{"name":"#by","objective":"e2_tmp"}}}}]')
 _diag+=['scoreboard players set #dcnt e2_tmp 0','execute as @e[tag=e2_mob] run scoreboard players add #dcnt e2_tmp 1','tellraw @s ["E2_mob count: ",{"score":{"name":"#dcnt","objective":"e2_tmp"}}]','scoreboard players set #dcnt e2_tmp 0','execute as @e[tag=e2_npc] run scoreboard players add #dcnt e2_tmp 1','tellraw @s ["E2_npc count: ",{"score":{"name":"#dcnt","objective":"e2_tmp"}}]','scoreboard players set #dcnt e2_tmp 0','execute as @e[type=minecraft:text_display,tag=e2_pop] run scoreboard players add #dcnt e2_tmp 1','tellraw @s ["Pops: ",{"score":{"name":"#dcnt","objective":"e2_tmp"}}]','scoreboard players set #dcnt e2_tmp 0','execute as @e[type=minecraft:chest_minecart,tag=e2_gui] run scoreboard players add #dcnt e2_tmp 1','tellraw @s ["GUI carts (must be 0): ",{"score":{"name":"#dcnt","objective":"e2_tmp"}}]']
 F('admin/diag','\n'.join(_diag))
-F('npc/tick20','\n'.join(['scoreboard players add #t20n e2_state 1','execute as @e[tag=e2_npc] at @s facing entity @a[sort=nearest,limit=1,distance=..14] feet run tp @s ~ ~ ~',
- 'execute as @e[tag=e2_mob] unless score @s e2_mlvl matches 1.. run kill @s','execute as @e[tag=e2_mob] run function eiv2:combat/nameplate_prep','execute as @e[tag=e2_mob] unless data entity @s active_effects[{id:"minecraft:fire_resistance"}] run effect give @s minecraft:fire_resistance 600 0 true','function eiv2:combat/leash']))
+F('npc/tick20','\n'.join(['scoreboard players add #t20n e2_state 1','execute as @e[tag=e2_npc] at @s facing entity @a[sort=nearest,limit=1,distance=..14] feet run tp @s ~ ~ ~']))
+# v74: kill-without-mlvl/nameplate/fire-res/leash переехали в мод (CombatManager скан)
 _int=['scoreboard players set #done e2_tmp 0']
 for key,*_ in NPCS:
     _int.append(f'execute if score #done e2_tmp matches 0 if entity @e[tag=e2_{key},sort=nearest,limit=1,distance=..5] run function eiv2:npc/{key}')
@@ -1114,7 +926,7 @@ for _dp,_dn,_fs in os.walk(os.path.join(ROOT,'data')):
 _lf=os.path.join(ROOT,'data/eiv2/function/main_load.mcfunction')
 _lt=open(_lf,encoding='utf-8').read()
 if 'EIV2 LOAD OK' not in _lt:
-    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v73 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v73\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
+    open(_lf,'w',encoding='utf-8').write('tellraw @a [{"text":"[EIV2] v74 LOAD OK | diag: /trigger e2_trig set 200","color":"green"}]\ntitle @a title {\"text\":\"EIVARA II v74\",\"color\":\"gold\",\"bold\":true}\ngamerule doDaylightCycle false\ntime set day\nweather clear 1000000\nscoreboard objectives add e2_state dummy\n'+_lt)
 
 # ---------- инлайн ensure в tick + диагностика в чат ----------
 try:
@@ -1449,69 +1261,16 @@ try:
     _lft=open(_lfp,encoding='utf-8').read()
     pass # hud_bar via function call only
     open(_lfp,'w',encoding='utf-8').write(_lft)
-    F('combat/popup','$summon minecraft:text_display ~$(off) ~1.7 ~ {billboard:"center",Tags:["e2_pop"],background:0,alignment:"center",shadow:1b,see_through:1b,text:\'{"text":"$(sign)$(d)","color":"$(c)","bold":true}\'}')
-    F('combat/popup_h','$summon minecraft:text_display ~$(off) ~1.7 ~ {billboard:"center",Tags:["e2_pop"],background:0,alignment:"center",shadow:1b,see_through:1b,text:\'{"text":"+$(w).$(f)","color":"green","bold":true}\'}')
-    F('combat/pop_float','\n'.join(['tp @s ~ ~0.07 ~','scoreboard players add @s e2_tmp 1','execute if score @s e2_tmp matches 14.. run kill @s']))
-    F('combat/popup_normal','\n'.join([
-     'scoreboard players operation #pd e2_tmp = #wdp e2_tmp',
-     'scoreboard players operation #pd e2_tmp += #wdm e2_tmp',
-     'scoreboard players operation #pd e2_tmp /= #10 e2_state',
-     'execute if score #pd e2_tmp matches ..0 run scoreboard players set #pd e2_tmp 1',
-     'execute store result storage e2:tmppop d int 1 run scoreboard players get #pd e2_tmp',
-     'data modify storage e2:tmppop sign set value "-"',
-     'data modify storage e2:tmppop c set value "white"',
-     'execute store result storage e2:tmppop off float 0.1 run random value -5..5',
-     'execute at @s run function eiv2:combat_popup with storage e2:tmppop']))
-    F('combat/popup_heal','\n'.join([
-     'scoreboard players operation #pw e2_tmp = #appl e2_tmp',
-     'scoreboard players operation #pw e2_tmp /= #c10 e2_tmp',
-     'scoreboard players operation #pf e2_tmp = #appl e2_tmp',
-     'scoreboard players operation #pf e2_tmp %= #c10 e2_tmp',
-     'execute store result storage e2:tmppop w int 1 run scoreboard players get #pw e2_tmp',
-     'execute store result storage e2:tmppop f int 1 run scoreboard players get #pf e2_tmp',
-     'execute store result storage e2:tmppop off float 0.1 run random value -5..5',
-     'execute at @a[tag=e2_atk,limit=1] run function eiv2:combat_popup_h with storage e2:tmppop',
-     'particle minecraft:heart ~ ~1.9 ~ 0.3 0.2 0.3 0 1']))
+    # v74: попапы-цифры в моде (CombatManager.spawnPopup)
     _FD=os.path.join(ROOT,'data/eiv2/function')
-    _p=os.path.join(_FD,'combat_hit.mcfunction'); _t=open(_p,encoding='utf-8').read()
-    if 'combat_popup_normal' not in _t:
-        _t='scoreboard players set #critf e2_tmp 0\n'+_t
-        _t=_t.replace('function eiv2:combat_nameplate_prep','execute unless score #critf e2_tmp matches 1 run function eiv2:combat_popup_normal\nfunction eiv2:combat_nameplate_prep',1)
-        open(_p,'w',encoding='utf-8').write(_t)
-    _p=os.path.join(_FD,'combat_crit.mcfunction'); _t=open(_p,encoding='utf-8').read()
-    if 'e2:tmppop' not in _t:
-        _t=_t.rstrip('\n')+'\n'+'\n'.join([
-         'scoreboard players set #critf e2_tmp 1',
-         'scoreboard players operation #pd e2_tmp = #wdp e2_tmp',
-         'scoreboard players operation #pd e2_tmp += #wdm e2_tmp',
-         'scoreboard players operation #pd e2_tmp *= #15 e2_state',
-         'scoreboard players operation #pd e2_tmp /= #c100 e2_tmp',
-         'execute if score #pd e2_tmp matches ..0 run scoreboard players set #pd e2_tmp 1',
-         'execute store result storage e2:tmppop d int 1 run scoreboard players get #pd e2_tmp',
-         'data modify storage e2:tmppop sign set value "-"',
-         'data modify storage e2:tmppop c set value "gold"',
-         'execute store result storage e2:tmppop off float 0.1 run random value -5..5',
-         'execute at @s run function eiv2:combat_popup with storage e2:tmppop'])+'\n'
-        open(_p,'w',encoding='utf-8').write(_t)
-    _p=os.path.join(_FD,'combat_heal_attacker.mcfunction'); _t=open(_p,encoding='utf-8').read()
-    if False and 'e2_vshow' not in _t:
-        _t=_t.rstrip('\n')+'\n'+'\n'.join([
-         'scoreboard players operation #hv e2_tmp = #hv3 e2_tmp',
-         'scoreboard players operation #hv e2_tmp /= #10 e2_state',
-         'execute if score #hv e2_tmp matches 1.. run scoreboard players operation @a[tag=e2_atk,limit=1] e2_vshow += #hv e2_tmp',
-         'execute if score #hv e2_tmp matches 1.. at @a[tag=e2_atk,limit=1] run function eiv2:combat_popup_heal'])+'\n'
-        open(_p,'w',encoding='utf-8').write(_t)
+    # v74: патчи combat_hit/crit/heal_attacker удалены вместе с файлами (бой в моде)
     _p=os.path.join(_FD,'player_tick20.mcfunction'); _t=open(_p,encoding='utf-8').read()
     if 'hud_bar' not in _t:
         _ls=_t.split('\n')
         for _i,_l in enumerate(_ls):
             if _l.startswith('title @s actionbar'): _ls[_i]='# hud вынесен в player_tick (v13)'
         open(_p,'w',encoding='utf-8').write('\n'.join(_ls))
-    _p=os.path.join(_FD,'main_tick.mcfunction'); _t=open(_p,encoding='utf-8').read()
-    _anchor='execute as @a at @s run function eiv2:player_tick'
-    if 'combat_pop_float' not in _t and _anchor in _t:
-        _t=_t.replace(_anchor,'execute if score #gt e2_state matches 0,5,10,15 as @e[type=minecraft:text_display,tag=e2_pop] at @s run function eiv2:combat_pop_float\n'+_anchor,1)
-        open(_p,'w',encoding='utf-8').write(_t)
+    # v74: pop_float в main_tick удалён — попапы ведёт мод
     _p=os.path.join(_FD,'main_load.mcfunction'); _t=open(_p,encoding='utf-8').read()
     if 'e2_vshow' not in _t:
         _t=_t.rstrip('\n')+'\n'+'\n'.join([

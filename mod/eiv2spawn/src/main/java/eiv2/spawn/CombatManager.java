@@ -1,0 +1,578 @@
+package eiv2.spawn;
+
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.ItemEntity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.SpawnReason;
+import net.minecraft.entity.attribute.EntityAttribute;
+import net.minecraft.entity.attribute.EntityAttributeModifier;
+import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.damage.DamageType;
+import net.minecraft.entity.damage.DamageTypes;
+import net.minecraft.entity.display.DisplayEntity;
+import net.minecraft.entity.display.TextDisplayEntity;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.entity.DamageUtil;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.registry.tag.TagKey;
+import net.minecraft.scoreboard.ScoreHolder;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import net.minecraft.util.Identifier;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Random;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * v74 (этап 3 миграции): бой в моде вместо датапака (бывш. combat/*).
+ * Семантика 1-в-1 с datapack combat_hit/death/heal/nameplate/leash:
+ * мили-удар игрока по e2_mob — урон режется под e2_wdp+e2_wdm (PlayerStats),
+ * крит +15% (бросок по e2_wcrit), тегхит +50% (e2_wtag), вампиризм в e2_pend
+ * (применение — healApply ниже), анти-свип по тику, Капитан (typeid 10) зовёт
+ * утопленников на первом ударе, попапы-цифры, награды за убийство (половина
+ *xp/монет соседям в радиусе 32, прогресс квеста убийце), вакуум лута,
+ * неймплейты Lv/❤hp, поводок в пустоту без игроков рядом, резист к e2:magic.
+ * Боссы (typeid 21..25) награды не получают здесь — ими рулит BossManager.
+ */
+public class CombatManager {
+    // награды по e2_typeid 1..11 (бывш. combat/death)
+    private static final int[] XP = {0, 4, 6, 6, 9, 10, 12, 15, 17, 24, 31, 41};
+    private static final int[] MON = {0, 5, 7, 5, 3, 7, 9, 20, 22, 28, 34, 45};
+
+    private static final String[] NAMES = new String[26];
+    private static final Formatting[] NAME_COLORS = new Formatting[26];
+
+    static {
+        NAMES[1] = "Прибрежный вор";
+        NAMES[2] = "Топляк-грузчик";
+        NAMES[3] = "Тростниковая тварь";
+        NAMES[4] = "Озёрный слизень";
+        NAMES[5] = "Дикий вепрь";
+        NAMES[6] = "Утопленник-рыбак";
+        NAMES[7] = "Портовый надзиратель";
+        NAMES[8] = "Страж маяка";
+        NAMES[9] = "Тень под пирсом";
+        NAMES[10] = "Капитан утопленников";
+        NAMES[11] = "Левиафан-молодняк";
+        NAMES[21] = "Хранитель Маяка";
+        NAMES[22] = "Страж Карьера";
+        NAMES[23] = "Громила Залива";
+        NAMES[24] = "Хозяйка Глубин";
+        NAMES[25] = "Архаэль, Утопший Бог";
+        for (int i = 1; i <= 6; i++) NAME_COLORS[i] = Formatting.WHITE;
+        for (int i = 7; i <= 11; i++) NAME_COLORS[i] = Formatting.RED;
+        for (int i = 21; i <= 24; i++) NAME_COLORS[i] = Formatting.DARK_RED;
+        NAME_COLORS[25] = Formatting.GOLD;
+    }
+
+    private static final Identifier MELEE_ID = Identifier.of("eiv2spawn", "melee");
+    private static final Identifier HEAL_ID = Identifier.of("e2", "heal");
+    private static final TagKey<DamageType> MAGIC_TAG = TagKey.of(RegistryKeys.DAMAGE_TYPE, Identifier.of("eiv2", "magic_dmg"));
+
+    private static final Random RAND = new Random();
+    private static int tick = 0;
+    /** Анти-свип: игрок -> тик последнего обработанного удара. */
+    private static final Map<UUID, Long> LAST_SWING = new HashMap<>();
+    /** Капитаны, уже призвавшие утопленников. */
+    private static final Set<UUID> CAPTAINS = new HashSet<>();
+
+    private static class HitRec {
+        long tick;
+        float amt;
+    }
+    /** Зеркало ванильного гейта неуязвимости (hurtTime): моб -> (тик, урон). */
+    private static final Map<UUID, HitRec> LAST_HIT = new HashMap<>();
+
+    private static class Popup {
+        final UUID id;
+        int steps;
+        Popup(UUID id) { this.id = id; }
+    }
+    private static final List<Popup> POPUPS = new ArrayList<>();
+    /** Вакуум лута: игрок -> тик срабатывания (через 2 тика после смерти моба). */
+    private static final Map<UUID, Long> VACUUM = new HashMap<>();
+
+    private static RegistryEntry.Reference<DamageType> bypassEntry = null;
+    private static boolean bypassTried = false;
+
+    private static RegistryEntry.Reference<DamageType> bypassEntry() {
+        if (!bypassTried) {
+            bypassTried = true;
+            try {
+                bypassEntry = Registries.DAMAGE_TYPE.getEntry(MELEE_ID).orElse(null);
+            } catch (Throwable ex) {
+                Eiv2Spawn.LOGGER.error("EIV2Spawn: melee damage type lookup failed", ex);
+            }
+        }
+        return bypassEntry;
+    }
+
+    public static void reset() {
+        tick = 0;
+        LAST_SWING.clear();
+        CAPTAINS.clear();
+        LAST_HIT.clear();
+        POPUPS.clear();
+        VACUUM.clear();
+    }
+
+    /** Регистрация событий боя (вызывается из Eiv2Spawn). */
+    public static void register() {
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register(CombatManager::allowDamage);
+        ServerLivingEntityEvents.AFTER_DAMAGE.register(CombatManager::afterDamage);
+        ServerLivingEntityEvents.AFTER_DEATH.register(CombatManager::afterDeath);
+    }
+
+    // ---------- скорборды ----------
+
+    private static int getEntityScore(MinecraftServer server, Entity e, String objective) {
+        try {
+            var board = server.getScoreboard();
+            var obj = board.getNullableObjective(objective);
+            if (obj == null) return 0;
+            var s = board.getScore(ScoreHolder.fromName(e.getUuidAsString()), obj);
+            return s == null ? 0 : s.getScore();
+        } catch (Throwable ignored) {
+            return 0;
+        }
+    }
+
+    private static void setEntityScore(MinecraftServer server, Entity e, String objective, int value) {
+        try {
+            var board = server.getScoreboard();
+            var obj = board.getNullableObjective(objective);
+            if (obj == null) return;
+            board.getOrCreateScore(ScoreHolder.fromName(e.getUuidAsString()), obj, true).setScore(value);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void addPlayerScore(MinecraftServer server, ServerPlayerEntity p, String objective, int delta) {
+        PlayerStats.setScore(server, p, objective, PlayerStats.getScore(server, p, objective) + delta);
+    }
+
+    // ---------- мили-удар (бывш. combat_hit) ----------
+
+    private static boolean allowDamage(LivingEntity entity, DamageSource source, float amount) {
+        try {
+            var bypass = bypassEntry();
+            if (bypass != null && source.isOf(bypass)) return true; // наш собственный урон — не трогаем
+            if (!entity.getCommandTags().contains("e2_mob")) return true;
+            if (!(source.getAttacker() instanceof ServerPlayerEntity player)) return true;
+            if (!source.isOf(DamageTypes.PLAYER_ATTACK)) return true; // стрелы и прочее — ванильно
+            MinecraftServer server = entity.getServer();
+            if (server == null) return true;
+            ServerWorld world = entity.getServerWorld();
+            long now = world.getTime();
+
+            int typeId = getEntityScore(server, entity, "e2_typeid");
+            int mlvl = getEntityScore(server, entity, "e2_mlvl");
+            // как в датапаке: цели игрока пишутся даже на свипе
+            PlayerStats.setScore(server, player, "e2_mlvl", mlvl);
+            PlayerStats.setScore(server, player, "e2_mtype", typeId);
+
+            // анти-свип: второй удар в тот же тик не наносит урона
+            Long lastSwing = LAST_SWING.get(player.getUuid());
+            if (lastSwing != null && lastSwing == now) return false;
+            LAST_SWING.put(player.getUuid(), now);
+            if (LAST_SWING.size() > 1000) LAST_SWING.clear();
+
+            int wdp = PlayerStats.getScore(server, player, "e2_wdp");
+            int wdm = PlayerStats.getScore(server, player, "e2_wdm");
+            int expd10 = wdp + wdm;
+            if (expd10 <= 0) return true; // голые руки / чужое оружие — ванильный урон
+
+            if (entity.getCommandTags().contains("e2_boss")) addPlayerScore(server, player, "e2_bossdmg", expd10);
+
+            DamageSource src = entity.getDamageSources().playerAttack(player);
+            float armor = entity.getArmor();
+            float tough = (float) entity.getAttributeValue(EntityAttributes.ARMOR_TOUGHNESS);
+            float baseAfter = DamageUtil.getDamageLeft(entity, amount, src, armor, tough);
+            float total = Math.min(baseAfter, expd10 / 10f);
+
+            int wcrit = PlayerStats.getScore(server, player, "e2_wcrit");
+            int wvamp = PlayerStats.getScore(server, player, "e2_wvamp");
+            int wtag = PlayerStats.getScore(server, player, "e2_wtag");
+
+            int critBonus10 = 0;
+            boolean crit = RAND.nextInt(100) + 1 <= wcrit;
+            if (crit) {
+                critBonus10 = expd10 * 15 / 100;
+                total += DamageUtil.getDamageLeft(entity, critBonus10 / 10f, src, armor, tough);
+                world.spawnParticles(ParticleTypes.CRIT, entity.getX(), entity.getY() + 1, entity.getZ(), 8, 0.4, 0.4, 0.4, 0.1);
+            }
+            if (wtag >= 1 && RAND.nextInt(100) + 1 <= wtag) {
+                int tagBonus10 = expd10 / 2;
+                total += DamageUtil.getDamageLeft(entity, tagBonus10 / 10f, src, armor, tough);
+            }
+
+            // вампиризм: сотые HP копятся в e2_pend, применение — healTick
+            if (wvamp >= 1) {
+                int heal = expd10 * wvamp / 10;
+                if (heal >= 1) {
+                    addPlayerScore(server, player, "e2_pend", heal);
+                    PlayerStats.setScore(server, player, "e2_vflag", 1);
+                }
+            }
+
+            // зеркало ванильного гейта: в окне 10 тиков удар <= прошлого не проходит
+            HitRec rec = LAST_HIT.get(entity.getUuid());
+            if (rec != null && now - rec.tick < 10 && total <= rec.amt) {
+                return false;
+            }
+            LAST_HIT.put(entity.getUuid(), new HitRec() {{ this.tick = now; this.amt = total; }});
+            if (LAST_HIT.size() > 10000) LAST_HIT.clear();
+
+            // Капитан (typeid 10) на первом ударе зовёт утопленников
+            if (typeId == 10 && CAPTAINS.add(entity.getUuid())) {
+                summonCaptainAdds(server, world, entity);
+            }
+
+            // попап-цифра
+            if (crit) {
+                spawnPopup(world, entity, "-" + Math.max(1, critBonus10), Formatting.GOLD);
+            } else {
+                spawnPopup(world, entity, "-" + Math.max(1, expd10 / 10), Formatting.WHITE);
+            }
+
+            // применяем посчитанный урон своим типом (броня уже учтена по частям)
+            if (total > 0) {
+                if (bypass != null) {
+                    entity.damage(new DamageSource(bypass, player, player), total);
+                } else {
+                    entity.damage(src, total);
+                }
+            }
+            return false; // ванильный удар отменяем — урон уже применён
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: combat allowDamage error", ex);
+            return true;
+        }
+    }
+
+    private static void summonCaptainAdds(MinecraftServer server, ServerWorld world, LivingEntity captain) {
+        try {
+            Eiv2Spawn.runSilent(server, "execute positioned " + fmt(captain.getX()) + " " + fmt(captain.getY()) + " " + fmt(captain.getZ())
+                    + " run tellraw @a[distance=..20] [{\"text\":\"Капитан зовёт утопленников!\",\"color\":\"red\"}]");
+            for (int i = 0; i < 2; i++) {
+                Entity created = EntityType.DROWNED.create(world, SpawnReason.COMMAND);
+                if (!(created instanceof LivingEntity le)) continue;
+                NbtCompound pnbt = new NbtCompound();
+                pnbt.putBoolean("PersistenceRequired", true);
+                le.readNbt(pnbt);
+                le.setPosition(captain.getX(), captain.getY(), captain.getZ());
+                le.setSilent(true);
+                le.addCommandTag("e2_mob");
+                setAttr(le, EntityAttributes.MAX_HEALTH, 22);
+                setAttr(le, EntityAttributes.ATTACK_DAMAGE, 3);
+                setAttr(le, EntityAttributes.ARMOR, 1);
+                setAttr(le, EntityAttributes.KNOCKBACK_RESISTANCE, 1.0);
+                setAttr(le, EntityAttributes.FOLLOW_RANGE, 32.0);
+                setAttr(le, EntityAttributes.MOVEMENT_SPEED, 0.26);
+                setAttr(le, EntityAttributes.SCALE, 1.0);
+                le.setHealth(22f);
+                le.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, StatusEffectInstance.INFINITE, 0, false, false));
+                if (!world.spawnEntity(le)) continue;
+                setEntityScore(server, le, "e2_typeid", 6);
+                setEntityScore(server, le, "e2_mlvl", 4);
+                setEntityScore(server, le, "e2_hx", (int) Math.round(le.getX() * 10));
+                setEntityScore(server, le, "e2_hy", (int) Math.round(le.getY() * 10));
+                setEntityScore(server, le, "e2_hz", (int) Math.round(le.getZ() * 10));
+                updateNameplate(server, le);
+            }
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: captain summon failed", ex);
+        }
+    }
+
+    // ---------- резист к e2:magic (бывш. combat_player_hurt_magic) ----------
+
+    private static void afterDamage(LivingEntity entity, DamageSource source, float baseTaken, float taken, boolean blocked) {
+        try {
+            if (!(entity instanceof ServerPlayerEntity p)) return;
+            if (!source.isIn(MAGIC_TAG)) return;
+            MinecraftServer server = p.getServer();
+            if (server == null) return;
+            int taken10 = Math.round(taken * 10f);
+            if (taken10 <= 0) return;
+            int lvl = PlayerStats.getScore(server, p, "e2_lvl");
+            int cap = lvl * 10;
+            if (cap == 0) cap = 10;
+            int red = PlayerStats.getScore(server, p, "e2_marm") * 75 / cap;
+            if (red > 75) red = 75;
+            int res10 = PlayerStats.getScore(server, p, "e2_gres") * 10;
+            int taken2 = Math.max(0, taken10 - res10);
+            int heal = (taken10 - taken2) + taken2 * red / 100;
+            float nh = Math.min(p.getHealth() + heal / 10f, p.getMaxHealth());
+            p.setHealth(nh);
+            PlayerStats.setScore(server, p, "e2_ph", Math.round(nh * 10f));
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: magic resist error", ex);
+        }
+    }
+
+    // ---------- смерть и награды (бывш. combat_death) ----------
+
+    private static void afterDeath(LivingEntity entity, DamageSource source) {
+        try {
+            if (!entity.getCommandTags().contains("e2_mob")) return;
+            MinecraftServer server = entity.getServer();
+            if (server == null) return;
+            ServerWorld world = entity.getServerWorld();
+            int typeId = getEntityScore(server, entity, "e2_typeid");
+            LAST_HIT.remove(entity.getUuid());
+            if (typeId >= 21 && typeId <= 25) return; // боссы — BossManager
+            if (typeId < 1 || typeId > 11) return;
+            if (!(source.getAttacker() instanceof ServerPlayerEntity killer)) return;
+            int xp = XP[typeId];
+            int mon = MON[typeId];
+            addPlayerScore(server, killer, "e2_xp", xp);
+            addPlayerScore(server, killer, "e2_money", mon);
+            // половина — игрокам в радиусе 32 (до 10 ближайших, кроме убийцы)
+            if (xp >= 1) {
+                double ex = entity.getX(), ey = entity.getY(), ez = entity.getZ();
+                List<ServerPlayerEntity> near = new ArrayList<>();
+                for (ServerPlayerEntity p : world.getPlayers(pl -> true)) {
+                    if (p == killer) continue;
+                    double dx = p.getX() - ex, dy = p.getY() - ey, dz = p.getZ() - ez;
+                    if (dx * dx + dy * dy + dz * dz <= 32.0 * 32.0) near.add(p);
+                }
+                near.sort((a, b) -> Double.compare(a.squaredDistanceTo(entity), b.squaredDistanceTo(entity)));
+                for (int i = 0; i < Math.min(10, near.size()); i++) {
+                    addPlayerScore(server, near.get(i), "e2_xp", xp / 2);
+                    addPlayerScore(server, near.get(i), "e2_money", mon / 2);
+                }
+            }
+            // прогресс квеста убийцы
+            int qstage = PlayerStats.getScore(server, killer, "e2_qstage");
+            if ((qstage == 1 && typeId >= 1 && typeId <= 6) || (qstage == 3 && typeId >= 7 && typeId <= 8)) {
+                Eiv2Spawn.runSilent(server, "execute as " + killer.getName().getString() + " run function eiv2:quest_progress");
+            }
+            scheduleVacuum(killer);
+            setEntityScore(server, entity, "e2_mtype", 0);
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: combat afterDeath error", ex);
+        }
+    }
+
+    /** Вакуум лута убийце через 2 тика (бывш. combat_vacuum). */
+    public static void scheduleVacuum(ServerPlayerEntity p) {
+        VACUUM.put(p.getUuid(), (long) tick + 2);
+    }
+
+    // ---------- вамп-хил (бывш. combat_heal_apply/heal_done/healmod + player_tick тайминги) ----------
+
+    private static void healTick(MinecraftServer server, ServerPlayerEntity p) {
+        int hst = PlayerStats.getScore(server, p, "e2_hst");
+        if (hst >= 2) {
+            PlayerStats.setScore(server, p, "e2_hst", hst - 1);
+            hst--;
+        }
+        if (hst == 1) {
+            try {
+                var inst = p.getAttributeInstance(EntityAttributes.MAX_HEALTH);
+                if (inst != null) inst.removeModifier(HEAL_ID);
+            } catch (Throwable ignored) {
+            }
+            PlayerStats.setScore(server, p, "e2_hst", 0);
+            hst = 0;
+        }
+        int pend = PlayerStats.getScore(server, p, "e2_pend");
+        if (pend >= 100 && hst == 0) healApply(server, p, pend);
+    }
+
+    private static void healApply(MinecraftServer server, ServerPlayerEntity p, int pend) {
+        ServerWorld world = p.getServerWorld();
+        int ph = (int) (p.getHealth() * 10f);
+        PlayerStats.setScore(server, p, "e2_ph", ph);
+        if (ph <= 0) {
+            PlayerStats.setScore(server, p, "e2_vflag", 0);
+            PlayerStats.setScore(server, p, "e2_pend", 0);
+            return;
+        }
+        int max10 = (int) (p.getMaxHealth() * 10f);
+        if (ph >= max10) {
+            PlayerStats.setScore(server, p, "e2_vflag", 0);
+            PlayerStats.setScore(server, p, "e2_pend", 0);
+            return;
+        }
+        int add = pend / 10;
+        int d = Math.min(ph + add, max10) - max10;
+        try {
+            var inst = p.getAttributeInstance(EntityAttributes.MAX_HEALTH);
+            if (inst != null) inst.addModifier(new EntityAttributeModifier(HEAL_ID, d / 10.0, EntityAttributeModifier.Operation.ADD_VALUE));
+        } catch (Throwable ignored) {
+        }
+        p.addStatusEffect(new StatusEffectInstance(StatusEffects.INSTANT_HEALTH, 20, 5, true, false));
+        PlayerStats.setScore(server, p, "e2_pend", pend - add * 10);
+        PlayerStats.setScore(server, p, "e2_hst", 2);
+        int appl = d + max10 - ph;
+        if (PlayerStats.getScore(server, p, "e2_vflag") == 1 && appl >= 1) {
+            PlayerStats.setScore(server, p, "e2_heal100", appl * 10);
+            PlayerStats.setScore(server, p, "e2_hflash", 3);
+            world.spawnParticles(ParticleTypes.HEART, p.getX(), p.getY() + 1.9, p.getZ(), 1, 0.3, 0.2, 0.3, 0.0);
+        }
+        PlayerStats.setScore(server, p, "e2_vflag", 0);
+    }
+
+    // ---------- попапы (бывш. combat_popup + pop_float) ----------
+
+    private static void spawnPopup(ServerWorld world, LivingEntity mob, String text, Formatting color) {
+        try {
+            var td = EntityType.TEXT_DISPLAY.create(world);
+            if (td == null) return;
+            double off = (RAND.nextInt(11) - 5) / 10.0;
+            td.setPosition(mob.getX() + off, mob.getY() + 1.7, mob.getZ());
+            td.setSilent(true);
+            td.addCommandTag("e2_pop"); // как в датапаке (диагностика считает попапы по тегу)
+            td.setBillboardConstraints(DisplayEntity.BillboardMode.CENTER);
+            td.setSeeThrough(true);
+            td.setShadow(true);
+            td.setBackgroundColor(0);
+            td.setText(Text.literal(text).formatted(color, Formatting.BOLD));
+            if (world.spawnEntity(td)) POPUPS.add(new Popup(td.getUuid()));
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: popup spawn failed", ex);
+        }
+    }
+
+    private static void tickPopups(ServerWorld world) {
+        var it = POPUPS.iterator();
+        while (it.hasNext()) {
+            Popup pop = it.next();
+            Entity e = world.getEntity(pop.id);
+            if (e == null || e.isRemoved()) {
+                it.remove();
+                continue;
+            }
+            e.setPosition(e.getX(), e.getY() + 0.07, e.getZ());
+            pop.steps++;
+            if (pop.steps >= 14) {
+                e.discard();
+                it.remove();
+            }
+        }
+    }
+
+    // ---------- неймплейты (бывш. combat_nameplate_prep), скан раз в секунду ----------
+
+    /** Имя Lv/❤hp обновляется только при смене HP (как prep по e2_lasthp). */
+    public static void updateNameplate(MinecraftServer server, LivingEntity le) {
+        int hp10 = (int) (le.getHealth() * 10f);
+        int lasthp = getEntityScore(server, le, "e2_lasthp");
+        if (hp10 == lasthp) return;
+        setEntityScore(server, le, "e2_lasthp", hp10);
+        int typeId = getEntityScore(server, le, "e2_typeid");
+        if (typeId < 0 || typeId >= NAMES.length || NAMES[typeId] == null) return;
+        int lvl = getEntityScore(server, le, "e2_mlvl");
+        int hp = (int) le.getHealth();
+        int max = (int) le.getMaxHealth();
+        Text name = Text.literal("Lv" + lvl + " ")
+                .append(Text.literal(NAMES[typeId]).formatted(NAME_COLORS[typeId]))
+                .append(Text.literal(" ❤" + hp + "/" + max).formatted(Formatting.RED));
+        le.setCustomName(name);
+        le.setCustomNameVisible(true);
+    }
+
+    private static void scanMobs(MinecraftServer server, ServerWorld world) {
+        List<Entity> toDiscard = new ArrayList<>();
+        for (Entity e : world.iterateEntities()) {
+            if (!(e instanceof LivingEntity le)) continue;
+            var tags = e.getCommandTags();
+            if (!tags.contains("e2_mob")) continue;
+            int mlvl = getEntityScore(server, e, "e2_mlvl");
+            if (mlvl < 1) { // как npc_tick20: мобы без уровня умирают
+                toDiscard.add(e);
+                continue;
+            }
+            updateNameplate(server, le);
+            if (!le.hasStatusEffect(StatusEffects.FIRE_RESISTANCE)) {
+                le.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, 600, 0, true, false));
+            }
+            // поводок: никого в радиусе 32 — в пустоту (бывш. combat_leash)
+            if (!tags.contains("e2_boss") && !tags.contains("e2fall")) {
+                boolean near = false;
+                for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
+                    if (p.squaredDistanceTo(e) <= 32.0 * 32.0) { near = true; break; }
+                }
+                if (!near) e.setPosition(e.getX(), -300, e.getZ());
+            }
+        }
+        for (Entity e : toDiscard) e.discard();
+    }
+
+    // ---------- тик ----------
+
+    public static void onServerTick(MinecraftServer server) {
+        ServerWorld world = server.getOverworld();
+        if (world == null) return;
+        tick++;
+        try {
+            for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
+                if (p.isAlive()) healTick(server, p);
+            }
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: combat heal tick error", ex);
+        }
+        if (tick % 5 == 0) {
+            try {
+                tickPopups(world);
+            } catch (Throwable ex) {
+                Eiv2Spawn.LOGGER.error("EIV2Spawn: popups tick error", ex);
+            }
+        }
+        if (!VACUUM.isEmpty()) {
+            try {
+                var it = VACUUM.entrySet().iterator();
+                while (it.hasNext()) {
+                    var en = it.next();
+                    if (tick < en.getValue()) continue;
+                    it.remove();
+                    ServerPlayerEntity p = server.getPlayerManager().getPlayer(en.getKey());
+                    if (p == null || !p.isAlive()) continue;
+                    for (Entity e : world.iterateEntities()) {
+                        if (e instanceof ItemEntity && e.squaredDistanceTo(p) <= 36.0) {
+                            e.setPosition(p.getX(), p.getY() + 1, p.getZ());
+                        }
+                    }
+                }
+            } catch (Throwable ex) {
+                Eiv2Spawn.LOGGER.error("EIV2Spawn: vacuum error", ex);
+            }
+        }
+        if (tick % 20 == 0) {
+            try {
+                scanMobs(server, world);
+            } catch (Throwable ex) {
+                Eiv2Spawn.LOGGER.error("EIV2Spawn: combat scan error", ex);
+            }
+        }
+    }
+
+    private static void setAttr(LivingEntity living, RegistryEntry<EntityAttribute> attr, double value) {
+        var inst = living.getAttributeInstance(attr);
+        if (inst != null) inst.setBaseValue(value);
+    }
+
+    private static String fmt(double v) {
+        return String.format(Locale.US, "%.1f", v);
+    }
+}
