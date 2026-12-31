@@ -4,7 +4,7 @@ import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.AttributeModifiersComponent;
 import net.minecraft.component.type.LoreComponent;
 import net.minecraft.component.type.NbtComponent;
-import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.component.type.AttributeModifierSlot;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
@@ -68,13 +68,13 @@ public class Sharpen {
         try {
             ScreenHandler handler = player.currentScreenHandler;
             if (handler == null || slotId < 0 || slotId >= handler.slots.size()) return false;
-            if (starKind(handler.cursorStack) != kind) return false;
+            if (starKind(handler.getCursorStack()) != kind) return false;
             Slot slot = handler.getSlot(slotId);
             ItemStack target = slot.getStack();
             if (!isEnhanceable(target)) return false;
             boolean ok = sharpen(player, target, kind, () -> {
-                ItemStack c = handler.cursorStack;
-                if (c.getCount() <= 1) handler.cursorStack = ItemStack.EMPTY;
+                ItemStack c = handler.getCursorStack();
+                if (c.getCount() <= 1) handler.setCursorStack(ItemStack.EMPTY);
                 else c.decrement(1);
             }, s -> slot.setStack(s));
             handler.sendContentUpdates();
@@ -123,7 +123,7 @@ public class Sharpen {
         if (roll <= CHANCE[lvl]) {
             applyLevel(target, lvl + 1);
             msg(player, "✔ Заточка успешна! Предмет теперь +" + (lvl + 1) + ".", Formatting.GREEN);
-            player.playSound(SoundEvents.ENTITY_PLAYER_LEVELUP, SoundCategory.MASTER, 0.6f, 1.4f);
+            player.getWorld().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENTITY_PLAYER_LEVELUP, SoundCategory.MASTER, 0.6f, 1.4f);
             return true;
         }
         if (kind == 1) {
@@ -134,12 +134,12 @@ public class Sharpen {
             } else {
                 msg(player, "🛡 Предмет уцелел (заточка уже +0, падать некуда).", Formatting.GOLD);
             }
-            player.playSound(SoundEvents.BLOCK_ANVIL_LAND, SoundCategory.MASTER, 0.5f, 0.8f);
+            player.getWorld().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BLOCK_ANVIL_LAND, SoundCategory.MASTER, 0.5f, 0.8f);
             return true;
         }
         setTarget.accept(ItemStack.EMPTY);
         msg(player, "💥 Предмет сломался при заточке!", Formatting.RED);
-        player.playSound(SoundEvents.ENTITY_ITEM_BREAK, SoundCategory.MASTER, 0.7f, 1.0f);
+        player.getWorld().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENTITY_ITEM_BREAK, SoundCategory.MASTER, 0.7f, 1.0f);
         return true;
     }
 
@@ -254,8 +254,8 @@ public class Sharpen {
                 var ref = Registries.ATTRIBUTE.getEntry(Identifier.of("minecraft", "attack_damage")).orElse(null);
                 if (ref != null) {
                     var comp = AttributeModifiersComponent.builder()
-                            .add(ref, new EntityAttributeModifier(Identifier.of("e2", iid + "_atk"), dp / 10.0 - 1, EntityAttributeModifier.Operation.ADD_VALUE), EquipmentSlot.MAINHAND)
-                            .add(ref, new EntityAttributeModifier(Identifier.of("e2", iid + "_mag"), dm / 10.0, EntityAttributeModifier.Operation.ADD_VALUE), EquipmentSlot.MAINHAND)
+                            .add(ref, new EntityAttributeModifier(Identifier.of("e2", iid + "_atk"), dp / 10.0 - 1, EntityAttributeModifier.Operation.ADD_VALUE), AttributeModifierSlot.MAINHAND)
+                            .add(ref, new EntityAttributeModifier(Identifier.of("e2", iid + "_mag"), dm / 10.0, EntityAttributeModifier.Operation.ADD_VALUE), AttributeModifierSlot.MAINHAND)
                             .build();
                     target.set(DataComponentTypes.ATTRIBUTE_MODIFIERS, comp);
                 }

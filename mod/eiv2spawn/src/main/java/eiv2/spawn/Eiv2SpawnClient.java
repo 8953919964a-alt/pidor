@@ -35,7 +35,7 @@ public class Eiv2SpawnClient implements ClientModInitializer {
                 new KeyBinding("key.eiv2spawn.dash", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F, "category.eiv2spawn"));
         HudRenderCallback.EVENT.register(AzerusHud::render);
         // шанс заточки прямо в подсказке при наведении (не в чат)
-        ItemTooltipCallback.EVENT.register((stack, context, lines) -> {
+        ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
             try {
                 addSharpenTooltip(stack, lines);
             } catch (Throwable ignored) {
@@ -93,7 +93,7 @@ public class Eiv2SpawnClient implements ClientModInitializer {
         if (!Sharpen.isEnhanceable(stack)) return;
         int kind = -1;
         if (client.currentScreen instanceof HandledScreen) {
-            kind = Sharpen.starKind(((eiv2.spawn.mixin.HandledScreenAccessor) client.currentScreen).getHandler().cursorStack);
+            kind = Sharpen.starKind(((eiv2.spawn.mixin.HandledScreenAccessor) client.currentScreen).getHandler().getCursorStack());
         }
         if (kind < 0) kind = Sharpen.starKind(client.player.getMainHandStack());
         if (kind < 0) kind = Sharpen.starKind(client.player.getOffHandStack());

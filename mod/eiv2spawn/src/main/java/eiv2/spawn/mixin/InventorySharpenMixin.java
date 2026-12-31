@@ -29,7 +29,7 @@ public abstract class InventorySharpenMixin {
             HandledScreenAccessor acc = (HandledScreenAccessor) (Object) this;
             Slot slot = acc.getFocusedSlot();
             if (slot == null) return;
-            int kind = Sharpen.starKind(acc.getHandler().cursorStack);
+            int kind = Sharpen.starKind(acc.getHandler().getCursorStack());
             if (kind < 0) return;
             ItemStack target = slot.getStack();
             if (target == null || target.isEmpty() || !Sharpen.isEnhanceable(target)) return;
