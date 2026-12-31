@@ -12,17 +12,17 @@ scoreboard players operation #cost e2_tmp += #c10 e2_tmp
 execute unless score @s e2_money >= #cost e2_tmp run tellraw @s [{"text":"Не хватает монет на заточку.","color":"red"}]
 execute unless score @s e2_money >= #cost e2_tmp run return 0
 scoreboard players set #starok e2_tmp 0
-scoreboard players set #bonus e2_tmp 0
+scoreboard players set #bstar e2_tmp 0
+scoreboard players set #degraded e2_tmp 0
 execute if items entity @s container.* minecraft:nether_star[custom_data~{e2_item:"star_s"}] run scoreboard players set #starok e2_tmp 1
 execute if score #starok e2_tmp matches 1 run clear @s minecraft:nether_star 1
-execute if score #starok e2_tmp matches 0 if items entity @s container.* minecraft:dragon_head[custom_data~{e2_item:"star_b"}] run clear @s minecraft:dragon_head 1
-execute if score #starok e2_tmp matches 0 if items entity @s container.* minecraft:dragon_head[custom_data~{e2_item:"star_b"}] run scoreboard players set #bonus e2_tmp 12
-execute if score #starok e2_tmp matches 0 if items entity @s container.* minecraft:dragon_head[custom_data~{e2_item:"star_b"}] run scoreboard players set #starok e2_tmp 1
+execute if score #starok e2_tmp matches 0 if items entity @s container.* minecraft:dragon_head[custom_data~{e2_item:"star_b"}] run scoreboard players set #bstar e2_tmp 1
+execute if score #bstar e2_tmp matches 1 run clear @s minecraft:dragon_head 1
+execute if score #bstar e2_tmp matches 1 run scoreboard players set #starok e2_tmp 1
 execute if score #starok e2_tmp matches 0 run tellraw @s [{"text":"Нужна Звезда заточки (с мобов/боссов или у Миры).","color":"red"}]
 execute if score #starok e2_tmp matches 0 run return 0
 scoreboard players operation @s e2_money -= #cost e2_tmp
 execute store result score #roll e2_tmp run random value 1..100
-scoreboard players operation #roll e2_tmp -= #bonus e2_tmp
 scoreboard players set #succeed e2_tmp 0
 execute if items entity @s weapon.mainhand *[custom_data~{e2_item:"sword_t1"}] run function eiv2:enhance_sword_t1
 execute if items entity @s weapon.mainhand *[custom_data~{e2_item:"sword_t2l"}] run function eiv2:enhance_sword_t2l
@@ -61,8 +61,11 @@ execute if items entity @s weapon.mainhand *[custom_data~{e2_item:"leg_helm"}] r
 execute if items entity @s weapon.mainhand *[custom_data~{e2_item:"leg_chest"}] run function eiv2:enhance_leg_chest
 execute if items entity @s weapon.mainhand *[custom_data~{e2_item:"leg_legs"}] run function eiv2:enhance_leg_legs
 execute if items entity @s weapon.mainhand *[custom_data~{e2_item:"leg_boots"}] run function eiv2:enhance_leg_boots
-execute if score #succeed e2_tmp matches 0 run item replace entity @s weapon.mainhand with minecraft:air
-execute if score #succeed e2_tmp matches 0 run tellraw @s [{"text":"💥 Предмет СЛОМАЛСЯ при заточке!","color":"red","bold":true}]
-execute if score #succeed e2_tmp matches 0 run playsound minecraft:entity.item.break master @s
+execute if score #succeed e2_tmp matches 0 if score #bstar e2_tmp matches 0 run item replace entity @s weapon.mainhand with minecraft:air
+execute if score #succeed e2_tmp matches 0 if score #bstar e2_tmp matches 0 run tellraw @s [{"text":"💥 Предмет СЛОМАЛСЯ при заточке!","color":"red","bold":true}]
+execute if score #succeed e2_tmp matches 0 if score #bstar e2_tmp matches 0 run playsound minecraft:entity.item.break master @s
+execute if score #succeed e2_tmp matches 0 if score #degraded e2_tmp matches 1 run tellraw @s [{"text":"🛡 Благословенная звезда спасла предмет: заточка −1 уровень.","color":"gold"}]
+execute if score #succeed e2_tmp matches 0 if score #degraded e2_tmp matches 1 run playsound minecraft:block.anvil.land master @s ~ ~ ~ 0.5 0.8
+execute if score #succeed e2_tmp matches 0 if score #bstar e2_tmp matches 1 if score #degraded e2_tmp matches 0 run tellraw @s [{"text":"🛡 Предмет уцелел (заточка уже +0, падать некуда).","color":"gold"}]
 execute if score #succeed e2_tmp matches 1 run tellraw @s [{"text":"✔ Заточка успешна!","color":"green"}]
 execute if score #succeed e2_tmp matches 1 run playsound minecraft:entity.player.levelup master @s ~ ~ ~ 0.5 1.4

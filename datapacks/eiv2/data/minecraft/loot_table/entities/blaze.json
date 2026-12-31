@@ -50,6 +50,16 @@
           "text": "",
           "color": "gray",
           "italic": false
+         },
+         {
+          "text": "Расходник заточки: у кузнеца или ПКМ звездой по оружию.",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "При провале предмет ЛОМАЕТСЯ.",
+          "color": "red",
+          "italic": false
          }
         ],
         "minecraft:unbreakable": {}
@@ -111,6 +121,21 @@
          {
           "text": "",
           "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "Расходник заточки: у кузнеца или ПКМ звездой по оружию.",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "При провале предмет НЕ ломается,",
+          "color": "aqua",
+          "italic": false
+         },
+         {
+          "text": "а теряет 1 уровень заточки.",
+          "color": "aqua",
           "italic": false
          }
         ],
@@ -1030,6 +1055,21 @@
          {
           "text": "",
           "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "Расходник заточки: у кузнеца или ПКМ звездой по оружию.",
+          "color": "gray",
+          "italic": false
+         },
+         {
+          "text": "При провале предмет НЕ ломается,",
+          "color": "aqua",
+          "italic": false
+         },
+         {
+          "text": "а теряет 1 уровень заточки.",
+          "color": "aqua",
           "italic": false
          }
         ],
