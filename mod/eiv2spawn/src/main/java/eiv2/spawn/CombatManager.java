@@ -112,11 +112,12 @@ public class CombatManager {
     private static RegistryEntry.Reference<DamageType> bypassEntry = null;
     private static boolean bypassTried = false;
 
-    private static RegistryEntry.Reference<DamageType> bypassEntry() {
+    private static RegistryEntry.Reference<DamageType> bypassEntry(ServerWorld world) {
         if (!bypassTried) {
             bypassTried = true;
             try {
-                bypassEntry = Registries.DAMAGE_TYPE.getEntry(MELEE_ID).orElse(null);
+                // в yarn 1.21.4 Registries.DAMAGE_TYPE нет — реестр через RegistryKeys мира
+                bypassEntry = world.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(MELEE_ID).orElse(null);
             } catch (Throwable ex) {
                 Eiv2Spawn.LOGGER.error("EIV2Spawn: melee damage type lookup failed", ex);
             }
@@ -172,14 +173,14 @@ public class CombatManager {
 
     private static boolean allowDamage(LivingEntity entity, DamageSource source, float amount) {
         try {
-            var bypass = bypassEntry();
+            var bypass = bypassEntry((ServerWorld) entity.getWorld());
             if (bypass != null && source.isOf(bypass)) return true; // наш собственный урон — не трогаем
             if (!entity.getCommandTags().contains("e2_mob")) return true;
             if (!(source.getAttacker() instanceof ServerPlayerEntity player)) return true;
             if (!source.isOf(DamageTypes.PLAYER_ATTACK)) return true; // стрелы и прочее — ванильно
             MinecraftServer server = entity.getServer();
             if (server == null) return true;
-            ServerWorld world = entity.getServerWorld();
+            ServerWorld world = (ServerWorld) entity.getWorld();
             long now = world.getTime();
 
             int typeId = getEntityScore(server, entity, "e2_typeid");
@@ -335,7 +336,7 @@ public class CombatManager {
             if (!entity.getCommandTags().contains("e2_mob")) return;
             MinecraftServer server = entity.getServer();
             if (server == null) return;
-            ServerWorld world = entity.getServerWorld();
+            ServerWorld world = (ServerWorld) entity.getWorld();
             int typeId = getEntityScore(server, entity, "e2_typeid");
             LAST_HIT.remove(entity.getUuid());
             if (typeId >= 21 && typeId <= 25) return; // боссы — BossManager

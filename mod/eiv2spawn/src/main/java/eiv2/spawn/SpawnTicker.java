@@ -261,7 +261,7 @@ public class SpawnTicker {
         setScore(server, e, "e2_hx", p.x * 10);
         setScore(server, e, "e2_hy", p.y * 10);
         setScore(server, e, "e2_hz", p.z * 10);
-        CombatManager.updateNameplate(server, living); // v74: неймплейт в моде (бывш. combat_nameplate_prep)
+        if (e instanceof LivingEntity le2) CombatManager.updateNameplate(server, le2); // v74: неймплейт в моде (бывш. combat_nameplate_prep)
         setScore(server, e, "e2_lasthp", (int) Math.round(p.hp * 10));
         return true;
       } catch (Throwable ex) {
