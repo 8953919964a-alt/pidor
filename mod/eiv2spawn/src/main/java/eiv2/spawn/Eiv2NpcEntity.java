@@ -40,7 +40,7 @@ public class Eiv2NpcEntity extends VillagerEntity {
         if (hand == Hand.OFF_HAND) return ActionResult.PASS;
         if (getWorld().isClient()) return ActionResult.SUCCESS;
         if (player instanceof ServerPlayerEntity sp && getWorld() instanceof ServerWorld sw) {
-            NpcManager.openGui(sw, sp, this);
+            NpcManager.openGuiForEntity(sw, sp, this); // v84: NPC теперь ванильные жители, роль — по тегам
         }
         return ActionResult.SUCCESS;
     }

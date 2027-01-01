@@ -212,6 +212,7 @@ public class AzerusHud {
 
     private static void drawQuestTracker(DrawContext ctx, MinecraftClient client, int sw) {
         int stage = score(client, "e2_qstage");
+        int intro = score(client, "e2_intro");
         int qprog = score(client, "e2_qprog");
         int qneed = score(client, "e2_qneed");
 
@@ -219,51 +220,93 @@ public class AzerusHud {
         String[] desc;
         int cur = -1, need = -1;
         boolean done = false;
+        double[] target = null; // v84: компас на HUD — {x,z} текущей цели
 
-        switch (stage) {
+        if (intro == 1) {
+            // v84: вводная сказка Млады идёт раньше цепочки Старейшины
+            title = "Сказительница Млада";
+            desc = new String[]{"Поговори с Младой в доме", "у площади — она расскажет о мире"};
+            target = new double[]{1005, 168};
+        } else switch (stage) {
             case 0 -> {
                 title = "Старейшина Ульрик";
                 desc = new String[]{"Возьми первое задание", "на площади: 988 70 178"};
+                target = new double[]{988, 178};
             }
             case 1 -> {
                 title = "Первые мобы";
                 desc = new String[]{"Убей обычных тварей за городом", "(белые имена у воды и полей)"};
                 cur = qprog; need = qneed;
+                target = nearestPack(client, pt -> !pt.elite && pt.typeId <= 17);
             }
             case 2 -> {
                 title = "Первые мобы";
                 desc = new String[]{"Задание готово — вернись", "к Старейшине за следующим"};
                 done = true;
+                target = new double[]{988, 178};
             }
             case 21 -> {
                 title = "Руки из озера";
                 desc = new String[]{"Собери 8 Цветков залива", "(красные маки у города и берега)"};
                 cur = countItem(client, "bay_flower"); need = 8;
+                target = nearestPack(client, pt -> pt.typeId == 3);
             }
             case 3 -> {
                 title = "Слабые элитки";
                 desc = new String[]{"Убей Портового надзирателя", "или Стража маяка (ур. 3)"};
                 cur = qprog; need = qneed;
+                target = nearestPack(client, pt -> pt.elite && (pt.typeId == 7 || pt.typeId == 8));
             }
             case 4 -> {
                 title = "Хранитель Маяка";
                 desc = new String[]{"Босс ур. 3 на северной арене", "у воды. Иди с вещами Слабых элиток"};
                 cur = qprog; need = qneed;
+                target = new double[]{991, 48};
             }
             case 5 -> {
                 title = "Боссы четвёртого ранга";
                 desc = new String[]{"Страж Карьера · Громила Залива", "· Хозяйка Глубин"};
                 cur = qprog; need = qneed;
+                target = nearestOf(client, new double[][]{{914, 71}, {1070, 94}, {1040, 283}});
             }
             case 6 -> {
                 title = "Левиафан-молодняк";
                 desc = new String[]{"Крутая элитка ур. 4 стережет", "южные перевалы"};
                 cur = qprog; need = qneed;
+                target = nearestPack(client, pt -> pt.typeId == 11);
             }
             case 7 -> {
                 title = "Врата в Бездну";
                 desc = new String[]{"Собери 3 Осколка врат", "с боссов и сильных элиток"};
                 cur = countItem(client, "shard"); need = 3;
+            }
+            case 8 -> {
+                title = "Новая граница";
+                desc = new String[]{"Возьми задание у Старейшины", "на площади: 988 70 178"};
+                target = new double[]{988, 178};
+            }
+            case 9 -> {
+                title = "Новая граница";
+                desc = new String[]{"Убей обычных тварей границы", "(белые имена за кольцом дорог)"};
+                cur = qprog; need = qneed;
+                target = nearestPack(client, pt -> !pt.elite && pt.typeId >= 12);
+            }
+            case 10 -> {
+                title = "Элитки границы";
+                desc = new String[]{"Убей 2 красные элитки границы:", "Вождь · Жрец · Матерь · Палач · Страж"};
+                cur = qprog; need = qneed;
+                target = nearestPack(client, pt -> pt.elite && pt.typeId >= 31);
+            }
+            case 11 -> {
+                title = "Боссы границы";
+                desc = new String[]{"Владыка Штормов · Колосс · Матерь", "· Повелитель Ночи (любые 3)"};
+                cur = qprog; need = qneed;
+                target = nearestOf(client, new double[][]{{1330, 90}, {960, 480}, {990, -300}, {660, 120}});
+            }
+            case 12 -> {
+                title = "Сердце Бездны";
+                desc = new String[]{"Эйвара свободна. Сердце ждёт", "на дальнем юго-востоке: 1340 -300"};
+                target = new double[]{1340, -300};
             }
             default -> {
                 title = "Эйвара II";
@@ -281,7 +324,24 @@ public class AzerusHud {
         int tx = x + 10, ty = y + 8;
         text(ctx, client, "✦ ЗАДАНИЕ", tx, ty, COL_GOLD);
         ty += 13;
+        int titleY = ty;
         text(ctx, client, title, tx, ty, COL_WHITE);
+        // v84: компас-стрелка к текущей цели + дистанция в метрах
+        if (target != null && client.player != null) {
+            double dx = target[0] - client.player.getX(), dz = target[1] - client.player.getZ();
+            double dist = Math.hypot(dx, dz);
+            double yawT = Math.toDegrees(Math.atan2(-dx, dz));
+            double rel = yawT - client.player.getYaw();
+            rel = ((rel + 540.0) % 360.0) - 180.0;
+            int cx = x + w - 24, cy = titleY + 4;
+            ctx.getMatrices().push();
+            ctx.getMatrices().translate((float) cx, (float) cy, 0f);
+            ctx.getMatrices().multiply(new org.joml.Quaternionf().rotationZ((float) Math.toRadians(rel)));
+            ctx.drawText(client.textRenderer, "▲", -4, -4, COL_GOLD, false);
+            ctx.getMatrices().pop();
+            String dstr = "· " + (int) Math.round(dist) + " м";
+            text(ctx, client, dstr, x + w - 24 - client.textRenderer.getWidth(dstr) - 14, titleY, COL_GRAY);
+        }
         ty += 13;
         for (String d : desc) {
             text(ctx, client, d, tx, ty, COL_GRAY);
@@ -297,5 +357,32 @@ public class AzerusHud {
         if (done) {
             text(ctx, client, "✔ Готово — к Старейшине", tx, ty, COL_GREEN);
         }
+    }
+
+    /** v84: ближайшая точка спавна под предикат (компас квеста). null вне integrated (конфиг пуст). */
+    private static double[] nearestPack(MinecraftClient client, java.util.function.Predicate<SpawnConfig.Point> pred) {
+        if (client.player == null || SpawnConfig.config == null || SpawnConfig.config.points == null) return null;
+        double bx = 0, bz = 0, bd = Double.MAX_VALUE;
+        boolean found = false;
+        for (SpawnConfig.Point pt : SpawnConfig.config.points) {
+            if (!pred.test(pt)) continue;
+            double dx = pt.x - client.player.getX(), dz = pt.z - client.player.getZ();
+            double d = dx * dx + dz * dz;
+            if (d < bd) { bd = d; bx = pt.x; bz = pt.z; found = true; }
+        }
+        return found ? new double[]{bx, bz} : null;
+    }
+
+    /** v84: ближайшая из заданных точек {x,z}. */
+    private static double[] nearestOf(MinecraftClient client, double[][] pts) {
+        if (client.player == null) return null;
+        double[] best = null;
+        double bd = Double.MAX_VALUE;
+        for (double[] t : pts) {
+            double dx = t[0] - client.player.getX(), dz = t[1] - client.player.getZ();
+            double d = dx * dx + dz * dz;
+            if (d < bd) { bd = d; best = t; }
+        }
+        return best;
     }
 }

@@ -7,6 +7,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.SpawnReason;
+import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -70,6 +71,8 @@ public class NpcManager {
             new Def("smith", "Кузнец Дурин", Formatting.RED, 4, 984, 70, 171, "armorer", "заточка"),
             new Def("crafter", "Алхимик Ремиус", Formatting.LIGHT_PURPLE, 5, 1000, 70, 182, "cleric", "крафты"),
             new Def("archivist", "Архивариус Таль", Formatting.YELLOW, 6, 984, 70, 189, "librarian", "база мобов и боссов"),
+            // v84: вводный сюжетный NPC в доме у площади
+            new Def("lorekeeper", "Сказительница Млада", Formatting.DARK_AQUA, 7, 1005, 71, 168, "librarian", "сказка о мире"),
     };
 
     private static int tickCounter = 0;
@@ -100,7 +103,9 @@ public class NpcManager {
                 for (Entity e : world.iterateEntities()) all.add(e);
                 int n = 0;
                 for (Entity e : all) {
-                    if (e instanceof Eiv2NpcEntity) { e.discard(); n++; }
+                    // v84: выбрасываем и старые кастомные тела, и ванильных хранителей (свежие появятся за <=1с)
+                    if (e instanceof Eiv2NpcEntity
+                            || (e.getType() == EntityType.VILLAGER && e.getCommandTags().contains("e2_npc"))) { e.discard(); n++; }
                 }
                 Eiv2Spawn.LOGGER.info("EIV2Spawn: discarded {} existing NPCs on join, fresh spawn follows", n);
             }
@@ -136,18 +141,20 @@ public class NpcManager {
         return null;
     }
 
-    private static String roleOf(Eiv2NpcEntity npc) {
-        if (npc.role != null && !npc.role.isEmpty()) return npc.role;
-        for (Def d : DEFS) if (npc.getCommandTags().contains("e2_" + d.key)) return d.key;
+    /** v84: роль — по командному тегу e2_<role> (NPC теперь ванильные жители). */
+    private static String roleOf(Entity e) {
+        var tags = e.getCommandTags();
+        for (Def d : DEFS) if (tags.contains("e2_" + d.key)) return d.key;
         return null;
     }
 
     /** v73: маркеры квестов Cristalix-стиля — «!» есть квест, «?» можно сдать. По ближайшему игроку. */
     private static void updateQuestMarkers(MinecraftServer server, ServerWorld world) {
         for (Entity e : world.iterateEntities()) {
-            if (!(e instanceof Eiv2NpcEntity npc)) continue;
+            if (!(e instanceof VillagerEntity npc) || npc instanceof Eiv2NpcEntity) continue;
+            if (!npc.getCommandTags().contains("e2_npc")) continue;
             String role = roleOf(npc);
-            if (!"elder".equals(role) && !"trainer".equals(role)) continue;
+            if (!"elder".equals(role) && !"trainer".equals(role) && !"lorekeeper".equals(role)) continue;
             Def d = defByKey(role);
             if (d == null) continue;
             String mark = questMarker(server, npc, role);
@@ -165,7 +172,7 @@ public class NpcManager {
         }
     }
 
-    private static String questMarker(MinecraftServer server, Eiv2NpcEntity npc, String role) {
+    private static String questMarker(MinecraftServer server, Entity npc, String role) {
         ServerPlayerEntity best = null;
         double bd = Double.MAX_VALUE;
         for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
@@ -178,6 +185,9 @@ public class NpcManager {
         if (best == null) return "";
         if ("trainer".equals(role)) {
             return PlayerStats.getScore(server, best, "e2_cls") == 0 ? "!" : "";
+        }
+        if ("lorekeeper".equals(role)) {
+            return PlayerStats.getScore(server, best, "e2_intro") < 3 ? "!" : "";
         }
         int stage = PlayerStats.getScore(server, best, "e2_qstage");
         switch (stage) {
@@ -206,9 +216,11 @@ public class NpcManager {
         return n;
     }
 
-    /** Легаси-сущности старых версий в сохранённых мирах: тела-зомби-жители, хитбоксы, тексты, вагонетки. */
+    /** Легаси-сущности старых версий в сохранённых мирах: тела-зомби-жители, хитбоксы, тексты, вагонетки.
+     *  v84: кастомный тип eiv2:npc у игрока не отрисовывался — его тела тоже легаси, долой. */
     private static boolean isLegacy(Entity e) {
         var tags = e.getCommandTags();
+        if (e instanceof Eiv2NpcEntity) return true;
         if (e.getType() == EntityType.CHEST_MINECART) {
             for (String t : tags) if (t.startsWith("e2_gui")) return true;
             return false;
@@ -218,16 +230,19 @@ public class NpcManager {
             return false;
         }
         if (e.getType() == EntityType.TEXT_DISPLAY && tags.contains("e2_npc_text")) return true;
-        return !(e instanceof Eiv2NpcEntity) && tags.contains("e2_npc");
+        // наши ванильные жители (живой тип, тег e2_npc + роль) — не легаси, это и есть NPC
+        if (e.getType() == EntityType.VILLAGER && tags.contains("e2_npc") && roleOf(e) != null) return false;
+        return tags.contains("e2_npc");
     }
 
     private static void ensure(ServerWorld world) {
-        Map<String, List<Eiv2NpcEntity>> byRole = new HashMap<>();
+        Map<String, List<VillagerEntity>> byRole = new HashMap<>();
         List<Entity> legacy = new ArrayList<>();
         for (Entity e : world.iterateEntities()) {
-            if (e instanceof Eiv2NpcEntity npc) {
-                String role = roleOf(npc);
-                if (role != null) byRole.computeIfAbsent(role, k -> new ArrayList<>()).add(npc);
+            if (e instanceof VillagerEntity && !(e instanceof Eiv2NpcEntity)
+                    && e.getType() == EntityType.VILLAGER && e.getCommandTags().contains("e2_npc")) {
+                String role = roleOf(e);
+                if (role != null) byRole.computeIfAbsent(role, k -> new ArrayList<>()).add((VillagerEntity) e);
             } else if (isLegacy(e)) {
                 legacy.add(e);
             }
@@ -235,15 +250,15 @@ public class NpcManager {
         for (Entity e : legacy) e.discard();
 
         for (Def d : DEFS) {
-            List<Eiv2NpcEntity> list = byRole.getOrDefault(d.key, List.of());
+            List<VillagerEntity> list = byRole.getOrDefault(d.key, List.of());
             if (list.isEmpty()) {
                 // не спавним в выгруженный чанк: если игроки есть и все далеко — NPC там уже есть, просто не загружен
                 if (!farFromAllPlayers(world, d)) spawnNpc(world, d);
                 continue;
             }
-            Eiv2NpcEntity keeper = null;
+            VillagerEntity keeper = null;
             double best = Double.MAX_VALUE;
-            for (Eiv2NpcEntity n : list) {
+            for (VillagerEntity n : list) {
                 double dx = n.getX() - d.x, dz = n.getZ() - d.z;
                 double dd = dx * dx + dz * dz;
                 if (dd < best) {
@@ -251,7 +266,7 @@ public class NpcManager {
                     keeper = n;
                 }
             }
-            for (Eiv2NpcEntity n : list) if (n != keeper) n.discard();
+            for (VillagerEntity n : list) if (n != keeper) n.discard();
             if (keeper != null) pin(keeper, d);
         }
     }
@@ -266,10 +281,10 @@ public class NpcManager {
         return true;
     }
 
-    private static void pin(Eiv2NpcEntity npc, Def d) {
+    private static void pin(VillagerEntity npc, Def d) {
         npc.setInvisible(false); // v82: страховка видимости хранителя
         double dx = npc.getX() - d.x, dy = npc.getY() - d.y, dz = npc.getZ() - d.z;
-        if (dx * dx + dz * dz > 2.25 || Math.abs(dy) > 1.5) {
+        if (dx * dx + dz * dz > 2.25 || Math.abs(dy) > 3.5) { // v84: порог по Y шире (полы домов на разных уровнях)
             npc.setPosition(d.x, d.y, d.z);
             npc.setVelocity(Vec3d.ZERO);
             npc.fallDistance = 0F;
@@ -279,17 +294,29 @@ public class NpcManager {
         }
     }
 
+    /** v84: поверхность у точки NPC в пределах ±2 по Y (полы домов бывают на разных уровнях). */
+    private static double surfaceY(ServerWorld world, Def d) {
+        int[] offs = {0, 1, -1, 2, -2};
+        for (int dy : offs) {
+            int y = (int) d.y + dy;
+            var feet = new net.minecraft.util.math.BlockPos((int) Math.floor(d.x), y, (int) Math.floor(d.z));
+            if (world.getBlockState(feet).isAir() && world.getBlockState(feet.up()).isAir()
+                    && !world.getBlockState(feet.down()).isAir()) return y;
+        }
+        return d.y;
+    }
+
     private static void spawnNpc(ServerWorld world, Def d) {
         try {
-            Entity ent = ModEntities.NPC.create(world, SpawnReason.COMMAND);
-            if (!(ent instanceof Eiv2NpcEntity npc)) {
-                lastSpawnError = "create null/non-npc " + d.key;
-                Eiv2Spawn.LOGGER.warn("EIV2Spawn: NPC create returned null/non-npc for " + d.key);
+            // v84: ванильный житель — кастомный тип eiv2:npc у игрока не отрисовывался
+            Entity ent = EntityType.VILLAGER.create(world, SpawnReason.COMMAND);
+            if (!(ent instanceof VillagerEntity npc)) {
+                lastSpawnError = "create null/non-villager " + d.key;
+                Eiv2Spawn.LOGGER.warn("EIV2Spawn: NPC create returned null/non-villager for " + d.key);
                 fallbackSummon(world, d);
                 return;
             }
-            npc.role = d.key;
-            npc.setPosition(d.x, d.y, d.z);
+            npc.setPosition(d.x, surfaceY(world, d), d.z);
             npc.setYaw(180F);
             npc.setHeadYaw(180F);
             npc.setPitch(0F);
@@ -309,7 +336,7 @@ public class NpcManager {
                 // профессия и персистентность — тем же NBT, что раньше писал датапак summon'ом
                 npc.addCommandTag("e2init");
                 Eiv2Spawn.runSilent(world.getServer(),
-                        "data merge entity @e[tag=e2init,limit=1] {PersistenceRequired:1b,VillagerData:{type:\"minecraft:plains\",profession:\"minecraft:" + d.prof + "\",level:5}}");
+                        "data merge entity @e[tag=e2init,limit=1] {PersistenceRequired:1b,NoAI:1b,Offers:{Recipes:[]},VillagerData:{type:\"minecraft:plains\",profession:\"minecraft:" + d.prof + "\",level:5}}");
                 Eiv2Spawn.runSilent(world.getServer(), "execute as @e[tag=e2init,limit=1] run tag @s remove e2init");
                 lastSpawnError = "";
                 Eiv2Spawn.LOGGER.info("EIV2Spawn: NPC spawned " + d.key + " at " + d.x + " " + d.y + " " + d.z);
@@ -327,10 +354,10 @@ public class NpcManager {
     /** Запасной путь: create/spawnEntity не сработали — самар датапачным summon'ом (проверенный путь). */
     private static void fallbackSummon(ServerWorld world, Def d) {
         try {
-            String cmd = "summon eiv2:npc " + d.x + " " + d.y + " " + d.z
+            String cmd = "summon minecraft:villager " + d.x + " " + d.y + " " + d.z
                     + " {Tags:[\"e2_npc\",\"e2_" + d.key + "\",\"e2_v14\"],PersistenceRequired:1b,Silent:1b,Invulnerable:1b,NoAI:1b,CustomNameVisible:1b,"
                     + "CustomName:'{\"text\":\"" + d.name + " — ПКМ: " + d.hint + "\",\"color\":\"" + d.color.getName() + "\",\"bold\":true}',"
-                    + "VillagerData:{type:\"minecraft:plains\",profession:\"minecraft:" + d.prof + "\",level:5},E2Role:\"" + d.key + "\",Offers:{Recipes:[]},"
+                    + "VillagerData:{type:\"minecraft:plains\",profession:\"minecraft:" + d.prof + "\",level:5},Offers:{Recipes:[]},"
                     + "ArmorItems:[{},{},{},{id:\"minecraft:leather_helmet\",count:1}]}";
             Eiv2Spawn.runSilent(world.getServer(), cmd);
             lastSpawnError = "fallback summon " + d.key;
@@ -343,10 +370,10 @@ public class NpcManager {
     /** Диагностика: спавнит одного NPC перед игроком и возвращает пошаговый результат. */
     public static String debugSpawn(ServerWorld world, ServerPlayerEntity player) {
         try {
-            Entity ent = ModEntities.NPC.create(world, SpawnReason.COMMAND);
+            Entity ent = EntityType.VILLAGER.create(world, SpawnReason.COMMAND);
             if (ent == null) { lastSpawnError = "debug create=null"; return "create=null"; }
-            if (!(ent instanceof Eiv2NpcEntity npc)) { lastSpawnError = "debug wrong type"; return "wrong type: " + ent.getType(); }
-            npc.role = "elder";
+            if (!(ent instanceof VillagerEntity npc)) { lastSpawnError = "debug wrong type"; return "wrong type: " + ent.getType(); }
+            npc.setPersistent();
             double rad = Math.toRadians(player.getYaw());
             double x = player.getX() - Math.sin(rad) * 2.5;
             double z = player.getZ() + Math.cos(rad) * 2.5;
@@ -528,9 +555,15 @@ public class NpcManager {
         }
     }
 
+    /** Совместимость со старым вызовом из Eiv2NpcEntity. */
     public static void openGui(ServerWorld world, ServerPlayerEntity player, Eiv2NpcEntity npc) {
+        openGuiForEntity(world, player, npc);
+    }
+
+    /** v84: открытие GUI по любой сущности-NPC (роль — по тегам). */
+    public static void openGuiForEntity(ServerWorld world, ServerPlayerEntity player, Entity entity) {
         try {
-            String role = roleOf(npc);
+            String role = roleOf(entity);
             if (role == null) return;
             Def d = defByKey(role);
             SimpleInventory inv = new SimpleInventory(27);
@@ -556,6 +589,7 @@ public class NpcManager {
             case "smith" -> drawSmith(world, p, inv);
             case "crafter" -> drawCrafter(world, p, inv);
             case "archivist" -> drawArchivist(world, p, inv);
+            case "lorekeeper" -> drawLorekeeper(world, p, inv);
             default -> fillAll(inv, "black");
         }
     }
@@ -576,6 +610,7 @@ public class NpcManager {
                 case "trainer" -> trainerClick(world, p, inv, slot);
                 case "crafter" -> crafterClick(world, p, inv, slot);
                 case "archivist" -> archivistClick(world, p, inv, slot);
+                case "lorekeeper" -> lorekeeperClick(world, p, inv, slot);
                 default -> { }
             }
         } catch (Throwable ex) {
@@ -593,7 +628,11 @@ public class NpcManager {
         String title, lore1;
         Formatting col;
         switch (stage) {
-            case 0 -> { title = "Взять квест: Первые мобы"; lore1 = "Убей 10 любых тварей за городом (белые имена)."; col = Formatting.GOLD; }
+            case 0 -> {
+                if (sc(srv, p, "e2_intro") < 3) { title = "Сначала — к Младе"; lore1 = "Сказительница в доме у площади расскажет о мире. Потом возвращайся."; }
+                else { title = "Взять квест: Первые мобы"; lore1 = "Убей 10 любых тварей за городом (белые имена)."; }
+                col = Formatting.GOLD;
+            }
             case 2 -> { title = "Взять квест: Руки из озера"; lore1 = "Собери 8 Цветков залива (красные маки у города и по берегу)."; col = Formatting.GOLD; }
             case 21 -> {
                 int f = countServerItem(p, "bay_flower");
@@ -641,6 +680,10 @@ public class NpcManager {
         int prog = sc(srv, p, "e2_qprog"), need = sc(srv, p, "e2_qneed");
         switch (stage) {
             case 0 -> {
+                if (sc(srv, p, "e2_intro") < 3) {
+                    tell(p, "Сначала послушай Сказительницу Младу в доме у площади (1005, 168) — она введёт тебя в курс дела.", Formatting.GOLD);
+                    break;
+                }
                 setSc(srv, p, "e2_qstage", 1); setSc(srv, p, "e2_qneed", 10); setSc(srv, p, "e2_qprog", 0);
                 addSc(srv, p, "e2_xp", 3);
                 snd(p, "minecraft:ui.toast.challenge_complete");
@@ -706,6 +749,96 @@ public class NpcManager {
             default -> { }
         }
         drawGui(world, p, inv, "elder");
+    }
+
+    // ---------- Сказительница Млада (вводный сюжет, v84) ----------
+
+    private static final String[][] LORE_PAGES = {
+            {
+                    "Я — Млада, сказительница этого порта.",
+                    "Много лет назад Залив был тихим, а город",
+                    "— богатым: рыба, мельницы и дорога на",
+                    "восток кормили весь берег Лощин.",
+                    "Но однажды с глубины поднялась тварь —",
+                    "и остальные пошли следом."
+            },
+            {
+                    "Теперь за городом бродят стаи: топляки,",
+                    "вепри, тростниковые твари — а вдали",
+                    "стерегут боссы старой воды: Хранитель",
+                    "Маяка, Хозяйка Глубин и прочие владыки.",
+                    "Над всеми ними, в Бездне, — Сердце,"
+            },
+            {
+                    "Что делать тебе, путник, расскажу прямо:",
+                    "класс выбирай у Наставника Олафа,",
+                    "меч точи у кузнеца Дурина, звёзды и",
+                    "зелья бери у Ярины. Пачки тварей ждут",
+                    "за городом. А первое дело — у Старейшины",
+                    "Ульрика на площади. Иди с миром!"
+            }
+    };
+
+    private static void drawLorekeeper(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv) {
+        fillAll(inv, "black");
+        MinecraftServer srv = world.getServer();
+        int intro = sc(srv, p, "e2_intro");
+        int page = PAGES.getOrDefault(p.getUuid(), 0);
+        if (intro >= 3) {
+            setSlot(inv, 4, namedItem(world, "minecraft:book", 1,
+                    Text.literal("Ты уже слышал сказку, путник").formatted(Formatting.GREEN, Formatting.BOLD),
+                    List.of(Text.literal("Ульрик ждёт на площади — первое задание за тобой.").formatted(Formatting.GRAY))));
+        } else {
+            page = Math.max(0, Math.min(2, page));
+            List<Text> lore = new ArrayList<>();
+            for (String ln : LORE_PAGES[page]) lore.add(Text.literal(ln).formatted(Formatting.GRAY));
+            setSlot(inv, 4, namedItem(world, "minecraft:book", 1,
+                    Text.literal("Сказка Млады · " + (page + 1) + "/3").formatted(Formatting.AQUA, Formatting.BOLD), lore));
+            if (page < 2) {
+                setSlot(inv, 26, namedItem(world, "minecraft:arrow", 1,
+                        Text.literal("Далее ▶").formatted(Formatting.GOLD, Formatting.BOLD),
+                        List.of(Text.literal("Слушать дальше").formatted(Formatting.GRAY))));
+            } else {
+                setSlot(inv, 26, namedItem(world, "minecraft:emerald", 1,
+                        Text.literal("Понятно! К Ульрику").formatted(Formatting.GREEN, Formatting.BOLD),
+                        List.of(Text.literal("Сказка окончена (+15 XP, +10 монет)").formatted(Formatting.GRAY))));
+            }
+            if (page > 0) {
+                setSlot(inv, 20, namedItem(world, "minecraft:arrow", 1,
+                        Text.literal("◀ Назад").formatted(Formatting.GRAY, Formatting.BOLD), List.of()));
+            }
+        }
+        setSlot(inv, 22, namedItem(world, "minecraft:name_tag", 1,
+                Text.literal("Сказительница Млада").formatted(Formatting.DARK_AQUA, Formatting.BOLD),
+                List.of(Text.literal("Дом у площади. Сказки — моя работа.").formatted(Formatting.GRAY))));
+    }
+
+    private static void lorekeeperClick(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv, int slot) {
+        MinecraftServer srv = world.getServer();
+        int intro = sc(srv, p, "e2_intro");
+        int page = PAGES.getOrDefault(p.getUuid(), 0);
+        if (slot == 26) {
+            if (intro >= 3) { p.closeHandledScreen(); return; }
+            if (page < 2) {
+                PAGES.put(p.getUuid(), page + 1);
+                snd(p, "minecraft:ui.button.click");
+            } else {
+                setSc(srv, p, "e2_intro", 3);
+                addSc(srv, p, "e2_xp", 15);
+                addSc(srv, p, "e2_money", 10);
+                PAGES.put(p.getUuid(), 0);
+                snd(p, "minecraft:ui.toast.challenge_complete");
+                tell(p, "✔ Сказка окончена! Теперь к Старейшине Ульрику на площадь — за первым заданием.", Formatting.GREEN);
+                p.closeHandledScreen();
+                return;
+            }
+        } else if (slot == 20 && page > 0) {
+            PAGES.put(p.getUuid(), page - 1);
+            snd(p, "minecraft:ui.button.click");
+        } else {
+            return;
+        }
+        drawGui(world, p, inv, "lorekeeper");
     }
 
     // ---------- Торговка (лавка) ----------

@@ -140,7 +140,10 @@ public class BossManager {
                 if (!dead.contains(e) && Registries.ENTITY_TYPE.getId(e.getType()).equals(Identifier.of("minecraft", "wither"))) {
                     boolean tag = e.getCommandTags().contains("e2_boss") || e.getCommandTags().contains("e2_boss_baron") || e.getCommandTags().contains("e2_mob"); // v79
                     String nm = e.getCustomName() != null ? e.getCustomName().getString() : "";
-                    if (tag || nm.contains("Хозяйка")) {
+                    // v84: мод визеров не спавнит — любой визер у арены Хозяйки (1040,71,283) это легаси-тело из сейва
+                    double ax = e.getX() - 1040, ay = e.getY() - 71, az = e.getZ() - 283;
+                    boolean atArena = ax * ax + ay * ay + az * az <= 64.0 * 64.0;
+                    if (tag || nm.contains("Хозяйка") || atArena) {
                         dead.add(e);
                         Eiv2Spawn.LOGGER.warn("EIV2Spawn: removed legacy wither body name=" + nm);
                     }

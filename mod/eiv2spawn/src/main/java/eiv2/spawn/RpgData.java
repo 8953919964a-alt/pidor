@@ -26,6 +26,7 @@ public class RpgData {
         "scoreboard objectives add e2_marm dummy",
         "scoreboard objectives add e2_gres dummy",
         "scoreboard objectives add e2_qstage dummy",
+        "scoreboard objectives add e2_intro dummy",
         "scoreboard objectives add e2_qprog dummy",
         "scoreboard objectives add e2_qneed dummy",
         "scoreboard objectives add e2_recipes dummy",

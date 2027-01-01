@@ -7,6 +7,7 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.text.Text;
+import net.minecraft.entity.passive.VillagerEntity;
 
 /** Команды мода: /eiv2spawn reload | list | spawnnow <точка> | tp <точка> (права 2+), /eiv2dash (все игроки, клавиша F). */
 public class Eiv2SpawnCommands {
@@ -24,7 +25,7 @@ public class Eiv2SpawnCommands {
                     int npcCount = 0;
                     var w = ctx.getSource().getServer().getOverworld();
                     if (w != null) {
-                        for (var e : w.iterateEntities()) if (e instanceof Eiv2NpcEntity) npcCount++;
+                        for (var e : w.iterateEntities()) if (e instanceof VillagerEntity && e.getCommandTags().contains("e2_npc")) npcCount++;
                     }
                     final int npc = npcCount;
                     ctx.getSource().sendFeedback(() -> Text.literal(
@@ -72,7 +73,7 @@ public class Eiv2SpawnCommands {
                         var world = src.getServer().getOverworld();
                         String res = NpcManager.debugSpawn(world, player);
                         int cnt = 0;
-                        for (var e : world.iterateEntities()) if (e instanceof Eiv2NpcEntity) cnt++;
+                        for (var e : world.iterateEntities()) if (e instanceof VillagerEntity && e.getCommandTags().contains("e2_npc")) cnt++;
                         final String r = res;
                         final int c = cnt;
                         src.sendFeedback(() -> Text.literal("EIV2Spawn npcspawn: " + r + " | NPC alive now: " + c), false);

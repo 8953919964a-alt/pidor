@@ -17,12 +17,15 @@ import java.util.List;
  */
 public class QuestJournalScreen extends Screen {
     private static final int PANEL_W = 440;
-    private static final int PANEL_H = 264;
+    private static final int PANEL_H = 288; // v84: +1 строка (вступление)
     private static final int ROW_H = 20;
 
     private record Quest(String title, String giver, String desc, String reward) {}
 
     private static final Quest[] QUESTS = {
+            new Quest("Вступление: Сказительница", "Млада · дом у площади",
+                    "Поговори со Сказительницей Младой в доме у площади (1005, 168) — она расскажет о мире и Лощинах.",
+                    "15 XP · 10 монет"),
             new Quest("Первые мобы", "Старейшина Ульрик",
                     "Убей 10 обычных тварей за городом (белые имена у воды и полей).",
                     "41 XP · 50 монет · Звезда заточки ×1"),
@@ -76,16 +79,18 @@ public class QuestJournalScreen extends Screen {
         return c.player == null ? 0 : AzerusHud.countItem(c, iid);
     }
 
-    /** Статус: 0 готово, 1 активно, 2 можно взять, 3 ещё закрыто. */
+    /** Статус: 0 готово, 1 активно, 2 можно взять, 3 ещё закрыто. Индексы сдвинуты v84 (0 — вступление Млады). */
     private static int statusOf(int idx, int stage) {
+        int intro = score("e2_intro");
         return switch (idx) {
-            case 0 -> stage == 0 ? 2 : stage == 1 ? 1 : 0;
-            case 1 -> stage == 2 ? 2 : stage == 21 ? 1 : (stage >= 3 ? 0 : 3);
-            case 2 -> stage == 3 ? 1 : stage >= 4 ? 0 : 3;
-            case 3 -> stage == 4 ? 1 : stage >= 5 ? 0 : 3;
-            case 4 -> stage == 5 ? 1 : stage >= 6 ? 0 : 3;
-            case 5 -> stage == 6 ? 1 : stage >= 7 ? 0 : 3;
-            default -> stage == 7 ? 1 : (stage >= 8 ? 0 : 3);
+            case 0 -> intro >= 3 ? 0 : 2;
+            case 1 -> intro < 3 ? 3 : stage == 0 ? 2 : stage == 1 ? 1 : 0;
+            case 2 -> stage == 2 ? 2 : stage == 21 ? 1 : (stage >= 3 ? 0 : 3);
+            case 3 -> stage == 3 ? 1 : stage >= 4 ? 0 : 3;
+            case 4 -> stage == 4 ? 1 : stage >= 5 ? 0 : 3;
+            case 5 -> stage == 5 ? 1 : stage >= 6 ? 0 : 3;
+            case 6 -> stage == 6 ? 1 : stage >= 7 ? 0 : 3;
+            default -> stage == idx ? (stage == 8 ? 2 : 1) : stage > idx ? 0 : 3;
         };
     }
 
@@ -108,10 +113,10 @@ public class QuestJournalScreen extends Screen {
 
     private int[] progressOf(int idx, int stage) {
         return switch (idx) {
-            case 0 -> stage == 1 ? new int[]{score("e2_qprog"), Math.max(1, score("e2_qneed"))} : new int[]{0, 0};
-            case 1 -> stage == 21 ? new int[]{count("bay_flower"), 8} : new int[]{0, 0};
-            case 6 -> stage == 7 ? new int[]{count("shard"), 3} : new int[]{0, 0};
-            default -> (idx + 1 == stage) ? new int[]{score("e2_qprog"), Math.max(1, score("e2_qneed"))} : new int[]{0, 0};
+            case 1 -> stage == 1 ? new int[]{score("e2_qprog"), Math.max(1, score("e2_qneed"))} : new int[]{0, 0};
+            case 2 -> stage == 21 ? new int[]{count("bay_flower"), 8} : new int[]{0, 0};
+            case 7 -> stage == 7 ? new int[]{count("shard"), 3} : new int[]{0, 0};
+            default -> (idx == stage) ? new int[]{score("e2_qprog"), Math.max(1, score("e2_qneed"))} : new int[]{0, 0};
         };
     }
 
@@ -185,7 +190,7 @@ public class QuestJournalScreen extends Screen {
             String stText = switch (st) {
                 case 0 -> "Выполнено";
                 case 1 -> "Активно";
-                case 2 -> "Можно взять у Старейшины";
+                case 2 -> selected == 0 ? "Можно взять у Млады" : "Можно взять у Старейшины";
                 default -> "Недоступно";
             };
             context.drawText(this.textRenderer, stText, dx, y + 62, statusColor(st), false);
@@ -222,7 +227,7 @@ public class QuestJournalScreen extends Screen {
             String hint = switch (st) {
                 case 0 -> "Задание выполнено.";
                 case 1 -> "Цель — у Старейшины " + (pr[1] > 0 && pr[0] >= pr[1] ? "(можно сдавать, знак ? над NPC)" : "") + ".";
-                case 2 -> "Возьми задание у Старейшины Ульрика (знак ! над NPC).";
+                case 2 -> selected == 0 ? "Найди Младу в доме у площади (1005, 168) — над ней знак !." : "Возьми задание у Старейшины Ульрика (знак ! над NPC).";
                 default -> "Сначала выполни предыдущие задания.";
             };
             cy += 8;

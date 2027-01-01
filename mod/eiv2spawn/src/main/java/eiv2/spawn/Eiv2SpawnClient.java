@@ -47,27 +47,8 @@ public class Eiv2SpawnClient implements ClientModInitializer {
         questsKey = KeyBindingHelper.registerKeyBinding(
                 new KeyBinding("key.eiv2spawn.quests", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_J, "category.eiv2spawn"));
         HudRenderCallback.EVENT.register(AzerusHud::render);
-        // v79: дубль заточки через Fabric ScreenEvents (страховка, если миксин не применится)
-        ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
-            if (screen instanceof InventoryScreen && client.player != null) {
-                ScreenMouseEvents.allowMouseClick((Screen) screen).register((scr, mouseX, mouseY, button) -> {
-                    try {
-                        if (button != 0 || client.player == null || client.player.networkHandler == null) return false;
-                        HandledScreenAccessor acc = (HandledScreenAccessor) scr;
-                        Slot slot = acc.getFocusedSlot();
-                        if (slot == null) return false;
-                        int kind = Sharpen.starKind(acc.getHandler().getCursorStack());
-                        if (kind < 0) return false;
-                        ItemStack target = slot.getStack();
-                        if (target == null || target.isEmpty() || !Sharpen.isEnhanceable(target)) return false;
-                        client.player.networkHandler.sendChatCommand("eiv2sharpen gui " + slot.id + " " + kind);
-                        return true;
-                    } catch (Throwable ignored) {
-                        return false;
-                    }
-                });
-            }
-        });
+        // v84: ScreenEvents-дубль заточки УБРАН — allowMouseClick у Fabric: false = ОТМЕНА клика,
+        // поэтому дубль отменял вообще все клики в инвентаре. Работает только InventorySharpenMixin.
         // шанс заточки прямо в подсказке при наведении (не в чат)
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
             try {
