@@ -140,6 +140,12 @@ public class QuestJournalScreen extends Screen {
         return false;
     }
 
+    // v82: супер-рендер в конце вызывает renderBackground -> applyBlur, который в 1.21.4 блюрит
+    // уже нарисованную панель («туман» в бестиарии/журнале). Глушим фон полностью.
+    @Override
+    public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
+    }
+
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         context.fill(0, 0, this.width, this.height, 0xFF0B0E13); // v78: глухой фон вместо туманного блюра

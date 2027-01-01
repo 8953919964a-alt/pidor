@@ -156,8 +156,9 @@ public class BossManager {
         ServerWorld world = server.getOverworld();
         if (world == null) return;
         try {
-            // старый визер/подписи из сейва: скан каждые 10 сек в первую минуту, дальше раз в минуту
-            if (tickCounter % 200 == 0 && (tickCounter < 1200 || tickCounter % 1200 == 0)) cleanupLegacy(world);
+            // старый визер/подписи из сейва: скан каждые 10 сек ВСЕГДА (v82: раньше после первой минуты — раз в 60 сек,
+            // и легаси-визер Хозяйки с баром/табличкой успевал висеть до минуты при подходе к арене)
+            if (tickCounter % 200 == 0) cleanupLegacy(world);
             for (State st : STATES) tickState(server, world, st);
             tickCounter++;
         } catch (Throwable ex) {

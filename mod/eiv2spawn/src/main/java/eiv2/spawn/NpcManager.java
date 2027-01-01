@@ -89,11 +89,21 @@ public class NpcManager {
         ARCHSEL.clear();
     }
 
-    /** v79: немедленный ensure — при входе игрока и после респавна (страховка от «нет NPC»). */
+    /** v82: при входе/респавне выбрасываем старых NPC (тела из сейва могли не попасть клиенту
+     *  при загрузке чанков до входа) — периодический ensure заспавнит свежих в течение секунды,
+     *  когда клиент уже трекает сущности. */
     public static void ensureNow(MinecraftServer server) {
         try {
             ServerWorld world = server.getOverworld();
-            if (world != null) ensure(world);
+            if (world != null) {
+                List<Entity> all = new ArrayList<>();
+                for (Entity e : world.iterateEntities()) all.add(e);
+                int n = 0;
+                for (Entity e : all) {
+                    if (e instanceof Eiv2NpcEntity) { e.discard(); n++; }
+                }
+                Eiv2Spawn.LOGGER.info("EIV2Spawn: discarded {} existing NPCs on join, fresh spawn follows", n);
+            }
         } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: ensureNow error", ex);
         }
@@ -257,6 +267,7 @@ public class NpcManager {
     }
 
     private static void pin(Eiv2NpcEntity npc, Def d) {
+        npc.setInvisible(false); // v82: страховка видимости хранителя
         double dx = npc.getX() - d.x, dy = npc.getY() - d.y, dz = npc.getZ() - d.z;
         if (dx * dx + dz * dz > 2.25 || Math.abs(dy) > 1.5) {
             npc.setPosition(d.x, d.y, d.z);
@@ -283,6 +294,7 @@ public class NpcManager {
             npc.setHeadYaw(180F);
             npc.setPitch(0F);
             npc.setSilent(true);
+            npc.setInvisible(false); // v82: явно видимый
             npc.setInvulnerable(true);
             npc.setPersistent(); // v78: NPC не деспавнятся
             npc.addCommandTag("e2_npc");

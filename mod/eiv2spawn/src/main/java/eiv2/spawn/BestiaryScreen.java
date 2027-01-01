@@ -152,6 +152,12 @@ public class BestiaryScreen extends Screen {
         }
     }
 
+    // v82: супер-рендер в конце вызывает renderBackground -> applyBlur, который в 1.21.4 блюрит
+    // уже нарисованную панель («туман» в бестиарии/журнале). Глушим фон полностью.
+    @Override
+    public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
+    }
+
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         context.fill(0, 0, this.width, this.height, 0xFF0B0E13); // v78: глухой фон вместо туманного блюра
@@ -166,7 +172,7 @@ public class BestiaryScreen extends Screen {
         }
 
         // панель
-        context.fill(x, y, x + PANEL_W, y + PANEL_H, 0xF214161C);
+        context.fill(x, y, x + PANEL_W, y + PANEL_H, 0xFF14161C); // v82: непрозрачная панель
         context.drawBorder(x, y, PANEL_W, PANEL_H, 0xFF8A6D2F);
         context.fill(x + 1, y + 1, x + PANEL_W - 1, y + 2, 0xFF3A3F4A);
 
