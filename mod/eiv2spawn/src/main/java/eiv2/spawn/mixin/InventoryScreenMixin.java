@@ -4,7 +4,6 @@ import eiv2.spawn.AzerusHud;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ingame.InventoryScreen;
-import net.minecraft.client.gui.screen.ingame.HandledScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -14,16 +13,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Инвентарь и HUD — одна панель: окно инвентаря перекрашивается в цвет HUD-панели
  * (модель игрока и стрелку крафта не трогаем), а панель статов рисуется вплотную под окном.
  */
-@Mixin(HandledScreen.class)
+@Mixin(InventoryScreen.class)
 public abstract class InventoryScreenMixin {
     private static final int COL_BG = 0xFF101418;     // тот же цвет, что COL_BG/COL_BG_SOLID в AzerusHud
     private static final int COL_BORDER = 0xFF46566B; // тот же, что COL_BORDER в AzerusHud
 
-    // v79: TAIL в drawBackground не находится (другие моды) — целимся в вызов drawBackground из render, после него, до слотов
-    @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/ingame/HandledScreen;drawBackground(Lnet/minecraft/client/gui/DrawContext;FII)V", shift = At.Shift.AFTER))
-    private void eiv2$repaint(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    // v80: drawBackground конкретный только в InventoryScreen (в HandledScreen он абстрактный — TAIL там не существует, а INVOKE из render не находится).
+    // require=0: косметика не должна ронять игру, если цель не найдётся в чужой сборке.
+    @Inject(method = "drawBackground", at = @At("TAIL"), require = 0)
+    private void eiv2$repaint(DrawContext context, float delta, int mouseX, int mouseY, CallbackInfo ci) {
         try {
-            // drawBackground живёт в HandledScreen и наследуется всеми окнами — красим только инвентарь
+            // цель — конкретный InventoryScreen.drawBackground, TAIL после ванильной текстуры
             if (!((Object) this instanceof InventoryScreen)) return;
             MinecraftClient client = MinecraftClient.getInstance();
             if (client == null || client.player == null) return;
