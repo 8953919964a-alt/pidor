@@ -87,19 +87,28 @@ public class SpawnTicker {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: fallGuard error", ex);
         }
 
-        // чистка при входе: мобы прошлого сеанса (без e2pt_ и не боссы) умирают в первую минуту;
-        // свежие спавны мода имеют тег e2pt_ и не трогаются, у NPC нет e2_mob
+        // чистка легаси: каждые 10 сек по загруженным сущностям (v81: всегда, а не только первую минуту —
+        // иначе старые мобы дочищались лишь в окрестностях спавна при входе, а в дальних чанках оставались).
+        // Свежие спавны мода в TRACKED и не трогаются; пережившие рестарт/выгрузку пачки (e2pt_<актуальная
+        // точка>) усыновляются в TRACKED; мобы старых точек (город v78 и т.п.) удаляются при загрузке их чанка.
         try {
             int st = server.getTicks();
-            if (st > 0 && st < 1200 && st % 200 == 0) {
+            if (st > 0 && st % 200 == 0) {
+                Set<String> curKeys = new HashSet<>();
+                for (SpawnConfig.Point p : SpawnConfig.config.points) curKeys.add(p.key);
                 List<Entity> stale = new ArrayList<>();
                 Map<String, Integer> census = new HashMap<>();
+                int adopted = 0;
                 for (Entity ent : world.iterateEntities()) {
-                    census.merge(ent.getType().toString(), 1, Integer::sum);
+                    if (st < 1200) census.merge(ent.getType().toString(), 1, Integer::sum);
                     var tags = ent.getCommandTags();
                     if (tags.contains("e2_boss_lbl")) { stale.add(ent); continue; }
                     if (!tags.contains("e2_mob") || tags.contains("e2_boss")) continue;
-                    if (!TRACKED.contains(ent.getUuid())) stale.add(ent);
+                    if (TRACKED.contains(ent.getUuid())) continue;
+                    String pt = null;
+                    for (String t : tags) if (t.startsWith("e2pt_")) { pt = t.substring(5); break; }
+                    if (pt != null && curKeys.contains(pt)) { TRACKED.add(ent.getUuid()); adopted++; }
+                    else stale.add(ent);
                 }
                 if (st == 200) {
                     StringBuilder sb = new StringBuilder();
@@ -108,7 +117,8 @@ public class SpawnTicker {
                     Eiv2Spawn.LOGGER.warn("EIV2Spawn: entity census top: " + sb);
                 }
                 for (Entity ent : stale) ent.discard();
-                if (!stale.isEmpty()) Eiv2Spawn.LOGGER.info("EIV2Spawn: cleaned {} stale mobs on join", stale.size());
+                if (!stale.isEmpty()) Eiv2Spawn.LOGGER.info("EIV2Spawn: cleaned {} stale mobs", stale.size());
+                if (adopted > 0) Eiv2Spawn.LOGGER.info("EIV2Spawn: adopted {} pack mobs into tracking", adopted);
             }
         } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: join mob cleanup error", ex);

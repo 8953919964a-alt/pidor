@@ -251,7 +251,7 @@ public class RpgData {
         "tp @s 991 71 178",
         "give @s minecraft:carrot_on_a_stick[minecraft:custom_data={e2_menu:1b},minecraft:custom_name='{\"text\":\"Меню Эйвары\",\"color\":\"yellow\"}',minecraft:lore=['{\"text\":\"ПКМ рядом с NPC\",\"color\":\"gray\"}']] 1",
         "tellraw @s [{\"text\":\"⚓ Эйвара II: Портовый город\",\"color\":\"gold\",\"bold\":true}]",
-        "tellraw @s [{\"text\":\"ПКМ по груди NPC. v77 · diag: /trigger e2_trig set 200\",\"color\":\"gray\"}]",
+        "tellraw @s [{\"text\":\"ПКМ по груди NPC. v81 · diag: /trigger e2_trig set 200\",\"color\":\"gray\"}]",
         "playsound minecraft:ui.button.click master @s"
     };
 

@@ -129,16 +129,16 @@ public class AzerusHud {
      */
     public static void drawMainPanel(DrawContext ctx, MinecraftClient client, int bx, int by, int bw, int bh, boolean withHotbar, int sw, int sh) {
         int lvl = score(client, "e2_lvl");
-        int hpd = score(client, "e2_hpd");
-        int hpm = score(client, "e2_mhpd");
+        // v81: HP берём из РЕАЛЬНЫХ атрибутов игрока, а не скоров e2_hpd/e2_mhpd —
+        // оставшийся в мире старый датапак перезаписывал их в целых единицах (0/2 на экране)
         float hpFrac;
         String hpText;
-        if (hpm > 0) {
-            hpFrac = hpd / (float) hpm;
-            hpText = fmtTenths(hpd) + " / " + fmtTenths(hpm);
-        } else {
+        if (client.player != null && client.player.getMaxHealth() > 0) {
             hpFrac = client.player.getHealth() / client.player.getMaxHealth();
-            hpText = Math.round(client.player.getHealth() * 2) / 2.0f + " / " + Math.round(client.player.getMaxHealth());
+            hpText = fmtTenths(Math.round(client.player.getHealth() * 10f)) + " / " + fmtTenths(Math.round(client.player.getMaxHealth() * 10f));
+        } else {
+            hpFrac = 0f;
+            hpText = "0 / 0";
         }
         int xp = score(client, "e2_xp");
         int need = score(client, "e2_need");
