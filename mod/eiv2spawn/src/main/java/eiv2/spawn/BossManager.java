@@ -174,7 +174,7 @@ public class BossManager {
             return;
         }
         if (boss != null) {
-            if (boss.getCustomNameVisible()) { boss.setCustomName(null); boss.setCustomNameVisible(false); } // v79: старые сейвы хранят табличку босса
+            if (boss.isCustomNameVisible()) { boss.setCustomName(null); boss.setCustomNameVisible(false); } // v79: старые сейвы хранят табличку босса
             st.alive = true;
             st.age++;
             if (st.age < 80) boss.fallDistance = 0F;

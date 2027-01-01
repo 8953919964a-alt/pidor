@@ -228,12 +228,7 @@ public class SpawnTicker {
         e.readNbt(pnbt);
 
         int sy = p.y + Math.max(0, Math.min(p.drop, 10)); // v65: drop 40 уводил моба в void-leash датапака (>32 от игрока)
-        try { // v79: пачка с джиттером — выравниваемся по поверхности в радиусе от точки
-            int ty = world.getTopY(net.minecraft.world.Heightmap.Type.WORLD_SURFACE_MOTION_BLOCKING,
-                    (int) Math.floor(p.x + ox), (int) Math.floor(p.z + oz));
-            if (Math.abs(ty - p.y) <= 6) sy = Math.max(sy, ty + 1);
-        } catch (Throwable ignored) { }
-        e.setPosition(p.x + ox, sy, p.z + oz);
+        e.setPosition(p.x + ox, sy, p.z + oz); // v79: джиттер пачки по радиусу вокруг точки
         e.setSilent(true);
         e.addCommandTag("e2_mob");
         e.addCommandTag(p.elite ? "e2_elite" : "e2_white");
