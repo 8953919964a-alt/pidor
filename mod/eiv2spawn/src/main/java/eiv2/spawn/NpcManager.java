@@ -89,6 +89,16 @@ public class NpcManager {
         ARCHSEL.clear();
     }
 
+    /** v79: немедленный ensure — при входе игрока и после респавна (страховка от «нет NPC»). */
+    public static void ensureNow(MinecraftServer server) {
+        try {
+            ServerWorld world = server.getOverworld();
+            if (world != null) ensure(world);
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: ensureNow error", ex);
+        }
+    }
+
     public static void onServerTick(MinecraftServer server) {
         ServerWorld world = server.getOverworld();
         if (world == null) return;

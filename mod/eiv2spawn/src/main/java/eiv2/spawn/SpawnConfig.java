@@ -42,6 +42,8 @@ public class SpawnConfig {
         public int trigger = 20;         // спавн при игроке <= trigger
         public int respawn = 30;         // секунд таймера при полном капе
         public int drop = 40;            // высота появления над точкой
+        public int pack = 1;             // v79: сколько мобов спавнится пачкой за раз
+        public double radius = 4;       // v79: разброс пачки вокруг точки
         public transient int timer = 0;  // рантайм, не сохраняется
     }
 
@@ -68,8 +70,8 @@ public class SpawnConfig {
             if (Files.exists(file)) {
                 String text = Files.readString(file, StandardCharsets.UTF_8);
                 Root parsed = GSON.fromJson(text, Root.class);
-                if (parsed == null || parsed.version < 4) {
-                    // v4: 217 точек v75 (контент до 10 ур.) — заменяем устаревший конфиг дефолтом из jar
+                if (parsed == null || parsed.version < 5) {
+                    // v5: пачки по 10 (элитки по 3), контент от дорог за городом, без точек в городе
                     try (InputStream in = SpawnConfig.class.getResourceAsStream("/eiv2spawn/default_points.json")) {
                         if (in != null) Files.copy(in, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
                     }

@@ -161,7 +161,7 @@ public class SpawnTicker {
                 double dx = m.getX() - p.x;
                 double dy = m.getY() - p.y;
                 double dz = m.getZ() - p.z;
-                if (dx * dx + dy * dy + dz * dz > 20.0 * 20.0) {
+                if (dx * dx + dy * dy + dz * dz > 30.0 * 30.0) { // v79: поводок 30 блоков (было 20)
                     leashBack(p, m);
                     leashed = true;
                 }
@@ -181,7 +181,17 @@ public class SpawnTicker {
                 continue;
             }
             if (best <= 49.0) continue; // не на голову игроку
-            if (!spawn(server, world, p)) p.timer = 10;
+            // v79: пачка — p.pack мобов вокруг точки в радиусе p.radius (не пересекаясь с соседними пачками)
+            int want = Math.max(1, p.pack);
+            int have = mobs.size();
+            boolean anySpawned = false;
+            double rad = p.radius > 0 ? p.radius : 4.0;
+            for (int i = 0; i < want && have + i < p.cap; i++) {
+                double ox = (Math.random() * 2.0 - 1.0) * rad;
+                double oz = (Math.random() * 2.0 - 1.0) * rad;
+                if (spawnAt(server, world, p, ox, oz)) anySpawned = true;
+            }
+            if (!anySpawned) p.timer = 10;
           } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: point " + p.key + " tick error", ex);
           }
@@ -200,6 +210,10 @@ public class SpawnTicker {
 
     /** Спавн моба точки + инит датапака (тип/уровень/HP-счётчики/неймплейт/огонь). */
     public static boolean spawn(MinecraftServer server, ServerWorld world, SpawnConfig.Point p) {
+        return spawnAt(server, world, p, 0, 0);
+    }
+
+    private static boolean spawnAt(MinecraftServer server, ServerWorld world, SpawnConfig.Point p, double ox, double oz) {
       try {
         Identifier id = (p.mob == null) ? null : Identifier.tryParse(p.mob);
         if (id == null) return false;
@@ -213,7 +227,13 @@ public class SpawnTicker {
         pnbt.putBoolean("PersistenceRequired", true);
         e.readNbt(pnbt);
 
-        e.setPosition(p.x, p.y + Math.max(0, Math.min(p.drop, 10)), p.z); // v65: drop 40 уводил моба в void-leash датапака (>32 от игрока)
+        int sy = p.y + Math.max(0, Math.min(p.drop, 10)); // v65: drop 40 уводил моба в void-leash датапака (>32 от игрока)
+        try { // v79: пачка с джиттером — выравниваемся по поверхности в радиусе от точки
+            int ty = world.getTopY(net.minecraft.world.Heightmap.Type.WORLD_SURFACE_MOTION_BLOCKING,
+                    (int) Math.floor(p.x + ox), (int) Math.floor(p.z + oz));
+            if (Math.abs(ty - p.y) <= 6) sy = Math.max(sy, ty + 1);
+        } catch (Throwable ignored) { }
+        e.setPosition(p.x + ox, sy, p.z + oz);
         e.setSilent(true);
         e.addCommandTag("e2_mob");
         e.addCommandTag(p.elite ? "e2_elite" : "e2_white");

@@ -129,7 +129,8 @@ public class PlayerStats {
 
         int mhpdisp = 20 + (lvl - 1) * 3 + ghp;
         setScore(server, p, "e2_mhpdisp", mhpdisp);
-        setScore(server, p, "e2_mhpd", mhpdisp);
+        setScore(server, p, "e2_mhpd", mhpdisp * 10); // v79: HUD ждёт десятые HP (как e2_hpd)
+        setScore(server, p, "e2_hpd", Math.round(p.getHealth() * 10f)); // v79: раньше ставил только датапак hud_side
         setScore(server, p, "e2_mhp10", mhpdisp * 10);
         var maxAttr = p.getAttributeInstance(EntityAttributes.MAX_HEALTH);
         if (maxAttr != null) maxAttr.setBaseValue(mhpdisp);

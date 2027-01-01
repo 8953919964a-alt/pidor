@@ -138,7 +138,7 @@ public class BossManager {
                 }
                 // старый визер из сейва: тип + общий тег босса или имя с Хозяйкой
                 if (!dead.contains(e) && Registries.ENTITY_TYPE.getId(e.getType()).equals(Identifier.of("minecraft", "wither"))) {
-                    boolean tag = e.getCommandTags().contains("e2_boss") || e.getCommandTags().contains("e2_boss_baron");
+                    boolean tag = e.getCommandTags().contains("e2_boss") || e.getCommandTags().contains("e2_boss_baron") || e.getCommandTags().contains("e2_mob"); // v79
                     String nm = e.getCustomName() != null ? e.getCustomName().getString() : "";
                     if (tag || nm.contains("Хозяйка")) {
                         dead.add(e);
@@ -174,6 +174,7 @@ public class BossManager {
             return;
         }
         if (boss != null) {
+            if (boss.getCustomNameVisible()) { boss.setCustomName(null); boss.setCustomNameVisible(false); } // v79: старые сейвы хранят табличку босса
             st.alive = true;
             st.age++;
             if (st.age < 80) boss.fallDistance = 0F;

@@ -32,6 +32,7 @@ public class DeathManager {
                     PENDING.remove(id);
                     try {
                         server.getPlayerManager().respawnPlayer(p, false, Entity.RemovalReason.KILLED);
+                        NpcManager.ensureNow(server); // v79: NPC на месте после смерти
                     } catch (Throwable ex) {
                         Eiv2Spawn.LOGGER.error("EIV2Spawn: auto-respawn failed", ex);
                     }

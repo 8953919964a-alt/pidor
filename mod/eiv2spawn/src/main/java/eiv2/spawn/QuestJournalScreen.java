@@ -146,7 +146,7 @@ public class QuestJournalScreen extends Screen {
         int x = px(), y = py();
         int stage = score("e2_qstage");
 
-        context.fill(x, y, x + PANEL_W, y + PANEL_H, 0xF214161C);
+        context.fill(x, y, x + PANEL_W, y + PANEL_H, 0xFF14161C);
         context.drawBorder(x, y, PANEL_W, PANEL_H, 0xFF8A6D2F);
         context.fill(x + 1, y + 1, x + PANEL_W - 1, y + 2, 0xFF3A3F4A);
         context.drawText(this.textRenderer, "Журнал квестов", x + 10, y + 10, 0xFFD75F, false);

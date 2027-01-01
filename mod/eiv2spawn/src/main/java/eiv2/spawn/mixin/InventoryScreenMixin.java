@@ -19,8 +19,9 @@ public abstract class InventoryScreenMixin {
     private static final int COL_BG = 0xFF101418;     // тот же цвет, что COL_BG/COL_BG_SOLID в AzerusHud
     private static final int COL_BORDER = 0xFF46566B; // тот же, что COL_BORDER в AzerusHud
 
-    @Inject(method = "drawBackground", at = @At("TAIL"))
-    private void eiv2$repaint(DrawContext context, float delta, int mouseX, int mouseY, CallbackInfo ci) {
+    // v79: TAIL в drawBackground не находится (другие моды) — целимся в вызов drawBackground из render, после него, до слотов
+    @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/ingame/HandledScreen;drawBackground(Lnet/minecraft/client/gui/DrawContext;FII)V", shift = "AFTER"))
+    private void eiv2$repaint(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         try {
             // drawBackground живёт в HandledScreen и наследуется всеми окнами — красим только инвентарь
             if (!((Object) this instanceof InventoryScreen)) return;

@@ -111,6 +111,7 @@ public class Eiv2Spawn implements ModInitializer {
                 if (w != null) NpcManager.giveToPlayer(w, player, "star_s", 1);
             } catch (Throwable ignored) { }
             server.getCommandManager().executeWithPrefix(src, "scoreboard players operation @s e2_loadid = #loadn e2_state");
+            NpcManager.ensureNow(server); // v79: NPC гарантировано стоят при заходе
         } catch (Throwable ex) {
             LOGGER.error("EIV2Spawn: full reset on join failed", ex);
         }
