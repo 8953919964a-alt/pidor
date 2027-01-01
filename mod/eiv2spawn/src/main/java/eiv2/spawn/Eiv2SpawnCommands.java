@@ -3,6 +3,7 @@ package eiv2.spawn;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.text.Text;
@@ -89,6 +90,18 @@ public class Eiv2SpawnCommands {
                             src.sendFeedback(() -> Text.literal("EIV2Spawn bossspawn: " + r), true);
                             return 1;
                         })))
+                // v83: выдача любого предмета мода себе (оружие/броня/звёзды/рецепты) полным SNBT, как у NPC
+                .then(CommandManager.literal("give")
+                        .then(CommandManager.argument("item", StringArgumentType.word())
+                                .suggests(itemSuggestions())
+                                .executes(ctx -> giveSelf(ctx, 1))
+                                .then(CommandManager.argument("count", IntegerArgumentType.integer(1, 2304))
+                                        .executes(ctx -> giveSelf(ctx, IntegerArgumentType.getInteger(ctx, "count"))))))
+                .then(CommandManager.literal("items").executes(ctx -> {
+                    String ids = String.join(" ", ItemData.SNBT.keySet().stream().sorted().toList());
+                    ctx.getSource().sendFeedback(() -> Text.literal("EIV2Spawn items: " + ids), false);
+                    return 1;
+                }))
         );
         // дэш по клавише F: клиент шлёт эту команду себе (кулдаун 2 сек на сервере)
         // заточка кликом (клиент шлёт после ЛКМ звездой по предмету): gui <slot> <kind> | hand <kind>
@@ -125,5 +138,37 @@ public class Eiv2SpawnCommands {
                 return 0;
             }
         }));
+    }
+
+    /** v83: автодополнение id предметов для /eiv2spawn give. */
+    private static SuggestionProvider<ServerCommandSource> itemSuggestions() {
+        return (ctx, builder) -> {
+            String rest = builder.getRemaining().toLowerCase(java.util.Locale.ROOT);
+            for (String id : ItemData.SNBT.keySet()) {
+                if (id.startsWith(rest)) builder.suggest(id);
+            }
+            return builder.buildFuture();
+        };
+    }
+
+    /** v83: /eiv2spawn give <item> [count] — себе, полным SNBT из ItemData (как выдаёт NPC). */
+    private static int giveSelf(com.mojang.brigadier.context.CommandContext<ServerCommandSource> ctx, int count) {
+        var src = ctx.getSource();
+        String id = StringArgumentType.getString(ctx, "item");
+        try {
+            var player = src.getPlayer();
+            var world = src.getServer().getOverworld();
+            if (world == null || !ItemData.SNBT.containsKey(id)) {
+                src.sendFeedback(() -> Text.literal("EIV2Spawn: no item '" + id + "' (список: /eiv2spawn items)"), false);
+                return 0;
+            }
+            NpcManager.giveToPlayer(world, player, id, Math.max(1, count));
+            final String msg = "EIV2Spawn: given " + id + " x" + Math.max(1, count);
+            src.sendFeedback(() -> Text.literal(msg), true);
+            return 1;
+        } catch (Exception ex) {
+            src.sendFeedback(() -> Text.literal("EIV2Spawn: give needs a player"), false);
+            return 0;
+        }
     }
 }
