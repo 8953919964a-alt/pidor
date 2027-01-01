@@ -511,6 +511,7 @@ public class CombatManager {
         setEntityScore(server, le, "e2_lasthp", hp10);
         int typeId = getEntityScore(server, le, "e2_typeid");
         if (typeId < 0 || typeId >= NAMES.length || NAMES[typeId] == null) return;
+        if (typeId >= 21) return; // v78: боссам (21..30) оверхед-надпись не ставим — как попросил игрок
         int lvl = getEntityScore(server, le, "e2_mlvl");
         int hp = (int) le.getHealth();
         int max = (int) le.getMaxHealth();

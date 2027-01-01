@@ -274,6 +274,7 @@ public class NpcManager {
             npc.setPitch(0F);
             npc.setSilent(true);
             npc.setInvulnerable(true);
+            npc.setPersistent(); // v78: NPC не деспавнятся
             npc.addCommandTag("e2_npc");
             npc.addCommandTag("e2_" + d.key);
             npc.addCommandTag("e2_v14");
@@ -366,14 +367,29 @@ public class NpcManager {
         String snbt = ItemData.SNBT.get(iid);
         if (snbt == null) return ItemStack.EMPTY;
         try {
-            NbtCompound c = StringNbtReader.parse(snbt);
+            NbtCompound c = StringNbtReader.parse(toCompound(snbt));
             ItemStack s = ItemStack.fromNbtOrEmpty(world.getRegistryManager(), c);
-            if (s == null || s.isEmpty()) return ItemStack.EMPTY;
-            s.setCount(Math.max(1, count));
-            return s;
-        } catch (Throwable ex) {
-            return ItemStack.EMPTY;
+            if (s != null && !s.isEmpty()) {
+                s.setCount(Math.max(1, count));
+                return s;
+            }
+        } catch (Throwable ignored) {
         }
+        // v78: фолбэк — ванильный предмет по id из SNBT (нормальная иконка вместо бумаги)
+        String base = snbt.contains("[") ? snbt.substring(0, snbt.indexOf('[')) : snbt;
+        var item = Registries.ITEM.get(Identifier.tryParse(base));
+        if (item == null || item == Items.AIR) return ItemStack.EMPTY;
+        return new ItemStack(item, Math.max(1, count));
+    }
+
+    /** v78: give-SNBT "minecraft:iron_sword[...]" -> NBT-compound {id,count,components} для парсера. */
+    private static String toCompound(String g) {
+        if (g.startsWith("{")) return g;
+        int br = g.indexOf('[');
+        if (br < 0) return "{id:\"" + g + "\",count:1}";
+        String comps = g.substring(br + 1);
+        if (comps.endsWith("]")) comps = comps.substring(0, comps.length() - 1);
+        return "{id:\"" + g.substring(0, br) + "\",count:1,components:{" + comps + "}}";
     }
 
     private static String itemName(String iid) {
@@ -430,9 +446,20 @@ public class NpcManager {
     }
 
     private static void giveItem(ServerWorld world, ServerPlayerEntity p, String iid, int count) {
+        String g = ItemData.SNBT.get(iid);
+        if (g != null) {
+            // v78: выдаём командой give (та же SNBT, что была в датапаке — надёжно)
+            runAs(world.getServer(), p, "give @s " + g + " " + Math.max(1, count));
+            return;
+        }
         ItemStack s = makeItem(world, iid, count);
         if (s.isEmpty()) return;
         if (!p.getInventory().insertStack(s)) p.dropItem(s, false, false);
+    }
+
+    /** v78: публичная выдача предмета игроку (стартовый сброс в Eiv2Spawn). */
+    public static void giveToPlayer(ServerWorld world, ServerPlayerEntity p, String iid, int count) {
+        giveItem(world, p, iid, count);
     }
 
     private static void takeItem(ServerPlayerEntity p, String iid, int n) {
@@ -519,6 +546,7 @@ public class NpcManager {
             Def d = null;
             for (Def dd : DEFS) if (dd.roleId == roleId) d = dd;
             if (d == null) return;
+            Eiv2Spawn.LOGGER.info("EIV2Spawn: gui click role={} slot={} player={}", d.key, slot, p.getName().getString());
             drawGui(world, p, inv, d.key); // кнопки остаются на месте: предмет не берётся
             switch (d.key) {
                 case "elder" -> elderClick(world, p, inv, slot);
@@ -566,9 +594,9 @@ public class NpcManager {
                 col = ready ? Formatting.GREEN : Formatting.GRAY;
             }
         }
-        setSlot(inv, 4, namedItem(world, "paper", 1, Text.literal(title).formatted(col, Formatting.BOLD),
+        setSlot(inv, 4, namedItem(world, "minecraft:book", 1, Text.literal(title).formatted(col, Formatting.BOLD),
                 List.of(Text.literal(lore1).formatted(Formatting.GRAY))));
-        setSlot(inv, 22, namedItem(world, "paper", 1, Text.literal("Старейшина Ульрик").formatted(Formatting.GOLD, Formatting.BOLD),
+        setSlot(inv, 22, namedItem(world, "minecraft:name_tag", 1, Text.literal("Старейшина Ульрик").formatted(Formatting.GOLD, Formatting.BOLD),
                 List.of(Text.literal("Квесты — у меня. Сдача — тоже.").formatted(Formatting.GRAY))));
     }
 
@@ -667,7 +695,7 @@ public class NpcManager {
 
     private static void drawMerchant(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv) {
         fillAll(inv, "black");
-        setSlot(inv, 4, namedItem(world, "paper", 1, Text.literal("Торговка Ярина").formatted(Formatting.AQUA, Formatting.BOLD),
+        setSlot(inv, 4, namedItem(world, "minecraft:emerald", 1, Text.literal("Торговка Ярина").formatted(Formatting.AQUA, Formatting.BOLD),
                 List.of(Text.literal("Покупка — верхний ряд, продажа — нижний").formatted(Formatting.GRAY))));
         for (int i = 0; i < BUY_ITEMS.length; i++) {
             setSlot(inv, i, namedItem(world, BUY_ITEMS[i], 1, null,
@@ -712,11 +740,11 @@ public class NpcManager {
         fillAll(inv, "black");
         MinecraftServer srv = world.getServer();
         int cls = sc(srv, p, "e2_cls");
-        setSlot(inv, 4, namedItem(world, "paper", 1, Text.literal("Наставник Олаф").formatted(Formatting.GREEN, Formatting.BOLD),
+        setSlot(inv, 4, namedItem(world, "minecraft:enchanted_book", 1, Text.literal("Наставник Олаф").formatted(Formatting.GREEN, Formatting.BOLD),
                 List.of(Text.literal("Выбери путь один раз и навсегда").formatted(Formatting.GRAY))));
         if (cls >= 1 && cls <= 3) {
             String[] names = {"", "Мечник", "Маг", "Танк"};
-            setSlot(inv, 13, namedItem(world, "paper", 1,
+            setSlot(inv, 13, namedItem(world, "minecraft:enchanted_book", 1,
                     Text.literal("Класс уже выбран: " + names[cls]).formatted(Formatting.GRAY), null));
             return;
         }
@@ -758,13 +786,13 @@ public class NpcManager {
 
     private static void drawSmith(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv) {
         fillAll(inv, "black");
-        setSlot(inv, 4, namedItem(world, "paper", 1,
+        setSlot(inv, 4, namedItem(world, "minecraft:anvil", 1,
                 Text.literal("Заточка Грома").formatted(Formatting.RED, Formatting.BOLD),
                 List.of(Text.literal("Звезда + ЛКМ по предмету в инвентаре").formatted(Formatting.GRAY),
                         Text.literal("Шанс падает с уровнем зачарования").formatted(Formatting.GRAY),
                         Text.literal("При провале предмет ЛОМАЕТСЯ.").formatted(Formatting.DARK_RED),
                         Text.literal("Благословенная звезда: без поломки, −1 уровень.").formatted(Formatting.AQUA))));
-        setSlot(inv, 22, namedItem(world, "paper", 1, Text.literal("Кузнец Дурин").formatted(Formatting.RED, Formatting.BOLD),
+        setSlot(inv, 22, namedItem(world, "minecraft:iron_ingot", 1, Text.literal("Кузнец Дурин").formatted(Formatting.RED, Formatting.BOLD),
                 List.of(Text.literal("Звёзды — у торговки Ярины и с тварей.").formatted(Formatting.GRAY))));
     }
 
@@ -784,10 +812,10 @@ public class NpcManager {
                 Text.literal("Крафты алхимика").formatted(Formatting.LIGHT_PURPLE, Formatting.BOLD),
                 List.of(Text.literal("Страница " + (page + 1) + "/" + totalPages).formatted(Formatting.GRAY))));
         if (page > 0) {
-            setSlot(inv, 0, namedItem(world, "paper", 1, Text.literal("◀ Назад").formatted(Formatting.WHITE), null));
+            setSlot(inv, 0, namedItem(world, "minecraft:arrow", 1, Text.literal("◀ Назад").formatted(Formatting.WHITE), null));
         }
         if (page < totalPages - 1) {
-            setSlot(inv, 8, namedItem(world, "paper", 1, Text.literal("Вперёд ▶").formatted(Formatting.WHITE), null));
+            setSlot(inv, 8, namedItem(world, "minecraft:arrow", 1, Text.literal("Вперёд ▶").formatted(Formatting.WHITE), null));
         }
         int recipes = sc(srv, p, "e2_recipes");
         for (int i = 0; i < CRAFT_SLOTS.length; i++) {
@@ -796,7 +824,7 @@ public class NpcManager {
             RecipeData.Recipe r = RecipeData.RECIPES[idx];
             boolean unlocked = r.bit() < 0 || ((recipes >>> r.bit()) & 1) == 1;
             if (!unlocked) {
-                setSlot(inv, CRAFT_SLOTS[i], namedItem(world, "paper", 1,
+                setSlot(inv, CRAFT_SLOTS[i], namedItem(world, "minecraft:book", 1,
                         Text.literal(itemName(r.out())).formatted(Formatting.GRAY),
                         List.of(Text.literal("Рецепт ещё не изучен").formatted(Formatting.RED))));
             } else {
@@ -857,12 +885,12 @@ public class NpcManager {
         if (sel <= 0) {
             int page = Math.max(0, Math.min(PAGES.getOrDefault(p.getUuid(), 0), 1));
             PAGES.put(p.getUuid(), page);
-            setSlot(inv, 4, namedItem(world, "paper", 1,
+            setSlot(inv, 4, namedItem(world, "minecraft:bookshelf", 1,
                     Text.literal("Архив Лощин").formatted(Formatting.YELLOW, Formatting.BOLD),
                     List.of(Text.literal("Все твари и боссы: " + ArchivistData.ENTRIES.length).formatted(Formatting.GRAY))));
-            if (page > 0) setSlot(inv, 0, namedItem(world, "paper", 1, Text.literal("◀ Назад").formatted(Formatting.WHITE), null));
+            if (page > 0) setSlot(inv, 0, namedItem(world, "minecraft:arrow", 1, Text.literal("◀ Назад").formatted(Formatting.WHITE), null));
             if ((page + 1) * 18 < ArchivistData.ENTRIES.length) {
-                setSlot(inv, 8, namedItem(world, "paper", 1, Text.literal("Вперёд ▶").formatted(Formatting.WHITE), null));
+                setSlot(inv, 8, namedItem(world, "minecraft:arrow", 1, Text.literal("Вперёд ▶").formatted(Formatting.WHITE), null));
             }
             for (int i = 0; i < 18; i++) {
                 int idx = page * 18 + i;
@@ -878,7 +906,7 @@ public class NpcManager {
             }
         } else {
             ArchivistData.Entry e = ArchivistData.ENTRIES[Math.min(sel - 1, ArchivistData.ENTRIES.length - 1)];
-            setSlot(inv, 0, namedItem(world, "paper", 1, Text.literal("◀ К списку").formatted(Formatting.WHITE), null));
+            setSlot(inv, 0, namedItem(world, "minecraft:arrow", 1, Text.literal("◀ К списку").formatted(Formatting.WHITE), null));
             String mid = e.icon().contains(":") ? e.icon() : "minecraft:" + e.icon();
             Formatting col = e.kind().contains("Босс") ? Formatting.DARK_RED
                     : e.kind().contains("Элит") ? Formatting.RED : Formatting.WHITE;

@@ -1484,11 +1484,7 @@ try:
     for _iid in ITEMS:
         _s=give_str(_iid,0,1)
         assert _s.endswith(' 1'), _iid
-        _raw=_s[:-2]
-        if '[' in _raw:  # v77: сразу NBT-compound {id,count,components} — мод парсит StringNbtReader+fromNbtOrEmpty
-            _idp,_cm=_raw.split('[',1)
-            _raw='{id:"%s",count:1,components:{%s}}'%(_idp,_cm[:-1] if _cm.endswith(']') else _cm)
-        _ents.append('        Map.entry("%s", "%s")'%(_iid,_jesc(_raw)))
+        _ents.append('        Map.entry("%s", "%s")'%(_iid,_jesc(_s[:-2])))  # v78: give-SNBT — мод выдаёт командой give, иконки парсит в compound
     _lines.append(',\n'.join(_ents))
     _lines.append('    );')
     _lines.append('    public static final Map<String, String> NAMES = Map.ofEntries(')

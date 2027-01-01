@@ -45,6 +45,12 @@ public class Eiv2NpcEntity extends VillagerEntity {
         return ActionResult.SUCCESS;
     }
 
+    /** v78: NPC никогда не деспавнятся (раньше пропадали в спавн-чанках, пока игрок был далеко). */
+    @Override
+    public boolean isPersistent() {
+        return true;
+    }
+
     @Override
     public boolean isPushable() {
         return false;

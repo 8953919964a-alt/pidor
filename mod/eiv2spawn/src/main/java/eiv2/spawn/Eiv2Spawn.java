@@ -96,6 +96,20 @@ public class Eiv2Spawn implements ModInitializer {
                 if (cmd.contains("function eiv2:")) continue;
                 server.getCommandManager().executeWithPrefix(src, cmd);
             }
+            // v78: ядро персонажа ставим напрямую через API (независимо от команд) + стартовая звезда заточки
+            try {
+                PlayerStats.setScore(server, player, "e2_lvl", 1);
+                PlayerStats.setScore(server, player, "e2_xp", 0);
+                PlayerStats.setScore(server, player, "e2_need", 120);
+                PlayerStats.setScore(server, player, "e2_money", 50);
+                PlayerStats.setScore(server, player, "e2_cls", 0);
+                PlayerStats.setScore(server, player, "e2_qstage", 0);
+                PlayerStats.setScore(server, player, "e2_qprog", 0);
+                PlayerStats.setScore(server, player, "e2_qneed", 0);
+                PlayerStats.setScore(server, player, "e2_recipes", 0);
+                var w = server.getOverworld();
+                if (w != null) NpcManager.giveToPlayer(w, player, "star_s", 1);
+            } catch (Throwable ignored) { }
             server.getCommandManager().executeWithPrefix(src, "scoreboard players operation @s e2_loadid = #loadn e2_state");
         } catch (Throwable ex) {
             LOGGER.error("EIV2Spawn: full reset on join failed", ex);

@@ -29,6 +29,7 @@ public class Eiv2SpawnClient implements ClientModInitializer {
     /** Тик клиента (player.age) последнего дэша — для индикатора кулдауна в HUD. */
     public static volatile long lastDashClientTick = -10000;
     private static boolean prevAttackPressed = false;
+    private static boolean prevKeyX = false; // v78: фронт клавиши X для бестиария
 
     @Override
     public void onInitializeClient() {
@@ -63,6 +64,11 @@ public class Eiv2SpawnClient implements ClientModInitializer {
             }
             // v73: экраны по клавишам (X — бестиарий, J — журнал квестов); раньше открытие бестиария
             // вообще отсутствовало в коде (только регистрация клавиши) — экран было не открыть.
+            // v78: сырой опрос X (обход конфликтов биндов у других модов) + обычный бинд ниже
+            boolean xNow = false;
+            try { xNow = InputUtil.isKeyPressed(client.getWindow().getHandle(), GLFW.GLFW_KEY_X); } catch (Throwable ignored) { }
+            if (xNow && !prevKeyX && client.currentScreen == null) client.setScreen(new BestiaryScreen());
+            prevKeyX = xNow;
             while (bestiaryKey.wasPressed()) {
                 if (client.currentScreen == null) client.setScreen(new BestiaryScreen());
             }

@@ -227,7 +227,7 @@ public class BossManager {
                 st.handled = false;
                 st.age = 0;
                 ensureBar(st);
-                st.bar.setVisible(true);
+                if (st.bar != null) st.bar.setVisible(true);
                 return true;
             }
         }
@@ -261,8 +261,7 @@ public class BossManager {
             setAttr(boss, EntityAttributes.SCALE, d.scale);
             boss.setHealth(d.hp);
             boss.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, StatusEffectInstance.INFINITE, 0, false, false));
-            boss.setCustomName(Text.literal("Lv" + d.lvl + " 👑 " + d.name).formatted(d.key.equals("raid") ? Formatting.GOLD : Formatting.DARK_RED, Formatting.BOLD));
-            boss.setCustomNameVisible(true);
+            // v78: оверхед-надпись босса убрана по просьбе игрока
             if (!world.spawnEntity(boss)) { st.respawnTimer = 10; return; }
             initScores(server, boss, d.typeId, d.lvl, d.hp);
             String anchor = (int) d.x + " " + (int) d.y + " " + (int) d.z;
@@ -283,8 +282,7 @@ public class BossManager {
             st.meteors.clear();
             st.respawnTimer = 0;
             ensureBar(st);
-            st.bar.setVisible(true);
-            st.bar.setPercent(1.0f);
+            if (st.bar != null) { st.bar.setVisible(true); st.bar.setPercent(1.0f); }
         } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: boss spawn failed " + d.key, ex);
             st.respawnTimer = 40;
@@ -413,12 +411,7 @@ public class BossManager {
     // ---------- боссбар ----------
 
     private static void ensureBar(State st) {
-        if (st.bar == null) {
-            boolean raid = st.def.key.equals("raid");
-            st.bar = new ServerBossBar(Text.literal(st.def.name).formatted(raid ? Formatting.GOLD : Formatting.DARK_RED, Formatting.BOLD),
-                    raid ? BossBar.Color.YELLOW : BossBar.Color.RED, BossBar.Style.PROGRESS);
-            st.bar.setVisible(false);
-        }
+        // v78: боссбар убран по просьбе игрока — надписи сверху больше нет (st.bar всегда null)
     }
 
     private static void hideBar(State st) {
@@ -430,6 +423,7 @@ public class BossManager {
 
     private static void updateBar(ServerWorld world, State st, LivingEntity boss) {
         ensureBar(st);
+        if (st.bar == null) return; // v78: боссбара нет
         float max = boss.getMaxHealth();
         float pct = max > 0 ? boss.getHealth() / max : 0f;
         st.bar.setPercent(Math.max(0f, Math.min(1f, pct)));

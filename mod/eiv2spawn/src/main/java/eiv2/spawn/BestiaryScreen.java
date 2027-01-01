@@ -154,7 +154,7 @@ public class BestiaryScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        renderBackground(context, mouseX, mouseY, delta);
+        context.fill(0, 0, this.width, this.height, 0xFF0B0E13); // v78: глухой фон вместо туманного блюра
         refresh();
 
         int x = px(), y = py();
