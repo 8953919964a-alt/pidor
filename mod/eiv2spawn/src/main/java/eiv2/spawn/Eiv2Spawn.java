@@ -204,10 +204,10 @@ public class Eiv2Spawn implements ModInitializer {
     }
 
     /** v97: принудительное выживание через API + явный сброс полёта с пакетом клиенту.
-     *  changePlayerGamemode сам шлёт пакеты, но при уже-survival возвращает false без пакета —
+     *  changeGameMode сам шлёт пакеты, но при уже-survival может не переслать abilities —
      *  поэтому abilities чистим руками и шлём PlayerAbilitiesS2CPacket всегда. */
     public static void forceSurvival(MinecraftServer server, ServerPlayerEntity player) {
-        try { server.getPlayerManager().changePlayerGamemode(player, GameMode.SURVIVAL); } catch (Throwable ignored) { }
+        try { player.interactionManager.changeGameMode(GameMode.SURVIVAL); } catch (Throwable ignored) { } // v97 fix: PlayerManager.changePlayerGamemode в Yarn 1.21.4 нет — только так
         try {
             var ab = player.getAbilities();
             ab.allowFlying = false;
