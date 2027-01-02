@@ -671,7 +671,7 @@ public class CombatManager {
 
     private static String[] thematicT2(String mobPath) {
         return switch (mobPath) {
-            case "witch", "illusioner", "evoker", "bogged", "stray", "spider", "cave_spider",
+            case "illusioner", "evoker", "bogged", "stray", "spider", "cave_spider",
                  "slime", "magma_cube", "enderman", "guardian", "elder_guardian" -> ARMOR_T2M;
             default -> ARMOR_T2P;
         };

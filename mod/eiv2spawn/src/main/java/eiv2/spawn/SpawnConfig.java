@@ -70,7 +70,8 @@ public class SpawnConfig {
             if (Files.exists(file)) {
                 String text = Files.readString(file, StandardCharsets.UTF_8);
                 Root parsed = GSON.fromJson(text, Root.class);
-                if (parsed == null || parsed.version < 7) {
+                if (parsed == null || parsed.version < 8) {
+                    // v8: Страж маяка — визер-скелет вместо ведьмы (ведьмы убраны из мобов полностью)
                     // v7: линейная цепочка от выхода из города — уровень пачек растёт с расстоянием, точки >=42 бл. друг от друга
                     // v6: +первые пачки от выхода из города (first_2/first_1/first_3 на западном маршруте)
                     try (InputStream in = SpawnConfig.class.getResourceAsStream("/eiv2spawn/default_points.json")) {

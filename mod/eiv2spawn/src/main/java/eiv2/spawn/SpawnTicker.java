@@ -59,13 +59,13 @@ public class SpawnTicker {
         PREV_ALIVE.clear();
     }
 
-    /** Пассивная регенерация игрока: 5% макс. HP в секунду (0.25% за тик). v71: перенесена из датапака (player_tick20) в мод. */
+    /** Пассивная регенерация игрока: 3% макс. HP в секунду (0.15% за тик). v71/v109 (было 5%). */
     public static void onPlayerRegenTick(MinecraftServer server) {
         for (var p : server.getPlayerManager().getPlayerList()) {
             if (!p.isAlive() || p.isSpectator() || p.isCreative()) continue; // v89
             float max = p.getMaxHealth();
             if (max <= 0f || p.getHealth() >= max) continue;
-            p.heal(max * 0.0025f);
+            p.heal(max * 0.0015f); // v109: 3%/с
         }
     }
 
@@ -115,7 +115,13 @@ public class SpawnTicker {
                     if (TRACKED.contains(ent.getUuid())) continue;
                     String pt = null;
                     for (String t : tags) if (t.startsWith("e2pt_")) { pt = t.substring(5); break; }
-                    if (pt != null && curKeys.contains(pt)) { TRACKED.add(ent.getUuid()); adopted++; }
+                    boolean typeOk = false; // v109: тело не того типа, что в конфиге точки (старая ведьма Стража маяка) — в утиль
+                    if (pt != null) {
+                        SpawnConfig.Point cfgPt = SpawnConfig.byKey(pt);
+                        Identifier wantMob = cfgPt == null || cfgPt.mob == null ? null : Identifier.tryParse(cfgPt.mob);
+                        typeOk = wantMob != null && Registries.ENTITY_TYPE.getId(ent.getType()).equals(wantMob);
+                    }
+                    if (pt != null && curKeys.contains(pt) && typeOk) { TRACKED.add(ent.getUuid()); adopted++; }
                     else stale.add(ent);
                 }
                 if (st == 200) {

@@ -1,5 +1,5 @@
 {
- "version": 7,
+ "version": 8,
  "points": [
   {
    "key": "first_2",
@@ -471,7 +471,7 @@
   },
   {
    "key": "pack8_0",
-   "mob": "minecraft:witch",
+   "mob": "minecraft:wither_skeleton",
    "typeId": 8,
    "name": "Страж маяка",
    "lvl": 3,
@@ -479,11 +479,11 @@
    "pd": 2,
    "md": 4,
    "arm": 2,
-   "spd": 0.24,
+   "spd": 0.28,
    "scale": 1.0,
    "elite": true,
-   "hand": "minecraft:splash_potion",
-   "chest": "",
+   "hand": "minecraft:stone_sword",
+   "chest": "minecraft:chainmail_chestplate",
    "helmet": "",
    "x": 1058,
    "y": 69,
