@@ -35,6 +35,13 @@ public class DeathScreen extends Screen {
         super.render(context, mouseX, mouseY, delta);
     }
 
+    // v101: Esc НЕ закрываем экран смерти — иначе клиент остаётся «мёртвым» без экрана
+    // (дефолтный Screen.keyPressed по Esc зовёт close()), движения нет, предметы не берутся.
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        return true;
+    }
+
     @Override
     public boolean shouldPause() {
         return false;

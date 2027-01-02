@@ -38,6 +38,7 @@ public class Eiv2SpawnClient implements ClientModInitializer {
     private static volatile String pendingNpcRole = null; // v87: экран NPC — следующим тиком после ПКМ
     private static boolean prevKeyX = false; // v78: фронт клавиши X для бестиария
     private static boolean deathScreenActive = false; // v98: диагностика один раз на смерть
+    private static int deadTicks = 0; // v101: сколько тиков подряд клиент видит hp<=0
 
     @Override
     public void onInitializeClient() {
@@ -102,6 +103,26 @@ public class Eiv2SpawnClient implements ClientModInitializer {
                 String pendingRole = pendingNpcRole;
                 pendingNpcRole = null;
                 if (client.currentScreen == null) client.setScreen(new NpcScreen(pendingRole));
+            }
+            // v101: клиентский watchdog смерти. Серверный респавн мог потеряться за паузой/фокусом окна
+            // (latest-10: пауза ровно в секунду респавна, клиентское закрытие экрана не залогировано) —
+            // тогда клиент остаётся «мёртвым» при живом серверном игроке. Каждые 10 c шлём PERFORM_RESPAWN.
+            if (client.player.getHealth() <= 0.0F) {
+                deadTicks++;
+                if (deadTicks % 200 == 0) {
+                    Eiv2Spawn.LOGGER.warn("EIV2Spawn client: player dead {} ticks (hp={} screen={}), requesting perform-respawn",
+                            deadTicks, client.player.getHealth(), client.currentScreen == null ? "none" : client.currentScreen.getClass().getSimpleName());
+                    try {
+                        client.player.networkHandler.sendPacket(new net.minecraft.network.packet.c2s.play.ClientStatusC2SPacket(
+                                net.minecraft.network.packet.c2s.play.ClientStatusC2SPacket.Mode.PERFORM_RESPAWN));
+                    } catch (Throwable ignored) { }
+                }
+            } else {
+                if (deadTicks > 0) {
+                    Eiv2Spawn.LOGGER.info("EIV2Spawn client: alive again after {} dead ticks hp={} creative={} spectator={}",
+                            deadTicks, client.player.getHealth(), client.player.isCreative(), client.player.isSpectator());
+                }
+                deadTicks = 0;
             }
             // v77: смерть a la Elden Ring — ванильный экран смерти подменяем своим чёрным (авто-возрождение сервером)
             if (client.player.getHealth() <= 0.0F
