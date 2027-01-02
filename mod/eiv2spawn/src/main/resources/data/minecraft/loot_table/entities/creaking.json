@@ -381,6 +381,13 @@
           "operation": "add_value",
           "id": "e2:sword_t2l_mag",
           "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_speed",
+          "amount": -2.4,
+          "operation": "add_value",
+          "id": "e2:sword_t2l_spd",
+          "slot": "mainhand"
          }
         ],
         "minecraft:unbreakable": {}
@@ -450,6 +457,13 @@
           "amount": 6.2,
           "operation": "add_value",
           "id": "e2:staff_t2m_mag",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_speed",
+          "amount": -2.4,
+          "operation": "add_value",
+          "id": "e2:staff_t2m_spd",
           "slot": "mainhand"
          }
         ],
@@ -522,6 +536,13 @@
           "operation": "add_value",
           "id": "e2:axe_t2m_mag",
           "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_speed",
+          "amount": -2.4,
+          "operation": "add_value",
+          "id": "e2:axe_t2m_spd",
+          "slot": "mainhand"
          }
         ],
         "minecraft:unbreakable": {}
@@ -591,6 +612,13 @@
           "amount": 0.0,
           "operation": "add_value",
           "id": "e2:sword_t3_mag",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_speed",
+          "amount": -2.4,
+          "operation": "add_value",
+          "id": "e2:sword_t3_spd",
           "slot": "mainhand"
          }
         ],
@@ -662,6 +690,13 @@
           "operation": "add_value",
           "id": "e2:staff_t3_mag",
           "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_speed",
+          "amount": -2.4,
+          "operation": "add_value",
+          "id": "e2:staff_t3_spd",
+          "slot": "mainhand"
          }
         ],
         "minecraft:unbreakable": {}
@@ -731,6 +766,13 @@
           "amount": 0.0,
           "operation": "add_value",
           "id": "e2:axe_abyss_mag",
+          "slot": "mainhand"
+         },
+         {
+          "type": "minecraft:attack_speed",
+          "amount": -2.4,
+          "operation": "add_value",
+          "id": "e2:axe_abyss_spd",
           "slot": "mainhand"
          }
         ],

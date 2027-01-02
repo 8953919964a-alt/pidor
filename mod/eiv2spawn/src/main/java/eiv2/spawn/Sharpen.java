@@ -278,10 +278,12 @@ public class Sharpen {
         try {
             if (target.get(DataComponentTypes.ATTRIBUTE_MODIFIERS) != null && isWeapon(iid)) {
                 var ref = Registries.ATTRIBUTE.getEntry(Identifier.of("minecraft", "attack_damage")).orElse(null);
-                if (ref != null) {
+                var refSpd = Registries.ATTRIBUTE.getEntry(Identifier.of("minecraft", "attack_speed")).orElse(null); // v107: единая скорость оружия
+                if (ref != null && refSpd != null) {
                     var comp = AttributeModifiersComponent.builder()
                             .add(ref, new EntityAttributeModifier(Identifier.of("e2", iid + "_atk"), dp / 10.0 - 1, EntityAttributeModifier.Operation.ADD_VALUE), AttributeModifierSlot.MAINHAND)
                             .add(ref, new EntityAttributeModifier(Identifier.of("e2", iid + "_mag"), dm / 10.0, EntityAttributeModifier.Operation.ADD_VALUE), AttributeModifierSlot.MAINHAND)
+                            .add(refSpd, new EntityAttributeModifier(Identifier.of("e2", iid + "_spd"), -2.4, EntityAttributeModifier.Operation.ADD_VALUE), AttributeModifierSlot.MAINHAND) // v107
                             .build();
                     target.set(DataComponentTypes.ATTRIBUTE_MODIFIERS, comp);
                 }
