@@ -187,7 +187,11 @@ public class Eiv2Spawn implements ModInitializer {
                 server.getCommandManager().executeWithPrefix(src, "gamemode survival @s");
                 forceSurvival(server, player);
                 player.setInvulnerable(false);
-                player.setHealth(player.getMaxHealth());
+                if (player.getHealth() > 0.0F) player.setHealth(player.getMaxHealth());
+                // v99: загрузился мёртвым (hp=0 в сейве) — setHealth НЕ снимает флаг dead: получится
+                // «зомби» (hp>0, но мобы не агрятся, предметы не берутся, телепорты не работают).
+                // Такого не трогаем: DeathManager увидит hp<=0 и сделает НАСТОЯЩИЙ респавн (свежая сущность).
+                else LOGGER.warn("EIV2Spawn: {} loaded dead (hp=0) — leaving for DeathManager proper respawn", player.getName().getString());
             } catch (Throwable ignored) { }
             // v97: страховка от «пустоты» — загрузился под миром (или INIT-телепорт не сработал) -> на площадь
             if (player.getY() < -32.0) {

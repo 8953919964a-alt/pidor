@@ -31,7 +31,7 @@ public class DeathManager {
             if (watchEnd != null && tick % 20 == 0) {
                 try {
                     var ab = p.getAbilities();
-                    boolean dirty = p.isCreative() || p.isSpectator() || ab.flying || ab.allowFlying || ab.creativeMode || !p.isAlive() || p.isRemoved();
+                    boolean dirty = p.isCreative() || p.isSpectator() || ab.flying || ab.allowFlying || ab.creativeMode || !p.isAlive() || p.isDead() || p.isRemoved();
                     int nearMobs = 0;
                     var ww = server.getOverworld();
                     if (ww != null) {
@@ -39,9 +39,9 @@ public class DeathManager {
                             if (e.getCommandTags().contains("e2_mob") && e.squaredDistanceTo(p) <= 256.0) nearMobs++;
                         }
                     }
-                    Eiv2Spawn.LOGGER.info("EIV2Spawn: post-respawn watch {} hp={} creative={} spectator={} flying={} allowFlying={} abCreative={} alive={} removed={} pos={},{},{} mobsNear16={}{}",
+                    Eiv2Spawn.LOGGER.info("EIV2Spawn: post-respawn watch {} hp={} creative={} spectator={} flying={} allowFlying={} abCreative={} alive={} dead={} removed={} pos={},{},{} mobsNear16={}{}",
                             p.getName().getString(), p.getHealth(), p.isCreative(), p.isSpectator(),
-                            ab.flying, ab.allowFlying, ab.creativeMode, p.isAlive(), p.isRemoved(),
+                            ab.flying, ab.allowFlying, ab.creativeMode, p.isAlive(), p.isDead(), p.isRemoved(),
                             (int) p.getX(), (int) p.getY(), (int) p.getZ(), nearMobs,
                             dirty ? " *** DIRTY -> forceSurvival" : "");
                     if (dirty) Eiv2Spawn.forceSurvival(server, p);
@@ -51,6 +51,11 @@ public class DeathManager {
                 }
             }
             if (p.age < 40) { PENDING.remove(id); continue; } // v93: только зашёл/респавнулся — сначала отработает инит при входе, иначе DeathManager успевал убить игрока в момент загрузки
+            if (p.getHealth() > 0.0F && (p.isDead() || !p.isAlive())) { // v99: «зомби» — hp>0, но флаг dead стоит (загрузился мёртвым / оживили setHealth): гоним в обычный респавн-флоу ниже
+                Eiv2Spawn.LOGGER.warn("EIV2Spawn: zombie-dead player {} hp={} alive={} dead={} -> setHealth 0, DeathManager will respawn properly",
+                        p.getName().getString(), p.getHealth(), p.isAlive(), p.isDead());
+                p.setHealth(0.0F);
+            }
             if (p.getHealth() > 0.0F && p.getY() < -32.0 && !p.isSpectator()) { // v97: провалился/улетел под мир — на площадь, а не в пустоту
                 Eiv2Spawn.LOGGER.warn("EIV2Spawn: player {} below world y={}, rescuing to square", p.getName().getString(), (int) p.getY());
                 p.requestTeleport(991.5, 72.0, 178.5);
