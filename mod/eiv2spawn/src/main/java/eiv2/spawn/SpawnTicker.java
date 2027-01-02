@@ -280,6 +280,39 @@ public class SpawnTicker {
         return anchorY;
     }
 
+    /** v104: сухая колонка в точке (ноги+голова без жидкости, под ногами твёрдое). */
+    private static boolean isDryColumn(ServerWorld world, int bx, int feetY, int bz) {
+        BlockPos feet = new BlockPos(bx, feetY, bz);
+        BlockPos head = new BlockPos(bx, feetY + 1, bz);
+        BlockPos below = new BlockPos(bx, feetY - 1, bz);
+        if (!world.getBlockState(feet).getFluidState().isEmpty()) return false;
+        if (!world.getBlockState(head).getFluidState().isEmpty()) return false;
+        return world.getBlockState(below).isSolidBlock(world, below);
+    }
+
+    /** v104: точка спавна на сухой земле рядом с желаемой (спираль до 12 блоков). null — вокруг вода. */
+    private static double[] findDrySpot(ServerWorld world, double x, double z, int anchorY) {
+        int gy = groundY(world, x, z, anchorY);
+        if (isDryColumn(world, (int) Math.floor(x), gy, (int) Math.floor(z))) return new double[]{x, gy, z};
+        for (int r = 1; r <= 12; r++) {
+            for (int dx = -r; dx <= r; dx++) {
+                for (int dz = -r; dz <= r; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+                    double cx = x + dx, cz = z + dz;
+                    int gy2 = groundY(world, cx, cz, anchorY);
+                    if (isDryColumn(world, (int) Math.floor(cx), gy2, (int) Math.floor(cz))) return new double[]{cx, gy2, cz};
+                }
+            }
+        }
+        return null;
+    }
+
+    /** v104: высота сухой земли для телепортов домой (CombatManager вода->дом). */
+    public static int landY(ServerWorld world, double x, double z, int anchorY) {
+        double[] s = findDrySpot(world, x, z, anchorY);
+        return s != null ? (int) s[1] : groundY(world, x, z, anchorY);
+    }
+
     private static boolean spawnAt(MinecraftServer server, ServerWorld world, SpawnConfig.Point p, double ox, double oz) {
       try {
         Identifier id = (p.mob == null) ? null : Identifier.tryParse(p.mob);
@@ -294,8 +327,9 @@ public class SpawnTicker {
         pnbt.putBoolean("PersistenceRequired", true);
         e.readNbt(pnbt);
 
-        int sy = groundY(world, p.x + ox, p.z + oz, p.y); // v92: на реальной земле, а не p.y+drop в воздухе/кронах
-        e.setPosition(p.x + ox, sy, p.z + oz); // v79: джиттер пачки по радиусу вокруг точки
+        double[] spot = findDrySpot(world, p.x + ox, p.z + oz, p.y); // v104: только сухая земля, в воде не спавним
+        if (spot == null) return false; // вокруг точки одна вода — спавн отложится (очередь повторит через 5 c)
+        e.setPosition(spot[0], spot[1], spot[2]); // v79: джиттер пачки по радиусу вокруг точки
         e.setSilent(true);
         e.addCommandTag("e2_mob");
         e.addCommandTag(p.elite ? "e2_elite" : "e2_white");
@@ -308,7 +342,7 @@ public class SpawnTicker {
         if (e instanceof LivingEntity living) {
             if (e instanceof SlimeEntity slime) slime.setSize(1, false); // v65: ДО атрибутов — setSize пересчитывал max_health в 1 (HP 22/1)
             setAttr(living, EntityAttributes.MAX_HEALTH, p.hp);
-            setAttr(living, EntityAttributes.ATTACK_DAMAGE, p.pd);
+            setAttr(living, EntityAttributes.ATTACK_DAMAGE, CombatManager.mobDamage(p.pd, p.lvl)); // v104: ×1.5 + рост по уровню
             setAttr(living, EntityAttributes.ARMOR, p.arm);
             setAttr(living, EntityAttributes.KNOCKBACK_RESISTANCE, 1.0);
             setAttr(living, EntityAttributes.FOLLOW_RANGE, 32.0);
@@ -333,7 +367,7 @@ public class SpawnTicker {
             living.setHealth((float) p.hp);
             if (EventManager.bloodMoonActive()) { // v85: кровавая луна усиливает и свежих мобов
                 setAttr(living, EntityAttributes.MAX_HEALTH, p.hp * 1.3);
-                setAttr(living, EntityAttributes.ATTACK_DAMAGE, p.pd * 1.4);
+                setAttr(living, EntityAttributes.ATTACK_DAMAGE, CombatManager.mobDamage(p.pd, p.lvl) * 1.4); // v104
                 living.setHealth((float) (p.hp * 1.3));
             }
         }

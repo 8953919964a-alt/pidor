@@ -257,7 +257,7 @@ public class BossManager {
             boss.addCommandTag("e2_mob");
             boss.addCommandTag("e2_boss");
             boss.addCommandTag("e2_boss_" + d.key);
-            double hpEff = d.hp, atkEff = d.pd;
+            double hpEff = d.hp, atkEff = CombatManager.mobDamage(d.pd, d.lvl); // v104: ×1.5 + рост по уровню
             if (EventManager.bloodMoonActive()) { hpEff *= 1.3; atkEff *= 1.4; } // v85: кровавая луна усиливает и свежих боссов
             setAttr(boss, EntityAttributes.MAX_HEALTH, hpEff);
             setAttr(boss, EntityAttributes.ATTACK_DAMAGE, atkEff);
@@ -337,7 +337,7 @@ public class BossManager {
             for (String t : extraTags) le.addCommandTag(t);
             if (le instanceof SlimeEntity slime) slime.setSize(1, false); // v65: до атрибутов, иначе max_health пересчитается в размер^2
             setAttr(le, EntityAttributes.MAX_HEALTH, hp);
-            setAttr(le, EntityAttributes.ATTACK_DAMAGE, pd);
+            setAttr(le, EntityAttributes.ATTACK_DAMAGE, CombatManager.mobDamage(pd, lvl)); // v104
             setAttr(le, EntityAttributes.ARMOR, arm);
             setAttr(le, EntityAttributes.KNOCKBACK_RESISTANCE, 1.0);
             setAttr(le, EntityAttributes.FOLLOW_RANGE, 32.0);
@@ -398,6 +398,12 @@ public class BossManager {
         } else {
             runAs(server, p, "scoreboard players set @s e2_pit_" + d.key + " " + (pit + 1));
         }
+        // v104: с боссов падает штормовая броня t3 (35% — случайная часть сета)
+        if (Math.random() < 0.35) {
+            String[] t3 = {"helm_t3", "chest_t3", "legs_t3", "boots_t3"};
+            String snbt104 = ItemData.SNBT.get(t3[(int) (Math.random() * t3.length)]);
+            if (snbt104 != null) runAs(server, p, "give @s " + snbt104 + " 1");
+        }
         if (d.key.equals("raid")) {
             runAs(server, p, "scoreboard players add @s e2_raidkills 1");
             int rec = score(p, "e2_recipes");
@@ -424,8 +430,17 @@ public class BossManager {
 
     // ---------- боссбар ----------
 
+    private static Text barTitle(Def d, int hp, int max) { // v104: заголовок боссбара с цифрами HP
+        return Text.literal("Lv" + d.lvl + " " + d.name + "  ")
+                .append(Text.literal("❤" + hp + "/" + max).formatted(Formatting.RED));
+    }
+
     private static void ensureBar(State st) {
-        // v78: боссбар убран по просьбе игрока — надписи сверху больше нет (st.bar всегда null)
+        // v104: боссбар возвращён по просьбе игрока (был убран в v78). Архаэль/Сердце Бездны — золотые, остальные красные.
+        if (st.bar != null) return;
+        BossBar.Color color = (st.def.typeId == 25 || st.def.typeId == 30) ? BossBar.Color.GOLD : BossBar.Color.RED;
+        st.bar = new ServerBossBar(barTitle(st.def, st.def.hp, st.def.hp), color, BossBar.Style.PROGRESS);
+        st.bar.setPercent(1.0f);
     }
 
     private static void hideBar(State st) {
@@ -441,6 +456,7 @@ public class BossManager {
         float max = boss.getMaxHealth();
         float pct = max > 0 ? boss.getHealth() / max : 0f;
         st.bar.setPercent(Math.max(0f, Math.min(1f, pct)));
+        st.bar.setName(barTitle(st.def, (int) Math.ceil(boss.getHealth()), (int) Math.max(1, Math.round(max)))); // v104: живые цифры HP
         st.bar.setVisible(true);
         List<ServerPlayerEntity> want = new ArrayList<>();
         for (ServerPlayerEntity p : world.getPlayers(pl -> true)) {

@@ -727,7 +727,8 @@
          "{\"text\":\"Расходник заточки: у кузнеца или ПКМ звездой по оружию.\",\"color\":\"gray\",\"italic\":false}",
          "{\"text\":\"При провале предмет ЛОМАЕТСЯ.\",\"color\":\"red\",\"italic\":false}"
         ],
-        "minecraft:unbreakable": {}
+        "minecraft:unbreakable": {},
+        "minecraft:max_stack_size": 64
        }
       }
      ],

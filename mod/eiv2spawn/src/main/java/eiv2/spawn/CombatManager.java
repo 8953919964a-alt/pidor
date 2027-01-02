@@ -237,11 +237,23 @@ public class CombatManager {
                 total += DamageUtil.getDamageLeft(entity, tagBonus10 / 10f, src, armor, tough);
             }
 
-            // v92 вампиризм: хил = wvamp% от РЕАЛЬНО нанесённого урона (total — после брони и крита:
+            // v104: зеркало ванильного hurtTime-гейта (LAST_HIT восстановлен). Раньше этот гейт был убран
+            // (v86), из-за чего КАЖДЫЙ клик автокликера начислял вамп-хил и попап, хотя HP моба резался
+            // ванильным гейтом (урон «не проходил», а хил капал с каждого клика — отсюда море хила).
+            // Теперь: в окне hurtTime>5 клики слабее прошлого удара молча отменяются; попап/вамп — только
+            // от эффективного урона (effective), который реально снимет HP.
+            HitRec prevHit = LAST_HIT.get(entity.getUuid());
+            float effective = total;
+            if (prevHit != null && entity.hurtTime > 5) {
+                if (total <= prevHit.amt) return false;
+                effective = total - prevHit.amt;
+            }
+
+            // v92 вампиризм: хил = wvamp% от РЕАЛЬНО нанесённого урона (effective — после брони, крита и hurt-гейта:
             // 4.5 урона при 4% = 0.18 HP с удара). На полном HP банк НЕ копится (раньше запас с фулл-HP
             // хилов выливал всё разом после первого твоего ранения) и сам банк обрезан.
             if (wvamp >= 1 && player.getHealth() < player.getMaxHealth()) {
-                int heal = Math.round(total * wvamp); // сотые HP: total * wvamp%
+                int heal = Math.round(effective * wvamp); // сотые HP: effective * wvamp%
                 if (heal >= 1) {
                     int pendNow = PlayerStats.getScore(server, player, "e2_pend");
                     PlayerStats.setScore(server, player, "e2_pend", Math.min(pendNow + heal, 300));
@@ -249,8 +261,8 @@ public class CombatManager {
                 }
             }
 
-            // v86: зеркальный гейт LAST_HIT убран — при attack_speed=1024 он съедал легитимные
-            // удары игрока (урон «не проходил» на частых кликах). Режет ванильный hurtTime моба.
+            // v104: зеркальный гейт LAST_HIT выше (hurtTime>5) — легитимные клики с темпом ванили он не ест:
+            // к моменту следующего честного удара hurtTime уже <=5.
 
             // Капитан (typeid 10) на первом ударе зовёт утопленников
             if (typeId == 10 && CAPTAINS.add(entity.getUuid())) {
@@ -259,11 +271,14 @@ public class CombatManager {
 
             // v92 попап: цифра = реально нанесённый урон целиком (раньше белый показывал обрезок от
             // сырого урона оружия, крит — десятые бонуса; числа не сходились ни с чем). Крит — золотой.
-            int shownDamage = Math.max(1, Math.round(total));
+            int shownDamage = Math.max(1, Math.round(effective)); // v104
             spawnPopup(world, entity, "-" + shownDamage, crit ? Formatting.GOLD : Formatting.WHITE);
 
             // применяем посчитанный урон своим типом (броня уже учтена по частям)
             if (total > 0) {
+                HitRec appliedRec = LAST_HIT.get(entity.getUuid()); // v104: запоминаем полный удар для hurt-гейта
+                if (appliedRec == null) { appliedRec = new HitRec(); LAST_HIT.put(entity.getUuid(), appliedRec); }
+                appliedRec.tick = now; appliedRec.amt = total;
                 RegistryEntry.Reference<DamageType> bypass = null; // v100: свежая запись из ТЕКУЩЕГО реестра мира, без static-кэша
                 try { bypass = world.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(MELEE_ID).orElse(null); } catch (Throwable ignored) { }
                 if (bypass != null) {
@@ -293,7 +308,7 @@ public class CombatManager {
                 le.setSilent(true);
                 le.addCommandTag("e2_mob");
                 setAttr(le, EntityAttributes.MAX_HEALTH, 22);
-                setAttr(le, EntityAttributes.ATTACK_DAMAGE, 3);
+                setAttr(le, EntityAttributes.ATTACK_DAMAGE, mobDamage(3, 4)); // v104
                 setAttr(le, EntityAttributes.ARMOR, 1);
                 setAttr(le, EntityAttributes.KNOCKBACK_RESISTANCE, 1.0);
                 setAttr(le, EntityAttributes.FOLLOW_RANGE, 32.0);
@@ -408,6 +423,7 @@ public class CombatManager {
                     if (snbt != null) Eiv2Spawn.runSilent(server, "give " + killer.getName().getString() + " " + snbt + " 1");
                 } catch (Throwable ignored) { }
             }
+            try { rollArmorDrop(server, killer, entity, typeId); } catch (Throwable ignored) { } // v104: тематическая броня
             scheduleVacuum(killer);
             setEntityScore(server, entity, "e2_mtype", 0);
         } catch (Throwable ex) {
@@ -504,7 +520,8 @@ public class CombatManager {
     public static void updateNameplate(MinecraftServer server, LivingEntity le) {
         int hp10 = (int) (le.getHealth() * 10f);
         int lasthp = getEntityScore(server, le, "e2_lasthp");
-        if (hp10 == lasthp) return;
+        boolean nameMissing = le.getCustomName() == null || !le.isCustomNameVisible(); // v104: у части элиток HP не видно — имя потеряно, а кэш lasthp не даёт перерисовать
+        if (hp10 == lasthp && !nameMissing) return;
         setEntityScore(server, le, "e2_lasthp", hp10);
         int typeId = getEntityScore(server, le, "e2_typeid");
         if (typeId < 0 || typeId >= NAMES.length || NAMES[typeId] == null) return;
@@ -533,6 +550,20 @@ public class CombatManager {
             updateNameplate(server, le);
             if (!le.hasStatusEffect(StatusEffects.FIRE_RESISTANCE)) {
                 le.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, 600, 0, true, false));
+            }
+            // v104: мобы не живут в воде — оказался в воде, возвращаемся домой на сухую землю точки
+            if (!tags.contains("e2_boss") && e.isTouchingWater()) {
+                String ptKeyW = null;
+                for (String t : tags) if (t.startsWith("e2pt_")) { ptKeyW = t.substring(5); break; }
+                if (ptKeyW != null) {
+                    SpawnConfig.Point homeW = SpawnConfig.byKey(ptKeyW);
+                    if (homeW != null) {
+                        int gyW = SpawnTicker.landY(world, homeW.x, homeW.z, homeW.y);
+                        e.setPosition(homeW.x, gyW, homeW.z);
+                        e.setVelocity(Vec3d.ZERO);
+                        if (e instanceof MobEntity meW) meW.setTarget(null);
+                    }
+                }
             }
             // v102: поводок ДОМОЙ — моб дальше 24 блоков от своей точки возвращается на точку.
             // Иначе пачки гнались за игроком прямо в город (топляки в городских улицах, latest-11).
@@ -620,6 +651,45 @@ public class CombatManager {
                 Eiv2Spawn.LOGGER.error("EIV2Spawn: combat scan error", ex);
             }
         }
+    }
+
+    /** v104: урон мобов по игроку. База точек/боссов ×1.5, и +6% за каждый уровень выше 1
+     *  (ур.1 ≈×1.5, ур.5 ≈×1.9, ур.9 ≈×2.2 от базовой pd). Применяется в SpawnTicker/BossManager при спавне. */
+    public static double mobDamage(double basePd, int lvl) {
+        int l = Math.max(1, lvl);
+        return basePd * 1.5 * (1.0 + (l - 1) * 0.06);
+    }
+
+    // v104: бонусный дроп брони по темам мобов (поверх лут-таблиц, где у всех белых падает только t1).
+    // Физ. сеты — Морской (t2p), маг. — Глубин (t2m); элитки и поздние белые дают также Шторм (t3).
+    private static final String[] ARMOR_T2P = {"helm_t2p", "chest_t2p", "legs_t2p", "boots_t2p"};
+    private static final String[] ARMOR_T2M = {"helm_t2m", "chest_t2m", "legs_t2m", "boots_t2m"};
+    private static final String[] ARMOR_T3 = {"helm_t3", "chest_t3", "legs_t3", "boots_t3"};
+
+    private static String[] thematicT2(String mobPath) {
+        return switch (mobPath) {
+            case "witch", "illusioner", "evoker", "bogged", "stray", "spider", "cave_spider",
+                 "slime", "magma_cube", "enderman", "guardian", "elder_guardian" -> ARMOR_T2M;
+            default -> ARMOR_T2P;
+        };
+    }
+
+    private static void rollArmorDrop(MinecraftServer server, ServerPlayerEntity killer, LivingEntity entity, int typeId) {
+        boolean elite = entity.getCommandTags().contains("e2_elite");
+        double t2chance, t3chance;
+        if (elite) { t2chance = 0.15; t3chance = 0.04; }
+        else if (typeId >= 12 && typeId <= 17) { t2chance = 0.08; t3chance = 0.01; }
+        else { t2chance = 0.02; t3chance = 0.0; }
+        String pick = null;
+        if (t3chance > 0 && RAND.nextDouble() < t3chance) {
+            pick = ARMOR_T3[RAND.nextInt(ARMOR_T3.length)];
+        } else if (RAND.nextDouble() < t2chance) {
+            String[] set = thematicT2(Registries.ENTITY_TYPE.getId(entity.getType()).getPath());
+            pick = set[RAND.nextInt(set.length)];
+        }
+        if (pick == null) return;
+        String snbt = ItemData.SNBT.get(pick);
+        if (snbt != null) Eiv2Spawn.runSilent(server, "give " + killer.getName().getString() + " " + snbt + " 1");
     }
 
     private static void setAttr(LivingEntity living, RegistryEntry<EntityAttribute> attr, double value) {
