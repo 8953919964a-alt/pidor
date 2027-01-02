@@ -90,6 +90,8 @@ public class NpcManager {
         SESSION_ROLES.clear();
         PAGES.clear();
         ARCHSEL.clear();
+        DLG.clear();
+        DLG_ROLE.clear();
     }
 
     /** v82: при входе/респавне выбрасываем старых NPC (тела из сейва могли не попасть клиенту
@@ -187,7 +189,11 @@ public class NpcManager {
             return PlayerStats.getScore(server, best, "e2_cls") == 0 ? "!" : "";
         }
         if ("lorekeeper".equals(role)) {
-            return PlayerStats.getScore(server, best, "e2_intro") < 3 ? "!" : "";
+            if (PlayerStats.getScore(server, best, "e2_intro") < 3) return "!";
+            int daily = PlayerStats.getScore(server, best, "e2_daily"); // v85: дейлик Млады
+            if (daily == 0) return "!";
+            if (daily >= 1 && daily <= 4 && dailyCompleteSrv(server, best)) return "?";
+            return "";
         }
         int stage = PlayerStats.getScore(server, best, "e2_qstage");
         switch (stage) {
@@ -401,6 +407,9 @@ public class NpcManager {
 
     private static final Map<UUID, Integer> PAGES = new HashMap<>();
     private static final Map<UUID, Integer> ARCHSEL = new HashMap<>();
+    /** v85: ветвящиеся диалоги — текущий узел разговора и роль собеседника на игрока. */
+    private static final Map<UUID, Integer> DLG = new HashMap<>();
+    private static final Map<UUID, String> DLG_ROLE = new HashMap<>();
 
     private static int runAs(MinecraftServer server, ServerPlayerEntity p, String cmd) {
         try {
@@ -571,6 +580,8 @@ public class NpcManager {
             SESSION_ROLES.put(player.getUuid(), d != null ? d.roleId : 0);
             PAGES.putIfAbsent(player.getUuid(), 0);
             ARCHSEL.putIfAbsent(player.getUuid(), 0);
+            DLG.remove(player.getUuid()); // v85: разговор всегда начинается с начала
+            DLG_ROLE.remove(player.getUuid());
             drawGui(world, player, inv, role);
             Text title = Text.literal(d != null ? d.name : role)
                     .formatted(d != null ? d.color : Formatting.WHITE, Formatting.BOLD);
@@ -582,6 +593,11 @@ public class NpcManager {
     }
 
     private static void drawGui(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv, String role) {
+        Integer dlg = DLG.get(p.getUuid()); // v85: открытый диалог перехватывает страницу роли
+        if (dlg != null && dlg > 0 && role.equals(DLG_ROLE.get(p.getUuid()))) {
+            drawDialogue(world, p, inv, role, dlg);
+            return;
+        }
         switch (role) {
             case "elder" -> drawElder(world, p, inv);
             case "merchant" -> drawMerchant(world, p, inv);
@@ -602,12 +618,18 @@ public class NpcManager {
             Def d = null;
             for (Def dd : DEFS) if (dd.roleId == roleId) d = dd;
             if (d == null) return;
+            Integer dlgNow = DLG.get(p.getUuid()); // v85: клики внутри диалога
+            if (dlgNow != null && dlgNow > 0 && d.key.equals(DLG_ROLE.get(p.getUuid()))) {
+                dialogueClick(world, p, inv, d.key, dlgNow, slot);
+                return;
+            }
             Eiv2Spawn.LOGGER.info("EIV2Spawn: gui click role={} slot={} player={}", d.key, slot, p.getName().getString());
             drawGui(world, p, inv, d.key); // кнопки остаются на месте: предмет не берётся
             switch (d.key) {
                 case "elder" -> elderClick(world, p, inv, slot);
                 case "merchant" -> merchantClick(world, p, inv, slot);
                 case "trainer" -> trainerClick(world, p, inv, slot);
+                case "smith" -> smithClick(world, p, inv, slot);
                 case "crafter" -> crafterClick(world, p, inv, slot);
                 case "archivist" -> archivistClick(world, p, inv, slot);
                 case "lorekeeper" -> lorekeeperClick(world, p, inv, slot);
@@ -674,6 +696,7 @@ public class NpcManager {
     }
 
     private static void elderClick(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv, int slot) {
+        if (slot == 22) { startDialogue(world, p, inv, "elder", 100); return; } // v85: ветвящийся диалог
         if (slot != 4) return;
         MinecraftServer srv = world.getServer();
         int stage = sc(srv, p, "e2_qstage");
@@ -785,9 +808,26 @@ public class NpcManager {
         int intro = sc(srv, p, "e2_intro");
         int page = PAGES.getOrDefault(p.getUuid(), 0);
         if (intro >= 3) {
+            // v85: после сказки — хаб ветвящегося разговора; дейлик живёт в узле 710
+            normalizeDaily(srv, p, world);
+            int daily = sc(srv, p, "e2_daily");
+            List<Text> lore = new ArrayList<>();
+            lore.add(Text.literal("Сказка рассказана. Чаю?").formatted(Formatting.GRAY));
+            if (daily == 9) {
+                lore.add(Text.literal("Дело дня на сегодня уже сдано.").formatted(Formatting.GREEN));
+            } else if (daily >= 1 && daily <= 4) {
+                lore.add(Text.literal("Дело дня: " + dailyName(daily) + " (" + dailyProgressSrv(srv, p) + ")").formatted(Formatting.GOLD));
+            } else {
+                lore.add(Text.literal("Новое дело дня ждёт тебя ниже.").formatted(Formatting.GOLD));
+            }
             setSlot(inv, 4, namedItem(world, "minecraft:book", 1,
-                    Text.literal("Ты уже слышал сказку, путник").formatted(Formatting.GREEN, Formatting.BOLD),
-                    List.of(Text.literal("Ульрик ждёт на площади — первое задание за тобой.").formatted(Formatting.GRAY))));
+                    Text.literal("Сказительница Млада").formatted(Formatting.DARK_AQUA, Formatting.BOLD), lore));
+            dlgChoice(world, inv, 19, "minecraft:clock", "Ежедневные дела", Formatting.GOLD, "Новое дело каждый день у Млады");
+            dlgChoice(world, inv, 20, "minecraft:paper", "О городе и людях", Formatting.AQUA, null);
+            dlgChoice(world, inv, 21, "minecraft:rotten_flesh", "О тварях и боссах", Formatting.RED, null);
+            dlgChoice(world, inv, 22, "minecraft:redstone", "О набегах и Кровавой луне", Formatting.DARK_RED, null);
+            dlgChoice(world, inv, 23, "minecraft:compass", "Советы путнику", Formatting.YELLOW, null);
+            dlgChoice(world, inv, 26, "minecraft:barrier", "Уйти", Formatting.GRAY, null);
         } else {
             page = Math.max(0, Math.min(2, page));
             List<Text> lore = new ArrayList<>();
@@ -808,14 +848,25 @@ public class NpcManager {
                         Text.literal("◀ Назад").formatted(Formatting.GRAY, Formatting.BOLD), List.of()));
             }
         }
-        setSlot(inv, 22, namedItem(world, "minecraft:name_tag", 1,
-                Text.literal("Сказительница Млада").formatted(Formatting.DARK_AQUA, Formatting.BOLD),
-                List.of(Text.literal("Дом у площади. Сказки — моя работа.").formatted(Formatting.GRAY))));
+        if (intro < 3) { // v85: в хабе слот 22 занят веткой разговора
+            setSlot(inv, 22, namedItem(world, "minecraft:name_tag", 1,
+                    Text.literal("Сказительница Млада").formatted(Formatting.DARK_AQUA, Formatting.BOLD),
+                    List.of(Text.literal("Дом у площади. Сказки — моя работа.").formatted(Formatting.GRAY))));
+        }
     }
 
     private static void lorekeeperClick(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv, int slot) {
         MinecraftServer srv = world.getServer();
         int intro = sc(srv, p, "e2_intro");
+        if (intro >= 3) { // v85: хаб разговора после сказки
+            if (slot == 19) { startDialogue(world, p, inv, "lorekeeper", 710); return; }
+            if (slot == 20) { startDialogue(world, p, inv, "lorekeeper", 701); return; }
+            if (slot == 21) { startDialogue(world, p, inv, "lorekeeper", 702); return; }
+            if (slot == 22) { startDialogue(world, p, inv, "lorekeeper", 703); return; }
+            if (slot == 23) { startDialogue(world, p, inv, "lorekeeper", 704); return; }
+            if (slot == 26) { p.closeHandledScreen(); return; }
+            return;
+        }
         int page = PAGES.getOrDefault(p.getUuid(), 0);
         if (slot == 26) {
             if (intro >= 3) { p.closeHandledScreen(); return; }
@@ -843,8 +894,9 @@ public class NpcManager {
 
     // ---------- Торговка (лавка) ----------
 
-    private static final String[] BUY_ITEMS = {"potion_hp", "star_s", "star_b"};
-    private static final int[] BUY_PRICES = {12, 60, 250};
+    private static final String[] BUY_ITEMS = {"potion_hp", "star_s", "star_b", "scroll_square", "scroll_exit"};
+    private static final int[] BUY_PRICES = {12, 60, 250, 40, 40};
+    private static final int[] BUY_SLOTS = {0, 1, 2, 3, 5}; // v85: свитки по бокам от таблички торговки
     private static final String[] SELL_ITEMS = {"lake_ore", "bay_flower", "lake_iron", "flower_essence", "pearl", "candle"};
     private static final int[] SELL_PRICES = {4, 3, 10, 9, 40, 35};
 
@@ -853,9 +905,12 @@ public class NpcManager {
         setSlot(inv, 4, namedItem(world, "minecraft:emerald", 1, Text.literal("Торговка Ярина").formatted(Formatting.AQUA, Formatting.BOLD),
                 List.of(Text.literal("Покупка — верхний ряд, продажа — нижний").formatted(Formatting.GRAY))));
         for (int i = 0; i < BUY_ITEMS.length; i++) {
-            setSlot(inv, i, namedItem(world, BUY_ITEMS[i], 1, null,
+            setSlot(inv, BUY_SLOTS[i], namedItem(world, BUY_ITEMS[i], 1, null,
                     List.of(Text.literal("Купить — " + BUY_PRICES[i] + " монет").formatted(Formatting.GOLD))));
         }
+        setSlot(inv, 8, namedItem(world, "minecraft:name_tag", 1,
+                Text.literal("Поговорить").formatted(Formatting.AQUA, Formatting.BOLD),
+                List.of(Text.literal("Ярина знает толк в товарах и ценах").formatted(Formatting.GRAY))));
         for (int i = 0; i < SELL_ITEMS.length; i++) {
             setSlot(inv, 18 + i, namedItem(world, SELL_ITEMS[i], 1,
                     Text.literal("Продать всё: " + itemName(SELL_ITEMS[i])).formatted(Formatting.YELLOW),
@@ -865,14 +920,17 @@ public class NpcManager {
 
     private static void merchantClick(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv, int slot) {
         MinecraftServer srv = world.getServer();
-        if (slot >= 0 && slot < BUY_ITEMS.length) {
-            int price = BUY_PRICES[slot];
+        if (slot == 8) { startDialogue(world, p, inv, "merchant", 200); return; } // v85: диалог
+        int buyIdx = -1;
+        for (int i = 0; i < BUY_SLOTS.length; i++) if (BUY_SLOTS[i] == slot) buyIdx = i;
+        if (buyIdx >= 0) {
+            int price = BUY_PRICES[buyIdx];
             int money = sc(srv, p, "e2_money");
             if (money < price) {
                 tell(p, "Не хватает монет.", Formatting.RED);
             } else {
                 setSc(srv, p, "e2_money", money - price);
-                giveItem(world, p, BUY_ITEMS[slot], 1);
+                giveItem(world, p, BUY_ITEMS[buyIdx], 1);
                 snd(p, "minecraft:entity.item.pickup");
             }
         } else if (slot >= 18 && slot < 18 + SELL_ITEMS.length) {
@@ -901,6 +959,9 @@ public class NpcManager {
             String[] names = {"", "Мечник", "Маг", "Танк"};
             setSlot(inv, 13, namedItem(world, "minecraft:enchanted_book", 1,
                     Text.literal("Класс уже выбран: " + names[cls]).formatted(Formatting.GRAY), null));
+            setSlot(inv, 22, namedItem(world, "minecraft:name_tag", 1,
+                    Text.literal("Поговорить").formatted(Formatting.GREEN, Formatting.BOLD),
+                    List.of(Text.literal("Олаф расскажет про классы").formatted(Formatting.GRAY))));
             return;
         }
         setSlot(inv, 11, namedItem(world, "sword_t1", 1, Text.literal("Мечник").formatted(Formatting.RED, Formatting.BOLD),
@@ -913,10 +974,14 @@ public class NpcManager {
                 List.of(Text.literal("⚔ Физ. урон: 6").formatted(Formatting.RED),
                         Text.literal("💥 Крит: 8% • 🩸 Вампиризм: 6%").formatted(Formatting.GRAY),
                         Text.literal("Стартовый сет + щит").formatted(Formatting.GRAY))));
+        setSlot(inv, 22, namedItem(world, "minecraft:name_tag", 1,
+                Text.literal("Поговорить").formatted(Formatting.GREEN, Formatting.BOLD),
+                List.of(Text.literal("Олаф расскажет про классы").formatted(Formatting.GRAY))));
     }
 
     private static void trainerClick(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv, int slot) {
         MinecraftServer srv = world.getServer();
+        if (slot == 22) { startDialogue(world, p, inv, "trainer", 300); return; } // v85: диалог
         int clsSlot = slot == 11 ? 1 : slot == 13 ? 2 : slot == 15 ? 3 : 0;
         if (clsSlot == 0) return;
         if (sc(srv, p, "e2_cls") >= 1) {
@@ -935,6 +1000,10 @@ public class NpcManager {
         snd(p, "minecraft:entity.player.levelup");
         tell(p, "✔ Класс выбран! Квесты — у Старейшины Ульрика на площади.", Formatting.GREEN);
         drawGui(world, p, inv, "trainer");
+    }
+
+    private static void smithClick(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv, int slot) {
+        if (slot == 22) startDialogue(world, p, inv, "smith", 400); // v85: диалог у таблички Дурина
     }
 
     // ---------- Кузнец (заточка живёт в моде — ПКМ звездой) ----------
@@ -995,6 +1064,7 @@ public class NpcManager {
 
     private static void crafterClick(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv, int slot) {
         MinecraftServer srv = world.getServer();
+        if (slot == 4) { startDialogue(world, p, inv, "crafter", 500); return; } // v85: диалог по табличке
         int page = PAGES.getOrDefault(p.getUuid(), 0);
         int totalPages = Math.max(1, (RecipeData.RECIPES.length + CRAFT_PER_PAGE - 1) / CRAFT_PER_PAGE);
         if (slot == 0 && page > 0) {
@@ -1088,6 +1158,7 @@ public class NpcManager {
     private static void archivistClick(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv, int slot) {
         int sel = ARCHSEL.getOrDefault(p.getUuid(), 0);
         int page = PAGES.getOrDefault(p.getUuid(), 0);
+        if (sel == 0 && slot == 4) { startDialogue(world, p, inv, "archivist", 600); return; } // v85: диалог по табличке
         if (sel > 0) {
             if (slot == 0) ARCHSEL.put(p.getUuid(), 0);
         } else {
@@ -1101,6 +1172,268 @@ public class NpcManager {
             }
         }
         drawGui(world, p, inv, "archivist");
+    }
+
+    // ---------- v85: ветвящиеся диалоги + дейлики Млады ----------
+
+    private static void startDialogue(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv, String role, int node) {
+        DLG.put(p.getUuid(), node);
+        DLG_ROLE.put(p.getUuid(), role);
+        snd(p, "minecraft:ui.button.click");
+        drawGui(world, p, inv, role);
+    }
+
+    private static void closeDialogue(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv, String role) {
+        DLG.remove(p.getUuid());
+        DLG_ROLE.remove(p.getUuid());
+        snd(p, "minecraft:ui.button.click");
+        drawGui(world, p, inv, role);
+    }
+
+    private static void dlgChoice(ServerWorld world, SimpleInventory inv, int slot, String mat, String title, Formatting col, String sub) {
+        setSlot(inv, slot, namedItem(world, mat, 1,
+                Text.literal(title).formatted(col, Formatting.BOLD),
+                sub != null ? List.of(Text.literal(sub).formatted(Formatting.GRAY)) : List.of()));
+    }
+
+    private static void drawDialogue(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv, String role, int node) {
+        fillAll(inv, "black");
+        if (node == 710) { drawDailyPage(world, p, inv); return; } // дейлик Млады — отдельная страница
+        String title = "Разговор";
+        Formatting col = Formatting.GOLD;
+        List<String> lines = new ArrayList<>();
+        switch (node) {
+            case 100 -> { title = "Старейшина Ульрик"; lines = List.of("Площадь — сердце города, путник.", "Спрашивай о городе, о глубине", "или о деле у Млады."); }
+            case 101 -> { title = "О городе"; lines = List.of("Город живёт вокруг площади: Ярина торгует,", "Дурин точит, Олаф учит классу, Ремиус варит,", "Таль знает всех тварей, а Млада сказывает", "сказки в доме на востоке.", "За воротами — дороги и пачки тварей."); }
+            case 102 -> { title = "О глубине"; lines = List.of("Дальше площади барьеры падают с боссов", "и сильных элиток. Три осколка отпирают", "врата к Архаэлю (902, 304).", "За ним — граница, а там и Сердце Бездны", "на дальнем юго-востоке (1340, -300)."); }
+            case 103 -> { title = "О деле Млады"; col = Formatting.AQUA; lines = List.of("Ежедневные дела ведёт Млада в доме", "у площади (1005, 168).", "Каждый день — новое дело и награда.", "Я стар для беготни, но уважаю её торг."); }
+            case 200 -> { title = "Торговка Ярина"; col = Formatting.AQUA; lines = List.of("Торгую честно: звёзды, зелья и свитки.", "Свиток на площадь и свиток к выходу", "города — по 40 монет у прилавка."); }
+            case 201 -> { title = "Товар"; col = Formatting.AQUA; lines = List.of("Зелье — 12, звезда — 60, благословенная — 250.", "Свиток на площадь (991, 178) и свиток", "к северному выходу (991, 138) — по 40.", "ПКМ по свитку — и ты на месте."); }
+            case 202 -> { title = "Скупка"; col = Formatting.AQUA; lines = List.of("Скупаю руду, цветки, железо, эссенцию,", "жемчуг и свечи маяка — цены внизу.", "Лутай с тварей всё: на крафты пригодится."); }
+            case 300 -> { title = "Наставник Олаф"; col = Formatting.GREEN; lines = List.of("Класс выбирается один раз и навсегда.", "Спрашивай про пути — решим вместе."); }
+            case 301 -> { title = "Три пути"; col = Formatting.GREEN; lines = List.of("Мечник: физ. 4.5, крит 12%, вамп 4%.", "Маг: маг. 4.2, крит 10%, вамп 4%.", "Танк: физ. 6, крит 8%, вамп 6% + щит.", "Стартовый сет и +30 XP, +20 монет — всем."); }
+            case 302 -> { title = "Совет Олафа"; col = Formatting.GREEN; lines = List.of("Новичкам проще Мечником — прощает ошибки.", "Маг раскрывается с посохами Бездны,", "а Танк самый живучий, но медленнее бьёт."); }
+            case 400 -> { title = "Кузнец Дурин"; col = Formatting.RED; lines = List.of("Горячо? Заточка — моя стихия.", "Спрашивай про шансы или про звёзды."); }
+            case 401 -> { title = "Шансы и риск"; col = Formatting.RED; lines = List.of("Шанс: +1 — 85%, дальше падает до 12%.", "Провал обычной звездой ЛОМАЕТ предмет.", "Благословенная спасает вещь, но −1 уровень.", "Вещь +6 и выше — береги её."); }
+            case 402 -> { title = "Про звёзды"; col = Formatting.RED; lines = List.of("Обычная звезда — 60 монет у Ярины.", "Благословенная — 250, на дорогих вещах", "это того стоит. Элитки дают звёзды чаще."); }
+            case 500 -> { title = "Алхимик Ремиус"; col = Formatting.LIGHT_PURPLE; lines = List.of("Рецепты — моё ремесло, путник.", "Спрашивай про алхимию."); }
+            case 501 -> { title = "Рецепты"; col = Formatting.LIGHT_PURPLE; lines = List.of("Рецепты открывают победы над боссами.", "В списке подсвечено то, что сварить можно", "прямо сейчас. Материалы спишутся из сумки."); }
+            case 600 -> { title = "Архивариус Таль"; col = Formatting.YELLOW; lines = List.of("Архив знает каждую тварь Лощин.", "Спрашивай про бестиарий и боссов."); }
+            case 601 -> { title = "Бестиарий (X)"; col = Formatting.YELLOW; lines = List.of("Клавиша X — бестиарий Эйвары.", "Там видно, сколько тварей уже уложено:", "счётчик у каждой строки и итог видов.", "Бей разных — коллекция дороже."); }
+            case 602 -> { title = "О боссах"; col = Formatting.YELLOW; lines = List.of("Первый килл босса щедрее повторов,", "а каждая восьмая победа — дар судьбы.", "Компас на экране HUD ведёт к цели."); }
+            case 701 -> { title = "Млада о городе"; col = Formatting.AQUA; lines = List.of("Город держится на площади: Ульрик, Ярина,", "Олаф, Дурин, Ремиус и Таль — все рядом.", "Мой дом — вот этот, у площади.", "Тихая гавань, да твари за воротами", "не дают скучать."); }
+            case 702 -> { title = "Млада о тварях"; col = Formatting.AQUA; lines = List.of("За городом бродят пачки: белые имена —", "обычные твари, красные — элитки.", "Вдали стерегут боссы воды и границы.", "В бестиарии (клавиша X) — кто чем богат."); }
+            case 703 -> { title = "Млада о набегах"; col = Formatting.DARK_RED; lines = List.of("Раз в час, если ты в городе, — набег:", "тридцать тварей кольцом жмут к площади.", "Продержись минуту. А Кровавая луна —", "редкая ночь: твари сильнее, награды вдвое."); }
+            case 704 -> { title = "Советы Млады"; col = Formatting.AQUA; lines = List.of("Бери класс у Олафа, точи у Дурина,", "звёзды и свитки — у Ярины.", "Свиток на площадь сэкономит ноги,", "свиток к выходу — обратную дорогу.", "А дело дня — у меня, каждый день."); }
+            default -> { lines = List.of("..."); }
+        }
+        List<Text> lore = new ArrayList<>();
+        for (String ln : lines) lore.add(Text.literal(ln).formatted(Formatting.GRAY));
+        setSlot(inv, 4, namedItem(world, "minecraft:book", 1, Text.literal(title).formatted(col, Formatting.BOLD), lore));
+        // реплики-ветки (слоты 19/20/21)
+        switch (node) {
+            case 100 -> {
+                dlgChoice(world, inv, 19, "minecraft:paper", "О городе", Formatting.GOLD, null);
+                dlgChoice(world, inv, 20, "minecraft:nether_star", "О глубине", Formatting.LIGHT_PURPLE, null);
+                dlgChoice(world, inv, 21, "minecraft:clock", "О деле Млады", Formatting.AQUA, null);
+            }
+            case 200 -> {
+                dlgChoice(world, inv, 19, "minecraft:emerald", "Про товар", Formatting.AQUA, null);
+                dlgChoice(world, inv, 20, "minecraft:iron_ingot", "Про скупку", Formatting.GOLD, null);
+            }
+            case 300 -> {
+                dlgChoice(world, inv, 19, "minecraft:iron_sword", "Три пути", Formatting.RED, null);
+                dlgChoice(world, inv, 20, "minecraft:compass", "Совет новичку", Formatting.GREEN, null);
+            }
+            case 400 -> {
+                dlgChoice(world, inv, 19, "minecraft:anvil", "Шансы и риск", Formatting.RED, null);
+                dlgChoice(world, inv, 20, "minecraft:nether_star", "Про звёзды", Formatting.GOLD, null);
+            }
+            case 500 -> dlgChoice(world, inv, 19, "minecraft:brewing_stand", "Про алхимию", Formatting.LIGHT_PURPLE, null);
+            case 600 -> {
+                dlgChoice(world, inv, 19, "minecraft:bookshelf", "Бестиарий (X)", Formatting.YELLOW, null);
+                dlgChoice(world, inv, 20, "minecraft:dragon_head", "О боссах", Formatting.DARK_RED, null);
+            }
+            default -> { }
+        }
+        setSlot(inv, 0, namedItem(world, "minecraft:arrow", 1, Text.literal("◀ Назад").formatted(Formatting.WHITE, Formatting.BOLD), List.of()));
+        dlgChoice(world, inv, 26, "minecraft:barrier", "Закончить разговор", Formatting.GRAY, null);
+    }
+
+    private static void dialogueClick(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv, String role, int node, int slot) {
+        if (node == 710) { dailyClick(world, p, inv, slot); return; }
+        if (slot == 26) { closeDialogue(world, p, inv, role); return; }
+        int go = -1;
+        switch (node) {
+            case 100 -> { if (slot == 19) go = 101; else if (slot == 20) go = 102; else if (slot == 21) go = 103; }
+            case 200 -> { if (slot == 19) go = 201; else if (slot == 20) go = 202; }
+            case 300 -> { if (slot == 19) go = 301; else if (slot == 20) go = 302; }
+            case 400 -> { if (slot == 19) go = 401; else if (slot == 20) go = 402; }
+            case 500 -> { if (slot == 19) go = 501; }
+            case 600 -> { if (slot == 19) go = 601; else if (slot == 20) go = 602; }
+            case 101, 102, 103 -> { if (slot == 0) go = 100; }
+            case 201, 202 -> { if (slot == 0) go = 200; }
+            case 301, 302 -> { if (slot == 0) go = 300; }
+            case 401, 402 -> { if (slot == 0) go = 400; }
+            case 501 -> { if (slot == 0) go = 500; }
+            case 601, 602 -> { if (slot == 0) go = 600; }
+            case 701, 702, 703, 704 -> { if (slot == 0) { closeDialogue(world, p, inv, role); return; } }
+            default -> { }
+        }
+        if (go > 0) startDialogue(world, p, inv, role, go);
+    }
+
+    // ---------- дейлики Млады ----------
+
+    private static int todayDay(ServerWorld world) {
+        return (int) (world.getTime() / 24000L);
+    }
+
+    /** Новый день в мире — дело дня сгорает, можно брать свежее. */
+    private static void normalizeDaily(MinecraftServer srv, ServerPlayerEntity p, ServerWorld world) {
+        int day = todayDay(world);
+        if (sc(srv, p, "e2_dday") != day) {
+            setSc(srv, p, "e2_dday", day);
+            setSc(srv, p, "e2_daily", 0);
+            setSc(srv, p, "e2_dprog", 0);
+        }
+    }
+
+    private static String dailyName(int id) {
+        return switch (id) {
+            case 1 -> "Убей 12 обычных тварей";
+            case 2 -> "Собери 8 Цветков залива";
+            case 3 -> "Убей 2 элитки";
+            case 4 -> "Повергни любого босса";
+            default -> "—";
+        };
+    }
+
+    private static String dailyRewardText(int id) {
+        return switch (id) {
+            case 1 -> "+45 XP, +35 монет, Звезда заточки";
+            case 2 -> "+40 XP, +45 монет";
+            case 3 -> "+70 XP, +60 монет, Звезда заточки ×2";
+            case 4 -> "+120 XP, +150 монет, Благословенная звезда";
+            default -> "";
+        };
+    }
+
+    private static boolean dailyCompleteSrv(MinecraftServer srv, ServerPlayerEntity p) {
+        int daily = sc(srv, p, "e2_daily");
+        int prog = sc(srv, p, "e2_dprog");
+        return switch (daily) {
+            case 1 -> prog >= 12;
+            case 2 -> countServerItem(p, "bay_flower") >= 8;
+            case 3 -> prog >= 2;
+            case 4 -> prog >= 1;
+            default -> false;
+        };
+    }
+
+    private static String dailyProgressSrv(MinecraftServer srv, ServerPlayerEntity p) {
+        int daily = sc(srv, p, "e2_daily");
+        int prog = sc(srv, p, "e2_dprog");
+        return switch (daily) {
+            case 1 -> Math.min(prog, 12) + "/12";
+            case 2 -> countServerItem(p, "bay_flower") + "/8";
+            case 3 -> Math.min(prog, 2) + "/2";
+            case 4 -> Math.min(prog, 1) + "/1";
+            default -> "0/0";
+        };
+    }
+
+    /** Три дела дня на выбор (ротация по дню мира, одно дело недоступно). */
+    private static int[] offeredTasks(int day) {
+        int base = ((day % 4) + 4) % 4;
+        return new int[]{base + 1, (base + 1) % 4 + 1, (base + 2) % 4 + 1};
+    }
+
+    private static void drawDailyPage(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv) {
+        MinecraftServer srv = world.getServer();
+        normalizeDaily(srv, p, world);
+        int daily = sc(srv, p, "e2_daily");
+        List<Text> lore = new ArrayList<>();
+        boolean complete = dailyCompleteSrv(srv, p);
+        if (daily == 9) {
+            lore.add(Text.literal("Сегодняшнее дело уже сдано, путник.").formatted(Formatting.GRAY));
+            lore.add(Text.literal("Новое придёт завтра утром.").formatted(Formatting.GRAY));
+        } else if (daily == 0) {
+            lore.add(Text.literal("Новое утро — новое дело. Выбери одно:").formatted(Formatting.GRAY));
+        } else {
+            lore.add(Text.literal(dailyName(daily)).formatted(Formatting.WHITE));
+            lore.add(Text.literal("Прогресс: " + dailyProgressSrv(srv, p)).formatted(complete ? Formatting.GREEN : Formatting.GOLD));
+            lore.add(Text.literal("Награда: " + dailyRewardText(daily)).formatted(Formatting.GRAY));
+            if (daily == 2) lore.add(Text.literal("Цветки сдаются все сразу — принеси 8.").formatted(Formatting.GRAY));
+        }
+        Formatting headCol = daily == 9 || complete ? Formatting.GREEN : Formatting.AQUA;
+        setSlot(inv, 4, namedItem(world, "minecraft:book", 1,
+                Text.literal("Дело дня · Млада").formatted(headCol, Formatting.BOLD), lore));
+        if (daily == 0) {
+            int[] off = offeredTasks(todayDay(world));
+            int[] slots = {19, 21, 23};
+            for (int i = 0; i < 3; i++) {
+                dlgChoice(world, inv, slots[i], "minecraft:clock", dailyName(off[i]), Formatting.GOLD,
+                        "Награда: " + dailyRewardText(off[i]));
+            }
+        } else if (daily >= 1 && daily <= 4) {
+            if (complete) {
+                dlgChoice(world, inv, 22, "minecraft:emerald", "Забрать награду", Formatting.GREEN,
+                        dailyRewardText(daily));
+            } else {
+                dlgChoice(world, inv, 21, "minecraft:barrier", "Отказаться от дела", Formatting.RED,
+                        "Дело сгорит, можно выбрать другое");
+                dlgChoice(world, inv, 23, "minecraft:paper", "Напомнить цель", Formatting.GRAY, null);
+            }
+        }
+        setSlot(inv, 0, namedItem(world, "minecraft:arrow", 1, Text.literal("◀ Назад").formatted(Formatting.WHITE, Formatting.BOLD), List.of()));
+        dlgChoice(world, inv, 26, "minecraft:barrier", "Закончить разговор", Formatting.GRAY, null);
+    }
+
+    private static void dailyClick(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv, int slot) {
+        MinecraftServer srv = world.getServer();
+        normalizeDaily(srv, p, world);
+        int daily = sc(srv, p, "e2_daily");
+        if (slot == 0 || slot == 26) { closeDialogue(world, p, inv, "lorekeeper"); return; }
+        if (daily == 9) return;
+        if (daily == 0) {
+            int[] off = offeredTasks(todayDay(world));
+            int pick = slot == 19 ? 0 : slot == 21 ? 1 : slot == 23 ? 2 : -1;
+            if (pick >= 0) {
+                int id = off[pick];
+                setSc(srv, p, "e2_daily", id);
+                setSc(srv, p, "e2_dprog", 0);
+                snd(p, "minecraft:ui.toast.challenge_complete");
+                tell(p, "✔ Дело дня: " + dailyName(id) + ". Награда: " + dailyRewardText(id) + ".", Formatting.GREEN);
+                drawGui(world, p, inv, "lorekeeper");
+            }
+            return;
+        }
+        if (dailyCompleteSrv(srv, p)) {
+            if (slot == 22) {
+                switch (daily) {
+                    case 1 -> { addSc(srv, p, "e2_xp", 45); addSc(srv, p, "e2_money", 35); giveItem(world, p, "star_s", 1); }
+                    case 2 -> { takeItem(p, "bay_flower", 8); addSc(srv, p, "e2_xp", 40); addSc(srv, p, "e2_money", 45); }
+                    case 3 -> { addSc(srv, p, "e2_xp", 70); addSc(srv, p, "e2_money", 60); giveItem(world, p, "star_s", 2); }
+                    case 4 -> { addSc(srv, p, "e2_xp", 120); addSc(srv, p, "e2_money", 150); giveItem(world, p, "star_b", 1); }
+                    default -> { }
+                }
+                setSc(srv, p, "e2_daily", 9);
+                setSc(srv, p, "e2_dprog", 0);
+                snd(p, "minecraft:ui.toast.challenge_complete");
+                tell(p, "✔ Дело дня выполнено! Млада: «До завтра, путник».", Formatting.GREEN);
+                drawGui(world, p, inv, "lorekeeper");
+            }
+            return;
+        }
+        if (slot == 21) {
+            setSc(srv, p, "e2_daily", 0);
+            setSc(srv, p, "e2_dprog", 0);
+            tell(p, "Дело дня отложено. Выбери другое — день не ждёт.", Formatting.YELLOW);
+            drawGui(world, p, inv, "lorekeeper");
+        } else if (slot == 23) {
+            tell(p, "Дело дня: " + dailyName(daily) + " (" + dailyProgressSrv(srv, p) + "). Награда: " + dailyRewardText(daily) + ".", Formatting.AQUA);
+        }
     }
 
     // ---------- сессии ----------
@@ -1117,6 +1450,8 @@ public class NpcManager {
                 SESSION_ROLES.remove(en.getKey());
                 PAGES.remove(en.getKey());
                 ARCHSEL.remove(en.getKey());
+                DLG.remove(en.getKey());
+                DLG_ROLE.remove(en.getKey());
             }
         }
     }

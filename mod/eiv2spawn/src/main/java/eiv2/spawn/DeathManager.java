@@ -11,7 +11,7 @@ import java.util.UUID;
 
 /**
  * v77: смерть a la Elden Ring. Игрок умирает — мод сразу играет глубокий звук смерти,
- * клиент показывает чёрный экран «ВЫ ПОГИБЛИ» (DeathScreen), через 2 секунды сервер
+ * клиент показывает чёрный экран «ВЫ ПОГИБЛИ» (DeathScreen), через 3 секунды сервер
  * сам возрождает игрока без кнопки «Возродиться».
  */
 public class DeathManager {
@@ -26,7 +26,7 @@ public class DeathManager {
             if (p.getHealth() <= 0.0F) {
                 Long at = PENDING.get(id);
                 if (at == null) {
-                    PENDING.put(id, tick + 40);
+                    PENDING.put(id, tick + 60); // v85: 3 секунды чёрного экрана
                     Eiv2Spawn.runSilent(server, "playsound eiv2spawn:death master " + p.getName().getString());
                 } else if (tick >= at) {
                     PENDING.remove(id);

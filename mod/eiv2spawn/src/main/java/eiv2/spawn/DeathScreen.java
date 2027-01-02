@@ -27,8 +27,8 @@ public class DeathScreen extends Screen {
         Text t = Text.literal("ВЫ ПОГИБЛИ").formatted(Formatting.DARK_RED, Formatting.BOLD);
         int w = this.textRenderer.getWidth(t);
         context.getMatrices().push();
-        context.getMatrices().scale(3.0F, 3.0F, 1.0F);
-        context.drawText(this.textRenderer, t, (this.width / 3) - w / 2, this.height / 3, 0xFFFF2222, false);
+        context.getMatrices().scale(4.0F, 4.0F, 1.0F); // v85: крупная надпись на весь экран
+        context.drawText(this.textRenderer, t, (this.width / 4) - w / 2, this.height / 4 - 4, 0xFFFF2222, false);
         context.getMatrices().pop();
         super.render(context, mouseX, mouseY, delta);
     }

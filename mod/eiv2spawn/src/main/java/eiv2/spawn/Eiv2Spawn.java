@@ -11,6 +11,13 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.Identifier;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.item.ItemStack;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.text.Text;
+import net.minecraft.util.TypedActionResult;
 import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -48,6 +55,7 @@ public class Eiv2Spawn implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(PlayerStats::onServerTick); // v73 этап 2: статы игрока в моде
         CombatManager.register(); // v74 этап 3: бой в моде (урон/смерть/неймплейты/вамп)
         ServerTickEvents.END_SERVER_TICK.register(CombatManager::onServerTick);
+        ServerTickEvents.END_SERVER_TICK.register(EventManager::onServerTick); // v85: набег + кровавая луна
         // v84: ПКМ по ванильному жителю-NPC (тег e2_npc) открывает GUI Эйвары вместо торговли
         UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             if (hand == Hand.OFF_HAND) return ActionResult.PASS;
@@ -58,6 +66,34 @@ public class Eiv2Spawn implements ModInitializer {
                 NpcManager.openGuiForEntity(sw, sp, entity);
             }
             return ActionResult.SUCCESS;
+        });
+        // v85: свитки телепорта по ПКМ (главная площадь / выход из города у повозки)
+        UseItemCallback.EVENT.register((player, world, hand) -> {
+            ItemStack st0 = player.getStackInHand(hand);
+            if (world.isClient) return TypedActionResult.pass(st0);
+            if (!(player instanceof ServerPlayerEntity sp)) return TypedActionResult.pass(st0);
+            ItemStack st = sp.getStackInHand(hand);
+            if (st.isEmpty()) return TypedActionResult.pass(st);
+            String scr = "";
+            try {
+                var cd = st.get(DataComponentTypes.CUSTOM_DATA);
+                if (cd != null) scr = cd.copyNbt().getString("e2_scroll");
+            } catch (Throwable ignored) { }
+            if (!"square".equals(scr) && !"exit".equals(scr)) return TypedActionResult.pass(st);
+            double tx = 991.0;
+            double ty = 71.0;
+            double tz = "square".equals(scr) ? 178.0 : 138.0;
+            try {
+                sp.teleport(sp.getServerWorld(), tx, ty, tz, sp.getYaw(), 0f);
+            } catch (Throwable ex) {
+                sp.requestTeleport(tx, ty, tz);
+            }
+            if (!sp.isCreative() && !st.isEmpty()) st.decrement(1);
+            try {
+                sp.getWorld().playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYER, 0.8f, 1.3f);
+            } catch (Throwable ignored) { }
+            sp.sendMessage(Text.literal("🌀 Свиток перенёс тебя " + ("square".equals(scr) ? "на главную площадь." : "к выходу из города.")).formatted(net.minecraft.util.Formatting.AQUA), false);
+            return TypedActionResult.success(st);
         });
         // v65: полный сброс персонажа при КАЖДОМ входе (JOIN — надёжный сигнал, в отличие от loadid датапака)
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
@@ -70,6 +106,7 @@ public class Eiv2Spawn implements ModInitializer {
             SpawnTicker.reset();
             NpcManager.reset();
             BossManager.reset();
+            EventManager.reset(); // v85
             var world = server.getOverworld();
             if (world != null) {
                 // v77: загрузка мира из RpgData (бывший main_load датапака, датапак удалён).
@@ -124,6 +161,8 @@ public class Eiv2Spawn implements ModInitializer {
                 PlayerStats.setScore(server, player, "e2_qprog", 0);
                 PlayerStats.setScore(server, player, "e2_qneed", 0);
                 PlayerStats.setScore(server, player, "e2_intro", 1); // v84: вводная сказка Млады в начале каждого захода
+                PlayerStats.setScore(server, player, "e2_daily", 0); // v85: дело дня берётся у Млады заново за заход
+                PlayerStats.setScore(server, player, "e2_dprog", 0);
                 PlayerStats.setScore(server, player, "e2_recipes", 0);
                 var w = server.getOverworld();
                 if (w != null) NpcManager.giveToPlayer(w, player, "star_s", 1);

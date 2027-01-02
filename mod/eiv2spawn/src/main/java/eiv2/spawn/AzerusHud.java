@@ -100,6 +100,22 @@ public class AzerusHud {
         int sw = ctx.getScaledWindowWidth();
         int sh = ctx.getScaledWindowHeight();
 
+        // v85: кровавая луна — красная тонировка мира и баннер; набег — счётчик сверху
+        boolean bmOn = score(client, "e2_bloodmoon") == 1;
+        if (bmOn) {
+            ctx.fill(0, 0, sw, sh, 0x26FF1A1A);
+            String bm = "КРОВАВАЯ ЛУНА — твари сильнее, награды x2";
+            int bw2 = client.textRenderer.getWidth(bm) + 16;
+            panel(ctx, sw / 2 - bw2 / 2, 6, bw2, 18);
+            text(ctx, client, bm, sw / 2 - bw2 / 2 + 8, 11, 0xFFFF6B5E);
+        }
+        if (score(client, "e2_raid") == 1) {
+            String rd = "НАБЕГ НА ГОРОД: осталось тварей: " + score(client, "e2_raidleft");
+            int bw2 = client.textRenderer.getWidth(rd) + 16;
+            panel(ctx, sw / 2 - bw2 / 2, bmOn ? 28 : 6, bw2, 18);
+            text(ctx, client, rd, sw / 2 - bw2 / 2 + 8, (bmOn ? 28 : 6) + 5, COL_GOLD);
+        }
+
         // --- центральная панель: статы + хотбар одним блоком до нижнего края экрана.
         // При открытом инвентаре эту панель рисует InventoryScreenMixin поверх окна (см. ниже). ---
         if (!(client.currentScreen instanceof InventoryScreen)) {
@@ -356,6 +372,27 @@ public class AzerusHud {
         }
         if (done) {
             text(ctx, client, "✔ Готово — к Старейшине", tx, ty, COL_GREEN);
+        }
+
+        // v85: дело дня Млады — мини-панель под трекером основного задания
+        int daily = score(client, "e2_daily");
+        if (daily >= 1 && daily <= 4) {
+            String dname, dprog;
+            boolean ddone = false;
+            switch (daily) {
+                case 1 -> { dname = "Убей 12 обычных тварей"; int v = score(client, "e2_dprog"); dprog = Math.min(v, 12) + "/12"; ddone = v >= 12; }
+                case 2 -> { dname = "Собери 8 Цветков залива"; int v = countItem(client, "bay_flower"); dprog = v + "/8"; ddone = v >= 8; }
+                case 3 -> { dname = "Убей 2 элитки"; int v = score(client, "e2_dprog"); dprog = Math.min(v, 2) + "/2"; ddone = v >= 2; }
+                default -> { dname = "Повергни любого босса"; int v = score(client, "e2_dprog"); dprog = Math.min(v, 1) + "/1"; ddone = v >= 1; }
+            }
+            int dh = 8 + 13 * 3 + 6;
+            panel(ctx, x, y + h + 6, w, dh);
+            int dtx = x + 10, dty = y + h + 6 + 8;
+            text(ctx, client, "✦ ДЕЛО ДНЯ · МЛАДА", dtx, dty, COL_GOLD);
+            dty += 13;
+            text(ctx, client, dname, dtx, dty, COL_WHITE);
+            dty += 13;
+            text(ctx, client, ddone ? "✔ готово — к Младе" : dprog, dtx, dty, ddone ? COL_GREEN : COL_WHITE);
         }
     }
 

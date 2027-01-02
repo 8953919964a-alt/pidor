@@ -1,5 +1,6 @@
 package eiv2.spawn;
 
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
@@ -38,6 +39,23 @@ public class BestiaryScreen extends Screen {
     private int listY() { return py() + 72; }
     private int listW() { return 196; }
     private int visibleRows() { return (py() + PANEL_H - 12 - listY()) / ROW_H; }
+
+    // v85: счётчики убийств — объективы e2_k<typeId>; порядок MOBS в BestiaryData против typeId точек
+    private static final int[] MOB_TYPEIDS = {1, 5, 4, 2, 3, 6, 7, 8, 10, 11, 9, 13, 12, 14, 16, 15, 17, 31, 32, 33, 34, 35};
+
+    private int typeIdOf(BestiaryData.Entry e) {
+        return switch (tab) {
+            case BOSSES -> { int i = BestiaryData.BOSSES.indexOf(e); yield i >= 0 ? 21 + i : -1; }
+            case MOBS -> { int i = BestiaryData.MOBS.indexOf(e); yield i >= 0 && i < MOB_TYPEIDS.length ? MOB_TYPEIDS[i] : -1; }
+            case ITEMS -> -1;
+        };
+    }
+
+    private int killsOf(BestiaryData.Entry e) {
+        int tid = typeIdOf(e);
+        if (tid < 0) return 0;
+        try { return AzerusHud.score(MinecraftClient.getInstance(), "e2_k" + tid); } catch (Throwable ex) { return 0; }
+    }
 
     @Override
     protected void init() {
@@ -192,13 +210,25 @@ public class BestiaryScreen extends Screen {
             boolean hasIcon = e.mat != null && !e.mat.isEmpty();
             if (hasIcon) drawItemIcon(context, e.mat, listX() + 2, ry);
             int tx = listX() + (hasIcon ? 22 : 4);
-            String label = this.textRenderer.trimToWidth(e.name, listX() + listW() - tx - 4);
+            int kills = killsOf(e); // v85: счётчик убийств справа в строке
+            String suffix = kills > 0 ? "✦" + kills : "";
+            int suffixW = suffix.isEmpty() ? 0 : this.textRenderer.getWidth(suffix) + 4;
+            String label = this.textRenderer.trimToWidth(e.name, listX() + listW() - tx - 4 - suffixW);
             context.drawText(this.textRenderer, label, tx, ry + 4, sel ? 0xFFD75F : 0xFFE8E8E8, false);
+            if (!suffix.isEmpty()) {
+                context.drawText(this.textRenderer, suffix, listX() + listW() - 4 - this.textRenderer.getWidth(suffix), ry + 4, 0xFFD75F, false);
+            }
         }
         if (view.isEmpty()) {
             context.drawText(this.textRenderer, "Ничего не найдено", listX() + 4, ly + 4, 0xFF8A8F9A, false);
         }
-        context.drawText(this.textRenderer, view.size() + " записей", listX(), y + PANEL_H - 10, 0xFF8A8F9A, false);
+        String footer = view.size() + " записей"; // v85: общий прогресс «убито видов X из N»
+        if (tab != Tab.ITEMS) {
+            int disc = 0;
+            for (BestiaryData.Entry ae : all()) if (killsOf(ae) > 0) disc++;
+            footer += " · убито видов: " + disc + "/" + all().size();
+        }
+        context.drawText(this.textRenderer, footer, listX(), y + PANEL_H - 10, 0xFF8A8F9A, false);
 
         // карточка
         int dx = px() + 220;
@@ -218,7 +248,12 @@ public class BestiaryScreen extends Screen {
             String title = this.textRenderer.trimToWidth(e.name, dw - (hasIcon ? 40 : 0));
             context.drawText(this.textRenderer, title, dx, headerY, 0xFFD75F, false);
             context.drawText(this.textRenderer, e.sub, dx, headerY + 11, 0xFF9DB2C8, false);
-            int cy = headerY + 30;
+            int tid = typeIdOf(e); // v85: строка «Убито: N» в карточке
+            if (tid > 0) {
+                int k = killsOf(e);
+                context.drawText(this.textRenderer, "Убито: " + k, dx, headerY + 22, k > 0 ? 0xFF63E06B : 0xFF8A8F9A, false);
+            }
+            int cy = headerY + (tid > 0 ? 42 : 30);
             for (String line : e.lines) {
                 if (cy > y + PANEL_H - 16) break;
                 if (line.isEmpty()) {

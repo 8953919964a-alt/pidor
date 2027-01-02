@@ -257,18 +257,20 @@ public class BossManager {
             boss.addCommandTag("e2_mob");
             boss.addCommandTag("e2_boss");
             boss.addCommandTag("e2_boss_" + d.key);
-            setAttr(boss, EntityAttributes.MAX_HEALTH, d.hp);
-            setAttr(boss, EntityAttributes.ATTACK_DAMAGE, d.pd);
+            double hpEff = d.hp, atkEff = d.pd;
+            if (EventManager.bloodMoonActive()) { hpEff *= 1.3; atkEff *= 1.4; } // v85: кровавая луна усиливает и свежих боссов
+            setAttr(boss, EntityAttributes.MAX_HEALTH, hpEff);
+            setAttr(boss, EntityAttributes.ATTACK_DAMAGE, atkEff);
             setAttr(boss, EntityAttributes.ARMOR, d.arm);
             setAttr(boss, EntityAttributes.KNOCKBACK_RESISTANCE, 1.0);
             setAttr(boss, EntityAttributes.FOLLOW_RANGE, 32.0);
             setAttr(boss, EntityAttributes.MOVEMENT_SPEED, d.spd);
             setAttr(boss, EntityAttributes.SCALE, d.scale);
-            boss.setHealth(d.hp);
+            boss.setHealth((float) hpEff);
             boss.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, StatusEffectInstance.INFINITE, 0, false, false));
             // v78: оверхед-надпись босса убрана по просьбе игрока
             if (!world.spawnEntity(boss)) { st.respawnTimer = 10; return; }
-            initScores(server, boss, d.typeId, d.lvl, d.hp);
+            initScores(server, boss, d.typeId, d.lvl, (int) Math.round(hpEff));
             String anchor = (int) d.x + " " + (int) d.y + " " + (int) d.z;
             dispatch(server, "execute positioned " + anchor + " run tellraw @a[distance=..80] [{\"text\":\"⚔ Появился босс: " + d.name + " (Lv" + d.lvl + ")\",\"color\":\"red\",\"bold\":true}]");
             dispatch(server, "execute positioned " + anchor + " run playsound minecraft:entity." + d.et + ".ambient master @a[distance=..60] ~ ~ ~");
@@ -373,6 +375,13 @@ public class BossManager {
         boolean full = (bk & d.bit) == 0; // первый раз по боссу — полная награда, дальше 1/5 XP и 1/3 монет
         int xp = full ? d.xp : d.xp / 5;
         int money = full ? d.money : d.money / 3;
+        if (EventManager.bloodMoonActive()) { xp *= 2; money *= 2; } // v85: кровавая луна — награды x2
+        runAs(server, p, "scoreboard players add @s e2_k" + d.typeId + " 1"); // v85: бестиарий
+        try { // v85: дейлик Млады «Повергни любого босса»
+            if (PlayerStats.getScore(server, p, "e2_daily") == 4 && PlayerStats.getScore(server, p, "e2_dprog") < 1) {
+                PlayerStats.setScore(server, p, "e2_dprog", 1);
+            }
+        } catch (Throwable ignored) { }
         runAs(server, p, "scoreboard players add @s e2_xp " + xp);
         runAs(server, p, "scoreboard players add @s e2_money " + money);
         if (full) runAs(server, p, "scoreboard players set @s e2_bk " + (bk | d.bit));

@@ -223,6 +223,11 @@ public class SpawnTicker {
         return spawnAt(server, world, p, 0, 0);
     }
 
+    /** v85: спавн произвольной (скопированной) точки — набег на город. */
+    public static boolean spawnCustom(MinecraftServer server, ServerWorld world, SpawnConfig.Point p) {
+        return spawnAt(server, world, p, 0, 0);
+    }
+
     private static boolean spawnAt(MinecraftServer server, ServerWorld world, SpawnConfig.Point p, double ox, double oz) {
       try {
         Identifier id = (p.mob == null) ? null : Identifier.tryParse(p.mob);
@@ -244,6 +249,7 @@ public class SpawnTicker {
         e.addCommandTag(p.elite ? "e2_elite" : "e2_white");
         e.addCommandTag("e2pt_" + p.key);
         e.addCommandTag("e2sp_" + p.key);
+        if ("raid".equals(p.key)) e.addCommandTag("e2pt_raid"); // v85: набег
         e.addCommandTag("e2_tmp");
         e.addCommandTag("e2fall"); // датапак combat_leash не трогает падающих (снимает SpawnTicker)
 
@@ -273,6 +279,11 @@ public class SpawnTicker {
             // переутверждаем max HP после экипировки/сайза: страховка от пересчёта атрибута
             setAttr(living, EntityAttributes.MAX_HEALTH, p.hp);
             living.setHealth((float) p.hp);
+            if (EventManager.bloodMoonActive()) { // v85: кровавая луна усиливает и свежих мобов
+                setAttr(living, EntityAttributes.MAX_HEALTH, p.hp * 1.3);
+                setAttr(living, EntityAttributes.ATTACK_DAMAGE, p.pd * 1.4);
+                living.setHealth((float) (p.hp * 1.3));
+            }
         }
 
         if (!world.spawnEntity(e)) return false;

@@ -6,6 +6,7 @@ import net.minecraft.component.type.LoreComponent;
 import net.minecraft.component.type.NbtComponent;
 import net.minecraft.component.type.AttributeModifierSlot;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
+import net.minecraft.particle.ParticleTypes;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.Registries;
@@ -123,7 +124,7 @@ public class Sharpen {
         if (roll <= CHANCE[lvl]) {
             applyLevel(target, lvl + 1);
             msg(player, "✔ Заточка успешна! Предмет теперь +" + (lvl + 1) + ".", Formatting.GREEN);
-            player.getWorld().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENTITY_PLAYER_LEVELUP, SoundCategory.MASTER, 0.6f, 1.4f);
+            fx(player, lvl + 1, true); // v85: частицы + звук по уровню (как на Cristalix)
             return true;
         }
         if (kind == 1) {
@@ -134,13 +135,36 @@ public class Sharpen {
             } else {
                 msg(player, "🛡 Предмет уцелел (заточка уже +0, падать некуда).", Formatting.GOLD);
             }
+            fx(player, Math.max(0, lvl - 1), false);
             player.getWorld().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BLOCK_ANVIL_LAND, SoundCategory.MASTER, 0.5f, 0.8f);
             return true;
         }
+        fx(player, lvl, false);
         setTarget.accept(ItemStack.EMPTY);
         msg(player, "💥 Предмет сломался при заточке!", Formatting.RED);
         player.getWorld().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENTITY_ITEM_BREAK, SoundCategory.MASTER, 0.7f, 1.0f);
         return true;
+    }
+
+    /** v85: визуал заточки в духе Cristalix/Azerus — вспышка частиц, тон звука растёт с уровнем, на +7 тотем. */
+    private static void fx(ServerPlayerEntity player, int newLvl, boolean success) {
+        try {
+            var world = player.getServerWorld();
+            double x = player.getX(), y = player.getY() + 1.2, z = player.getZ();
+            if (success) {
+                world.spawnParticles(ParticleTypes.END_ROD, x, y, z, 24, 0.4, 0.6, 0.4, 0.05);
+                world.spawnParticles(ParticleTypes.ENCHANTED_HIT, x, y, z, 30, 0.6, 0.8, 0.6, 0.1);
+                if (newLvl >= 7) {
+                    world.spawnParticles(ParticleTypes.TOTEM_OF_UNDYING, x, y, z, 20, 0.5, 0.5, 0.5, 0.1);
+                }
+                float pitch = Math.min(2.0f, 1.25f + newLvl * 0.07f);
+                world.playSound(null, x, y, z, SoundEvents.ENTITY_PLAYER_LEVELUP, SoundCategory.MASTER, 0.7f, pitch);
+            } else {
+                world.spawnParticles(ParticleTypes.SMOKE, x, y, z, 18, 0.3, 0.4, 0.3, 0.05);
+                world.spawnParticles(ParticleTypes.CRIT, x, y, z, 10, 0.4, 0.4, 0.4, 0.08);
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     private static void msg(ServerPlayerEntity player, String text, Formatting color) {
@@ -205,6 +229,8 @@ public class Sharpen {
         cd.putInt("e2_bhp", bhp); cd.putInt("e2_bres", bres);
         cd.putInt("e2_bcrit", bcrit); cd.putInt("e2_bvamp", bvamp);
         target.set(DataComponentTypes.CUSTOM_DATA, NbtComponent.of(cd));
+        // v85: чар-свечение на заточенном предмете (как на Cristalix)
+        try { target.set(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, newLvl > 0); } catch (Throwable ignored) { }
 
         // имя: «… +N»
         try {

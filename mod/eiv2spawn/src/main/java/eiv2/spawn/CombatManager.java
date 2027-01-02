@@ -369,8 +369,22 @@ public class CombatManager {
             if (typeId >= 21 && typeId <= 30) return; // боссы — BossManager
             if ((typeId < 1 || typeId > 17) && (typeId < 31 || typeId > 35)) return;
             if (!(source.getAttacker() instanceof ServerPlayerEntity killer)) return;
+            // v85: статистика убийств (бестиарий) + прогресс дейлика Млады
+            try {
+                addPlayerScore(server, killer, "e2_k" + typeId, 1);
+                int daily = PlayerStats.getScore(server, killer, "e2_daily");
+                boolean eliteTag = entity.getCommandTags().contains("e2_elite");
+                if (daily == 1 && !eliteTag) {
+                    int dp2 = PlayerStats.getScore(server, killer, "e2_dprog");
+                    if (dp2 < 12) PlayerStats.setScore(server, killer, "e2_dprog", dp2 + 1);
+                } else if (daily == 3 && eliteTag) {
+                    int dp2 = PlayerStats.getScore(server, killer, "e2_dprog");
+                    if (dp2 < 2) PlayerStats.setScore(server, killer, "e2_dprog", dp2 + 1);
+                }
+            } catch (Throwable ignored) { }
             int xp = XP[typeId];
             int mon = MON[typeId];
+            if (EventManager.bloodMoonActive()) { xp *= 2; mon *= 2; } // v85: кровавая луна — награды x2
             addPlayerScore(server, killer, "e2_xp", xp);
             addPlayerScore(server, killer, "e2_money", mon);
             // половина — игрокам в радиусе 32 (до 10 ближайших, кроме убийцы)
@@ -395,6 +409,15 @@ public class CombatManager {
                     || (qstage == 9 && ((typeId >= 1 && typeId <= 6) || (typeId >= 12 && typeId <= 17)))
                     || (qstage == 10 && typeId >= 31 && typeId <= 35)) {
                 QuestProgress.credit(server, killer); // v77: прогресс квеста в Java
+            }
+            // v85: кровавая луна — бонусный дроп звёзд
+            if (EventManager.bloodMoonActive()) {
+                try {
+                    String snbt = null;
+                    if (RAND.nextInt(100) < 35) snbt = ItemData.SNBT.get("star_s");
+                    if (snbt == null && entity.getCommandTags().contains("e2_elite") && RAND.nextInt(100) < 20) snbt = ItemData.SNBT.get("star_b");
+                    if (snbt != null) Eiv2Spawn.runSilent(server, "give " + killer.getName().getString() + " " + snbt + " 1");
+                } catch (Throwable ignored) { }
             }
             scheduleVacuum(killer);
             setEntityScore(server, entity, "e2_mtype", 0);
