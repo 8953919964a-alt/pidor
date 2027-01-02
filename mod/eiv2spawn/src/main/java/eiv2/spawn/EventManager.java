@@ -241,7 +241,7 @@ public class EventManager {
                 if (hp != null && hp.getBaseValue() > 0) {
                     double nm = hp.getBaseValue() * factorHp;
                     hp.setBaseValue(nm);
-                    le.setHealth(Math.min(le.getHealth() * factorHp, (float) nm));
+                    le.setHealth((float) Math.min(le.getHealth() * factorHp, nm));
                 }
             }
         } catch (Throwable ex) {

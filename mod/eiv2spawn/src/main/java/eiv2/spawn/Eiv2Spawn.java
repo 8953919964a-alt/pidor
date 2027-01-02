@@ -82,14 +82,10 @@ public class Eiv2Spawn implements ModInitializer {
             double tx = 991.0;
             double ty = 71.0;
             double tz = "square".equals(scr) ? 178.0 : 138.0;
-            try {
-                sp.teleport(sp.getServerWorld(), tx, ty, tz, sp.getYaw(), 0f);
-            } catch (Throwable ex) {
-                sp.requestTeleport(tx, ty, tz);
-            }
+            sp.requestTeleport(tx, ty, tz); // как /eiv2spawn tp в этом же моде
             if (!sp.isCreative() && !st.isEmpty()) st.decrement(1);
             try {
-                sp.getWorld().playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYER, 0.8f, 1.3f);
+                sp.getWorld().playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.MASTER, 0.8f, 1.3f);
             } catch (Throwable ignored) { }
             sp.sendMessage(Text.literal("🌀 Свиток перенёс тебя " + ("square".equals(scr) ? "на главную площадь." : "к выходу из города.")).formatted(net.minecraft.util.Formatting.AQUA), false);
             return ActionResult.SUCCESS;
