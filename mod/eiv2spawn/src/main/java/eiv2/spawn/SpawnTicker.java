@@ -24,6 +24,7 @@ import net.minecraft.block.LeavesBlock;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -45,12 +46,17 @@ public class SpawnTicker {
     private static final Map<UUID, Integer> fallGuard = new HashMap<>();
     // свои мобы по UUID: скан мира на 38k сущностей каждый тик — главный тормоз сервера
     private static final Set<UUID> TRACKED = new HashSet<>();
+    // v95: поштучный респавн — очередь моментов воскрешения на точку + живое число мобов с прошлого тика
+    private static final Map<String, ArrayDeque<Long>> RESPAWN_QUEUE = new HashMap<>();
+    private static final Map<String, Integer> PREV_ALIVE = new HashMap<>();
 
     public static void reset() {
         tickCounter = 0;
         lastAliveCount = 0;
         fallGuard.clear();
         TRACKED.clear();
+        RESPAWN_QUEUE.clear();
+        PREV_ALIVE.clear();
     }
 
     /** Пассивная регенерация игрока: 5% макс. HP в секунду (0.25% за тик). v71: перенесена из датапака (player_tick20) в мод. */
@@ -164,7 +170,10 @@ public class SpawnTicker {
 
             List<Entity> mobs = byPoint.getOrDefault(p.key, List.of());
             if (best > 32.0 * 32.0) {
-                p.timer = 0;
+                // v95: игрок далеко — расписание забываем (при возврате пачка заполнится сразу), счётчик смертей синхронизируем
+                ArrayDeque<Long> farQ = RESPAWN_QUEUE.get(p.key);
+                if (farQ != null) farQ.clear();
+                PREV_ALIVE.put(p.key, mobs.size());
                 continue;
             }
 
@@ -182,33 +191,52 @@ public class SpawnTicker {
                 for (Entity m : mobs) setScore(server, m, "e2_lasthp", -1);
             }
 
+            // v95: ПОШТУЧНЫЙ респавн. Каждый убитый моб получает своё расписание: воскреснет через p.respawn
+            // секунд после СВОЕЙ смерти (убил одного — он через 30 c; убил ещё двух позже — те через 30 c после
+            // своих смертей). Расписание длиннее текущего дефицита (cap - живые) обрезается.
+            long now = server.getTicks();
+            ArrayDeque<Long> queue = RESPAWN_QUEUE.computeIfAbsent(p.key, k -> new ArrayDeque<>());
+            int aliveNow = mobs.size();
+            int prevAlive = PREV_ALIVE.getOrDefault(p.key, aliveNow);
+            if (aliveNow < prevAlive) {
+                for (int i = 0; i < prevAlive - aliveNow; i++) queue.addLast(now + p.respawn * 20L);
+            }
+            PREV_ALIVE.put(p.key, aliveNow);
+            while (queue.size() > Math.max(0, p.cap - aliveNow)) queue.removeLast();
+
             double trig = Math.min(32.0, p.trigger + 8.0); // v65: спавн раньше — пачки не оставались пустыми вплотную
-            if (mobs.size() >= p.cap) {
-                p.timer = p.respawn;
-                continue;
+            if (best > trig * trig) continue; // в полосе trig..32 расписание копится, спавн — при входе в триггер
+            if (aliveNow >= p.cap) continue;
+
+            if (!queue.isEmpty()) {
+                while (!queue.isEmpty() && queue.peekFirst() <= now && aliveNow < p.cap) {
+                    queue.pollFirst();
+                    double ox = (Math.random() * 2.0 - 1.0) * (p.radius > 0 ? p.radius : 4.0);
+                    double oz = (Math.random() * 2.0 - 1.0) * (p.radius > 0 ? p.radius : 4.0);
+                    if (spawnAt(server, world, p, ox, oz)) {
+                        aliveNow++;
+                        PREV_ALIVE.put(p.key, aliveNow);
+                        Eiv2Spawn.LOGGER.info("EIV2Spawn: respawned mob {} ({}/{})", p.key, aliveNow, p.cap);
+                    } else {
+                        queue.addLast(now + 100L); // не встал — повтор через 5 c
+                    }
+                }
+            } else {
+                // расписания нет (первый спавн точки / вернулись издалека) — заполнить пачку сразу, как раньше
+                int want = Math.max(1, p.pack);
+                boolean anySpawned = false;
+                double rad = p.radius > 0 ? p.radius : 4.0;
+                for (int i = 0; i < want && aliveNow < p.cap; i++) {
+                    double ox = (Math.random() * 2.0 - 1.0) * rad;
+                    double oz = (Math.random() * 2.0 - 1.0) * rad;
+                    if (spawnAt(server, world, p, ox, oz)) { anySpawned = true; aliveNow++; }
+                }
+                if (anySpawned) {
+                    PREV_ALIVE.put(p.key, aliveNow);
+                    Eiv2Spawn.LOGGER.info("EIV2Spawn: spawned pack {} at {},{},{} (nearest player {} blocks)",
+                            p.key, p.x, p.y, p.z, (int) Math.sqrt(best));
+                }
             }
-            // v94: таймер респавна идёт, пока игрок в радиусе 32 от точки (ветка >32 выше уже отсекла и сбросила таймер).
-            // Раньше: (1) в полосе trig..32 таймер стоял на месте, (2) спавн дополнительно блокировался при игроке
-            // вплотную к точке (best<=49) — а после зачистки пачки игрок обычно стоит прямо на точке, и респавн не наступал.
-            if (p.timer > 0) {
-                p.timer--;
-                continue;
-            }
-            if (best > trig * trig) continue; // таймер вышел, но игрок ещё не в триггере спавна — ждём, пока подойдёт
-            // v79: пачка — p.pack мобов вокруг точки в радиусе p.radius (не пересекаясь с соседними пачками)
-            int want = Math.max(1, p.pack);
-            int have = mobs.size();
-            boolean anySpawned = false;
-            double rad = p.radius > 0 ? p.radius : 4.0;
-            for (int i = 0; i < want && have + i < p.cap; i++) {
-                double ox = (Math.random() * 2.0 - 1.0) * rad;
-                double oz = (Math.random() * 2.0 - 1.0) * rad;
-                if (spawnAt(server, world, p, ox, oz)) anySpawned = true;
-            }
-            if (anySpawned) { // v91: диагностика спавна пачек (видно в логе, когда и где заспавнилось)
-                Eiv2Spawn.LOGGER.info("EIV2Spawn: spawned pack {} at {},{},{} (nearest player {} blocks)",
-                        p.key, p.x, p.y, p.z, (int) Math.sqrt(best));
-            } else p.timer = 10;
           } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: point " + p.key + " tick error", ex);
           }
