@@ -202,8 +202,14 @@ public class Eiv2Spawn implements ModInitializer {
                         np.setInvulnerable(false);
                         if (np.getHealth() > 0.0F) np.setHealth(np.getMaxHealth());
                         forceSurvival(server, np);
-                        LOGGER.info("EIV2Spawn: join-respawned loaded-dead {} hp={} pos={},{},{}",
-                                np.getName().getString(), np.getHealth(), (int) np.getX(), (int) np.getY(), (int) np.getZ());
+                        boolean handlerOk = true; // v103: обработчик сети должен смотреть в np (иначе клики/движение — в старую сущность: броня не одевается, вещи не берутся)
+                        try { handlerOk = np.networkHandler != null && np.networkHandler.player == np; } catch (Throwable ignored) { }
+                        LOGGER.info("EIV2Spawn: join-respawned loaded-dead {} hp={} pos={},{},{} handlerIsNp={}",
+                                np.getName().getString(), np.getHealth(), (int) np.getX(), (int) np.getY(), (int) np.getZ(), handlerOk);
+                        if (!handlerOk) {
+                            try { np.networkHandler.player = np; LOGGER.warn("EIV2Spawn: handler.player repointed to np after join-respawn"); } catch (Throwable ignored) { }
+                        }
+                        DeathManager.watchPlayer(np); // v103: watchdog 13 c и за join-персонажем
                     }
                 } catch (Throwable ex) {
                     LOGGER.error("EIV2Spawn: join respawnPlayer failed (DeathManager/watchdog will retry)", ex);

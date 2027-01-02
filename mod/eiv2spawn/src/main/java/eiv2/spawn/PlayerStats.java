@@ -12,6 +12,10 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
 /**
  * v73 (этап 2 миграции): системы игрока в моде вместо датапака —
  * пересчёт брони/оружия из custom_data (бывш. player/gear_stats, 1 раз/сек),
@@ -23,6 +27,7 @@ import net.minecraft.util.Identifier;
  */
 public class PlayerStats {
     private static int tick = 0;
+    private static final Map<UUID, Integer> LAST_MAX = new HashMap<>(); // v103: диагностика смены макс. HP от брони
 
     public static int getScore(MinecraftServer server, ServerPlayerEntity p, String objective) {
         try {
@@ -129,6 +134,17 @@ public class PlayerStats {
         setScore(server, p, "e2_heal100", (dp + dm) * vamp / 10);
 
         int mhpdisp = 20 + (lvl - 1) * 3 + ghp;
+        Integer prevMax = LAST_MAX.get(p.getUuid()); // v103: видно в логе, видит ли пересчёт надетую броню
+        if (prevMax == null || prevMax != mhpdisp) {
+            LAST_MAX.put(p.getUuid(), mhpdisp);
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < 4; i++) {
+                var st = inv.getArmorStack(i);
+                sb.append(st.isEmpty() ? "-" : Registries.ITEM.getId(st.getItem()).getPath()).append(",");
+            }
+            Eiv2Spawn.LOGGER.info("EIV2Spawn: gear maxHp {} -> {} ghp={} armor=[{}] player={}",
+                    prevMax, mhpdisp, ghp, sb, p.getName().getString());
+        }
         setScore(server, p, "e2_mhpdisp", mhpdisp);
         setScore(server, p, "e2_mhpd", mhpdisp * 10); // v79: HUD ждёт десятые HP (как e2_hpd)
         setScore(server, p, "e2_hpd", Math.round(p.getHealth() * 10f)); // v79: раньше ставил только датапак hud_side

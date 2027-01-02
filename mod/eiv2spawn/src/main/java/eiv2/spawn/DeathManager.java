@@ -20,6 +20,11 @@ public class DeathManager {
     private static final Map<UUID, Long> WATCH = new HashMap<>(); // v98: uuid -> конец наблюдения после респавна
     private static long tick = 0;
 
+    /** v103: включить наблюдение за игроком (и для join-respawn из Eiv2Spawn). */
+    public static void watchPlayer(ServerPlayerEntity p) {
+        WATCH.put(p.getUuid(), tick + 260);
+    }
+
     public static void onServerTick(MinecraftServer server) {
         tick++;
         var players = server.getPlayerManager().getPlayerList();
@@ -88,6 +93,12 @@ public class DeathManager {
                                 np.setHealth(np.getMaxHealth());
                             } catch (Throwable ignored) { }
                             Eiv2Spawn.forceSurvival(server, np); // v97: API + сброс полёта пакетом, как при входе
+                            try { // v103: обработчик сети обязан смотреть именно в np, иначе движение/клики идут в старую сущность
+                                if (np.networkHandler != null && np.networkHandler.player != np) {
+                                    Eiv2Spawn.LOGGER.warn("EIV2Spawn: handler.player pointed elsewhere after respawn, fixing to np");
+                                    np.networkHandler.player = np;
+                                }
+                            } catch (Throwable ignored) { }
                             Eiv2Spawn.LOGGER.info("EIV2Spawn: respawned {} hp={}/{} creative={} spectator={} flying={} allowFlying={} pos={},{},{}",
                                     np.getName().getString(), np.getHealth(), np.getMaxHealth(), np.isCreative(), np.isSpectator(),
                                     np.getAbilities().flying, np.getAbilities().allowFlying,
