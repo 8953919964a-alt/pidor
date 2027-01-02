@@ -75,7 +75,7 @@ public class BossManager {
 
     // точки/статы — те же, что были в датапаке (BOSS_PTS + BOSSES в gen_eiv2.py)
     private static final Def[] DEFS = {
-            new Def("mage", "drowned", "Хранитель Маяка", "Порт · северная гавань", 21, 3, 120, 8, 3, 0.26, 1.15, 300, 136, 200, 1, 4, 991, 69, 48, "minecraft:netherite_boots[minecraft:custom_data={\"e2_item\":\"leg_boots\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":4,\"e2_marm\":12,\"e2_res\":3,\"e2_hp\":10},minecraft:custom_model_data={\"floats\":[1036.0f]},minecraft:custom_name='{\"text\":\"Боты Хранителя\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +4\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +12\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +3\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +10\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
+            new Def("mage", "wither_skeleton", "Хранитель Маяка", "Порт · северная гавань", 21, 3, 120, 8, 3, 0.34, 1.35, 300, 136, 200, 1, 4, 991, 69, 48, "minecraft:netherite_boots[minecraft:custom_data={\"e2_item\":\"leg_boots\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":4,\"e2_marm\":12,\"e2_res\":3,\"e2_hp\":10},minecraft:custom_model_data={\"floats\":[1036.0f]},minecraft:custom_name='{\"text\":\"Боты Хранителя\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +4\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +12\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +3\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +10\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
             new Def("hybrid", "vindicator", "Страж Карьера", "Карьер · запад", 22, 4, 150, 9, 5, 0.30, 1.2, 300, 187, 300, 2, 5, 914, 53, 71, "minecraft:netherite_chestplate[minecraft:custom_data={\"e2_item\":\"leg_chest\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":14,\"e2_marm\":14,\"e2_res\":4,\"e2_hp\":20},minecraft:custom_model_data={\"floats\":[1034.0f]},minecraft:custom_name='{\"text\":\"Нагрудник Стража\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +14\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +14\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +4\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +20\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
             new Def("phys", "ravager", "Громила Залива", "Пирс · залив", 23, 4, 180, 9, 4, 0.28, 1.35, 300, 238, 400, 4, 5, 1070, 85, 94, "minecraft:netherite_leggings[minecraft:custom_data={\"e2_item\":\"leg_legs\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":16,\"e2_marm\":6,\"e2_res\":3,\"e2_hp\":16},minecraft:custom_model_data={\"floats\":[1035.0f]},minecraft:custom_name='{\"text\":\"Поножи Колосса\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +16\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +6\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +3\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +16\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
             new Def("baron", "blaze", "Хозяйка Глубин", "Южный берег", 24, 4, 240, 9, 6, 0.32, 1.0, 600, 374, 800, 8, 5, 1040, 71, 283, "minecraft:netherite_helmet[minecraft:custom_data={\"e2_item\":\"leg_helm\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":8,\"e2_marm\":16,\"e2_res\":4,\"e2_hp\":14},minecraft:custom_model_data={\"floats\":[1033.0f]},minecraft:custom_name='{\"text\":\"Корона Бездны\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +8\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +16\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +4\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +14\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
@@ -497,11 +497,11 @@ public class BossManager {
 
     private static void skillMage(MinecraftServer server, ServerWorld world, State st, LivingEntity boss, float pct) {
         st.ab++;
-        if (st.ab == 45) tellNear(server, boss, 30, "[{\"text\":\"Хранитель Маяка поднимает волну!\",\"color\":\"light_purple\"}]");
+        if (st.ab == 45) tellNear(server, boss, 30, "[{\"text\":\"Хранитель Маяка вскидывает тёмный клинок!\",\"color\":\"light_purple\"}]");
         if (st.ab == 50) {
             damageNear(server, boss, 7, skillDmg(st, 0.5), "eiv2:magic");
-            particleAt(server, boss, "witch", "1", "0.5 0.5 0.5 0.1 26");
-            soundAt(server, boss, 30, "entity.drowned.shoot");
+            particleAt(server, boss, "soul", "1", "0.5 0.5 0.5 0.1 26");
+            soundAt(server, boss, 30, "entity.wither_skeleton.ambient");
         }
         if (st.ab == 190) { // blink к ближайшему игроку
             String sel = selOf(boss);
@@ -512,12 +512,12 @@ public class BossManager {
         if (st.ab >= 240) st.ab = 0;
         if (pct <= 50 && !st.phase1) {
             st.phase1 = true;
-            tellNear(server, boss, 30, "[{\"text\":\"Хранитель подпитывается тьмой и зовёт утопленников!\",\"color\":\"dark_purple\"}]");
+            tellNear(server, boss, 30, "[{\"text\":\"Хранитель подпитывается тьмой и зовёт костяную свиту!\",\"color\":\"dark_purple\"}]");
             boss.heal(boss.getMaxHealth() * 0.1f);
-            summonAdd(server, world, boss, "drowned", 22, 5, 1, 0.26, 1.0, 6, 4);
-            summonAdd(server, world, boss, "drowned", 22, 5, 1, 0.26, 1.0, 6, 4);
+            summonAdd(server, world, boss, "wither_skeleton", 40, 5, 2, 0.34, 1.0, 8, 4);
+            summonAdd(server, world, boss, "wither_skeleton", 40, 5, 2, 0.34, 1.0, 8, 4);
         }
-        if (pct <= 25 && !st.enraged) enrage(server, boss, st, 5, 0.34, 30, "[{\"text\":\"Хранитель в ярости!\",\"color\":\"red\"}]");
+        if (pct <= 25 && !st.enraged) enrage(server, boss, st, 5, 0.40, 30, "[{\"text\":\"Хранитель в ярости!\",\"color\":\"red\"}]");
     }
 
     private static void skillHybrid(MinecraftServer server, ServerWorld world, State st, LivingEntity boss, float pct) {
@@ -783,7 +783,9 @@ public class BossManager {
 
     private static void enrage(MinecraftServer server, LivingEntity boss, State st, double pd, double spd, int radius, String json) {
         st.enraged = true;
-        setAttr(boss, EntityAttributes.ATTACK_DAMAGE, pd);
+        double enragedDmg = CombatManager.mobDamage(st.def.pd, st.def.lvl) * 1.3; // v113: legacy-цифры enrage были ниже базового eff и ослабляли босса
+        if (EventManager.bloodMoonActive()) enragedDmg *= 1.4;
+        setAttr(boss, EntityAttributes.ATTACK_DAMAGE, Math.max(pd, enragedDmg));
         setAttr(boss, EntityAttributes.MOVEMENT_SPEED, spd);
         tellNear(server, boss, radius, json);
     }
