@@ -167,7 +167,7 @@ public class Eiv2Spawn implements ModInitializer {
             // v89: состояние фиксируем API поверх команд INIT (на мёртвом/креативном игроке команды
             // могли не сработать): выживание, неуязвимость снята, здоровье полное
             try {
-                player.changeGameMode(net.minecraft.world.GameMode.SURVIVAL);
+                server.getCommandManager().executeWithPrefix(src, "gamemode survival @s");
                 player.setInvulnerable(false);
                 player.setHealth(player.getMaxHealth());
             } catch (Throwable ignored) { }
