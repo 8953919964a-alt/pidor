@@ -201,7 +201,10 @@ public class SpawnTicker {
                 double oz = (Math.random() * 2.0 - 1.0) * rad;
                 if (spawnAt(server, world, p, ox, oz)) anySpawned = true;
             }
-            if (!anySpawned) p.timer = 10;
+            if (anySpawned) { // v91: диагностика спавна пачек (видно в логе, когда и где заспавнилось)
+                Eiv2Spawn.LOGGER.info("EIV2Spawn: spawned pack {} at {},{},{} (nearest player {} blocks)",
+                        p.key, p.x, p.y, p.z, (int) Math.sqrt(best));
+            } else p.timer = 10;
           } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: point " + p.key + " tick error", ex);
           }

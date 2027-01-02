@@ -327,6 +327,11 @@ public class CombatManager {
     private static void afterDamage(LivingEntity entity, DamageSource source, float baseTaken, float taken, boolean blocked) {
         try {
             if (!(entity instanceof ServerPlayerEntity p)) return;
+            // v91: диагностика — сколько урона реально проходит по игроку (видно в логе)
+            if (taken > 0.0F) {
+                Eiv2Spawn.LOGGER.info("EIV2Spawn: player {} took {} damage, hp now {}/{}",
+                        p.getName().getString(), taken, p.getHealth(), p.getMaxHealth());
+            }
             if (!source.isIn(MAGIC_TAG)) return;
             MinecraftServer server = p.getServer();
             if (server == null) return;

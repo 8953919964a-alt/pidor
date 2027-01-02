@@ -27,6 +27,8 @@ public class DeathManager {
                 Long at = PENDING.get(id);
                 if (at == null) {
                     PENDING.put(id, tick + 60); // v85/v89: 3 секунды чёрного экрана
+                    Eiv2Spawn.LOGGER.info("EIV2Spawn: death detected {} hp={} creative={} spectator={}",
+                            p.getName().getString(), p.getHealth(), p.isCreative(), p.isSpectator());
                     // v89: /kill ставит health=0 напрямую, без die(): смерти не наступает, экран не открывается,
                     // игрок остаётся «живым» с нулём HP. Доводим до настоящей смерти уроном (в креативе
                     // игнорируется — там оживит respawnPlayer ниже по таймеру).
@@ -35,7 +37,20 @@ public class DeathManager {
                 } else if (tick >= at) {
                     PENDING.remove(id);
                     try {
-                        server.getPlayerManager().respawnPlayer(p, false, Entity.RemovalReason.KILLED);
+                        var np = server.getPlayerManager().respawnPlayer(p, false, Entity.RemovalReason.KILLED);
+                        // v91: состояние НОВОГО игрока после респавна приводим как при входе — иначе после
+                        // первой смерти игрок может остаться в странном режиме/без урона
+                        if (np != null) {
+                            try {
+                                np.setInvulnerable(false);
+                                np.setHealth(np.getMaxHealth());
+                            } catch (Throwable ignored) { }
+                            Eiv2Spawn.runSilent(server, "gamemode survival " + np.getName().getString());
+                            Eiv2Spawn.LOGGER.info("EIV2Spawn: respawned {} hp={}/{} creative={} spectator={}",
+                                    np.getName().getString(), np.getHealth(), np.getMaxHealth(), np.isCreative(), np.isSpectator());
+                        } else {
+                            Eiv2Spawn.LOGGER.warn("EIV2Spawn: respawnPlayer returned null for {}", p.getName().getString());
+                        }
                         NpcManager.ensureNow(server); // v79: NPC на месте после смерти
                     } catch (Throwable ex) {
                         Eiv2Spawn.LOGGER.error("EIV2Spawn: auto-respawn failed", ex);
