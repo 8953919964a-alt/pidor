@@ -178,14 +178,14 @@ public class BossManager {
             return;
         }
         if (boss != null) {
-            if (boss.isCustomNameVisible()) { boss.setCustomName(null); boss.setCustomNameVisible(false); } // v79: старые сейвы хранят табличку босса
+            // v110: оверхед-HP босса включён (CombatManager.updateNameplate) — имя больше не сносим каждый тик
             st.alive = true;
             st.age++;
             if (st.age < 80) boss.fallDistance = 0F;
             // пришпориваем босса к арене: ушёл дальше 48 блоков от якоря — телепорт обратно (босс не ходит по городу)
             {
                 double lx = boss.getX() - d.x, ly = boss.getY() - d.y, lz = boss.getZ() - d.z;
-                if (lx * lx + ly * ly + lz * lz > 48.0 * 48.0) {
+                if (lx * lx + ly * ly + lz * lz > 24.0 * 24.0) { // v110: поводок босса 24 бл. (было 48 — уходил в город)
                     boss.setPosition(d.x, d.y + 2, d.z);
                     boss.setVelocity(Vec3d.ZERO);
                     boss.fallDistance = 0F;
@@ -211,8 +211,13 @@ public class BossManager {
             st.respawnTimer--;
             return;
         }
-        if (nearestDist(world, d.x, d.y, d.z) <= 20 && tickCounter % 20 == 0) {
-            if (!tryAdopt(world, st)) spawnBoss(server, world, st);
+        if (tickCounter % 20 == 0) { // v110: усыновляем тело из сейва уже с 48 бл. (было 20 — босс стоял без бара/скиллов)
+            double nd = nearestDist(world, d.x, d.y, d.z);
+            if (nd <= 48 && tryAdopt(world, st)) {
+                // тело подхвачено: бар и HP синхронизируются в updateBar внутри tryAdopt
+            } else if (nd <= 20) {
+                spawnBoss(server, world, st);
+            }
         }
     }
 
@@ -232,7 +237,7 @@ public class BossManager {
                 st.handled = false;
                 st.age = 0;
                 ensureBar(st);
-                if (st.bar != null) st.bar.setVisible(true);
+                updateBar(world, st, le); // v110: сразу синхронизировать имя/процент/игроков бара
                 return true;
             }
         }
