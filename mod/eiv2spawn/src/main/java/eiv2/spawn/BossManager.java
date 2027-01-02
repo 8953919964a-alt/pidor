@@ -438,7 +438,7 @@ public class BossManager {
     private static void ensureBar(State st) {
         // v104: боссбар возвращён по просьбе игрока (был убран в v78). Архаэль/Сердце Бездны — золотые, остальные красные.
         if (st.bar != null) return;
-        BossBar.Color color = (st.def.typeId == 25 || st.def.typeId == 30) ? BossBar.Color.GOLD : BossBar.Color.RED;
+        BossBar.Color color = (st.def.typeId == 25 || st.def.typeId == 30) ? BossBar.Color.YELLOW : BossBar.Color.RED; // BossBar.Color: GOLD нет, жёлтый
         st.bar = new ServerBossBar(barTitle(st.def, st.def.hp, st.def.hp), color, BossBar.Style.PROGRESS);
         st.bar.setPercent(1.0f);
     }
