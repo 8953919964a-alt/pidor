@@ -107,6 +107,33 @@ public class CombatManager {
         for (int i = 31; i <= 35; i++) NAME_COLORS[i] = Formatting.RED;
     }
 
+    // v111: сигнатурный (фирменный) бонус-дроп каждого вида — таблицы лута у всех были шаблонными.
+    // Выдаётся убийце напрямую поверх лут-таблицы и тематической брони (rollArmorDrop).
+    private static final String[] SIG_ITEM = new String[36];
+    private static final double[] SIG_CHANCE = new double[36];
+    static {
+        Object[][] sig = {
+            {1, "candle", 0.10}, {2, "bread2", 0.10}, {3, "potion_hp", 0.04}, {4, "shard", 0.04},
+            {5, "hide", 0.15}, {6, "pearl", 0.08}, {7, "alloy", 0.08}, {8, "living_gold", 0.05},
+            {9, "ember", 0.10}, {10, "sword_t2m", 0.03}, {11, "essence_fallen", 0.03}, {12, "pork", 0.20},
+            {13, "fiber", 0.20}, {14, "boots_t3", 0.02}, {15, "ice_crystal", 0.10}, {16, "alloy", 0.12},
+            {17, "potion_hp", 0.08}, {31, "hide", 0.25}, {32, "ice_crystal", 0.18}, {33, "shard", 0.20},
+            {34, "pearl", 0.20}, {35, "essence_fallen", 0.05},
+        };
+        for (Object[] row : sig) {
+            int tid = (Integer) row[0];
+            SIG_ITEM[tid] = (String) row[1];
+            SIG_CHANCE[tid] = (Double) row[2];
+        }
+    }
+
+    private static void rollSignatureDrop(MinecraftServer server, ServerPlayerEntity killer, int typeId) {
+        if (typeId < 0 || typeId >= SIG_ITEM.length || SIG_ITEM[typeId] == null) return;
+        if (RAND.nextDouble() >= SIG_CHANCE[typeId]) return;
+        String snbt = ItemData.SNBT.get(SIG_ITEM[typeId]);
+        if (snbt != null) Eiv2Spawn.runSilent(server, "give " + killer.getName().getString() + " " + snbt + " 1");
+    }
+
     private static final Identifier MELEE_ID = Identifier.of("eiv2spawn", "melee");
     private static final RegistryKey<DamageType> MELEE_KEY = RegistryKey.of(RegistryKeys.DAMAGE_TYPE, MELEE_ID);
     private static final Identifier HEAL_ID = Identifier.of("e2", "heal");
@@ -295,7 +322,7 @@ public class CombatManager {
                 le.setSilent(true);
                 le.addCommandTag("e2_mob");
                 setAttr(le, EntityAttributes.MAX_HEALTH, 22);
-                setAttr(le, EntityAttributes.ATTACK_DAMAGE, mobDamage(3, 4)); // v104
+                setAttr(le, EntityAttributes.ATTACK_DAMAGE, mobDamage(5, 4)); // v111: белый ур.4
                 setAttr(le, EntityAttributes.ARMOR, 1);
                 setAttr(le, EntityAttributes.KNOCKBACK_RESISTANCE, 1.0);
                 setAttr(le, EntityAttributes.FOLLOW_RANGE, 32.0);
@@ -411,6 +438,7 @@ public class CombatManager {
                 } catch (Throwable ignored) { }
             }
             try { rollArmorDrop(server, killer, entity, typeId); } catch (Throwable ignored) { } // v104: тематическая броня
+            try { rollSignatureDrop(server, killer, typeId); } catch (Throwable ignored) { } // v111: фирменный дроп вида
             scheduleVacuum(killer);
             setEntityScore(server, entity, "e2_mtype", 0);
         } catch (Throwable ex) {
