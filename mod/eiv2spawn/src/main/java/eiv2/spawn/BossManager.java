@@ -75,7 +75,7 @@ public class BossManager {
 
     // точки/статы — те же, что были в датапаке (BOSS_PTS + BOSSES в gen_eiv2.py)
     private static final Def[] DEFS = {
-            new Def("mage", "evoker", "Хранитель Маяка", "Порт · северная гавань", 21, 3, 120, 8, 3, 0.26, 1.15, 300, 136, 200, 1, 4, 991, 69, 48, "minecraft:netherite_boots[minecraft:custom_data={\"e2_item\":\"leg_boots\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":4,\"e2_marm\":12,\"e2_res\":3,\"e2_hp\":10},minecraft:custom_model_data={\"floats\":[1036.0f]},minecraft:custom_name='{\"text\":\"Боты Хранителя\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +4\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +12\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +3\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +10\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
+            new Def("mage", "drowned", "Хранитель Маяка", "Порт · северная гавань", 21, 3, 120, 8, 3, 0.26, 1.15, 300, 136, 200, 1, 4, 991, 69, 48, "minecraft:netherite_boots[minecraft:custom_data={\"e2_item\":\"leg_boots\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":4,\"e2_marm\":12,\"e2_res\":3,\"e2_hp\":10},minecraft:custom_model_data={\"floats\":[1036.0f]},minecraft:custom_name='{\"text\":\"Боты Хранителя\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +4\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +12\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +3\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +10\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
             new Def("hybrid", "vindicator", "Страж Карьера", "Карьер · запад", 22, 4, 150, 9, 5, 0.30, 1.2, 300, 187, 300, 2, 5, 914, 53, 71, "minecraft:netherite_chestplate[minecraft:custom_data={\"e2_item\":\"leg_chest\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":14,\"e2_marm\":14,\"e2_res\":4,\"e2_hp\":20},minecraft:custom_model_data={\"floats\":[1034.0f]},minecraft:custom_name='{\"text\":\"Нагрудник Стража\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +14\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +14\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +4\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +20\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
             new Def("phys", "ravager", "Громила Залива", "Пирс · залив", 23, 4, 180, 9, 4, 0.28, 1.35, 300, 238, 400, 4, 5, 1070, 85, 94, "minecraft:netherite_leggings[minecraft:custom_data={\"e2_item\":\"leg_legs\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":16,\"e2_marm\":6,\"e2_res\":3,\"e2_hp\":16},minecraft:custom_model_data={\"floats\":[1035.0f]},minecraft:custom_name='{\"text\":\"Поножи Колосса\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +16\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +6\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +3\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +16\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
             new Def("baron", "blaze", "Хозяйка Глубин", "Южный берег", 24, 4, 240, 9, 6, 0.32, 1.0, 600, 374, 800, 8, 5, 1040, 71, 283, "minecraft:netherite_helmet[minecraft:custom_data={\"e2_item\":\"leg_helm\",\"e2_tier\":4,\"e2_enh\":0,\"e2_dp\":0,\"e2_dm\":0,\"e2_crit\":0,\"e2_vamp\":0,\"e2_tag\":0,\"e2_par\":8,\"e2_marm\":16,\"e2_res\":4,\"e2_hp\":14},minecraft:custom_model_data={\"floats\":[1033.0f]},minecraft:custom_name='{\"text\":\"Корона Бездны\",\"color\":\"gold\",\"italic\":false}',minecraft:lore=['{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"🛡 Физ. броня: +8\",\"color\":\"white\",\"italic\":false}','{\"text\":\"🔮 Маг. броня: +16\",\"color\":\"blue\",\"italic\":false}','{\"text\":\"✺ Сопротивление: +4\",\"color\":\"gray\",\"italic\":false}','{\"text\":\"❤ Здоровье: +14\",\"color\":\"green\",\"italic\":false}'],minecraft:unbreakable={}] 1"),
@@ -497,11 +497,11 @@ public class BossManager {
 
     private static void skillMage(MinecraftServer server, ServerWorld world, State st, LivingEntity boss, float pct) {
         st.ab++;
-        if (st.ab == 45) tellNear(server, boss, 30, "[{\"text\":\"Хранитель Маяка заряжает заклинание!\",\"color\":\"light_purple\"}]");
+        if (st.ab == 45) tellNear(server, boss, 30, "[{\"text\":\"Хранитель Маяка поднимает волну!\",\"color\":\"light_purple\"}]");
         if (st.ab == 50) {
-            damageNear(server, boss, 7, 6, "eiv2:magic");
+            damageNear(server, boss, 7, skillDmg(st, 0.5), "eiv2:magic");
             particleAt(server, boss, "witch", "1", "0.5 0.5 0.5 0.1 26");
-            soundAt(server, boss, 30, "entity.evoker.cast_spell");
+            soundAt(server, boss, 30, "entity.drowned.shoot");
         }
         if (st.ab == 190) { // blink к ближайшему игроку
             String sel = selOf(boss);
@@ -524,12 +524,12 @@ public class BossManager {
         st.ab++;
         if (st.ab == 60) tellNear(server, boss, 30, "[{\"text\":\"Страж Карьера замахивается секирой...\",\"color\":\"gold\"}]");
         if (st.ab == 70) {
-            damageNear(server, boss, 4, 9, "minecraft:mob_attack");
+            damageNear(server, boss, 4, skillDmg(st, 0.6), "minecraft:mob_attack");
             particleAt(server, boss, "large_smoke", "0.5", "1 0.3 1 0.1 24");
             soundAt(server, boss, 30, "entity.ravager.attack");
         }
         if (st.ab == 130) {
-            damageNear(server, boss, 5, 5, "eiv2:magic");
+            damageNear(server, boss, 5, skillDmg(st, 0.35), "eiv2:magic");
             particleAt(server, boss, "witch", "1", "0.6 0.4 0.6 0.1 20");
         }
         if (st.ab >= 200) st.ab = 0;
@@ -545,7 +545,7 @@ public class BossManager {
         st.ab++;
         if (st.ab == 55) tellNear(server, boss, 30, "[{\"text\":\"Громила топает землю...\",\"color\":\"red\"}]");
         if (st.ab == 60) {
-            damageNear(server, boss, 4, 14, "minecraft:mob_attack");
+            damageNear(server, boss, 4, skillDmg(st, 0.9), "minecraft:mob_attack");
             particleAt(server, boss, "large_smoke", "0.5", "1.2 0.3 1.2 0.1 30");
             soundAt(server, boss, 30, "entity.ravager.roar");
         }
@@ -566,11 +566,11 @@ public class BossManager {
     private static void skillBaron(MinecraftServer server, ServerWorld world, State st, LivingEntity boss, float pct) {
         st.ab++;
         st.ab2++;
-        if (st.ab2 == 20) damageNear(server, boss, 5, 2, "eiv2:magic");
+        if (st.ab2 == 20) damageNear(server, boss, 5, skillDmg(st, 0.15), "eiv2:magic");
         if (st.ab2 >= 20) st.ab2 = 0;
         if (st.ab == 50) tellNear(server, boss, 30, "[{\"text\":\"Хозяйка Глубин взывает к бездне!\",\"color\":\"dark_purple\"}]");
         if (st.ab == 55) {
-            damageNear(server, boss, 6, 8, "eiv2:magic");
+            damageNear(server, boss, 6, skillDmg(st, 0.5), "eiv2:magic");
             particleAt(server, boss, "soul", "1", "0.6 0.4 0.6 0.05 24");
         }
         if (st.ab >= 120) st.ab = 0;
@@ -603,7 +603,7 @@ public class BossManager {
             if (target != null) st.meteors.add(new Meteor(target.getX(), target.getY(), target.getZ(), 40, boss.getUuid()));
         }
         if (st.ab == 140) {
-            damageNear(server, boss, 8, 10, "eiv2:magic");
+            damageNear(server, boss, 8, skillDmg(st, 0.55), "eiv2:magic");
             particleAt(server, boss, "end_rod", "1", "0.8 0.4 0.8 0.1 30");
         }
         if (st.ab >= 180) st.ab = 0;
@@ -651,7 +651,7 @@ public class BossManager {
             it.remove();
             if (world.getEntity(m.bossId) == null) continue;
             String x = fmt(m.x), y = fmt(m.y), z = fmt(m.z);
-            dispatch(server, "execute positioned " + x + " " + y + " " + z + " as @a[distance=..3.5] run damage @s 14 eiv2:magic by @e[tag=e2_boss_raid,limit=1]");
+            dispatch(server, "execute positioned " + x + " " + y + " " + z + " as @a[distance=..3.5] run damage @s " + skillDmg(st, 0.75) + " eiv2:magic by @e[tag=e2_boss_raid,limit=1]");
             dispatch(server, "particle minecraft:explosion " + x + " " + fmt(m.y + 1) + " " + z + " 1 0.6 1 0.1 20");
             dispatch(server, "execute positioned " + x + " " + y + " " + z + " run playsound minecraft:entity.generic.explode master @a[distance=..40] ~ ~ ~");
         }
@@ -661,9 +661,9 @@ public class BossManager {
         st.ab++;
         if (st.ab == 45) tellNear(server, boss, 30, "[{\"text\":\"Владыка Штормов заряжает грозу!\",\"color\":\"aqua\"}]");
         if (st.ab == 50) {
-            damageNear(server, boss, 7, 12, "eiv2:magic");
+            damageNear(server, boss, 7, skillDmg(st, 0.55), "eiv2:magic");
             particleAt(server, boss, "electric_spark", "1", "0.5 0.5 0.5 0.1 26");
-            soundAt(server, boss, 30, "entity.evoker.cast_spell");
+            soundAt(server, boss, 30, "entity.lightning_bolt.thunder");
         }
         if (st.ab == 190) { // блинк к ближайшему игроку (как у Хранителя)
             String sel = selOf(boss);
@@ -686,7 +686,7 @@ public class BossManager {
         st.ab++;
         if (st.ab == 55) tellNear(server, boss, 30, "[{\"text\":\"Морозный колосс топчет землю...\",\"color\":\"white\"}]");
         if (st.ab == 60) {
-            damageNear(server, boss, 5, 18, "minecraft:mob_attack");
+            damageNear(server, boss, 5, skillDmg(st, 0.75), "minecraft:mob_attack");
             particleAt(server, boss, "large_smoke", "0.5", "1.2 0.3 1.2 0.1 30");
             soundAt(server, boss, 30, "entity.ravager.roar");
         }
@@ -707,11 +707,11 @@ public class BossManager {
     private static void skillBrood(MinecraftServer server, ServerWorld world, State st, LivingEntity boss, float pct) {
         st.ab++;
         st.ab2++;
-        if (st.ab2 == 25) damageNear(server, boss, 5, 3, "eiv2:magic");
+        if (st.ab2 == 25) damageNear(server, boss, 5, skillDmg(st, 0.12), "eiv2:magic");
         if (st.ab2 >= 25) st.ab2 = 0;
         if (st.ab == 50) tellNear(server, boss, 30, "[{\"text\":\"Матерь Панцирей взывает к глубине!\",\"color\":\"dark_purple\"}]");
         if (st.ab == 55) {
-            damageNear(server, boss, 6, 15, "eiv2:magic");
+            damageNear(server, boss, 6, skillDmg(st, 0.55), "eiv2:magic");
             particleAt(server, boss, "soul", "1", "0.6 0.4 0.6 0.05 24");
             soundAt(server, boss, 30, "entity.shulker.shoot");
         }
@@ -739,7 +739,7 @@ public class BossManager {
         }
         if (st.ab == 40) tellNear(server, boss, 30, "[{\"text\":\"Повелитель Ночи визжит! Отойди от тени!\",\"color\":\"dark_red\"}]");
         if (st.ab == 45) {
-            damageNear(server, boss, 5, 16, "minecraft:mob_attack");
+            damageNear(server, boss, 5, skillDmg(st, 0.6), "minecraft:mob_attack");
             particleAt(server, boss, "sweep_attack", "1", "0.5 0.3 0.5 0.1 20");
             soundAt(server, boss, 30, "entity.phantom.swoop");
         }
@@ -756,11 +756,11 @@ public class BossManager {
     private static void skillAbyss(MinecraftServer server, ServerWorld world, State st, LivingEntity boss, float pct) {
         st.ab++;
         st.ab2++;
-        if (st.ab2 == 30) damageNear(server, boss, 6, 4, "eiv2:magic");
+        if (st.ab2 == 30) damageNear(server, boss, 6, skillDmg(st, 0.13), "eiv2:magic");
         if (st.ab2 >= 30) st.ab2 = 0;
         if (st.ab == 80) tellNear(server, boss, 40, "[{\"text\":\"☄ Сердце Бездны заряжает взрывы! Отойди!\",\"color\":\"light_purple\",\"bold\":true}]");
         if (st.ab == 85 || st.ab == 95 || st.ab == 105) {
-            damageNear(server, boss, 6, 16, "eiv2:magic");
+            damageNear(server, boss, 6, skillDmg(st, 0.5), "eiv2:magic");
             particleAt(server, boss, "explosion", "1", "0.8 0.5 0.8 0.1 18");
             soundAt(server, boss, 40, "entity.generic.explode");
         }
@@ -832,6 +832,13 @@ public class BossManager {
 
     private static void tellNear(MinecraftServer server, LivingEntity boss, int radius, String jsonArray) {
         dispatch(server, "execute at " + selOf(boss) + " run tellraw @a[distance=.." + radius + "] " + jsonArray);
+    }
+
+    /** v112: урон скиллов босса от его pd/уровня по таблице v111 (раньше — захардкоженные цифры датапака: Хранитель бил по 6). */
+    private static int skillDmg(State st, double ratio) {
+        double dmg = CombatManager.mobDamage(st.def.pd, st.def.lvl) * ratio;
+        if (EventManager.bloodMoonActive()) dmg *= 1.4;
+        return Math.max(1, (int) Math.round(dmg));
     }
 
     private static void damageNear(MinecraftServer server, LivingEntity boss, int radius, int amount, String damageType) {
