@@ -3,7 +3,6 @@ package eiv2.spawn;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.text.Text;
@@ -28,8 +27,12 @@ public class NpcScreen extends Screen {
     private String lastKey = "";
     private boolean closeSent = false;
     private final List<Row> rows = new ArrayList<>();
+    // v88: кнопки рисуются самими (стиль журнального HUD Cristalix), а не ванильной текстурой ButtonWidget
+    private final List<Btn> btns = new ArrayList<>();
 
     private record Row(int x, int y, int w, int h, String action) { }
+
+    private record Btn(int x, int y, int w, int h, String label, String action) { }
 
     private static final String[][] LORE_PAGES = {
             {
@@ -114,6 +117,19 @@ public class NpcScreen extends Screen {
             case "archivist" -> "Архивариус Таль";
             case "lorekeeper" -> "Сказительница Млада";
             default -> role;
+        };
+    }
+
+    private String roleSubtitle() {
+        return switch (role) {
+            case "elder" -> "· задания";
+            case "merchant" -> "· лавка";
+            case "trainer" -> "· выбор класса";
+            case "smith" -> "· заточка";
+            case "crafter" -> "· крафты";
+            case "archivist" -> "· бестиарий";
+            case "lorekeeper" -> "· дела дня";
+            default -> "";
         };
     }
 
@@ -250,13 +266,11 @@ public class NpcScreen extends Screen {
     }
 
     private void addSlotButton(int x, int y, int w, String label, int slot) {
-        addDrawableChild(ButtonWidget.builder(Text.literal(label), b -> sendSlot(slot))
-                .dimensions(x, y, w, 20).build());
+        btns.add(new Btn(x, y, w, 20, label, "slot" + slot));
     }
 
     private void addCloseButton(int x, int y, int w) {
-        addDrawableChild(ButtonWidget.builder(Text.literal("Закрыть (Esc)"), b -> this.close())
-                .dimensions(x, y, w, 20).build());
+        btns.add(new Btn(x, y, w, 20, "Закрыть (Esc)", null));
     }
 
     /** Тело страницы (строки) — считается каждый кадр из скоров. */
@@ -385,7 +399,7 @@ public class NpcScreen extends Screen {
 
     /** Кнопки страницы — пересборка при смене состояния. */
     private void rebuildButtons() {
-        clearChildren();
+        btns.clear();
         int x = px() + 12;
         int w = PANEL_W - 24;
         int node = sc("e2_dlgnode");
@@ -512,7 +526,7 @@ public class NpcScreen extends Screen {
     }
 
     /** Строки-списки (лавка/крафты/архив) — рисование и зоны клика. */
-    private void drawRows(DrawContext ctx) {
+    private void drawRows(DrawContext ctx, int mouseX, int mouseY) {
         rows.clear();
         if (isListRole() == false && !(role.equals("archivist") && sc("e2_dlgnode") == 0)) return;
         int x = px() + 12;
@@ -524,6 +538,7 @@ public class NpcScreen extends Screen {
                 ctx.drawText(this.textRenderer, "Купить:", x, y, 0xFFFFD75F, false);
                 y += 12;
                 for (int i = 0; i < BUY_IID.length; i++) {
+                    rowHover(ctx, x, y, w, 18, mouseX, mouseY);
                     drawIcon(ctx, BUY_IID[i], x + 2, y);
                     String label = itemName(BUY_IID[i]);
                     ctx.drawText(this.textRenderer, label, x + 22, y + 4, 0xFFE8E8E8, false);
@@ -537,6 +552,7 @@ public class NpcScreen extends Screen {
                 y += 12;
                 for (int i = 0; i < SELL_IID.length; i++) {
                     int cnt = countItem(SELL_IID[i]);
+                    rowHover(ctx, x, y, w, 18, mouseX, mouseY);
                     drawIcon(ctx, SELL_IID[i], x + 2, y);
                     String label = itemName(SELL_IID[i]) + " ×" + cnt;
                     ctx.drawText(this.textRenderer, label, x + 22, y + 4, cnt > 0 ? 0xFFE8E8E8 : 0xFF8A8F9A, false);
@@ -554,6 +570,7 @@ public class NpcScreen extends Screen {
                 for (int i = 0; i < CRAFT_SLOTS.length; i++) {
                     int idx = page * 16 + i;
                     if (idx >= RecipeData.RECIPES.length) break;
+                    rowHover(ctx, x, y, w, 15, mouseX, mouseY);
                     RecipeData.Recipe r = RecipeData.RECIPES[idx];
                     boolean unlocked = r.bit() < 0 || ((recipes >>> r.bit()) & 1) == 1;
                     String label;
@@ -583,6 +600,7 @@ public class NpcScreen extends Screen {
                     for (int i = 0; i < 18; i++) {
                         int idx = page * 18 + i;
                         if (idx >= ArchivistData.ENTRIES.length) break;
+                        rowHover(ctx, x, y, w, 13, mouseX, mouseY);
                         ArchivistData.Entry e = ArchivistData.ENTRIES[idx];
                         drawIcon(ctx, e.icon(), x + 2, y);
                         int col = e.kind().contains("Босс") ? 0xFFFF5555 : e.kind().contains("Элит") ? 0xFFFF8888 : 0xFFE8E8E8;
@@ -607,6 +625,31 @@ public class NpcScreen extends Screen {
         }
     }
 
+    /** Подсветка строки списка под курсором (как выбранный квест в журнале). */
+    private void rowHover(DrawContext ctx, int x, int y, int w, int h, int mouseX, int mouseY) {
+        if (mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h) {
+            ctx.fill(x, y, x + w, y + h, 0xFF232B3D);
+            ctx.fill(x, y + 1, x + 3, y + h - 1, 0xFFFFD75E);
+        }
+    }
+
+    /** v88: кнопки в стиле журнального HUD — тёмные плашки, золотой акцент и рамка при наведении, стрелка справа. */
+    private void drawBtns(DrawContext ctx, int mouseX, int mouseY) {
+        for (Btn b : btns) {
+            boolean hov = mouseX >= b.x && mouseX < b.x + b.w && mouseY >= b.y && mouseY < b.y + b.h;
+            ctx.fill(b.x, b.y, b.x + b.w, b.y + b.h, hov ? 0xFF28324A : 0xFF1B2130);
+            ctx.drawBorder(b.x, b.y, b.w, b.h, hov ? 0xFF8A6D2F : 0xFF46566B);
+            if (hov) ctx.fill(b.x, b.y + 3, b.x + 3, b.y + b.h - 3, 0xFFFFD75E);
+            String label = this.textRenderer.trimToWidth(b.label, b.w - 24);
+            int ty = b.y + (b.h - 9) / 2;
+            ctx.drawText(this.textRenderer, label, b.x + 10, ty, hov ? 0xFFFFD75E : 0xFFE8E8E8, false);
+            if (hov) {
+                String arrow = "›";
+                ctx.drawText(this.textRenderer, arrow, b.x + b.w - 10 - this.textRenderer.getWidth(arrow), ty, 0xFFFFD75E, false);
+            }
+        }
+    }
+
     @Override
     protected void init() {
         super.init();
@@ -617,6 +660,12 @@ public class NpcScreen extends Screen {
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (button == 0) {
+            for (Btn b : btns) {
+                if (mouseX >= b.x && mouseX < b.x + b.w && mouseY >= b.y && mouseY < b.y + b.h) {
+                    if (b.action == null) this.close(); else send(b.action);
+                    return true;
+                }
+            }
             for (Row r : rows) {
                 if (mouseX >= r.x && mouseX < r.x + r.w && mouseY >= r.y && mouseY < r.y + r.h) {
                     if (r.action != null) send(r.action);
@@ -636,16 +685,26 @@ public class NpcScreen extends Screen {
             rebuildButtons();
         }
         int x = px(), y = py();
+        // v88: оформление в стиле журнального HUD (Cristalix quest-окно): тень, двойная рамка,
+        // шапка с подзаголовком роли, золотая линия под шапкой. Геометрия тела/кнопок не меняется.
+        context.fill(x + 3, y + 4, x + PANEL_W + 3, y + PANEL_H + 4, 0xA0000000);
         context.fill(x, y, x + PANEL_W, y + PANEL_H, 0xFF14161C);
+        context.fill(x + 1, y + 1, x + PANEL_W - 1, y + 29, 0xFF1B212E);
+        context.fill(x + 1, y + 1, x + PANEL_W - 1, y + 3, 0xFF8A6D2F);
         context.drawBorder(x, y, PANEL_W, PANEL_H, 0xFF8A6D2F);
-        context.fill(x + 1, y + 1, x + PANEL_W - 1, y + 2, 0xFF3A3F4A);
+        context.drawBorder(x + 2, y + 2, PANEL_W - 4, PANEL_H - 4, 0xFF2A3038);
 
         int node = sc("e2_dlgnode");
         String title = node == 710 ? "Сказительница Млада — дело дня" : node > 0 ? dialogueTitle(node) : npcName();
-        context.drawText(this.textRenderer, title, x + 10, y + 10, npcColor().getColorValue() | 0xFF000000, false);
+        context.drawText(this.textRenderer, title, x + 12, y + 10, npcColor().getColorValue() | 0xFF000000, false);
+        String sub = roleSubtitle();
+        int titleW = this.textRenderer.getWidth(title);
+        if (!sub.isEmpty() && titleW + this.textRenderer.getWidth(sub) < PANEL_W - 150) {
+            context.drawText(this.textRenderer, sub, x + 12 + titleW + 6, y + 10, 0xFF8A8F9A, false);
+        }
         String hint = "Esc — закрыть";
-        context.drawText(this.textRenderer, hint, x + PANEL_W - 10 - this.textRenderer.getWidth(hint), y + 10, 0xFF8A8F9A, false);
-        context.fill(x + 10, y + 24, x + PANEL_W - 10, y + 25, 0xFF3A3F4A);
+        context.drawText(this.textRenderer, hint, x + PANEL_W - 12 - this.textRenderer.getWidth(hint), y + 10, 0xFF8A8F9A, false);
+        context.fill(x + 12, y + 28, x + PANEL_W - 12, y + 29, 0xFF5A4A26);
 
         // тело
         int cy = y + 36;
@@ -653,11 +712,12 @@ public class NpcScreen extends Screen {
             if (cy > y + PANEL_H - 40) break;
             for (var ordered : this.textRenderer.wrapLines(Text.literal(line), PANEL_W - 24)) {
                 if (cy > y + PANEL_H - 40) break;
-                context.drawText(this.textRenderer, ordered, x + 12, cy, 0xFFB9C2CE, false);
+                context.drawText(this.textRenderer, ordered, x + 12, cy, 0xFFD3DCE8, false);
                 cy += 11;
             }
         }
-        drawRows(context);
+        drawRows(context, mouseX, mouseY);
+        drawBtns(context, mouseX, mouseY);
         super.render(context, mouseX, mouseY, delta);
     }
 }

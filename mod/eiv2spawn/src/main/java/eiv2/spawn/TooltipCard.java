@@ -44,6 +44,16 @@ public class TooltipCard {
         return "Материал • Ресурс";
     }
 
+    /** Наш ли предмет (custom_data.e2_item) — для отмены ванильного тултипа в TooltipMixin. */
+    public static boolean isOur(ItemStack stack) {
+        try {
+            NbtCompound cd = Sharpen.customData(stack);
+            return cd != null && cd.contains("e2_item");
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     /** Рисует карточку, если предмет наш. Возвращает true — ванильный тултип отменять. */
     public static boolean tryDraw(DrawContext ctx, ItemStack stack, ItemStack cursorStack, int mouseX, int mouseY) {
         try {
@@ -110,11 +120,14 @@ public class TooltipCard {
             }
             if (foot1 != null) w = Math.max(w, tr.getWidth(foot1) + 20);
             if (foot2 != null) w = Math.max(w, tr.getWidth(foot2) + 20);
+            if (tier > 0) { // длинное название не должно залезать под чип тира в правом углу
+                w = Math.max(w, 8 + 34 + 8 + tr.getWidth(name) + 8 + tr.getWidth("T" + tier) + 8 + 8);
+            }
             w = Math.max(180, Math.min(250, w));
 
             int h = 8 + 34 + 7 + 1 + 6 + rows.size() * 12;
             if (gear) h += 12 + 8; // строка «Заточка +N» + сегменты
-            if (foot1 != null) h += 6 + 10;
+            if (foot1 != null) h += 25; // v88: подвал фактически занимает 5+5+10 — раньше текст вылезал на нижнюю рамку
             if (foot2 != null) h += 10;
 
             int sw = ctx.getScaledWindowWidth(), sh = ctx.getScaledWindowHeight();
