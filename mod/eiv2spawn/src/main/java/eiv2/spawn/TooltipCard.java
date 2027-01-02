@@ -56,6 +56,7 @@ public class TooltipCard {
 
     /** Рисует карточку, если предмет наш. Возвращает true — ванильный тултип отменять. */
     public static boolean tryDraw(DrawContext ctx, ItemStack stack, ItemStack cursorStack, int mouseX, int mouseY) {
+        boolean zPushed = false; // v90: подъём карточки по Z (см. ниже), при исключении — pop в catch
         try {
             if (stack == null || stack.isEmpty()) return false;
             NbtCompound cd = Sharpen.customData(stack);
@@ -137,6 +138,13 @@ public class TooltipCard {
             if (x < 2) x = 2;
             if (y < 2) y = 2;
 
+            // v90: GUI-предметы рисуются на z=+150 (и отложенно, после экрана) — поэтому иконки
+            // слотов оказывались поверх карточки при любом порядке. Ванильный тултип поднимается
+            // на z=400; делаем так же — карточка гарантированно поверх предметов.
+            ctx.getMatrices().push();
+            ctx.getMatrices().translate(0.0, 0.0, 400.0);
+            zPushed = true;
+
             // тень и панель
             ctx.fill(x + 2, y + 3, x + w + 2, y + h + 3, 0xA0000000);
             ctx.fill(x, y, x + w, y + h, COL_PANEL);
@@ -201,8 +209,13 @@ public class TooltipCard {
                     ctx.drawText(tr, foot2, x + 10, cy, starKind == 0 ? 0xFFFF6B5E : 0xFF55FFFF, true);
                 }
             }
+            ctx.getMatrices().pop();
+            zPushed = false;
             return true;
         } catch (Throwable ignored) {
+            if (zPushed) {
+                try { ctx.getMatrices().pop(); } catch (Throwable ignored2) { }
+            }
             return false;
         }
     }
