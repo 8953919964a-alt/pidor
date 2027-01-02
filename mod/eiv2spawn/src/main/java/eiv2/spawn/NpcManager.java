@@ -588,6 +588,7 @@ public class NpcManager {
             drawGui(world, player, inv, role);
             // v86: сундучный GUI больше не открываем — клиентский NpcScreen читает состояние из скоров
             syncNpcScores(world.getServer(), player);
+            Eiv2Spawn.LOGGER.info("EIV2Spawn: NPC session open role={} player={}", role, player.getName().getString());
         } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: NPC openGui error", ex);
         }

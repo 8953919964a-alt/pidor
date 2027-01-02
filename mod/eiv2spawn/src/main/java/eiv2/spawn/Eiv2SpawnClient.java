@@ -35,6 +35,7 @@ public class Eiv2SpawnClient implements ClientModInitializer {
     /** Тик клиента (player.age) последнего дэша — для индикатора кулдауна в HUD. */
     public static volatile long lastDashClientTick = -10000;
     private static boolean prevAttackPressed = false;
+    private static volatile String pendingNpcRole = null; // v87: экран NPC — следующим тиком после ПКМ
     private static boolean prevKeyX = false; // v78: фронт клавиши X для бестиария
 
     @Override
@@ -51,13 +52,31 @@ public class Eiv2SpawnClient implements ClientModInitializer {
         net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             if (hand != net.minecraft.util.Hand.MAIN_HAND) return net.minecraft.util.ActionResult.PASS;
             if (!(entity instanceof net.minecraft.entity.passive.VillagerEntity) || entity instanceof Eiv2NpcEntity) return net.minecraft.util.ActionResult.PASS;
-            if (!entity.getCommandTags().contains("e2_npc")) return net.minecraft.util.ActionResult.PASS;
+            // v87: роль — по тегам ИЛИ по имени NPC (командные теги до клиента могут не доходить)
             String found = null;
-            for (String k : new String[]{"elder", "merchant", "trainer", "smith", "crafter", "archivist", "lorekeeper"}) {
-                if (entity.getCommandTags().contains("e2_" + k)) { found = k; break; }
+            try {
+                for (String k : new String[]{"elder", "merchant", "trainer", "smith", "crafter", "archivist", "lorekeeper"}) {
+                    if (entity.getCommandTags().contains("e2_" + k)) { found = k; break; }
+                }
+            } catch (Throwable ignored) { }
+            if (found == null) {
+                try {
+                    var cn = entity.getCustomName();
+                    if (cn != null) {
+                        String n = cn.getString();
+                        if (n.contains("Ульрик")) found = "elder";
+                        else if (n.contains("Ярина")) found = "merchant";
+                        else if (n.contains("Олаф")) found = "trainer";
+                        else if (n.contains("Дурин")) found = "smith";
+                        else if (n.contains("Ремиус")) found = "crafter";
+                        else if (n.contains("Таль")) found = "archivist";
+                        else if (n.contains("Млада")) found = "lorekeeper";
+                    }
+                } catch (Throwable ignored) { }
             }
             if (found == null) return net.minecraft.util.ActionResult.PASS;
-            MinecraftClient.getInstance().setScreen(new NpcScreen(found));
+            Eiv2Spawn.LOGGER.info("EIV2Spawn client: RMB NPC -> screen pending role={}", found);
+            pendingNpcRole = found; // экран откроет END_CLIENT_TICK следующим тиком
             return net.minecraft.util.ActionResult.SUCCESS;
         });
         // v84: ScreenEvents-дубль заточки УБРАН — allowMouseClick у Fabric: false = ОТМЕНА клика,
@@ -77,6 +96,12 @@ public class Eiv2SpawnClient implements ClientModInitializer {
                 swapUnbound = true;
             }
             if (client.player == null || client.world == null) return;
+            // v87: открытие экрана NPC отложено на тик после ПКМ (не внутри interact-цепочки)
+            if (pendingNpcRole != null) {
+                String pendingRole = pendingNpcRole;
+                pendingNpcRole = null;
+                if (client.currentScreen == null) client.setScreen(new NpcScreen(pendingRole));
+            }
             // v77: смерть a la Elden Ring — ванильный экран смерти подменяем своим чёрным (авто-возрождение сервером)
             if (client.player.getHealth() <= 0.0F
                     && client.currentScreen instanceof net.minecraft.client.gui.screen.DeathScreen) {
