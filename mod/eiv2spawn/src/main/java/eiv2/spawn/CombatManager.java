@@ -237,48 +237,21 @@ public class CombatManager {
                 total += DamageUtil.getDamageLeft(entity, tagBonus10 / 10f, src, armor, tough);
             }
 
-            // v104: зеркало ванильного hurtTime-гейта (LAST_HIT восстановлен). Раньше этот гейт был убран
-            // (v86), из-за чего КАЖДЫЙ клик автокликера начислял вамп-хил и попап, хотя HP моба резался
-            // ванильным гейтом (урон «не проходил», а хил капал с каждого клика — отсюда море хила).
-            // Теперь: в окне hurtTime>5 клики слабее прошлого удара молча отменяются; попап/вамп — только
-            // от эффективного урона (effective), который реально снимет HP.
-            HitRec prevHit = LAST_HIT.get(entity.getUuid());
-            float effective = total;
-            if (prevHit != null && entity.hurtTime > 5) {
-                if (total <= prevHit.amt) return false;
-                effective = total - prevHit.amt;
-            }
+            // v106: вамп и попап — СТРОГО от фактически снятого HP моба (замер ниже, после применения).
+            // v104 считал effective (расчётный урон до ванильного hurtTime-гейта): перебив давал вамп от
+            // полного удара, а клики в окне hurtTime — от «лишнего» расчёта. Замер delta-HP честнее любого гейта:
+            // заблокированный клик = 0 HP ушло = 0 хила; перебив = только оставшееся HP.
+            float hpBefore = entity.getHealth();
 
-            // v92 вампиризм: хил = wvamp% от РЕАЛЬНО нанесённого урона (effective — после брони, крита и hurt-гейта:
-            // 4.5 урона при 4% = 0.18 HP с удара). На полном HP банк НЕ копится (раньше запас с фулл-HP
-            // хилов выливал всё разом после первого твоего ранения) и сам банк обрезан.
-            if (wvamp >= 1 && player.getHealth() < player.getMaxHealth()) {
-                int heal = Math.round(effective * wvamp); // сотые HP: effective * wvamp%
-                if (heal >= 1) {
-                    int pendNow = PlayerStats.getScore(server, player, "e2_pend");
-                    PlayerStats.setScore(server, player, "e2_pend", Math.min(pendNow + heal, 300));
-                    PlayerStats.setScore(server, player, "e2_vflag", 1);
-                }
-            }
-
-            // v104: зеркальный гейт LAST_HIT выше (hurtTime>5) — легитимные клики с темпом ванили он не ест:
-            // к моменту следующего честного удара hurtTime уже <=5.
+            // v106: сам вамп-начисление перенесено под применение урона (см. actualDealt ниже)
 
             // Капитан (typeid 10) на первом ударе зовёт утопленников
             if (typeId == 10 && CAPTAINS.add(entity.getUuid())) {
                 summonCaptainAdds(server, world, entity);
             }
 
-            // v92 попап: цифра = реально нанесённый урон целиком (раньше белый показывал обрезок от
-            // сырого урона оружия, крит — десятые бонуса; числа не сходились ни с чем). Крит — золотой.
-            int shownDamage = Math.max(1, Math.round(effective)); // v104
-            spawnPopup(world, entity, "-" + shownDamage, crit ? Formatting.GOLD : Formatting.WHITE);
-
             // применяем посчитанный урон своим типом (броня уже учтена по частям)
             if (total > 0) {
-                HitRec appliedRec = LAST_HIT.get(entity.getUuid()); // v104: запоминаем полный удар для hurt-гейта
-                if (appliedRec == null) { appliedRec = new HitRec(); LAST_HIT.put(entity.getUuid(), appliedRec); }
-                appliedRec.tick = now; appliedRec.amt = total;
                 RegistryEntry.Reference<DamageType> bypass = null; // v100: свежая запись из ТЕКУЩЕГО реестра мира, без static-кэша
                 try { bypass = world.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(MELEE_ID).orElse(null); } catch (Throwable ignored) { }
                 if (bypass != null) {
@@ -286,6 +259,20 @@ public class CombatManager {
                 } else {
                     entity.sidedDamage(src, total);
                 }
+            }
+            // v106: фактически нанесённый урон = сколько HP реально ушло у моба (0 — заблокирован hurtTime/перебив не в счёт)
+            float actualDealt = Math.max(0f, hpBefore - entity.getHealth());
+            if (actualDealt > 0) {
+                if (wvamp >= 1 && player.getHealth() < player.getMaxHealth()) {
+                    int heal = Math.round(actualDealt * wvamp); // сотые HP: actualDealt * wvamp%
+                    if (heal >= 1) {
+                        int pendNow = PlayerStats.getScore(server, player, "e2_pend");
+                        PlayerStats.setScore(server, player, "e2_pend", Math.min(pendNow + heal, 300)); // банк обрезан, на полном HP не копится
+                        PlayerStats.setScore(server, player, "e2_vflag", 1);
+                    }
+                }
+                int shownDamage = Math.max(1, Math.round(actualDealt));
+                spawnPopup(world, entity, "-" + shownDamage, crit ? Formatting.GOLD : Formatting.WHITE);
             }
             return false; // ванильный удар отменяем — урон уже применён
         } catch (Throwable ex) {
