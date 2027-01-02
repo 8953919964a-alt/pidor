@@ -17,7 +17,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
-import net.minecraft.util.TypedActionResult;
 import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -70,16 +69,16 @@ public class Eiv2Spawn implements ModInitializer {
         // v85: свитки телепорта по ПКМ (главная площадь / выход из города у повозки)
         UseItemCallback.EVENT.register((player, world, hand) -> {
             ItemStack st0 = player.getStackInHand(hand);
-            if (world.isClient) return TypedActionResult.pass(st0);
-            if (!(player instanceof ServerPlayerEntity sp)) return TypedActionResult.pass(st0);
+            if (world.isClient) return ActionResult.PASS;
+            if (!(player instanceof ServerPlayerEntity sp)) return ActionResult.PASS;
             ItemStack st = sp.getStackInHand(hand);
-            if (st.isEmpty()) return TypedActionResult.pass(st);
+            if (st.isEmpty()) return ActionResult.PASS;
             String scr = "";
             try {
                 var cd = st.get(DataComponentTypes.CUSTOM_DATA);
                 if (cd != null) scr = cd.copyNbt().getString("e2_scroll");
             } catch (Throwable ignored) { }
-            if (!"square".equals(scr) && !"exit".equals(scr)) return TypedActionResult.pass(st);
+            if (!"square".equals(scr) && !"exit".equals(scr)) return ActionResult.PASS;
             double tx = 991.0;
             double ty = 71.0;
             double tz = "square".equals(scr) ? 178.0 : 138.0;
@@ -93,7 +92,7 @@ public class Eiv2Spawn implements ModInitializer {
                 sp.getWorld().playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYER, 0.8f, 1.3f);
             } catch (Throwable ignored) { }
             sp.sendMessage(Text.literal("🌀 Свиток перенёс тебя " + ("square".equals(scr) ? "на главную площадь." : "к выходу из города.")).formatted(net.minecraft.util.Formatting.AQUA), false);
-            return TypedActionResult.success(st);
+            return ActionResult.SUCCESS;
         });
         // v65: полный сброс персонажа при КАЖДОМ входе (JOIN — надёжный сигнал, в отличие от loadid датапака)
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
