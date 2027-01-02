@@ -22,6 +22,9 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.GameMode;
+import net.minecraft.network.packet.s2c.play.PlayerAbilitiesS2CPacket;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -105,6 +108,12 @@ public class Eiv2Spawn implements ModInitializer {
             EventManager.reset(); // v85
             var world = server.getOverworld();
             if (world != null) {
+                // v97: прогреваем чанки главной площади ДО входа игрока — иначе на старте клиент
+                // долго видит пустоту, пока сервер грузит чанки города с диска.
+                try {
+                    for (int cx = 58; cx <= 64; cx++) for (int cz = 8; cz <= 14; cz++) world.getChunk(cx, cz);
+                    LOGGER.info("EIV2Spawn: preloaded spawn chunks around 991,178");
+                } catch (Throwable ex) { LOGGER.warn("EIV2Spawn: spawn chunk preload failed", ex); }
                 // v77: загрузка мира из RpgData (бывший main_load датапака, датапак удалён).
                 // Команды с вызовами функций пропускаем — их логика теперь в моде.
                 for (String cmd : RpgData.LOAD_CMDS) {
@@ -134,6 +143,13 @@ public class Eiv2Spawn implements ModInitializer {
     private static void fullResetOnJoin(net.minecraft.server.MinecraftServer server, net.minecraft.server.network.ServerPlayerEntity player) {
         try {
             if (player == null) return;
+            // v97: диагностика входа (в лог видно, в каком режиме/позиции игрок загрузился из сейва)
+            try {
+                LOGGER.info("EIV2Spawn: join state {} pos={},{},{} hp={} creative={} spectator={} flying={} allowFlying={}",
+                        player.getName().getString(), (int) player.getX(), (int) player.getY(), (int) player.getZ(),
+                        player.getHealth(), player.isCreative(), player.isSpectator(),
+                        player.getAbilities().flying, player.getAbilities().allowFlying);
+            } catch (Throwable ignored) { }
             try { player.getInventory().clear(); } catch (Throwable ignored) { }
             // эффекты сбрасывает player/init (effect clear @s) — там надёжнее, чем Java API
             try {
@@ -165,17 +181,41 @@ public class Eiv2Spawn implements ModInitializer {
                 if (w != null) NpcManager.giveToPlayer(w, player, "star_s", 1);
             } catch (Throwable ignored) { }
             server.getCommandManager().executeWithPrefix(src, "scoreboard players operation @s e2_loadid = #loadn e2_state");
-            // v89: состояние фиксируем API поверх команд INIT (на мёртвом/креативном игроке команды
-            // могли не сработать): выживание, неуязвимость снята, здоровье полное
+            // v89/v97: состояние фиксируем жёстко (на мёртвом/креативном игроке команды могли не
+            // сработать, а allowFlying из сейва оставлял игрока летающим в ещё не подгрузившихся чанках)
             try {
                 server.getCommandManager().executeWithPrefix(src, "gamemode survival @s");
+                forceSurvival(server, player);
                 player.setInvulnerable(false);
                 player.setHealth(player.getMaxHealth());
             } catch (Throwable ignored) { }
+            // v97: страховка от «пустоты» — загрузился под миром (или INIT-телепорт не сработал) -> на площадь
+            if (player.getY() < -32.0) {
+                LOGGER.warn("EIV2Spawn: player {} loaded below world y={}, moving to square",
+                        player.getName().getString(), (int) player.getY());
+                player.requestTeleport(991.5, 72.0, 178.5);
+                player.setVelocity(Vec3d.ZERO);
+                player.fallDistance = 0F;
+            }
             NpcManager.ensureNow(server); // v79: NPC гарантировано стоят при заходе
         } catch (Throwable ex) {
             LOGGER.error("EIV2Spawn: full reset on join failed", ex);
         }
+    }
+
+    /** v97: принудительное выживание через API + явный сброс полёта с пакетом клиенту.
+     *  changePlayerGamemode сам шлёт пакеты, но при уже-survival возвращает false без пакета —
+     *  поэтому abilities чистим руками и шлём PlayerAbilitiesS2CPacket всегда. */
+    public static void forceSurvival(MinecraftServer server, ServerPlayerEntity player) {
+        try { server.getPlayerManager().changePlayerGamemode(player, GameMode.SURVIVAL); } catch (Throwable ignored) { }
+        try {
+            var ab = player.getAbilities();
+            ab.allowFlying = false;
+            ab.flying = false;
+            ab.creativeMode = false;
+            ab.invulnerable = false;
+            player.networkHandler.sendPacket(new PlayerAbilitiesS2CPacket(ab));
+        } catch (Throwable ignored) { }
     }
 
     /** Тихий запуск команды от лица сервера: ничего не печатается в чат и лог. */

@@ -3,6 +3,7 @@ package eiv2.spawn;
 import net.minecraft.entity.Entity;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.util.math.Vec3d;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -24,6 +25,14 @@ public class DeathManager {
         for (ServerPlayerEntity p : players) {
             UUID id = p.getUuid();
             if (p.age < 40) { PENDING.remove(id); continue; } // v93: только зашёл/респавнулся — сначала отработает инит при входе, иначе DeathManager успевал убить игрока в момент загрузки
+            if (p.getHealth() > 0.0F && p.getY() < -32.0 && !p.isSpectator()) { // v97: провалился/улетел под мир — на площадь, а не в пустоту
+                Eiv2Spawn.LOGGER.warn("EIV2Spawn: player {} below world y={}, rescuing to square", p.getName().getString(), (int) p.getY());
+                p.requestTeleport(991.5, 72.0, 178.5);
+                p.setVelocity(Vec3d.ZERO);
+                p.fallDistance = 0F;
+                PENDING.remove(id);
+                continue;
+            }
             if (p.getHealth() <= 0.0F) {
                 Long at = PENDING.get(id);
                 if (at == null) {
@@ -47,7 +56,7 @@ public class DeathManager {
                                 np.setInvulnerable(false);
                                 np.setHealth(np.getMaxHealth());
                             } catch (Throwable ignored) { }
-                            Eiv2Spawn.runSilent(server, "gamemode survival " + np.getName().getString());
+                            Eiv2Spawn.forceSurvival(server, np); // v97: API + сброс полёта пакетом, как при входе
                             Eiv2Spawn.LOGGER.info("EIV2Spawn: respawned {} hp={}/{} creative={} spectator={}",
                                     np.getName().getString(), np.getHealth(), np.getMaxHealth(), np.isCreative(), np.isSpectator());
                             PENDING.remove(id);
