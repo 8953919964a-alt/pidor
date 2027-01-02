@@ -1,0 +1,7 @@
+{
+ "replace": false,
+ "values": [
+  "eiv2:magic",
+  "minecraft:magic"
+ ]
+}

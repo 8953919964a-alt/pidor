@@ -15,7 +15,7 @@ import java.util.Random;
  * 1) Набег на город: раз в час (72000 тиков), если игрок в городе (центр 991,178,
  *    радиус 70) — 30 мобов уровня игрока+1 спавнятся кольцом вокруг площади
  *    по одному в 2 секунды, бой длится минуту.
- * 2) Кровавая луна: шанс 1% каждую минуту, длится 3 минуты. Ночь + красная
+ * 2) Кровавая луна: по расписанию, примерно раз в полчаса, длится 3 минуты. Ночь + красная
  *    тонировка (клиент, AzerusHud по e2_bloodmoon), мобы/боссы +30% HP и +40%
  *    атаки (SpawnTicker спавн + бафф загруженных), награды x2 (Combat/Boss),
  *    бонус-дроп звёзд.
@@ -47,7 +47,7 @@ public class EventManager {
         bloodMoon = false;
         raidSpawned = 0;
         nextRaidAllowed = 72000;
-        nextMoonRoll = 1200;
+        nextMoonRoll = (10 + RNG.nextInt(11)) * 1200L; // v86: первая луна через 10-20 мин после старта
     }
 
     public static void onServerTick(MinecraftServer server) {
@@ -57,10 +57,7 @@ public class EventManager {
         try {
             if (tick % 20 == 0) syncFlags(server, world);
 
-            if (!bloodMoon && tick >= nextMoonRoll) {
-                nextMoonRoll = tick + 1200;
-                if (RNG.nextInt(100) == 0) startBloodMoon(server, world);
-            }
+            if (!bloodMoon && tick >= nextMoonRoll) startBloodMoon(server, world); // v86: без ролла — по расписанию
             if (bloodMoon && tick >= bloodEndTick) endBloodMoon(server, world);
 
             if (!raidActive && tick >= nextRaidAllowed && tick % 1200 == 0) {
@@ -224,6 +221,7 @@ public class EventManager {
     private static void endBloodMoon(MinecraftServer server, ServerWorld world) {
         buffLoadedMobs(world, 1.0 / 1.3, 1.0 / 1.4);
         bloodMoon = false;
+        nextMoonRoll = tick + (25 + RNG.nextInt(11)) * 1200L; // v86: следующая через 25-35 мин
         Eiv2Spawn.runSilent(server, "time set day");
         Eiv2Spawn.runSilent(server, "tellraw @a [{\\\"text\\\":\\\"Кровавая луна угасла.\\\",\\\"color\\\":\\\"gray\\\"}]");
         Eiv2Spawn.LOGGER.info("EIV2Spawn: blood moon ended");

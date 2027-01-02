@@ -60,7 +60,7 @@ public class Eiv2Spawn implements ModInitializer {
             if (hand == Hand.OFF_HAND) return ActionResult.PASS;
             if (!(entity instanceof VillagerEntity) || entity instanceof Eiv2NpcEntity) return ActionResult.PASS;
             if (!entity.getCommandTags().contains("e2_npc")) return ActionResult.PASS;
-            if (world.isClient()) return ActionResult.SUCCESS;
+            if (world.isClient()) return ActionResult.PASS; // v86: клиентский слушатель в Eiv2SpawnClient откроет NpcScreen
             if (world instanceof ServerWorld sw && player instanceof ServerPlayerEntity sp) {
                 NpcManager.openGuiForEntity(sw, sp, entity);
             }

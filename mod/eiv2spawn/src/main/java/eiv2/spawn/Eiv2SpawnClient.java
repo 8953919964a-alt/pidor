@@ -47,6 +47,19 @@ public class Eiv2SpawnClient implements ClientModInitializer {
         questsKey = KeyBindingHelper.registerKeyBinding(
                 new KeyBinding("key.eiv2spawn.quests", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_J, "category.eiv2spawn"));
         HudRenderCallback.EVENT.register(AzerusHud::render);
+        // v86: ПКМ по NPC открывает кастомный экран на клиенте (серверная сессия — обычный UseEntityCallback)
+        net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
+            if (hand != net.minecraft.util.Hand.MAIN_HAND) return net.minecraft.util.ActionResult.PASS;
+            if (!(entity instanceof net.minecraft.entity.passive.VillagerEntity) || entity instanceof Eiv2NpcEntity) return net.minecraft.util.ActionResult.PASS;
+            if (!entity.getCommandTags().contains("e2_npc")) return net.minecraft.util.ActionResult.PASS;
+            String found = null;
+            for (String k : new String[]{"elder", "merchant", "trainer", "smith", "crafter", "archivist", "lorekeeper"}) {
+                if (entity.getCommandTags().contains("e2_" + k)) { found = k; break; }
+            }
+            if (found == null) return net.minecraft.util.ActionResult.PASS;
+            MinecraftClient.getInstance().setScreen(new NpcScreen(found));
+            return net.minecraft.util.ActionResult.SUCCESS;
+        });
         // v84: ScreenEvents-дубль заточки УБРАН — allowMouseClick у Fabric: false = ОТМЕНА клика,
         // поэтому дубль отменял вообще все клики в инвентаре. Работает только InventorySharpenMixin.
         // шанс заточки прямо в подсказке при наведении (не в чат)

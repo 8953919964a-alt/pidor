@@ -45,7 +45,14 @@ public abstract class InventoryScreenMixin {
             int bw = 236, bh = 58;
             int bx = sw / 2 - bw / 2;
             int by = Math.min(y + 166 + 1, Math.max(0, sh - bh - 2));
-            AzerusHud.drawMainPanel(context, client, bx, by, bw, bh, false, sw, sh);
+            // v86: если курсор у нижнего края окна и на нём предмет — тултип нарисуется поверх
+            // панели и залезает на цифры HUD; в этот кадр панель не рисуем (подсказка важнее)
+            boolean hoverItem = false;
+            try {
+                var slot = ((HandledScreenAccessor) (Object) this).getFocusedSlot();
+                hoverItem = slot != null && !slot.getStack().isEmpty() && mouseY > by - 80;
+            } catch (Throwable ignored) { }
+            if (!hoverItem) AzerusHud.drawMainPanel(context, client, bx, by, bw, bh, false, sw, sh);
         } catch (Throwable ignored) {
         }
     }

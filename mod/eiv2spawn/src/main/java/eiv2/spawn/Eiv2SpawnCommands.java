@@ -104,6 +104,19 @@ public class Eiv2SpawnCommands {
                     return 1;
                 }))
         );
+        // v86: действия кастомного экрана NPC (клиент шлёт после клика по кнопкам; права не нужны)
+        dispatcher.register(CommandManager.literal("eiv2npc")
+                .then(CommandManager.argument("role", StringArgumentType.word())
+                        .then(CommandManager.argument("action", StringArgumentType.word())
+                                .executes(ctx -> {
+                                    try {
+                                        var pl = ctx.getSource().getPlayerOrThrow();
+                                        NpcManager.performAction(pl, StringArgumentType.getString(ctx, "role"), StringArgumentType.getString(ctx, "action"));
+                                        return 1;
+                                    } catch (Exception ex) {
+                                        return 0;
+                                    }
+                                }))));
         // дэш по клавише F: клиент шлёт эту команду себе (кулдаун 2 сек на сервере)
         // заточка кликом (клиент шлёт после ЛКМ звездой по предмету): gui <slot> <kind> | hand <kind>
         dispatcher.register(CommandManager.literal("eiv2sharpen")

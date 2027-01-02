@@ -447,6 +447,9 @@ public class NpcManager {
         if (br < 0) return "{id:\"" + g + "\",count:1}";
         String comps = g.substring(br + 1);
         if (comps.endsWith("]")) comps = comps.substring(0, comps.length() - 1);
+        // v86: StringNbtReader не ест неквоченые namespace-ключи (minecraft:custom_data=...) —
+        // из-за этого makeItem молча падал в ванильный фолбэк (свитки выглядели голой бумагой)
+        comps = comps.replaceAll("([{,])([a-z][a-z0-9_]*:[a-z][a-z0-9_]*)=", "$1\"$2\"=");
         return "{id:\"" + g.substring(0, br) + "\",count:1,components:{" + comps + "}}";
     }
 
@@ -578,15 +581,13 @@ public class NpcManager {
             SimpleInventory inv = new SimpleInventory(27);
             SESSIONS.put(player.getUuid(), inv);
             SESSION_ROLES.put(player.getUuid(), d != null ? d.roleId : 0);
-            PAGES.putIfAbsent(player.getUuid(), 0);
-            ARCHSEL.putIfAbsent(player.getUuid(), 0);
+            PAGES.put(player.getUuid(), 0);
+            ARCHSEL.put(player.getUuid(), 0);
             DLG.remove(player.getUuid()); // v85: разговор всегда начинается с начала
             DLG_ROLE.remove(player.getUuid());
             drawGui(world, player, inv, role);
-            Text title = Text.literal(d != null ? d.name : role)
-                    .formatted(d != null ? d.color : Formatting.WHITE, Formatting.BOLD);
-            player.openHandledScreen(new SimpleNamedScreenHandlerFactory(
-                    (syncId, pi, p) -> new GuiHandler(syncId, pi, inv), title));
+            // v86: сундучный GUI больше не открываем — клиентский NpcScreen читает состояние из скоров
+            syncNpcScores(world.getServer(), player);
         } catch (Throwable ex) {
             Eiv2Spawn.LOGGER.error("EIV2Spawn: NPC openGui error", ex);
         }
@@ -894,9 +895,9 @@ public class NpcManager {
 
     // ---------- Торговка (лавка) ----------
 
-    private static final String[] BUY_ITEMS = {"potion_hp", "star_s", "star_b", "scroll_square", "scroll_exit"};
-    private static final int[] BUY_PRICES = {12, 60, 250, 40, 40};
-    private static final int[] BUY_SLOTS = {0, 1, 2, 3, 5}; // v85: свитки по бокам от таблички торговки
+    private static final String[] BUY_ITEMS = {"potion_hp", "scroll_square", "scroll_exit"};
+    private static final int[] BUY_PRICES = {12, 40, 40};
+    private static final int[] BUY_SLOTS = {0, 3, 5}; // v86: звёзд в продаже нет (дроп/квесты), свитки по бокам от таблички
     private static final String[] SELL_ITEMS = {"lake_ore", "bay_flower", "lake_iron", "flower_essence", "pearl", "candle"};
     private static final int[] SELL_PRICES = {4, 3, 10, 9, 40, 35};
 
@@ -905,8 +906,14 @@ public class NpcManager {
         setSlot(inv, 4, namedItem(world, "minecraft:emerald", 1, Text.literal("Торговка Ярина").formatted(Formatting.AQUA, Formatting.BOLD),
                 List.of(Text.literal("Покупка — верхний ряд, продажа — нижний").formatted(Formatting.GRAY))));
         for (int i = 0; i < BUY_ITEMS.length; i++) {
-            setSlot(inv, BUY_SLOTS[i], namedItem(world, BUY_ITEMS[i], 1, null,
-                    List.of(Text.literal("Купить — " + BUY_PRICES[i] + " монет").formatted(Formatting.GOLD))));
+            // v86: имя явно (фолбэк makeItem терял custom_name), свиткам — подсказка телепорта
+            List<Text> priceLore = new ArrayList<>();
+            priceLore.add(Text.literal("Купить — " + BUY_PRICES[i] + " монет").formatted(Formatting.GOLD));
+            if (BUY_ITEMS[i].startsWith("scroll_")) {
+                priceLore.add(Text.literal("Расходник • ПКМ — телепорт").formatted(Formatting.AQUA));
+            }
+            setSlot(inv, BUY_SLOTS[i], namedItem(world, BUY_ITEMS[i], 1,
+                    Text.literal(itemName(BUY_ITEMS[i])).formatted(Formatting.WHITE), priceLore));
         }
         setSlot(inv, 8, namedItem(world, "minecraft:name_tag", 1,
                 Text.literal("Поговорить").formatted(Formatting.AQUA, Formatting.BOLD),
@@ -1017,7 +1024,7 @@ public class NpcManager {
                         Text.literal("При провале предмет ЛОМАЕТСЯ.").formatted(Formatting.DARK_RED),
                         Text.literal("Благословенная звезда: без поломки, −1 уровень.").formatted(Formatting.AQUA))));
         setSlot(inv, 22, namedItem(world, "minecraft:iron_ingot", 1, Text.literal("Кузнец Дурин").formatted(Formatting.RED, Formatting.BOLD),
-                List.of(Text.literal("Звёзды — у торговки Ярины и с тварей.").formatted(Formatting.GRAY))));
+                List.of(Text.literal("Звёзды падают с тварей и даются за квесты.").formatted(Formatting.GRAY))));
     }
 
     // ---------- Алхимик (крафты) ----------
@@ -1207,15 +1214,15 @@ public class NpcManager {
             case 101 -> { title = "О городе"; lines = List.of("Город живёт вокруг площади: Ярина торгует,", "Дурин точит, Олаф учит классу, Ремиус варит,", "Таль знает всех тварей, а Млада сказывает", "сказки в доме на востоке.", "За воротами — дороги и пачки тварей."); }
             case 102 -> { title = "О глубине"; lines = List.of("Дальше площади барьеры падают с боссов", "и сильных элиток. Три осколка отпирают", "врата к Архаэлю (902, 304).", "За ним — граница, а там и Сердце Бездны", "на дальнем юго-востоке (1340, -300)."); }
             case 103 -> { title = "О деле Млады"; col = Formatting.AQUA; lines = List.of("Ежедневные дела ведёт Млада в доме", "у площади (1005, 168).", "Каждый день — новое дело и награда.", "Я стар для беготни, но уважаю её торг."); }
-            case 200 -> { title = "Торговка Ярина"; col = Formatting.AQUA; lines = List.of("Торгую честно: звёзды, зелья и свитки.", "Свиток на площадь и свиток к выходу", "города — по 40 монет у прилавка."); }
-            case 201 -> { title = "Товар"; col = Formatting.AQUA; lines = List.of("Зелье — 12, звезда — 60, благословенная — 250.", "Свиток на площадь (991, 178) и свиток", "к северному выходу (991, 138) — по 40.", "ПКМ по свитку — и ты на месте."); }
+            case 200 -> { title = "Торговка Ярина"; col = Formatting.AQUA; lines = List.of("Торгую честно: зелья и свитки телепорта.", "Свиток на площадь и свиток к выходу", "города — по 40 монет у прилавка."); }
+            case 201 -> { title = "Товар"; col = Formatting.AQUA; lines = List.of("Зелье лечения — 12 монет.", "Свиток на площадь (991, 178) и свиток", "к северному выходу (991, 138) — по 40.", "Звёзды заточки у меня не купишь:", "они падают с тварей и даются за квесты."); }
             case 202 -> { title = "Скупка"; col = Formatting.AQUA; lines = List.of("Скупаю руду, цветки, железо, эссенцию,", "жемчуг и свечи маяка — цены внизу.", "Лутай с тварей всё: на крафты пригодится."); }
             case 300 -> { title = "Наставник Олаф"; col = Formatting.GREEN; lines = List.of("Класс выбирается один раз и навсегда.", "Спрашивай про пути — решим вместе."); }
             case 301 -> { title = "Три пути"; col = Formatting.GREEN; lines = List.of("Мечник: физ. 4.5, крит 12%, вамп 4%.", "Маг: маг. 4.2, крит 10%, вамп 4%.", "Танк: физ. 6, крит 8%, вамп 6% + щит.", "Стартовый сет и +30 XP, +20 монет — всем."); }
             case 302 -> { title = "Совет Олафа"; col = Formatting.GREEN; lines = List.of("Новичкам проще Мечником — прощает ошибки.", "Маг раскрывается с посохами Бездны,", "а Танк самый живучий, но медленнее бьёт."); }
             case 400 -> { title = "Кузнец Дурин"; col = Formatting.RED; lines = List.of("Горячо? Заточка — моя стихия.", "Спрашивай про шансы или про звёзды."); }
             case 401 -> { title = "Шансы и риск"; col = Formatting.RED; lines = List.of("Шанс: +1 — 85%, дальше падает до 12%.", "Провал обычной звездой ЛОМАЕТ предмет.", "Благословенная спасает вещь, но −1 уровень.", "Вещь +6 и выше — береги её."); }
-            case 402 -> { title = "Про звёзды"; col = Formatting.RED; lines = List.of("Обычная звезда — 60 монет у Ярины.", "Благословенная — 250, на дорогих вещах", "это того стоит. Элитки дают звёзды чаще."); }
+            case 402 -> { title = "Про звёзды"; col = Formatting.RED; lines = List.of("Обычная звезда падает с тварей и квестов,", "благословенная — с элиток и боссов.", "На дорогих вещах она того стоит.", "Ярина звёзды не продаёт — и правильно."); }
             case 500 -> { title = "Алхимик Ремиус"; col = Formatting.LIGHT_PURPLE; lines = List.of("Рецепты — моё ремесло, путник.", "Спрашивай про алхимию."); }
             case 501 -> { title = "Рецепты"; col = Formatting.LIGHT_PURPLE; lines = List.of("Рецепты открывают победы над боссами.", "В списке подсвечено то, что сварить можно", "прямо сейчас. Материалы спишутся из сумки."); }
             case 600 -> { title = "Архивариус Таль"; col = Formatting.YELLOW; lines = List.of("Архив знает каждую тварь Лощин.", "Спрашивай про бестиарий и боссов."); }
@@ -1436,6 +1443,56 @@ public class NpcManager {
         }
     }
 
+    // ---------- v86: мост для клиентского экрана NPC ----------
+
+    /** Действие кастомного клиентского экрана (команда eiv2npc): slot<n> = клик по кнопке, close = закрыть. */
+    public static void performAction(ServerPlayerEntity p, String role, String action) {
+        try {
+            ServerWorld world = p.getServerWorld();
+            if (world == null) return;
+            Def d = defByKey(role);
+            if (d == null) return;
+            UUID id = p.getUuid();
+            if ("close".equals(action)) {
+                SESSIONS.remove(id);
+                SESSION_ROLES.remove(id);
+                DLG.remove(id);
+                DLG_ROLE.remove(id);
+                PAGES.remove(id);
+                ARCHSEL.remove(id);
+                return;
+            }
+            SimpleInventory inv = SESSIONS.get(id);
+            if (inv == null || SESSION_ROLES.getOrDefault(id, -1) != d.roleId) {
+                inv = new SimpleInventory(27);
+                SESSIONS.put(id, inv);
+                SESSION_ROLES.put(id, d.roleId);
+                DLG.remove(id);
+                DLG_ROLE.remove(id);
+                PAGES.put(id, 0);
+                ARCHSEL.put(id, 0);
+            }
+            if (action != null && action.startsWith("slot")) {
+                int slot = Integer.parseInt(action.substring(4));
+                handleSlotClick(world, p, slot);
+            }
+            syncNpcScores(world.getServer(), p);
+        } catch (Throwable ex) {
+            Eiv2Spawn.LOGGER.error("EIV2Spawn: npc performAction error", ex);
+        }
+    }
+
+    /** Состояние разговора/страниц в скорборды — клиентский NpcScreen читает их каждый кадр. */
+    private static void syncNpcScores(MinecraftServer srv, ServerPlayerEntity p) {
+        try {
+            UUID id = p.getUuid();
+            setSc(srv, p, "e2_dlgrole", SESSION_ROLES.getOrDefault(id, 0));
+            setSc(srv, p, "e2_dlgnode", DLG.getOrDefault(id, 0));
+            setSc(srv, p, "e2_page", PAGES.getOrDefault(id, 0));
+            setSc(srv, p, "e2_archsel", ARCHSEL.getOrDefault(id, 0));
+        } catch (Throwable ignored) { }
+    }
+
     // ---------- сессии ----------
 
     private static void pollGui(ServerWorld world) {
@@ -1445,7 +1502,7 @@ public class NpcManager {
         while (it.hasNext()) {
             var en = it.next();
             ServerPlayerEntity p = pm.getPlayer(en.getKey());
-            if (p == null || p.currentScreenHandler == p.playerScreenHandler) {
+            if (p == null) { // v86: экран NPC кастомный (хендлер игрока) — сессию закрывает команда close
                 it.remove();
                 SESSION_ROLES.remove(en.getKey());
                 PAGES.remove(en.getKey());

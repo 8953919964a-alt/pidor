@@ -257,16 +257,8 @@ public class CombatManager {
                 }
             }
 
-            // зеркало ванильного гейта: в окне 10 тиков удар <= прошлого не проходит
-            HitRec rec = LAST_HIT.get(entity.getUuid());
-            if (rec != null && now - rec.tick < 10 && total <= rec.amt) {
-                return false;
-            }
-            HitRec newRec = new HitRec();
-            newRec.tick = now;
-            newRec.amt = total;
-            LAST_HIT.put(entity.getUuid(), newRec);
-            if (LAST_HIT.size() > 10000) LAST_HIT.clear();
+            // v86: зеркальный гейт LAST_HIT убран — при attack_speed=1024 он съедал легитимные
+            // удары игрока (урон «не проходил» на частых кликах). Режет ванильный hurtTime моба.
 
             // Капитан (typeid 10) на первом ударе зовёт утопленников
             if (typeId == 10 && CAPTAINS.add(entity.getUuid())) {
