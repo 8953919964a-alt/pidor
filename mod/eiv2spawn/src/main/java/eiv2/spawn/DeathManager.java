@@ -23,6 +23,7 @@ public class DeathManager {
         var players = server.getPlayerManager().getPlayerList();
         for (ServerPlayerEntity p : players) {
             UUID id = p.getUuid();
+            if (p.age < 40) { PENDING.remove(id); continue; } // v93: только зашёл/респавнулся — сначала отработает инит при входе, иначе DeathManager успевал убить игрока в момент загрузки
             if (p.getHealth() <= 0.0F) {
                 Long at = PENDING.get(id);
                 if (at == null) {

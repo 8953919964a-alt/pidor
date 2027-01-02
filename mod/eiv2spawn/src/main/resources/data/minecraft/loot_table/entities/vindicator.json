@@ -43,32 +43,12 @@
           2048.0
          ]
         },
-        "minecraft:custom_name": {
-         "text": "Звезда заточки",
-         "color": "white",
-         "italic": false
-        },
+        "minecraft:custom_name": "{\"text\":\"Звезда заточки\",\"color\":\"white\",\"italic\":false}",
         "minecraft:lore": [
-         {
-          "text": "Материал • Ресурс",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "Расходник заточки: у кузнеца или ПКМ звездой по оружию.",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "При провале предмет ЛОМАЕТСЯ.",
-          "color": "red",
-          "italic": false
-         }
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"Расходник заточки: у кузнеца или ПКМ звездой по оружию.\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"При провале предмет ЛОМАЕТСЯ.\",\"color\":\"red\",\"italic\":false}"
         ],
         "minecraft:unbreakable": {}
        }
@@ -123,37 +103,13 @@
           2049.0
          ]
         },
-        "minecraft:custom_name": {
-         "text": "Благословенная звезда заточки",
-         "color": "aqua",
-         "italic": false
-        },
+        "minecraft:custom_name": "{\"text\":\"Благословенная звезда заточки\",\"color\":\"aqua\",\"italic\":false}",
         "minecraft:lore": [
-         {
-          "text": "Материал • Ресурс",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "Расходник заточки: у кузнеца или ПКМ звездой по оружию.",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "При провале предмет НЕ ломается,",
-          "color": "aqua",
-          "italic": false
-         },
-         {
-          "text": "а теряет 1 уровень заточки.",
-          "color": "aqua",
-          "italic": false
-         }
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"Расходник заточки: у кузнеца или ПКМ звездой по оружию.\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"При провале предмет НЕ ломается,\",\"color\":\"aqua\",\"italic\":false}",
+         "{\"text\":\"а теряет 1 уровень заточки.\",\"color\":\"aqua\",\"italic\":false}"
         ],
         "minecraft:unbreakable": {}
        }
@@ -200,22 +156,10 @@
           2044.0
          ]
         },
-        "minecraft:custom_name": {
-         "text": "Штормовой сплав",
-         "color": "gold",
-         "italic": false
-        },
+        "minecraft:custom_name": "{\"text\":\"Штормовой сплав\",\"color\":\"gold\",\"italic\":false}",
         "minecraft:lore": [
-         {
-          "text": "Материал • Ресурс",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "",
-          "color": "gray",
-          "italic": false
-         }
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
         ],
         "minecraft:unbreakable": {}
        }
@@ -262,22 +206,10 @@
           2042.0
          ]
         },
-        "minecraft:custom_name": {
-         "text": "Свеча маяка",
-         "color": "white",
-         "italic": false
-        },
+        "minecraft:custom_name": "{\"text\":\"Свеча маяка\",\"color\":\"white\",\"italic\":false}",
         "minecraft:lore": [
-         {
-          "text": "Материал • Ресурс",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "",
-          "color": "gray",
-          "italic": false
-         }
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
         ],
         "minecraft:unbreakable": {}
        }
@@ -324,22 +256,10 @@
           2043.0
          ]
         },
-        "minecraft:custom_name": {
-         "text": "Жемчужина левиафана",
-         "color": "aqua",
-         "italic": false
-        },
+        "minecraft:custom_name": "{\"text\":\"Жемчужина левиафана\",\"color\":\"aqua\",\"italic\":false}",
         "minecraft:lore": [
-         {
-          "text": "Материал • Ресурс",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "",
-          "color": "gray",
-          "italic": false
-         }
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
         ],
         "minecraft:unbreakable": {}
        }
@@ -386,22 +306,10 @@
           2046.0
          ]
         },
-        "minecraft:custom_name": {
-         "text": "Осколок врат",
-         "color": "light_purple",
-         "italic": false
-        },
+        "minecraft:custom_name": "{\"text\":\"Осколок врат\",\"color\":\"light_purple\",\"italic\":false}",
         "minecraft:lore": [
-         {
-          "text": "Материал • Ресурс",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "",
-          "color": "gray",
-          "italic": false
-         }
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
         ],
         "minecraft:unbreakable": {}
        }
@@ -449,37 +357,13 @@
           1001.0
          ]
         },
-        "minecraft:custom_name": {
-         "text": "Катана стража залива",
-         "color": "blue",
-         "italic": false
-        },
+        "minecraft:custom_name": "{\"text\":\"Катана стража залива\",\"color\":\"blue\",\"italic\":false}",
         "minecraft:lore": [
-         {
-          "text": "Меч • Мечник",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "⚔ Физ. урон: 6.5",
-          "color": "red",
-          "italic": false
-         },
-         {
-          "text": "💥 Крит: 22%",
-          "color": "yellow",
-          "italic": false
-         },
-         {
-          "text": "🩸 Вампиризм: 4%",
-          "color": "dark_red",
-          "italic": false
-         }
+         "{\"text\":\"Меч • Мечник\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"⚔ Физ. урон: 6.5\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"💥 Крит: 22%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"🩸 Вампиризм: 4%\",\"color\":\"dark_red\",\"italic\":false}"
         ],
         "minecraft:attribute_modifiers": [
          {
@@ -543,37 +427,13 @@
           1014.0
          ]
         },
-        "minecraft:custom_name": {
-         "text": "Великий посох глубин",
-         "color": "dark_purple",
-         "italic": false
-        },
+        "minecraft:custom_name": "{\"text\":\"Великий посох глубин\",\"color\":\"dark_purple\",\"italic\":false}",
         "minecraft:lore": [
-         {
-          "text": "Посох • Маг",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "✦ Маг. урон: 6.2",
-          "color": "light_purple",
-          "italic": false
-         },
-         {
-          "text": "💥 Крит: 20%",
-          "color": "yellow",
-          "italic": false
-         },
-         {
-          "text": "🩸 Вампиризм: 6%",
-          "color": "dark_red",
-          "italic": false
-         }
+         "{\"text\":\"Посох • Маг\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"✦ Маг. урон: 6.2\",\"color\":\"light_purple\",\"italic\":false}",
+         "{\"text\":\"💥 Крит: 20%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"🩸 Вампиризм: 6%\",\"color\":\"dark_red\",\"italic\":false}"
         ],
         "minecraft:attribute_modifiers": [
          {
@@ -637,42 +497,14 @@
           1008.0
          ]
         },
-        "minecraft:custom_name": {
-         "text": "Булава глубин",
-         "color": "dark_purple",
-         "italic": false
-        },
+        "minecraft:custom_name": "{\"text\":\"Булава глубин\",\"color\":\"dark_purple\",\"italic\":false}",
         "minecraft:lore": [
-         {
-          "text": "Топор • Танк",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "⚔ Физ. урон: 5",
-          "color": "red",
-          "italic": false
-         },
-         {
-          "text": "✦ Маг. урон: 3.5",
-          "color": "light_purple",
-          "italic": false
-         },
-         {
-          "text": "💥 Крит: 8%",
-          "color": "yellow",
-          "italic": false
-         },
-         {
-          "text": "🩸 Вампиризм: 14%",
-          "color": "dark_red",
-          "italic": false
-         }
+         "{\"text\":\"Топор • Танк\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"⚔ Физ. урон: 5\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"✦ Маг. урон: 3.5\",\"color\":\"light_purple\",\"italic\":false}",
+         "{\"text\":\"💥 Крит: 8%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"🩸 Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
         ],
         "minecraft:attribute_modifiers": [
          {
@@ -736,37 +568,13 @@
           1003.0
          ]
         },
-        "minecraft:custom_name": {
-         "text": "Клеймор шторма",
-         "color": "gold",
-         "italic": false
-        },
+        "minecraft:custom_name": "{\"text\":\"Клеймор шторма\",\"color\":\"gold\",\"italic\":false}",
         "minecraft:lore": [
-         {
-          "text": "Меч • Мечник",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "⚔ Физ. урон: 8",
-          "color": "red",
-          "italic": false
-         },
-         {
-          "text": "💥 Крит: 14%",
-          "color": "yellow",
-          "italic": false
-         },
-         {
-          "text": "🩸 Вампиризм: 14%",
-          "color": "dark_red",
-          "italic": false
-         }
+         "{\"text\":\"Меч • Мечник\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"⚔ Физ. урон: 8\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"💥 Крит: 14%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"🩸 Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
         ],
         "minecraft:attribute_modifiers": [
          {
@@ -830,37 +638,13 @@
           1015.0
          ]
         },
-        "minecraft:custom_name": {
-         "text": "Посох архимага шторма",
-         "color": "gold",
-         "italic": false
-        },
+        "minecraft:custom_name": "{\"text\":\"Посох архимага шторма\",\"color\":\"gold\",\"italic\":false}",
         "minecraft:lore": [
-         {
-          "text": "Посох • Маг",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "✦ Маг. урон: 7.2",
-          "color": "light_purple",
-          "italic": false
-         },
-         {
-          "text": "💥 Крит: 12%",
-          "color": "yellow",
-          "italic": false
-         },
-         {
-          "text": "🩸 Вампиризм: 14%",
-          "color": "dark_red",
-          "italic": false
-         }
+         "{\"text\":\"Посох • Маг\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"✦ Маг. урон: 7.2\",\"color\":\"light_purple\",\"italic\":false}",
+         "{\"text\":\"💥 Крит: 12%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"🩸 Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
         ],
         "minecraft:attribute_modifiers": [
          {
@@ -924,37 +708,13 @@
           1003.0
          ]
         },
-        "minecraft:custom_name": {
-         "text": "Клеймор шторма",
-         "color": "gold",
-         "italic": false
-        },
+        "minecraft:custom_name": "{\"text\":\"Клеймор шторма\",\"color\":\"gold\",\"italic\":false}",
         "minecraft:lore": [
-         {
-          "text": "Меч • Мечник",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "⚔ Физ. урон: 8",
-          "color": "red",
-          "italic": false
-         },
-         {
-          "text": "💥 Крит: 14%",
-          "color": "yellow",
-          "italic": false
-         },
-         {
-          "text": "🩸 Вампиризм: 14%",
-          "color": "dark_red",
-          "italic": false
-         }
+         "{\"text\":\"Меч • Мечник\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"⚔ Физ. урон: 8\",\"color\":\"red\",\"italic\":false}",
+         "{\"text\":\"💥 Крит: 14%\",\"color\":\"yellow\",\"italic\":false}",
+         "{\"text\":\"🩸 Вампиризм: 14%\",\"color\":\"dark_red\",\"italic\":false}"
         ],
         "minecraft:attribute_modifiers": [
          {
@@ -1018,22 +778,10 @@
           2075.0
          ]
         },
-        "minecraft:custom_name": {
-         "text": "Рецепт: Доспех рыцаря шторма",
-         "color": "yellow",
-         "italic": false
-        },
+        "minecraft:custom_name": "{\"text\":\"Рецепт: Доспех рыцаря шторма\",\"color\":\"yellow\",\"italic\":false}",
         "minecraft:lore": [
-         {
-          "text": "Материал • Ресурс",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "",
-          "color": "gray",
-          "italic": false
-         }
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
         ],
         "minecraft:unbreakable": {}
        }
@@ -1081,42 +829,14 @@
           1034.0
          ]
         },
-        "minecraft:custom_name": {
-         "text": "Нагрудник Стража",
-         "color": "gold",
-         "italic": false
-        },
+        "minecraft:custom_name": "{\"text\":\"Нагрудник Стража\",\"color\":\"gold\",\"italic\":false}",
         "minecraft:lore": [
-         {
-          "text": "Броня",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "🛡 Физ. броня: +14",
-          "color": "white",
-          "italic": false
-         },
-         {
-          "text": "🔮 Маг. броня: +14",
-          "color": "blue",
-          "italic": false
-         },
-         {
-          "text": "✺ Сопротивление: +4",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "❤ Здоровье: +20",
-          "color": "green",
-          "italic": false
-         }
+         "{\"text\":\"Броня\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"🛡 Физ. броня: +14\",\"color\":\"white\",\"italic\":false}",
+         "{\"text\":\"🔮 Маг. броня: +14\",\"color\":\"blue\",\"italic\":false}",
+         "{\"text\":\"✺ Сопротивление: +4\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"❤ Здоровье: +20\",\"color\":\"green\",\"italic\":false}"
         ],
         "minecraft:unbreakable": {}
        }
@@ -1164,22 +884,10 @@
           2056.0
          ]
         },
-        "minecraft:custom_name": {
-         "text": "Рецепт: Живое злато",
-         "color": "yellow",
-         "italic": false
-        },
+        "minecraft:custom_name": "{\"text\":\"Рецепт: Живое злато\",\"color\":\"yellow\",\"italic\":false}",
         "minecraft:lore": [
-         {
-          "text": "Материал • Ресурс",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "",
-          "color": "gray",
-          "italic": false
-         }
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
         ],
         "minecraft:unbreakable": {}
        }

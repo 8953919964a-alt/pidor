@@ -138,7 +138,7 @@ public class Eiv2SpawnClient implements ClientModInitializer {
             }
             prevAttackPressed = attackNow;
             while (dashKey.wasPressed()) {
-                if (client.currentScreen == null && client.player.age - lastDashClientTick >= 40) {
+                if (client.currentScreen == null && (client.player.age - lastDashClientTick >= 40 || client.player.age < lastDashClientTick)) { // v93: age сбрасывается при респавне — иначе дэш мёртв до её догоняния
                     lastDashClientTick = client.player.age;
                     // мгновенный рывок на клиенте; сервер подтверждает той же командой /eiv2dash
                     var p = client.player;

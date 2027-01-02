@@ -112,6 +112,7 @@ public class Eiv2Spawn implements ModInitializer {
                     runSilent(server, cmd);
                 }
                 runSilent(server, "scoreboard players set #spmode e2_state 1");
+                runSilent(server, "gamerule keepInventory true"); // v93: смерть не выбивает вещи (авто-респавн без кнопки)
             }
           } catch (Throwable ex) {
             LOGGER.error("EIV2Spawn: SERVER_STARTED error", ex);

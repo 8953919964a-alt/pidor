@@ -38,22 +38,10 @@
           2038.0
          ]
         },
-        "minecraft:custom_name": {
-         "text": "Озёрная руда",
-         "color": "white",
-         "italic": false
-        },
+        "minecraft:custom_name": "{\"text\":\"Озёрная руда\",\"color\":\"white\",\"italic\":false}",
         "minecraft:lore": [
-         {
-          "text": "Материал • Ресурс",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "",
-          "color": "gray",
-          "italic": false
-         }
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
         ],
         "minecraft:unbreakable": {}
        }
@@ -108,22 +96,10 @@
           2039.0
          ]
         },
-        "minecraft:custom_name": {
-         "text": "Озёрное железо",
-         "color": "white",
-         "italic": false
-        },
+        "minecraft:custom_name": "{\"text\":\"Озёрное железо\",\"color\":\"white\",\"italic\":false}",
         "minecraft:lore": [
-         {
-          "text": "Материал • Ресурс",
-          "color": "gray",
-          "italic": false
-         },
-         {
-          "text": "",
-          "color": "gray",
-          "italic": false
-         }
+         "{\"text\":\"Материал • Ресурс\",\"color\":\"gray\",\"italic\":false}",
+         "{\"text\":\"\",\"color\":\"gray\",\"italic\":false}"
         ],
         "minecraft:unbreakable": {}
        }

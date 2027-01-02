@@ -70,7 +70,7 @@ public class AzerusHud {
 
     private static void panel(DrawContext ctx, int x, int y, int w, int h) {
         ctx.fill(x - 1, y - 1, x + w + 1, y + h + 1, COL_BORDER);
-        ctx.fill(x, y, x + w, y + h, COL_BG);
+        ctx.fill(x, y, x + w, y + h, COL_BG_SOLID); // v93: непрозрачно — иначе ванильные иконки брони просвечивают сквозь панель
     }
 
     private static void bar(DrawContext ctx, int x, int y, int w, int h, float frac, int color) {
@@ -167,7 +167,7 @@ public class AzerusHud {
         if (withHotbar) {
             // единая рама: от верхней границы статов до нижнего края экрана (хотбар внутри)
             ctx.fill(bx - 1, by - 1, bx + bw + 1, sh, COL_BORDER);
-            ctx.fill(bx, by, bx + bw, sh, COL_BG);
+            ctx.fill(bx, by, bx + bw, sh, COL_BG_SOLID); // v93: непрозрачно (см. panel)
         } else {
             panel(ctx, bx, by, bw, bh);
         }

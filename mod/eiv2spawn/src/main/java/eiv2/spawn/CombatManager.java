@@ -432,22 +432,12 @@ public class CombatManager {
     // ---------- вамп-хил (бывш. combat_heal_apply/heal_done/healmod + player_tick тайминги) ----------
 
     private static void healTick(MinecraftServer server, ServerPlayerEntity p) {
-        int hst = PlayerStats.getScore(server, p, "e2_hst");
-        if (hst >= 2) {
-            PlayerStats.setScore(server, p, "e2_hst", hst - 1);
-            hst--;
-        }
-        if (hst == 1) {
-            try {
-                var inst = p.getAttributeInstance(EntityAttributes.MAX_HEALTH);
-                if (inst != null) inst.removeModifier(HEAL_ID);
-            } catch (Throwable ignored) {
-            }
-            PlayerStats.setScore(server, p, "e2_hst", 0);
-            hst = 0;
-        }
         int pend = PlayerStats.getScore(server, p, "e2_pend");
-        if (pend >= 100 && hst == 0) healApply(server, p, pend);
+        if (pend > 300) { // v93: обрезанный банк (старый неограниченный мог лежать в скорборде и выхиливать разом)
+            pend = 300;
+            PlayerStats.setScore(server, p, "e2_pend", pend);
+        }
+        if (pend >= 100) healApply(server, p, pend);
     }
 
     private static void healApply(MinecraftServer server, ServerPlayerEntity p, int pend) {
@@ -466,16 +456,11 @@ public class CombatManager {
             return;
         }
         int add = pend / 10;
-        int d = Math.min(ph + add, max10) - max10;
-        try {
-            var inst = p.getAttributeInstance(EntityAttributes.MAX_HEALTH);
-            if (inst != null) inst.updateModifier(new EntityAttributeModifier(HEAL_ID, d / 10.0, EntityAttributeModifier.Operation.ADD_VALUE));
-        } catch (Throwable ignored) {
-        }
-        p.addStatusEffect(new StatusEffectInstance(StatusEffects.INSTANT_HEALTH, 20, 5, true, false));
+        int applied10 = Math.min(add, max10 - ph);
+        p.heal(applied10 / 10.0f); // v93: прямой хил ровно на накопленное — без трюка с временным занижением макс. HP + Instant Health amp5 (он и давал скачки в фулл-HP)
         PlayerStats.setScore(server, p, "e2_pend", pend - add * 10);
-        PlayerStats.setScore(server, p, "e2_hst", 2);
-        int appl = d + max10 - ph;
+        PlayerStats.setScore(server, p, "e2_hst", 0);
+        int appl = applied10;
         if (PlayerStats.getScore(server, p, "e2_vflag") == 1 && appl >= 1) {
             PlayerStats.setScore(server, p, "e2_heal100", appl * 10);
             PlayerStats.setScore(server, p, "e2_hflash", 3);
