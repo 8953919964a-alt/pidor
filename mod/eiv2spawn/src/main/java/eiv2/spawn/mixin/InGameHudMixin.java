@@ -31,4 +31,11 @@ public abstract class InGameHudMixin {
     private void eiv2$hideXpLevel(DrawContext context, RenderTickCounter tick, CallbackInfo ci) {
         ci.cancel();
     }
+
+    // v92: ванильные иконки брони рисовались поверх кастомной HUD-панели — прячем так же.
+    // require=0: если в этой сборке метод с таким именем/сигнатурой отсутствует — просто пропускаем.
+    @Inject(method = "renderArmorBar", at = @At("HEAD"), cancellable = true, require = 0)
+    private void eiv2$hideArmor(DrawContext context, int x, int y, CallbackInfo ci) {
+        ci.cancel();
+    }
 }

@@ -20,6 +20,8 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
+import net.minecraft.block.LeavesBlock;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 
 import java.util.ArrayList;
@@ -231,6 +233,23 @@ public class SpawnTicker {
         return spawnAt(server, world, p, 0, 0);
     }
 
+    /** v92: высота земли под точкой спавна — первый твёрдый блок сверху вниз от якоря точки.
+     *  Листву пропускаем: мобы больше не появляются в воздухе и не стоят на деревьях. */
+    private static int groundY(ServerWorld world, double x, double z, int anchorY) {
+        int bx = (int) Math.floor(x);
+        int bz = (int) Math.floor(z);
+        int top = Math.min(world.getHeight() - 1, anchorY + 24);
+        int bottom = Math.max(world.getBottomY(), anchorY - 32);
+        for (int y = top; y >= bottom; y--) {
+            BlockPos bp = new BlockPos(bx, y, bz);
+            var state = world.getBlockState(bp);
+            if (state.isAir()) continue;
+            if (state.getBlock() instanceof LeavesBlock) continue;
+            if (state.isSolidBlock(world, bp)) return y + 1;
+        }
+        return anchorY;
+    }
+
     private static boolean spawnAt(MinecraftServer server, ServerWorld world, SpawnConfig.Point p, double ox, double oz) {
       try {
         Identifier id = (p.mob == null) ? null : Identifier.tryParse(p.mob);
@@ -245,7 +264,7 @@ public class SpawnTicker {
         pnbt.putBoolean("PersistenceRequired", true);
         e.readNbt(pnbt);
 
-        int sy = p.y + Math.max(0, Math.min(p.drop, 10)); // v65: drop 40 уводил моба в void-leash датапака (>32 от игрока)
+        int sy = groundY(world, p.x + ox, p.z + oz, p.y); // v92: на реальной земле, а не p.y+drop в воздухе/кронах
         e.setPosition(p.x + ox, sy, p.z + oz); // v79: джиттер пачки по радиусу вокруг точки
         e.setSilent(true);
         e.addCommandTag("e2_mob");

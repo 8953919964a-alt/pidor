@@ -35,7 +35,8 @@ public class DeathManager {
                     Eiv2Spawn.runSilent(server, "damage " + p.getName().getString() + " 1000000");
                     Eiv2Spawn.runSilent(server, "playsound eiv2spawn:death master " + p.getName().getString());
                 } else if (tick >= at) {
-                    PENDING.remove(id);
+                    // v92: pending снимаем ТОЛЬКО после успешного респавна; при ошибке — повтор через секунду
+                    // (раньше один сбой respawnPlayer оставлял игрока на чёрном экране на минуту+)
                     try {
                         var np = server.getPlayerManager().respawnPlayer(p, false, Entity.RemovalReason.KILLED);
                         // v91: состояние НОВОГО игрока после респавна приводим как при входе — иначе после
@@ -48,12 +49,16 @@ public class DeathManager {
                             Eiv2Spawn.runSilent(server, "gamemode survival " + np.getName().getString());
                             Eiv2Spawn.LOGGER.info("EIV2Spawn: respawned {} hp={}/{} creative={} spectator={}",
                                     np.getName().getString(), np.getHealth(), np.getMaxHealth(), np.isCreative(), np.isSpectator());
+                            PENDING.remove(id);
                         } else {
                             Eiv2Spawn.LOGGER.warn("EIV2Spawn: respawnPlayer returned null for {}", p.getName().getString());
+                            PENDING.put(id, tick + 20);
                         }
                         NpcManager.ensureNow(server); // v79: NPC на месте после смерти
                     } catch (Throwable ex) {
-                        Eiv2Spawn.LOGGER.error("EIV2Spawn: auto-respawn failed", ex);
+                        Eiv2Spawn.LOGGER.error("EIV2Spawn: auto-respawn failed, will retry", ex);
+                        try { p.setHealth(p.getMaxHealth()); } catch (Throwable ignored) { }
+                        PENDING.put(id, tick + 20);
                     }
                 }
             } else {

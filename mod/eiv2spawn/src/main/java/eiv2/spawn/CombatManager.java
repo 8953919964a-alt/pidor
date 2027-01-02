@@ -239,7 +239,7 @@ public class CombatManager {
             int critBonus10 = 0;
             boolean crit = RAND.nextInt(100) + 1 <= wcrit;
             if (crit) {
-                critBonus10 = expd10 * 15 / 100;
+                critBonus10 = expd10; // v92: крит = +100% к урону (4.5 -> 9), а не +15%
                 total += DamageUtil.getDamageLeft(entity, critBonus10 / 10f, src, armor, tough);
                 world.spawnParticles(ParticleTypes.CRIT, entity.getX(), entity.getY() + 1, entity.getZ(), 8, 0.4, 0.4, 0.4, 0.1);
             }
@@ -248,11 +248,14 @@ public class CombatManager {
                 total += DamageUtil.getDamageLeft(entity, tagBonus10 / 10f, src, armor, tough);
             }
 
-            // вампиризм: сотые HP копятся в e2_pend, применение — healTick
-            if (wvamp >= 1) {
-                int heal = expd10 * wvamp / 10;
+            // v92 вампиризм: хил = wvamp% от РЕАЛЬНО нанесённого урона (total — после брони и крита:
+            // 4.5 урона при 4% = 0.18 HP с удара). На полном HP банк НЕ копится (раньше запас с фулл-HP
+            // хилов выливал всё разом после первого твоего ранения) и сам банк обрезан.
+            if (wvamp >= 1 && player.getHealth() < player.getMaxHealth()) {
+                int heal = Math.round(total * wvamp); // сотые HP: total * wvamp%
                 if (heal >= 1) {
-                    addPlayerScore(server, player, "e2_pend", heal);
+                    int pendNow = PlayerStats.getScore(server, player, "e2_pend");
+                    PlayerStats.setScore(server, player, "e2_pend", Math.min(pendNow + heal, 300));
                     PlayerStats.setScore(server, player, "e2_vflag", 1);
                 }
             }
@@ -265,12 +268,10 @@ public class CombatManager {
                 summonCaptainAdds(server, world, entity);
             }
 
-            // попап-цифра
-            if (crit) {
-                spawnPopup(world, entity, "-" + Math.max(1, critBonus10), Formatting.GOLD);
-            } else {
-                spawnPopup(world, entity, "-" + Math.max(1, expd10 / 10), Formatting.WHITE);
-            }
+            // v92 попап: цифра = реально нанесённый урон целиком (раньше белый показывал обрезок от
+            // сырого урона оружия, крит — десятые бонуса; числа не сходились ни с чем). Крит — золотой.
+            int shownDamage = Math.max(1, Math.round(total));
+            spawnPopup(world, entity, "-" + shownDamage, crit ? Formatting.GOLD : Formatting.WHITE);
 
             // применяем посчитанный урон своим типом (броня уже учтена по частям)
             if (total > 0) {
@@ -512,9 +513,9 @@ public class CombatManager {
                 it.remove();
                 continue;
             }
-            e.setPosition(e.getX(), e.getY() + 0.07, e.getZ());
+            e.setPosition(e.getX(), e.getY() + 0.12, e.getZ());
             pop.steps++;
-            if (pop.steps >= 14) {
+            if (pop.steps >= 2) { // v92: цифра исчезает почти сразу (~0.5 c), а не висит 3.5 c
                 e.discard();
                 it.remove();
             }
