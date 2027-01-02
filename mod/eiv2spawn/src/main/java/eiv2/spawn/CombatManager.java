@@ -598,6 +598,22 @@ public class CombatManager {
         ServerWorld world = server.getOverworld();
         if (world == null) return;
         tick++;
+        // v108: каждые 2 минуты — уборка предметов с земли + сообщение в чат
+        if (server.getTicks() > 0 && server.getTicks() % 2400 == 0) {
+            try {
+                int removed = 0;
+                for (Entity e : world.iterateEntities()) {
+                    if (e instanceof ItemEntity) { e.discard(); removed++; }
+                }
+                if (removed > 0) {
+                    Text msg = Text.literal("Предметы на земле убраны: " + removed).formatted(Formatting.GOLD);
+                    for (ServerPlayerEntity pl : server.getPlayerManager().getPlayerList()) pl.sendMessage(msg, false);
+                    Eiv2Spawn.LOGGER.info("EIV2Spawn: ground drop cleanup removed {} items", removed);
+                }
+            } catch (Throwable ex) {
+                Eiv2Spawn.LOGGER.error("EIV2Spawn: ground drop cleanup error", ex);
+            }
+        }
         try {
             for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
                 if (p.isAlive()) healTick(server, p);
