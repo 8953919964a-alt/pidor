@@ -144,6 +144,7 @@ public class Eiv2Spawn implements ModInitializer {
     private static void fullResetOnJoin(net.minecraft.server.MinecraftServer server, net.minecraft.server.network.ServerPlayerEntity player) {
         try {
             if (player == null) return;
+            boolean loadedDead = player.getHealth() <= 0.0F; // v102: загрузился мёртвым из сейва
             // v97: диагностика входа (в лог видно, в каком режиме/позиции игрок загрузился из сейва)
             try {
                 LOGGER.info("EIV2Spawn: join state {} pos={},{},{} hp={} creative={} spectator={} flying={} allowFlying={}",
@@ -194,8 +195,22 @@ public class Eiv2Spawn implements ModInitializer {
                 // Такого не трогаем: DeathManager увидит hp<=0 и сделает НАСТОЯЩИЙ респавн (свежая сущность).
                 else LOGGER.warn("EIV2Spawn: {} loaded dead (hp=0) — leaving for DeathManager proper respawn", player.getName().getString());
             } catch (Throwable ignored) { }
+            if (loadedDead) { // v102: сразу НАСТОЯЩИЙ респавн — без 10 c чёрного экрана на входе (раньше спасал только клиентский watchdog через 200 тиков, latest-11)
+                try {
+                    var np = server.getPlayerManager().respawnPlayer(player, false, net.minecraft.entity.Entity.RemovalReason.KILLED);
+                    if (np != null) {
+                        np.setInvulnerable(false);
+                        if (np.getHealth() > 0.0F) np.setHealth(np.getMaxHealth());
+                        forceSurvival(server, np);
+                        LOGGER.info("EIV2Spawn: join-respawned loaded-dead {} hp={} pos={},{},{}",
+                                np.getName().getString(), np.getHealth(), (int) np.getX(), (int) np.getY(), (int) np.getZ());
+                    }
+                } catch (Throwable ex) {
+                    LOGGER.error("EIV2Spawn: join respawnPlayer failed (DeathManager/watchdog will retry)", ex);
+                }
+            }
             // v97: страховка от «пустоты» — загрузился под миром (или INIT-телепорт не сработал) -> на площадь
-            if (player.getY() < -32.0) {
+            if (!loadedDead && player.getY() < -32.0) {
                 LOGGER.warn("EIV2Spawn: player {} loaded below world y={}, moving to square",
                         player.getName().getString(), (int) player.getY());
                 player.requestTeleport(991.5, 72.0, 178.5);

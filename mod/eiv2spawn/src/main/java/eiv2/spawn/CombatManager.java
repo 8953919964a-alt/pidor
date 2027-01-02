@@ -5,6 +5,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.attribute.EntityAttribute;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
@@ -30,6 +31,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.Vec3d;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -531,6 +533,34 @@ public class CombatManager {
             updateNameplate(server, le);
             if (!le.hasStatusEffect(StatusEffects.FIRE_RESISTANCE)) {
                 le.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, 600, 0, true, false));
+            }
+            // v102: поводок ДОМОЙ — моб дальше 24 блоков от своей точки возвращается на точку.
+            // Иначе пачки гнались за игроком прямо в город (топляки в городских улицах, latest-11).
+            if (!tags.contains("e2_boss") && !tags.contains("e2fall")) {
+                String ptKey = null;
+                for (String t : tags) if (t.startsWith("e2pt_")) { ptKey = t.substring(5); break; }
+                if (ptKey != null) {
+                    SpawnConfig.Point home = SpawnConfig.byKey(ptKey);
+                    if (home != null) {
+                        double dx = e.getX() - home.x, dz = e.getZ() - home.z;
+                        if (dx * dx + dz * dz > 24.0 * 24.0) {
+                            e.setPosition(home.x, home.y + 1, home.z);
+                            e.setVelocity(Vec3d.ZERO);
+                            if (e instanceof MobEntity me) me.setTarget(null);
+                        }
+                    }
+                }
+            }
+            // v102: пауки агрессивны и ДНЁМ (ванильные пауки днём нейтральны — жалоба игрока): выживание в 24 блоках — цель
+            if (e.getType() == EntityType.SPIDER || e.getType() == EntityType.CAVE_SPIDER) {
+                ServerPlayerEntity prey = null;
+                double bestD = 24.0 * 24.0;
+                for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
+                    if (!p.isAlive() || p.isSpectator() || p.isCreative()) continue;
+                    double d2 = p.squaredDistanceTo(e);
+                    if (d2 < bestD) { bestD = d2; prey = p; }
+                }
+                if (prey != null && e instanceof MobEntity me && me.getTarget() != prey) me.setTarget(prey);
             }
             // поводок: никого в радиусе 32 — в пустоту (бывш. combat_leash)
             if (!tags.contains("e2_boss") && !tags.contains("e2fall")) {
