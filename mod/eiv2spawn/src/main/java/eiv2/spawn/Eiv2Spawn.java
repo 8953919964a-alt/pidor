@@ -79,9 +79,10 @@ public class Eiv2Spawn implements ModInitializer {
                 if (cd != null) scr = cd.copyNbt().getString("e2_scroll");
             } catch (Throwable ignored) { }
             if (!"square".equals(scr) && !"exit".equals(scr)) return ActionResult.PASS;
-            double tx = 991.0;
-            double ty = 71.0;
-            double tz = "square".equals(scr) ? 178.0 : 138.0;
+            // v89: выход за город — точка 906/68/241 (по скриншоту F3 игрока); дальше по локации стоят мобы
+            double tx = "square".equals(scr) ? 991.0 : 906.0;
+            double ty = "square".equals(scr) ? 71.0 : 68.0;
+            double tz = "square".equals(scr) ? 178.0 : 241.0;
             sp.requestTeleport(tx, ty, tz); // как /eiv2spawn tp в этом же моде
             if (!sp.isCreative() && !st.isEmpty()) st.decrement(1);
             try {
@@ -163,6 +164,13 @@ public class Eiv2Spawn implements ModInitializer {
                 if (w != null) NpcManager.giveToPlayer(w, player, "star_s", 1);
             } catch (Throwable ignored) { }
             server.getCommandManager().executeWithPrefix(src, "scoreboard players operation @s e2_loadid = #loadn e2_state");
+            // v89: состояние фиксируем API поверх команд INIT (на мёртвом/креативном игроке команды
+            // могли не сработать): выживание, неуязвимость снята, здоровье полное
+            try {
+                player.changeGameMode(net.minecraft.world.GameMode.SURVIVAL);
+                player.setInvulnerable(false);
+                player.setHealth(player.getMaxHealth());
+            } catch (Throwable ignored) { }
             NpcManager.ensureNow(server); // v79: NPC гарантировано стоят при заходе
         } catch (Throwable ex) {
             LOGGER.error("EIV2Spawn: full reset on join failed", ex);

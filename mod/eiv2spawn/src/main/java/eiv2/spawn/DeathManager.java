@@ -26,7 +26,11 @@ public class DeathManager {
             if (p.getHealth() <= 0.0F) {
                 Long at = PENDING.get(id);
                 if (at == null) {
-                    PENDING.put(id, tick + 60); // v85: 3 секунды чёрного экрана
+                    PENDING.put(id, tick + 60); // v85/v89: 3 секунды чёрного экрана
+                    // v89: /kill ставит health=0 напрямую, без die(): смерти не наступает, экран не открывается,
+                    // игрок остаётся «живым» с нулём HP. Доводим до настоящей смерти уроном (в креативе
+                    // игнорируется — там оживит respawnPlayer ниже по таймеру).
+                    try { p.damage(p.getDamageSources().genericKill(), 1.0e7f); } catch (Throwable ignored) { }
                     Eiv2Spawn.runSilent(server, "playsound eiv2spawn:death master " + p.getName().getString());
                 } else if (tick >= at) {
                     PENDING.remove(id);

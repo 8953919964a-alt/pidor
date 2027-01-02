@@ -54,7 +54,8 @@ public class PlayerStats {
             // еда всегда полная (бывш. player/regen_food)
             var hm = p.getHungerManager();
             if (hm.getFoodLevel() < 20) hm.setFoodLevel(20);
-            if (hm.getSaturationLevel() < 20f) hm.setSaturationLevel(20f);
+            // v89: насыщение каждый тик НЕ пиним: при saturation=20 ванильный реген сытости добавлял
+            // ещё ~+1 HP/0.8с поверх пассивных 5%/с — суммарный хил перекрывал урон слабых мобов
             levelUpCheck(server, p);
             if (statsTick) recomputeGear(server, p);
         }

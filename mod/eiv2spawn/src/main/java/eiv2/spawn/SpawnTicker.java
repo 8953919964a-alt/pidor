@@ -54,7 +54,7 @@ public class SpawnTicker {
     /** Пассивная регенерация игрока: 5% макс. HP в секунду (0.25% за тик). v71: перенесена из датапака (player_tick20) в мод. */
     public static void onPlayerRegenTick(MinecraftServer server) {
         for (var p : server.getPlayerManager().getPlayerList()) {
-            if (!p.isAlive() || p.isSpectator()) continue;
+            if (!p.isAlive() || p.isSpectator() || p.isCreative()) continue; // v89
             float max = p.getMaxHealth();
             if (max <= 0f || p.getHealth() >= max) continue;
             p.heal(max * 0.0025f);

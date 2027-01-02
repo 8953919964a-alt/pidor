@@ -28,7 +28,9 @@ public class DeathScreen extends Screen {
         int w = this.textRenderer.getWidth(t);
         context.getMatrices().push();
         context.getMatrices().scale(4.0F, 4.0F, 1.0F); // v85: крупная надпись на весь экран
-        context.drawText(this.textRenderer, t, (this.width / 4) - w / 2, this.height / 4 - 4, 0xFFFF2222, false);
+        // v89: координаты — в масштабированном пространстве (экран = width/4), центр = width/8;
+        // раньше стояло width/4 → надпись уезжала в правый нижний угол
+        context.drawText(this.textRenderer, t, (this.width / 8) - w / 2, this.height / 8 - 4, 0xFFFF2222, false);
         context.getMatrices().pop();
         super.render(context, mouseX, mouseY, delta);
     }
