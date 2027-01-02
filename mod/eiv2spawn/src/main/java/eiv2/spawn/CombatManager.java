@@ -133,21 +133,9 @@ public class CombatManager {
     /** Вакуум лута: игрок -> тик срабатывания (через 2 тика после смерти моба). */
     private static final Map<UUID, Long> VACUUM = new HashMap<>();
 
-    private static RegistryEntry.Reference<DamageType> bypassEntry = null;
-    private static boolean bypassTried = false;
-
-    private static RegistryEntry.Reference<DamageType> bypassEntry(ServerWorld world) {
-        if (!bypassTried) {
-            bypassTried = true;
-            try {
-                // в yarn 1.21.4 Registries.DAMAGE_TYPE нет — реестр через RegistryKeys мира
-                bypassEntry = world.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(MELEE_ID).orElse(null);
-            } catch (Throwable ex) {
-                Eiv2Spawn.LOGGER.error("EIV2Spawn: melee damage type lookup failed", ex);
-            }
-        }
-        return bypassEntry;
-    }
+    // v100: запись типа урона eiv2spawn:melee НЕ кэшируем в static. Раньше кэшировалась раз и навсегда:
+    // при перезаходе в мир (новый интегрированный сервер в том же JVM) запись принадлежала старому реестру,
+    // сервер не мог закодировать пакет damage_event -> EncoderException и дисконнект при первом ударе.
 
     public static void reset() {
         tick = 0;
@@ -197,7 +185,6 @@ public class CombatManager {
 
     private static boolean allowDamage(LivingEntity entity, DamageSource source, float amount) {
         try {
-            var bypass = bypassEntry((ServerWorld) entity.getWorld());
             if (source.isOf(MELEE_KEY)) return true; // наш собственный урон — не трогаем
             if (!entity.getCommandTags().contains("e2_mob")) return true;
             if (!(source.getAttacker() instanceof ServerPlayerEntity player)) return true;
@@ -275,6 +262,8 @@ public class CombatManager {
 
             // применяем посчитанный урон своим типом (броня уже учтена по частям)
             if (total > 0) {
+                RegistryEntry.Reference<DamageType> bypass = null; // v100: свежая запись из ТЕКУЩЕГО реестра мира, без static-кэша
+                try { bypass = world.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(MELEE_ID).orElse(null); } catch (Throwable ignored) { }
                 if (bypass != null) {
                     entity.sidedDamage(new DamageSource(bypass, player, player), total);
                 } else {

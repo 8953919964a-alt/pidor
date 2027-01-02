@@ -106,6 +106,7 @@ public class Eiv2Spawn implements ModInitializer {
             NpcManager.reset();
             BossManager.reset();
             EventManager.reset(); // v85
+            CombatManager.reset(); // v100: карты боя — по серверу, а не между перезаходами в мир
             var world = server.getOverworld();
             if (world != null) {
                 // v97: прогреваем чанки главной площади ДО входа игрока — иначе на старте клиент
