@@ -17,6 +17,7 @@ import java.util.UUID;
  */
 public class DeathManager {
     private static final Map<UUID, Long> PENDING = new HashMap<>();
+    private static final Map<UUID, Long> WATCH = new HashMap<>(); // v98: uuid -> конец наблюдения после респавна
     private static long tick = 0;
 
     public static void onServerTick(MinecraftServer server) {
@@ -24,6 +25,31 @@ public class DeathManager {
         var players = server.getPlayerManager().getPlayerList();
         for (ServerPlayerEntity p : players) {
             UUID id = p.getUuid();
+            // v98: наблюдение 12 c после респавна — раз в секунду полное состояние; если режим/полёт грязные — форсим survival.
+            // Жалоба на v97: после смерти «не может ничего, вещи не подбираются, мобы не агрятся» при чистом респавне в логе.
+            Long watchEnd = WATCH.get(id);
+            if (watchEnd != null && tick % 20 == 0) {
+                try {
+                    var ab = p.getAbilities();
+                    boolean dirty = p.isCreative() || p.isSpectator() || ab.flying || ab.allowFlying || ab.creativeMode || !p.isAlive() || p.isRemoved();
+                    int nearMobs = 0;
+                    var ww = server.getOverworld();
+                    if (ww != null) {
+                        for (Entity e : ww.iterateEntities()) {
+                            if (e.getCommandTags().contains("e2_mob") && e.squaredDistanceTo(p) <= 256.0) nearMobs++;
+                        }
+                    }
+                    Eiv2Spawn.LOGGER.info("EIV2Spawn: post-respawn watch {} hp={} creative={} spectator={} flying={} allowFlying={} abCreative={} alive={} removed={} pos={},{},{} mobsNear16={}{}",
+                            p.getName().getString(), p.getHealth(), p.isCreative(), p.isSpectator(),
+                            ab.flying, ab.allowFlying, ab.creativeMode, p.isAlive(), p.isRemoved(),
+                            (int) p.getX(), (int) p.getY(), (int) p.getZ(), nearMobs,
+                            dirty ? " *** DIRTY -> forceSurvival" : "");
+                    if (dirty) Eiv2Spawn.forceSurvival(server, p);
+                } catch (Throwable ex) {
+                    Eiv2Spawn.LOGGER.error("EIV2Spawn: post-respawn watch failed", ex);
+                    WATCH.remove(id);
+                }
+            }
             if (p.age < 40) { PENDING.remove(id); continue; } // v93: только зашёл/респавнулся — сначала отработает инит при входе, иначе DeathManager успевал убить игрока в момент загрузки
             if (p.getHealth() > 0.0F && p.getY() < -32.0 && !p.isSpectator()) { // v97: провалился/улетел под мир — на площадь, а не в пустоту
                 Eiv2Spawn.LOGGER.warn("EIV2Spawn: player {} below world y={}, rescuing to square", p.getName().getString(), (int) p.getY());
@@ -57,9 +83,11 @@ public class DeathManager {
                                 np.setHealth(np.getMaxHealth());
                             } catch (Throwable ignored) { }
                             Eiv2Spawn.forceSurvival(server, np); // v97: API + сброс полёта пакетом, как при входе
-                            Eiv2Spawn.LOGGER.info("EIV2Spawn: respawned {} hp={}/{} creative={} spectator={}",
-                                    np.getName().getString(), np.getHealth(), np.getMaxHealth(), np.isCreative(), np.isSpectator());
-                            PENDING.remove(id);
+                            Eiv2Spawn.LOGGER.info("EIV2Spawn: respawned {} hp={}/{} creative={} spectator={} flying={} allowFlying={} pos={},{},{}",
+                                    np.getName().getString(), np.getHealth(), np.getMaxHealth(), np.isCreative(), np.isSpectator(),
+                                    np.getAbilities().flying, np.getAbilities().allowFlying,
+                                    (int) np.getX(), (int) np.getY(), (int) np.getZ());
+                            WATCH.put(id, tick + 260); // v98: 13 c наблюдения за состоянием после респавна
                         } else {
                             Eiv2Spawn.LOGGER.warn("EIV2Spawn: respawnPlayer returned null for {}", p.getName().getString());
                             PENDING.put(id, tick + 20);
@@ -82,6 +110,15 @@ public class DeathManager {
                 boolean online = false;
                 for (ServerPlayerEntity p : players) if (p.getUuid().equals(id)) { online = true; break; }
                 if (!online) it.remove();
+            }
+        }
+        if (!WATCH.isEmpty()) {
+            Iterator<UUID> wit = WATCH.keySet().iterator();
+            while (wit.hasNext()) {
+                UUID id = wit.next();
+                boolean online = false;
+                for (ServerPlayerEntity p : players) if (p.getUuid().equals(id)) { online = true; break; }
+                if (!online || tick > WATCH.getOrDefault(id, 0L)) wit.remove();
             }
         }
     }

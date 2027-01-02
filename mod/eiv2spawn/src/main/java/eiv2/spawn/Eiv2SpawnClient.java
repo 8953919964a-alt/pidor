@@ -37,6 +37,7 @@ public class Eiv2SpawnClient implements ClientModInitializer {
     private static boolean prevAttackPressed = false;
     private static volatile String pendingNpcRole = null; // v87: экран NPC — следующим тиком после ПКМ
     private static boolean prevKeyX = false; // v78: фронт клавиши X для бестиария
+    private static boolean deathScreenActive = false; // v98: диагностика один раз на смерть
 
     @Override
     public void onInitializeClient() {
@@ -106,12 +107,21 @@ public class Eiv2SpawnClient implements ClientModInitializer {
             if (client.player.getHealth() <= 0.0F
                     && client.currentScreen instanceof net.minecraft.client.gui.screen.DeathScreen) {
                 client.setScreen(new DeathScreen());
+                if (!deathScreenActive) { // v98: видно в latest.log, дошёл ли респавн до клиента
+                    deathScreenActive = true;
+                    Eiv2Spawn.LOGGER.info("EIV2Spawn client: death screen shown hp={}", client.player.getHealth());
+                }
                 return;
             }
             // v89: сервер оживил игрока (авто-респавн) — пакет респавна наш кастомный экран не закрывает,
             // закрываем сами, когда здоровье снова > 0 (иначе чёрный экран остаётся после входа/оживления)
             if (client.player.getHealth() > 0.0F && client.currentScreen instanceof DeathScreen) {
                 client.setScreen(null);
+                if (deathScreenActive) { // v98: клиент увидел живое здоровье после респавна
+                    deathScreenActive = false;
+                    Eiv2Spawn.LOGGER.info("EIV2Spawn client: death screen closed, hp={} creative={} spectator={}",
+                            client.player.getHealth(), client.player.isCreative(), client.player.isSpectator());
+                }
             }
             // v73: экраны по клавишам (X — бестиарий, J — журнал квестов); раньше открытие бестиария
             // вообще отсутствовало в коде (только регистрация клавиши) — экран было не открыть.
