@@ -60,6 +60,8 @@ public class NpcScreen extends Screen {
             }
     };
     private static final int[] CRAFT_SLOTS = {9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21, 22, 23, 24, 25, 26};
+    private static final int CRAFT_PER_PAGE = 12; // v96: синхронизировано с NpcManager.CRAFT_PER_PAGE
+    private static final int ARCH_PER_PAGE = 14;  // v96: синхронизировано с NpcManager.ARCH_PER_PAGE
     private static final String[] BUY_IID = {"potion_hp", "scroll_square", "scroll_exit"};
     private static final int[] BUY_PRICE = {12, 40, 40};
     private static final int[] BUY_SLOT = {0, 3, 5};
@@ -340,7 +342,7 @@ public class NpcScreen extends Screen {
                 out.add("Звёзды падают с тварей и даются за квесты.");
             }
             case "crafter" -> {
-                int total = Math.max(1, (RecipeData.RECIPES.length + 15) / 16);
+                int total = Math.max(1, (RecipeData.RECIPES.length + CRAFT_PER_PAGE - 1) / CRAFT_PER_PAGE);
                 out.add("Крафты алхимика — страница " + (Math.min(sc("e2_page"), total - 1) + 1) + "/" + total + ". Клик по подсвеченному рецепту — создать.");
             }
             case "archivist" -> {
@@ -489,7 +491,7 @@ public class NpcScreen extends Screen {
             }
             case "crafter" -> {
                 addSlotButton(x, closeY, 150, "Поговорить", 4);
-                int total = Math.max(1, (RecipeData.RECIPES.length + 15) / 16);
+                int total = Math.max(1, (RecipeData.RECIPES.length + CRAFT_PER_PAGE - 1) / CRAFT_PER_PAGE);
                 int page = Math.max(0, Math.min(sc("e2_page"), total - 1));
                 if (page > 0) addSlotButton(x + 160, closeY, 110, "◀ Назад", 0);
                 if (page < total - 1) addSlotButton(x + 280, closeY, 110, "Вперёд ▶", 8);
@@ -500,9 +502,10 @@ public class NpcScreen extends Screen {
                     addSlotButton(x, by, w, "◀ К списку", 0);
                 } else {
                     addSlotButton(x, closeY, 150, "Поговорить", 4);
-                    int page = Math.max(0, Math.min(sc("e2_page"), 1));
+                    int archPages = Math.max(1, (ArchivistData.ENTRIES.length + ARCH_PER_PAGE - 1) / ARCH_PER_PAGE);
+                    int page = Math.max(0, Math.min(sc("e2_page"), archPages - 1));
                     if (page > 0) addSlotButton(x + 160, closeY, 110, "◀ Назад", 0);
-                    if ((page + 1) * 18 < ArchivistData.ENTRIES.length) addSlotButton(x + 280, closeY, 110, "Вперёд ▶", 8);
+                    if ((page + 1) * ARCH_PER_PAGE < ArchivistData.ENTRIES.length) addSlotButton(x + 280, closeY, 110, "Вперёд ▶", 8);
                 }
             }
             case "lorekeeper" -> {
@@ -564,11 +567,11 @@ public class NpcScreen extends Screen {
             }
             case "crafter" -> {
                 if (sc("e2_dlgnode") > 0) return;
-                int total = Math.max(1, (RecipeData.RECIPES.length + 15) / 16);
+                int total = Math.max(1, (RecipeData.RECIPES.length + CRAFT_PER_PAGE - 1) / CRAFT_PER_PAGE);
                 int page = Math.max(0, Math.min(sc("e2_page"), total - 1));
                 int recipes = sc("e2_recipes");
-                for (int i = 0; i < CRAFT_SLOTS.length; i++) {
-                    int idx = page * 16 + i;
+                for (int i = 0; i < CRAFT_PER_PAGE; i++) {
+                    int idx = page * CRAFT_PER_PAGE + i;
                     if (idx >= RecipeData.RECIPES.length) break;
                     rowHover(ctx, x, y, w, 15, mouseX, mouseY);
                     RecipeData.Recipe r = RecipeData.RECIPES[idx];
@@ -596,9 +599,10 @@ public class NpcScreen extends Screen {
                 if (sc("e2_dlgnode") > 0) return;
                 int sel = sc("e2_archsel");
                 if (sel <= 0) {
-                    int page = Math.max(0, Math.min(sc("e2_page"), 1));
-                    for (int i = 0; i < 18; i++) {
-                        int idx = page * 18 + i;
+                    int archPages = Math.max(1, (ArchivistData.ENTRIES.length + ARCH_PER_PAGE - 1) / ARCH_PER_PAGE);
+                    int page = Math.max(0, Math.min(sc("e2_page"), archPages - 1));
+                    for (int i = 0; i < ARCH_PER_PAGE; i++) {
+                        int idx = page * ARCH_PER_PAGE + i;
                         if (idx >= ArchivistData.ENTRIES.length) break;
                         rowHover(ctx, x, y, w, 13, mouseX, mouseY);
                         ArchivistData.Entry e = ArchivistData.ENTRIES[idx];
@@ -611,7 +615,7 @@ public class NpcScreen extends Screen {
                     }
                 } else {
                     ArchivistData.Entry e = ArchivistData.ENTRIES[Math.min(sel - 1, ArchivistData.ENTRIES.length - 1)];
-                    for (int i = 0; i < e.drops().length && i < 12; i++) {
+                    for (int i = 0; i < e.drops().length && i < 10; i++) { // v96: чтобы не залезать на кнопки внизу
                         ArchivistData.Drop dr = e.drops()[i];
                         drawIcon(ctx, dr.mat(), x + 2, y);
                         String label = dr.name() + " — " + dr.chancePct() + "%";

@@ -1031,7 +1031,7 @@ public class NpcManager {
     // ---------- Алхимик (крафты) ----------
 
     private static final int[] CRAFT_SLOTS = {9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21, 22, 23, 24, 25, 26};
-    private static final int CRAFT_PER_PAGE = 16;
+    private static final int CRAFT_PER_PAGE = 12; // v96: было 16 — строки не влезали в панель NPC-экрана и налезали на кнопки
 
     private static void drawCrafter(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv) {
         fillAll(inv, "black");
@@ -1050,7 +1050,7 @@ public class NpcManager {
             setSlot(inv, 8, namedItem(world, "minecraft:arrow", 1, Text.literal("Вперёд ▶").formatted(Formatting.WHITE), null));
         }
         int recipes = sc(srv, p, "e2_recipes");
-        for (int i = 0; i < CRAFT_SLOTS.length; i++) {
+        for (int i = 0; i < CRAFT_PER_PAGE; i++) {
             int idx = page * CRAFT_PER_PAGE + i;
             if (idx >= RecipeData.RECIPES.length) break;
             RecipeData.Recipe r = RecipeData.RECIPES[idx];
@@ -1081,7 +1081,7 @@ public class NpcManager {
             PAGES.put(p.getUuid(), Math.min(totalPages - 1, page + 1));
         } else {
             int pos = -1;
-            for (int i = 0; i < CRAFT_SLOTS.length; i++) if (CRAFT_SLOTS[i] == slot) pos = i;
+            for (int i = 0; i < CRAFT_PER_PAGE; i++) if (CRAFT_SLOTS[i] == slot) pos = i;
             if (pos >= 0) {
                 int idx = page * CRAFT_PER_PAGE + pos;
                 if (idx < RecipeData.RECIPES.length) {
@@ -1112,21 +1112,24 @@ public class NpcManager {
 
     // ---------- Архивариус (база мобов и боссов) ----------
 
+    private static final int ARCH_PER_PAGE = 14; // v96: было 18 — не влезали в панель
+
     private static void drawArchivist(ServerWorld world, ServerPlayerEntity p, SimpleInventory inv) {
         fillAll(inv, "black");
         int sel = ARCHSEL.getOrDefault(p.getUuid(), 0);
         if (sel <= 0) {
-            int page = Math.max(0, Math.min(PAGES.getOrDefault(p.getUuid(), 0), 1));
+            int archPages = Math.max(1, (ArchivistData.ENTRIES.length + ARCH_PER_PAGE - 1) / ARCH_PER_PAGE);
+            int page = Math.max(0, Math.min(PAGES.getOrDefault(p.getUuid(), 0), archPages - 1));
             PAGES.put(p.getUuid(), page);
             setSlot(inv, 4, namedItem(world, "minecraft:bookshelf", 1,
                     Text.literal("Архив Лощин").formatted(Formatting.YELLOW, Formatting.BOLD),
                     List.of(Text.literal("Все твари и боссы: " + ArchivistData.ENTRIES.length).formatted(Formatting.GRAY))));
             if (page > 0) setSlot(inv, 0, namedItem(world, "minecraft:arrow", 1, Text.literal("◀ Назад").formatted(Formatting.WHITE), null));
-            if ((page + 1) * 18 < ArchivistData.ENTRIES.length) {
+            if ((page + 1) * ARCH_PER_PAGE < ArchivistData.ENTRIES.length) {
                 setSlot(inv, 8, namedItem(world, "minecraft:arrow", 1, Text.literal("Вперёд ▶").formatted(Formatting.WHITE), null));
             }
-            for (int i = 0; i < 18; i++) {
-                int idx = page * 18 + i;
+            for (int i = 0; i < ARCH_PER_PAGE; i++) {
+                int idx = page * ARCH_PER_PAGE + i;
                 if (idx >= ArchivistData.ENTRIES.length) break;
                 ArchivistData.Entry e = ArchivistData.ENTRIES[idx];
                 Formatting col = e.kind().contains("Босс") ? Formatting.DARK_RED
@@ -1172,10 +1175,10 @@ public class NpcManager {
         } else {
             if (slot == 0 && page > 0) {
                 PAGES.put(p.getUuid(), page - 1);
-            } else if (slot == 8 && (page + 1) * 18 < ArchivistData.ENTRIES.length) {
+            } else if (slot == 8 && (page + 1) * ARCH_PER_PAGE < ArchivistData.ENTRIES.length) {
                 PAGES.put(p.getUuid(), page + 1);
-            } else if (slot >= 9 && slot <= 26) {
-                int idx = page * 18 + (slot - 9);
+            } else if (slot >= 9 && slot < 9 + ARCH_PER_PAGE) {
+                int idx = page * ARCH_PER_PAGE + (slot - 9);
                 if (idx < ArchivistData.ENTRIES.length) ARCHSEL.put(p.getUuid(), idx + 1);
             }
         }
